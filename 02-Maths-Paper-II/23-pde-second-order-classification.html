@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23. Second-Order PDE: Classification and Canonical Forms</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>23. Second-Order PDE: Classification, Canonical Forms and Constant-Coefficient Equations</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Linear second-order PDE in two independent variables; hyperbolic, parabolic, elliptic types; characteristic curves; reduction to canonical (normal) form; removal of first-order terms; equations of mixed type; linear PDE with constant coefficients (complementary function, particular integral, reducible and irreducible factors).</p>
+<p><b>Prerequisites:</b> Chapter 22 (first-order PDE, Lagrange's method, arbitrary functions); chain rule for functions of two variables; ordinary differential equations of first order; quadratic equations.</p>
+<p><b>UPSC question style:</b> Almost every year there is a 10-15 mark question of the type "Reduce the equation \(\ldots\) to canonical form and hence solve it", "Classify the equation \(\ldots\) and find its characteristics", or "Solve \((D^2-DD'-2D'^2)z=\ldots\)". Marks go for (i) correct discriminant, (ii) correct characteristic equation, (iii) correct new variables, (iv) correct transformed equation including first-order terms, (v) the final general solution.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>A first-order PDE can always be attacked by ODEs along characteristic curves. For second-order equations the situation is richer: three physically different phenomena - wave propagation, diffusion and equilibrium - are modelled by three structurally different equations,
+\[ u_{tt}=c^2u_{xx}\ (\text{wave}),\qquad u_t=k\,u_{xx}\ (\text{heat}),\qquad u_{xx}+u_{yy}=0\ (\text{Laplace}).\]
+They differ in what data are needed (initial values, initial plus boundary values, boundary values only), in how information travels (finite speed, infinite speed, instantaneously everywhere) and in smoothness of solutions. The classification into <i>hyperbolic, parabolic, elliptic</i> captures this, and the canonical forms are the simplest representatives of each class. Reducing a given equation to its canonical form is the standard way to solve it or to know what boundary problem is well posed.</p>
+
+<h2>2. Basic definitions</h2>
+<div class="def">
+<p><b>Notation.</b> \(p=u_x,\ q=u_y,\ r=u_{xx},\ s=u_{xy},\ t=u_{yy}\).</p>
+<p><b>Second-order quasi-linear PDE</b> in two variables:
+\[ A(x,y)\,u_{xx}+B(x,y)\,u_{xy}+C(x,y)\,u_{yy}=F(x,y,u,u_x,u_y). \tag{1}\]
+It is <b>semi-linear</b> if \(A,B,C\) depend on \(x,y\) only, and <b>linear</b> if moreover \(F=-Du_x-Eu_y-Hu+G(x,y)\) is linear in \(u,u_x,u_y\). (Many books write \(R r+S s+T t=\ldots\), or \(Au_{xx}+2Bu_{xy}+Cu_{yy}\); always check which convention is used before reading off the discriminant.)</p>
+<p><b>Discriminant.</b> For (1) with the middle term \(Bu_{xy}\) put \(\Delta=B^2-4AC\) (evaluated at a point). The equation is at that point
+<ul>
+<li><b>hyperbolic</b> if \(\Delta>0\);</li>
+<li><b>parabolic</b> if \(\Delta=0\);</li>
+<li><b>elliptic</b> if \(\Delta<0\).</li>
+</ul>
+In the convention \(Au_{xx}+2Bu_{xy}+Cu_{yy}\) the test is \(B^2-AC\) (same signs).</p>
+<p><b>Characteristic curves.</b> The curves \(\varphi(x,y)=\text{const}\) whose slope \(\lambda=dy/dx\) satisfies
+\[ A\,\lambda^2-B\,\lambda+C=0,\quad\text{i.e.}\quad A\,(dy)^2-B\,dx\,dy+C\,(dx)^2=0. \tag{2}\]
+Solving, \(\dfrac{dy}{dx}=\dfrac{B\pm\sqrt{B^2-4AC}}{2A}\).</p>
+</div>
+<div class="note"><p>Memory aid: the characteristic equation is obtained by replacing \(u_{xx},u_{xy},u_{yy}\) by \((dy)^2,\,-dx\,dy,\,(dx)^2\). Note the sign on the middle term; this is the single most common source of lost marks.</p></div>
+
+<h2>3. Nature of characteristics</h2>
+<table>
+<tr><th>Type</th><th>\(\Delta\)</th><th>Characteristics</th><th>Canonical form</th><th>Model</th></tr>
+<tr><td>Hyperbolic</td><td>\(>0\)</td><td>two distinct real families \(\varphi_1=c_1,\ \varphi_2=c_2\)</td><td>\(u_{\xi\eta}=\Phi\) (or \(u_{\xi\xi}-u_{\eta\eta}=\Phi\))</td><td>wave</td></tr>
+<tr><td>Parabolic</td><td>\(=0\)</td><td>one real family (repeated)</td><td>\(u_{\eta\eta}=\Phi\)</td><td>heat</td></tr>
+<tr><td>Elliptic</td><td>\(<0\)</td><td>two complex conjugate families \(\varphi\pm i\psi=c\)</td><td>\(u_{\xi\xi}+u_{\eta\eta}=\Phi\)</td><td>Laplace</td></tr>
+</table>
+<p>Here \(\Phi=\Phi(\xi,\eta,u,u_\xi,u_\eta)\) contains no second derivatives. The type is a property of the leading part \(A,B,C\) only; lower-order terms never affect it. For variable coefficients the type may change from region to region (mixed type, Example 8).</p>
+
+<h2>4. Transformation of the equation and invariance of the type</h2>
+<div class="thm"><p><b>Theorem 1 (change of variables).</b> Let \(\xi=\xi(x,y),\ \eta=\eta(x,y)\) be twice continuously differentiable with Jacobian \(J=\xi_x\eta_y-\xi_y\eta_x\neq0\). Then (1) becomes
+\[ A'u_{\xi\xi}+B'u_{\xi\eta}+C'u_{\eta\eta}=F', \]
+where
+\[ \begin{aligned}
+A'&=A\xi_x^2+B\xi_x\xi_y+C\xi_y^2,\\
+B'&=2A\xi_x\eta_x+B(\xi_x\eta_y+\xi_y\eta_x)+2C\xi_y\eta_y,\\
+C'&=A\eta_x^2+B\eta_x\eta_y+C\eta_y^2,
+\end{aligned}\]
+and \(F'\) involves only \(\xi,\eta,u,u_\xi,u_\eta\); the coefficients of \(u_\xi,u_\eta\) obtained from the left side are \(A\xi_{xx}+B\xi_{xy}+C\xi_{yy}\) and \(A\eta_{xx}+B\eta_{xy}+C\eta_{yy}\) respectively. Moreover
+\[ B'^2-4A'C'=J^2\,(B^2-4AC), \]
+so the type of the equation is invariant under non-singular changes of variables.</p></div>
+<p><b>Proof.</b> By the chain rule \(u_x=u_\xi\xi_x+u_\eta\eta_x\) and \(u_y=u_\xi\xi_y+u_\eta\eta_y\). Differentiating once more,
+\[ \begin{aligned}
+u_{xx}&=u_{\xi\xi}\xi_x^2+2u_{\xi\eta}\xi_x\eta_x+u_{\eta\eta}\eta_x^2+u_\xi\xi_{xx}+u_\eta\eta_{xx},\\
+u_{xy}&=u_{\xi\xi}\xi_x\xi_y+u_{\xi\eta}(\xi_x\eta_y+\xi_y\eta_x)+u_{\eta\eta}\eta_x\eta_y+u_\xi\xi_{xy}+u_\eta\eta_{xy},\\
+u_{yy}&=u_{\xi\xi}\xi_y^2+2u_{\xi\eta}\xi_y\eta_y+u_{\eta\eta}\eta_y^2+u_\xi\xi_{yy}+u_\eta\eta_{yy}.
+\end{aligned}\]
+Substituting in \(Au_{xx}+Bu_{xy}+Cu_{yy}\) and collecting the coefficients of \(u_{\xi\xi},u_{\xi\eta},u_{\eta\eta}\) gives the stated \(A',B',C'\); the remaining terms are first-order in \(u\) and are moved to the right side.</p>
+<p>For the invariance, write the leading part as the quadratic form \(Q(a,b)=Aa^2+Bab+Cb^2\) with matrix \(M=\begin{pmatrix}A&B/2\\B/2&C\end{pmatrix}\), \(\det M=AC-B^2/4=-\Delta/4\). The computation above says the new matrix is \(M'=PMP^{T}\) with \(P=\begin{pmatrix}\xi_x&\xi_y\\\eta_x&\eta_y\end{pmatrix}\) (check: the \((1,1)\) entry is \(A\xi_x^2+B\xi_x\xi_y+C\xi_y^2=A'\), the \((1,2)\) entry is \(B'/2\)). Hence \(\det M'=(\det P)^2\det M=J^2\det M\), i.e. \(-\Delta'/4=-J^2\Delta/4\). \(\square\)</p>
+
+<div class="thm"><p><b>Theorem 2 (characteristics kill leading coefficients).</b> If \(\xi(x,y)=\text{const}\) is a characteristic curve of (1), then \(A'=A\xi_x^2+B\xi_x\xi_y+C\xi_y^2=0\). Conversely, if \(A'=0\) then \(\xi=\text{const}\) are characteristics.</p></div>
+<p><b>Proof.</b> Along \(\xi(x,y)=c\) we have \(\xi_x\,dx+\xi_y\,dy=0\), so \(\lambda=dy/dx=-\xi_x/\xi_y\) (where \(\xi_y\ne0\)). Putting this into \(A\lambda^2-B\lambda+C=0\) gives \(A\xi_x^2/\xi_y^2+B\xi_x/\xi_y+C=0\); multiplying by \(\xi_y^2\) gives \(A\xi_x^2+B\xi_x\xi_y+C\xi_y^2=0\). All steps reverse. \(\square\)</p>
+
+<div class="thm"><p><b>Theorem 3 (canonical forms).</b> Let \(A\neq0\) (or else interchange roles of \(x,y\)).</p>
+<ol>
+<li><b>Hyperbolic (\(\Delta>0\)).</b> Let \(\varphi_1=c_1,\varphi_2=c_2\) be the two real characteristic families and put \(\xi=\varphi_1,\ \eta=\varphi_2\). Then \(A'=C'=0\), \(B'\ne0\) and the equation becomes \(u_{\xi\eta}=\Phi\). (Putting further \(\xi=\alpha+\beta,\ \eta=\alpha-\beta\) gives \(u_{\alpha\alpha}-u_{\beta\beta}=\tilde\Phi\).)</li>
+<li><b>Parabolic (\(\Delta=0\)).</b> Let \(\varphi=c\) be the single characteristic family, put \(\xi=\varphi\) and take \(\eta=\eta(x,y)\) any function independent of \(\xi\) (\(J\neq0\)), usually \(\eta=x\) or \(\eta=y\). Then \(A'=B'=0\), \(C'\ne0\), and the equation becomes \(u_{\eta\eta}=\Phi\) (with the roles of \(\xi,\eta\) as named here).</li>
+<li><b>Elliptic (\(\Delta<0\)).</b> Let \(\varphi\pm i\psi=c\) be the complex characteristics and put \(\xi=\varphi,\ \eta=\psi\). Then \(A'=C'\ne0\), \(B'=0\), and the equation becomes \(u_{\xi\xi}+u_{\eta\eta}=\Phi\).</li>
+</ol></div>
+<p><b>Proof.</b> (1) By Theorem 2, \(A'=0\) and \(C'=0\) because both families are characteristics. Invariance gives \(B'^2=J^2\Delta\ne0\) (the two families are distinct, so \(J\ne0\)); divide by \(B'\).</p>
+<p>(2) Here \(\Delta=0\) so \(B'^2-4A'C'=J^2\Delta=0\). With \(A'=0\) (Theorem 2) this forces \(B'=0\). Finally \(C'\ne0\): the matrix \(M'=PMP^{T}\) of the new leading part has the same rank as \(M\) (\(P\) invertible), and \(M\ne0\); with \(A'=B'=0\) the only possibly non-zero entry is \(C'\). Divide by \(C'\).</p>
+<p>(3) The complex function \(\zeta=\varphi+i\psi\) satisfies \(A\zeta_x^2+B\zeta_x\zeta_y+C\zeta_y^2=0\) (Theorem 2 extended to complex-valued functions, same proof). Take real and imaginary parts:
+\[ (A\varphi_x^2+B\varphi_x\varphi_y+C\varphi_y^2)-(A\psi_x^2+B\psi_x\psi_y+C\psi_y^2)=0,\]
+\[ 2A\varphi_x\psi_x+B(\varphi_x\psi_y+\varphi_y\psi_x)+2C\varphi_y\psi_y=0. \]
+With \(\xi=\varphi,\eta=\psi\) these say precisely \(A'=C'\) and \(B'=0\). Since \(\Delta<0\), invariance gives \(-4A'C'=J^2\Delta<0\), so \(A'=C'\ne0\). Divide by \(A'\). \(\square\)</p>
+
+<h2>5. Working procedure</h2>
+<ol>
+<li>Identify \(A,B,C\) (watch the factor 2 in the middle term). Compute \(\Delta=B^2-4AC\).</li>
+<li>Write the characteristic equation \(A\,dy^2-B\,dx\,dy+C\,dx^2=0\); solve \(dy/dx=\lambda_{1,2}\) by integration.</li>
+<li>Choose \(\xi,\eta\) as in Theorem 3. Compute \(\xi_x,\xi_y,\eta_x,\eta_y\) and second derivatives \(\xi_{xx},\ldots\).</li>
+<li>Rewrite \(u_x,u_y,u_{xx},u_{xy},u_{yy}\) via the chain rule (do <i>not</i> memorise \(A',B',C'\) blindly; for simple cases, direct substitution is faster and less error-prone). Check that the two leading coefficients that should vanish do vanish. This is a built-in error check.</li>
+<li>Divide by the surviving coefficient; express remaining \(x,y\) through \(\xi,\eta\). Integrate to get the general solution when possible.</li>
+</ol>
+
+<h2>6. Solved examples</h2>
+
+<div class="ex"><p><b>Example 1 (classification).</b> Classify: (a) \(u_{xx}+3u_{xy}+u_{yy}=0\); (b) \(u_{xx}+2u_{xy}+u_{yy}=0\); (c) \(u_{xx}+u_{xy}+u_{yy}=0\); (d) \(u_{xx}-4u_{xy}+4u_{yy}+u=0\); (e) \(4u_{xx}+u_{yy}=0\).</p>
+<details><summary>Solution</summary>
+<p>Here \(\Delta=B^2-4AC\).<br>
+(a) \(A=1,B=3,C=1\): \(\Delta=9-4=5>0\), hyperbolic.<br>
+(b) \(B=2\): \(\Delta=4-4=0\), parabolic.<br>
+(c) \(B=1\): \(\Delta=1-4=-3<0\), elliptic.<br>
+(d) \(A=1,B=-4,C=4\): \(\Delta=16-16=0\), parabolic (the term \(u\) does not matter).<br>
+(e) \(A=4,B=0,C=1\): \(\Delta=-16<0\), elliptic.</p></details></div>
+
+<div class="ex"><p><b>Example 2 (wave equation).</b> Reduce \(u_{xx}-u_{yy}=0\) to canonical form and solve.</p>
+<details><summary>Solution</summary>
+<p>\(A=1,B=0,C=-1\), \(\Delta=4>0\): hyperbolic. Characteristic equation: \((dy)^2-(dx)^2=0\Rightarrow dy/dx=\pm1\), so \(y-x=c_1,\ y+x=c_2\). Put \(\xi=x+y,\ \eta=x-y\). Then \(u_x=u_\xi+u_\eta,\ u_y=u_\xi-u_\eta\), \(u_{xx}=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta}\), \(u_{yy}=u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta}\). Hence \(u_{xx}-u_{yy}=4u_{\xi\eta}=0\). Integrating, \(u_\xi=h(\xi)\), \(u=f(\xi)+g(\eta)\):
+\[u=f(x+y)+g(x-y).\]</p></details></div>
+
+<div class="ex"><p><b>Example 3 (parabolic).</b> Reduce \(u_{xx}+2u_{xy}+u_{yy}=0\) to canonical form and solve.</p>
+<details><summary>Solution</summary>
+<p>\(\Delta=0\). Characteristic equation \((dy)^2-2dx\,dy+(dx)^2=0\Rightarrow(dy-dx)^2=0\), so \(dy/dx=1\), \(y-x=c\). Take \(\xi=x-y\) and (independent) \(\eta=y\). Check \(J=\xi_x\eta_y-\xi_y\eta_x=1\cdot1-(-1)\cdot0=1\neq0\).<br>
+\(u_x=u_\xi\), \(u_y=-u_\xi+u_\eta\). \(u_{xx}=u_{\xi\xi}\); \(u_{xy}=-u_{\xi\xi}+u_{\xi\eta}\); \(u_{yy}=u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta}\).<br>
+Sum: \(u_{\xi\xi}+2(-u_{\xi\xi}+u_{\xi\eta})+u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta}=u_{\eta\eta}\). Canonical form: \(u_{\eta\eta}=0\). Integrate twice in \(\eta\): \(u=\eta f(\xi)+g(\xi)\), i.e.
+\[u=y\,f(x-y)+g(x-y).\]</p></details></div>
+
+<div class="ex"><p><b>Example 4 (elliptic).</b> Reduce \(u_{xx}+x^2u_{yy}=0\) \((x\ne0)\) to canonical form.</p>
+<details><summary>Solution</summary>
+<p>\(A=1,B=0,C=x^2\), \(\Delta=-4x^2<0\): elliptic. Characteristic equation: \((dy)^2+x^2(dx)^2=0\Rightarrow dy/dx=\pm ix\), so \(y\mp ix^2/2=c\). Real and imaginary parts: \(\varphi=y,\ \psi=x^2/2\). Put \(\xi=y,\ \eta=x^2/2\) (\(J=\xi_x\eta_y-\xi_y\eta_x=0-1\cdot x=-x\ne0\)).<br>
+\(u_x=xu_\eta\), \(u_{xx}=x^2u_{\eta\eta}+u_\eta\); \(u_y=u_\xi\), \(u_{yy}=u_{\xi\xi}\).<br>
+Equation: \(x^2u_{\eta\eta}+u_\eta+x^2u_{\xi\xi}=0\). Since \(x^2=2\eta\):
+\[u_{\xi\xi}+u_{\eta\eta}=-\frac{1}{2\eta}\,u_\eta.\]
+Check: coefficients of \(u_{\xi\xi}\) and \(u_{\eta\eta}\) are equal (\(x^2\)), as Theorem 3 predicts.</p></details></div>
+
+<div class="ex"><p><b>Example 5 (variable-coefficient hyperbolic, solved).</b> Reduce \(x^2u_{xx}-y^2u_{yy}=0\) \((x,y>0)\) to canonical form and find its general solution.</p>
+<details><summary>Solution</summary>
+<p>\(A=x^2,B=0,C=-y^2\), \(\Delta=4x^2y^2>0\): hyperbolic. Characteristic equation \(x^2(dy)^2-y^2(dx)^2=0\Rightarrow dy/y=\pm dx/x\), so \(\ln y=\pm\ln x+\text{const}\): \(y/x=c_1,\ xy=c_2\). Put \(\xi=y/x,\ \eta=xy\).<br>
+\(\xi_x=-y/x^2,\ \xi_y=1/x,\ \xi_{xx}=2y/x^3,\ \xi_{yy}=0;\quad\eta_x=y,\ \eta_y=x,\ \eta_{xx}=\eta_{yy}=0\).<br>
+Using Theorem 1: \(A'=x^2\cdot y^2/x^4-y^2/x^2=0\); \(C'=x^2y^2-y^2x^2=0\) (good); \(B'=2x^2(-y/x^2)(y)+2(-y^2)(1/x)(x)=-2y^2-2y^2=-4y^2\). First-order coefficient of \(u_\xi\): \(A\xi_{xx}+C\xi_{yy}=x^2\cdot2y/x^3=2y/x=2\xi\); of \(u_\eta\): \(0\).<br>
+So \(-4y^2u_{\xi\eta}+2\xi u_\xi=0\). With \(y^2=\xi\eta\):
+\[u_{\xi\eta}=\frac{1}{2\eta}u_\xi.\]
+Let \(p=u_\xi\): \(p_\eta=p/(2\eta)\Rightarrow p=\sqrt\eta\,h(\xi)\), so \(u=\sqrt\eta\,H(\xi)+G(\eta)\):
+\[u=\sqrt{xy}\;H\!\left(\frac yx\right)+G(xy).\]
+(Verification with \(H=1\): \(u=\sqrt{xy}\), \(x^2u_{xx}=-\tfrac14\sqrt{xy}=y^2u_{yy}\). Good.)</p></details></div>
+
+<div class="ex"><p><b>Example 6 (UPSC-style).</b> Reduce \(u_{xx}-2\sin x\,u_{xy}-\cos^2x\,u_{yy}-\cos x\,u_y=0\) to canonical form and solve.</p>
+<details><summary>Solution</summary>
+<p>\(A=1,\ B=-2\sin x,\ C=-\cos^2x\). \(\Delta=4\sin^2x+4\cos^2x=4>0\): hyperbolic. Characteristic equation \((dy)^2+2\sin x\,dx\,dy-\cos^2x\,(dx)^2=0\), so
+\[\frac{dy}{dx}=\frac{-2\sin x\pm2}{2}=-\sin x\pm1.\]
+Integrating, \(y-\cos x\mp x=c\): \(\xi=y-\cos x-x,\ \eta=y-\cos x+x\).<br>
+\(\xi_x=\sin x-1,\ \xi_y=1,\ \xi_{xx}=\cos x;\ \eta_x=\sin x+1,\ \eta_y=1,\ \eta_{xx}=\cos x\); mixed and \(yy\) derivatives of \(\xi,\eta\) vanish.<br>
+\(A'=(\sin x-1)^2-2\sin x(\sin x-1)-\cos^2x=0\); \(C'=(\sin x+1)^2-2\sin x(\sin x+1)-\cos^2x=0\); \(B'=2(\sin^2x-1)-2\sin x(2\sin x)-2\cos^2x=-4\).<br>
+Coefficient of \(u_\xi\) from the left part: \(A\xi_{xx}=\cos x\); from \(-\cos x\,u_y=-\cos x(u_\xi+u_\eta)\): \(-\cos x\). They cancel; the same for \(u_\eta\). Thus
+\[-4u_{\xi\eta}=0\ \Rightarrow\ u_{\xi\eta}=0,\qquad u=f(y-\cos x-x)+g(y-\cos x+x).\]</p></details></div>
+
+<div class="ex"><p><b>Example 7 (removing first-order terms).</b> Reduce \(u_{xy}+2u_x+3u_y+u=0\) to the form \(v_{xy}+kv=0\).</p>
+<details><summary>Solution</summary>
+<p>Already in hyperbolic canonical form (\(A=C=0,\ B=1\)). General fact: for \(u_{xy}+au_x+bu_y+cu=0\) put \(u=e^{-bx-ay}v\). Then \(u_x=e^{(\cdot)}(v_x-bv)\), \(u_y=e^{(\cdot)}(v_y-av)\), \(u_{xy}=e^{(\cdot)}(v_{xy}-av_x-bv_y+abv)\). Substituting,
+\[v_{xy}-av_x-bv_y+abv+av_x-abv+bv_y-abv+cv=v_{xy}+(c-ab)v=0.\]
+Here \(a=2,b=3,c=1\): \(c-ab=-5\). So \(u=e^{-3x-2y}v\) with \(v_{xy}-5v=0\).</p></details></div>
+
+<div class="ex"><p><b>Example 8 (mixed type).</b> Determine the regions of different type of the Tricomi equation \(yu_{xx}+u_{yy}=0\).</p>
+<details><summary>Solution</summary>
+<p>\(A=y,B=0,C=1\), \(\Delta=-4y\). So elliptic for \(y>0\), parabolic on \(y=0\), hyperbolic for \(y<0\). For \(y<0\) the characteristics: \(y(dy)^2+(dx)^2=0\)... precisely \(A(dy)^2+C(dx)^2=0\Rightarrow y\,dy^2+dx^2=0\Rightarrow dx=\pm\sqrt{-y}\,dy\), so \(x\pm\tfrac23(-y)^{3/2}=c\) (check: \(d[\tfrac23(-y)^{3/2}]=-(-y)^{1/2}dy\)). Real curves for \(y<0\) only.</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Find the type and canonical form of \(u_{xx}+2u_{xy}+5u_{yy}+u_x=0\) (constant coefficients).</p>
+<details><summary>Solution</summary>
+<p>\(A=1,B=2,C=5\): \(\Delta=4-20=-16<0\) elliptic. \((dy)^2-2dx\,dy+5(dx)^2=0\Rightarrow dy/dx=1\pm2i\), so \(y-x\mp2ix=c\). \(\varphi=y-x,\ \psi=2x\). Put \(\xi=y-x,\ \eta=2x\).<br>
+\(u_x=-u_\xi+2u_\eta,\ u_y=u_\xi\). \(u_{xx}=u_{\xi\xi}-4u_{\xi\eta}+4u_{\eta\eta}\), \(u_{xy}=-u_{\xi\xi}+2u_{\xi\eta}\), \(u_{yy}=u_{\xi\xi}\).<br>
+Sum: \(u_{\xi\xi}-4u_{\xi\eta}+4u_{\eta\eta}-2u_{\xi\xi}+4u_{\xi\eta}+5u_{\xi\xi}=4u_{\xi\xi}+4u_{\eta\eta}\). The equation becomes \(4(u_{\xi\xi}+u_{\eta\eta})-u_\xi+2u_\eta=0\), i.e.
+\[u_{\xi\xi}+u_{\eta\eta}=\tfrac14u_\xi-\tfrac12u_\eta.\]</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Show that \(u_{xx}+2xu_{xy}+(1-y^2)u_{yy}=0\) is hyperbolic in the region \(x^2+y^2>1\), elliptic inside the unit disc, and find the characteristic equation.</p>
+<details><summary>Solution</summary>
+<p>\(A=1,B=2x,C=1-y^2\): \(\Delta=4x^2-4(1-y^2)=4(x^2+y^2-1)\). So \(\Delta>0\) outside, \(<0\) inside, \(=0\) on the circle \(x^2+y^2=1\). The characteristic equation is \((dy)^2-2x\,dx\,dy+(1-y^2)(dx)^2=0\).</p></details></div>
+
+<h2>7. Linear PDE with constant coefficients</h2>
+<p>Write \(D=\partial/\partial x,\ D'=\partial/\partial y\). A linear homogeneous equation of order \(n\) with constant coefficients is \(F(D,D')z=f(x,y)\), where \(F\) is a polynomial. The general solution is \(z=\text{CF}+\text{PI}\), where CF solves \(F(D,D')z=0\) and PI is any particular solution (the argument is the same as for ODEs: the difference of two solutions solves the homogeneous equation).</p>
+
+<div class="thm"><p><b>Theorem 4 (complementary function, order 2, homogeneous \(F\)).</b> For \(F(D,D')=D^2+aDD'+bD'^2\) factorise \(F=(D-m_1D')(D-m_2D')\).
+<ul><li>If \(m_1\ne m_2\): \(z=\phi_1(y+m_1x)+\phi_2(y+m_2x)\).</li>
+<li>If \(m_1=m_2=m\): \(z=\phi_1(y+mx)+x\,\phi_2(y+mx)\).</li></ul>
+For a factor \((D-mD'-a)\) alone the solution of \((D-mD'-a)z=0\) is \(z=e^{ax}\phi(y+mx)\).</p></div>
+<p><b>Proof.</b> \((D-mD')z=0\) is the Lagrange equation \(z_x-mz_y=0\) with auxiliary equations \(dx/1=dy/(-m)\), giving \(y+mx=c\); so \(z=\phi(y+mx)\) (verify: \(z_x=m\phi'\), \(z_y=\phi'\)). Since the factors commute, solutions of either factor's equation solve the product. Repeated case: if \((D-mD')^2z=0\), set \(w=(D-mD')z\); then \((D-mD')w=0\Rightarrow w=\phi_2(y+mx)\). Now try \(z=x\phi_2(y+mx)\): \((D-mD')z=\phi_2+x(m\phi_2'-m\phi_2')=\phi_2\) ✓. Add the homogeneous solution \(\phi_1(y+mx)\). For the exponential factor, put \(z=e^{ax}w\): \((D-mD'-a)z=e^{ax}(D-mD')w\), so \(w=\phi(y+mx)\). \(\square\)</p>
+
+<div class="def"><p><b>Particular integrals</b> for \(F(D,D')z=f\). Let \(F(a,b)\) denote \(F\) with \(D\to a,D'\to b\).
+<ol>
+<li>\(f=e^{ax+by}\): \(\text{PI}=\dfrac{e^{ax+by}}{F(a,b)}\) if \(F(a,b)\ne0\).</li>
+<li>\(f=\sin(ax+by)\) or \(\cos(ax+by)\): replace \(D^2\to-a^2,\ DD'\to-ab,\ D'^2\to-b^2\); if the result \(\ne0\), divide.</li>
+<li>\(f=x^my^n\): expand \(F(D,D')^{-1}\) in powers of \(D'/D\) or \(D/D'\) as a series and operate (finite since polynomial).</li>
+<li><b>Resonance</b> (\(F(a,b)=0\)): PI \(=\dfrac{x\,e^{ax+by}}{F_D(a,b)}\) if \(F_D(a,b)\ne0\) (derivative w.r.t. \(D\)). In general multiply by \(x\) (or \(y\)) as needed.</li>
+<li>\(f=e^{ax+by}V(x,y)\): \(\text{PI}=e^{ax+by}\dfrac{1}{F(D+a,D'+b)}V\).</li>
+</ol></p></div>
+<p><i>Proof of 1.</i> \(D^iD'^je^{ax+by}=a^ib^je^{ax+by}\), so \(F(D,D')e^{ax+by}=F(a,b)e^{ax+by}\). <i>Proof of 2.</i> \(D^2\sin(ax+by)=-a^2\sin(\cdot)\), \(DD'\sin(\cdot)=-ab\sin(\cdot)\), etc., so for \(F\) containing only even total powers in this sense, \(F\sin(\cdot)=F(-a^2,-ab,-b^2)\sin(\cdot)\). <i>Proof of 4.</i> \(D(xe^{ax+by})=(1+ax)e^{ax+by}\); more generally \(F(D,D')(xe^{ax+by})=(xF(a,b)+F_D(a,b))e^{ax+by}\), which equals \(F_D(a,b)e^{ax+by}\) when \(F(a,b)=0\). \(\square\)</p>
+
+<div class="ex"><p><b>Example 11.</b> Solve \((D^2-3DD'+2D'^2)z=e^{2x-y}+\sin(x+2y)\).</p>
+<details><summary>Solution</summary>
+<p>\(F=(D-D')(D-2D')\), so CF \(=\phi_1(y+x)+\phi_2(y+2x)\).<br>
+PI\(_1\): \(F(2,-1)=4+6+2=12\), PI\(_1=e^{2x-y}/12\).<br>
+PI\(_2\): \(a=1,b=2\): \(D^2\to-1,\ DD'\to-2,\ D'^2\to-4\); \(F\to-1+6-8=-3\). PI\(_2=-\tfrac13\sin(x+2y)\). (Check: \(z_{xx}-3z_{xy}+2z_{yy}\) for \(z=\sin(x+2y)\) is \((-1+6-8)\sin=-3\sin\).)<br>
+\[z=\phi_1(y+x)+\phi_2(y+2x)+\tfrac1{12}e^{2x-y}-\tfrac13\sin(x+2y).\]</p></details></div>
+
+<div class="ex"><p><b>Example 12 (resonance).</b> Solve \((D^2-D'^2)z=e^{x+y}\).</p>
+<details><summary>Solution</summary>
+<p>\(F=(D-D')(D+D')\), CF \(=\phi_1(y+x)+\phi_2(y-x)\). \(F(1,1)=0\): resonance. \(F_D=2D\to2\). PI \(=\dfrac x2e^{x+y}\). Verify: \(D^2(xe^{x+y})=(x+2)e^{x+y}\), \(D'^2(xe^{x+y})=xe^{x+y}\); difference \(2e^{x+y}\); half gives \(e^{x+y}\) ✓.<br>
+\(z=\phi_1(x+y)+\phi_2(y-x)+\tfrac12xe^{x+y}.\)</p></details></div>
+
+<div class="ex"><p><b>Example 13 (repeated roots).</b> Solve \((D^2+2DD'+D'^2)z=x+y\).</p>
+<details><summary>Solution</summary>
+<p>\(F=(D+D')^2\): \(m=-1\), CF \(=\phi_1(y-x)+x\phi_2(y-x)\).<br>
+PI: \(\dfrac1{(D+D')^2}(x+y)\). Let \(s=x+y\). For a function \(g(s)\) of \(s=x+y\): \(D g(s)=g'\), \(D'g(s)=g'\), so \((D+D')g=2g'\), \((D+D')^2g=4g''\). Solve \(4g''=s\): \(g=s^3/24\). PI \(=(x+y)^3/24\).<br>
+Check: \(z=(x+y)^3/24\): \(z_{xx}=z_{xy}=z_{yy}=6s/24=s/4\); sum \(1+2+1=4\) times \(s/4=s\) ✓.<br>
+\(z=\phi_1(y-x)+x\phi_2(y-x)+\tfrac1{24}(x+y)^3.\)</p></details></div>
+
+<div class="ex"><p><b>Example 14 (non-homogeneous, reducible).</b> Solve \((D^2-D'^2-3D+D'+2)z=0\).</p>
+<details><summary>Solution</summary>
+<p>Factorise \(=(D-D'-1)(D+D'-2)\) (expand: \(D^2+DD'-2D-DD'-D'^2+2D'-D-D'+2=D^2-D'^2-3D+D'+2\) ✓). Using Theorem 4: \((D-D'-1)\): \(m=1,a=1\to e^x\phi_1(y+x)\); \((D+D'-2)\): \(m=-1,a=2\to e^{2x}\phi_2(y-x)\).
+\[z=e^x\phi_1(x+y)+e^{2x}\phi_2(y-x).\]</p></details></div>
+
+<div class="ex"><p><b>Example 15 (polynomial right side).</b> Solve \((D^2-D'^2)z=x^2\).</p>
+<details><summary>Solution</summary>
+<p>CF \(=\phi_1(y+x)+\phi_2(y-x)\). PI \(=\dfrac1{D^2}\Big(1-\dfrac{D'^2}{D^2}\Big)^{-1}x^2=\dfrac1{D^2}\big(1+\tfrac{D'^2}{D^2}+\cdots\big)x^2=\dfrac1{D^2}x^2=\dfrac{x^4}{12}\) (\(D'x^2=0\)).<br>
+\(z=\phi_1(y+x)+\phi_2(y-x)+x^4/12\). Check: \(z_{xx}=x^2\), \(z_{yy}=0\) for the PI ✓.</p></details></div>
+
+<div class="ex"><p><b>Example 16.</b> Solve \((D^2-DD'-2D'^2)z=(y-1)e^x\).</p>
+<details><summary>Solution</summary>
+<p>\(F=(D-2D')(D+D')\); CF \(=\phi_1(y+2x)+\phi_2(y-x)\). PI \(=e^x\dfrac1{F(D+1,D')}(y-1)\). \(F(D+1,D')=(D+1)^2-(D+1)D'-2D'^2=1+2D+D^2-D'-DD'-2D'^2\). Writing \(=1-D'+2D+\ldots\), \(\dfrac1{1-D'+(2D+D^2-DD'-2D'^2)}(y-1)\); since \(y-1\) has no \(x\)-dependence and \(D'^2(y-1)=0\), only \(D'\) matters: \((1-D')^{-1}(y-1)=(1+D'+\ldots)(y-1)=y-1+1=y\). PI \(=ye^x\).<br>
+Check: \(z=ye^x\): \(z_{xx}=ye^x,\ z_{xy}=e^x,\ z_{yy}=0\): \(ye^x-e^x=(y-1)e^x\) ✓.<br>
+\(z=\phi_1(y+2x)+\phi_2(y-x)+ye^x.\)</p></details></div>
+
+<h2>8. Why characteristics matter: the Cauchy problem</h2>
+<p>The <b>Cauchy problem</b> for (1) prescribes \(u\) and its normal derivative (equivalently \(u,u_x,u_y\)) along a curve \(\Gamma:\ x=x(s),\ y=y(s)\) and asks for the solution near \(\Gamma\). The following theorem shows what is special about characteristic curves.</p>
+<div class="thm"><p><b>Theorem 5.</b> Let \(u,u_x,u_y\) be given along \(\Gamma\). The second derivatives \(u_{xx},u_{xy},u_{yy}\) on \(\Gamma\) are uniquely determined by the PDE and the data if and only if \(\Gamma\) is not a characteristic, i.e. \(A\,y'^2-B\,x'y'+C\,x'^2\ne0\).</p></div>
+<p><b>Proof.</b> Differentiate the known functions \(u_x(s),u_y(s)\) along \(\Gamma\):
+\[ \frac{d}{ds}u_x=u_{xx}x'+u_{xy}y',\qquad \frac{d}{ds}u_y=u_{xy}x'+u_{yy}y'.\]
+Together with the PDE \(Au_{xx}+Bu_{xy}+Cu_{yy}=F\) this is a linear system for the three unknowns \(u_{xx},u_{xy},u_{yy}\) with matrix
+\[\begin{pmatrix}A&B&C\\x'&y'&0\\0&x'&y'\end{pmatrix},\qquad \det=A(y'^2-0)-B(x'y'-0)+C(x'^2-0)=Ay'^2-Bx'y'+Cx'^2.\]
+The system is uniquely solvable iff the determinant is non-zero. On a curve with slope \(dy/dx=y'/x'\) the determinant vanishes iff \(A\lambda^2-B\lambda+C=0\), which is (2). \(\square\)</p>
+<p><b>Consequences.</b> (i) Data on a characteristic cannot be prescribed arbitrarily (they must satisfy a compatibility condition) and the solution is not determined uniquely. (ii) For elliptic equations there are no real characteristics, so a Cauchy problem makes sense formally on every curve, but it is ill-posed (small changes in data give large changes in the solution); elliptic problems are naturally boundary-value problems. (iii) Hyperbolic equations are naturally initial-value problems with finite propagation speed along characteristics. (iv) Parabolic equations (like the heat equation) have one characteristic family and are posed with initial data on a non-characteristic line plus boundary conditions.</p>
+
+<h2>9. d'Alembert's solution as an application of the hyperbolic canonical form</h2>
+<p>Take the one-dimensional wave equation \(u_{tt}=c^2u_{xx}\) (\(c>0\)) with \(u(x,0)=\varphi(x),\ u_t(x,0)=\psi(x)\). Writing it as \(-c^2u_{xx}+u_{tt}=0\) with \(y=t\): \(A=-c^2,B=0,C=1\), \(\Delta=4c^2>0\) (hyperbolic), and \(A\,dt^2+C\,dx^2=0\) gives \((dx)^2=c^2(dt)^2\), i.e. \(x\pm ct=\text{const}\). With \(\xi=x+ct,\ \eta=x-ct\): \(u_{\xi\eta}=0\), so \(u=f(x+ct)+g(x-ct)\).</p>
+<p>Initial conditions: \(f(x)+g(x)=\varphi(x)\) and \(cf'(x)-cg'(x)=\psi(x)\). Integrating the second, \(f(x)-g(x)=\frac1c\int_0^x\psi+K\). Hence \(f=\frac12\varphi+\frac1{2c}\int_0^x\psi+\frac K2\), \(g=\frac12\varphi-\frac1{2c}\int_0^x\psi-\frac K2\), and
+\[u(x,t)=\frac12\big[\varphi(x+ct)+\varphi(x-ct)\big]+\frac1{2c}\int_{x-ct}^{x+ct}\psi(s)\,ds.\]
+The value at \((x,t)\) depends only on the data in \([x-ct,x+ct]\): the <i>domain of dependence</i>.</p>
+<div class="ex"><p><b>Example 17.</b> Solve \(u_{tt}=4u_{xx}\), \(u(x,0)=\sin x\), \(u_t(x,0)=0\); and with \(u(x,0)=0\), \(u_t(x,0)=x\).</p>
+<details><summary>Solution</summary>
+<p>\(c=2\). (a) \(u=\tfrac12[\sin(x+2t)+\sin(x-2t)]=\sin x\cos2t\). (b) \(u=\dfrac1{4}\int_{x-2t}^{x+2t}s\,ds=\dfrac1{8}[(x+2t)^2-(x-2t)^2]=\dfrac{8xt}8=xt\). Check (b): \(u_{tt}=0=4u_{xx}\), \(u(x,0)=0\), \(u_t(x,0)=x\) ✓.</p></details></div>
+<div class="ex"><p><b>Example 18.</b> Solve \(u_{xx}+2u_{xy}-3u_{yy}=0\) with \(u(x,0)=x^2,\ u_y(x,0)=0\).</p>
+<details><summary>Solution</summary>
+<p>\(\Delta=4+12=16>0\), \(dy/dx=\frac{2\pm4}2=3,-1\); \(\xi=y-3x,\ \eta=y+x\). \(u=f(y-3x)+g(y+x)\). Conditions at \(y=0\): \(f(-3x)+g(x)=x^2\) and \(f'(-3x)+g'(x)=0\). Differentiate the first in \(x\): \(-3f'(-3x)+g'(x)=2x\). Subtract the second: \(-4f'(-3x)=2x\Rightarrow f'(s)=s/6\), \(f(s)=s^2/12+k\). Then \(g(x)=x^2-f(-3x)=x^2-\tfrac{3x^2}{4}-k=\tfrac{x^2}4-k\). So
+\[u=\frac{(y-3x)^2}{12}+\frac{(y+x)^2}4=x^2+\frac{y^2}3.\]
+Check: \(u_{xx}=2,\ u_{xy}=0,\ u_{yy}=\tfrac23\): \(2+0-3\cdot\tfrac23=0\); \(u(x,0)=x^2\); \(u_y(x,0)=0\) ✓.</p></details></div>
+<div class="ex"><p><b>Example 19 (Laplacian in polar form).</b> Using \(x=r\cos\theta,\ y=r\sin\theta\) show that \(u_{xx}+u_{yy}=u_{rr}+\dfrac1ru_r+\dfrac1{r^2}u_{\theta\theta}\), and check on \(u=x^2-y^2\).</p>
+<details><summary>Solution</summary>
+<p>\(r_x=\cos\theta,\ r_y=\sin\theta,\ \theta_x=-\sin\theta/r,\ \theta_y=\cos\theta/r\). Write the operators \(\partial_x=\cos\theta\,\partial_r-\frac{\sin\theta}r\partial_\theta\), \(\partial_y=\sin\theta\,\partial_r+\frac{\cos\theta}r\partial_\theta\). Squaring and adding (remember \(\partial_\theta\) acts on \(\cos\theta,\sin\theta\) as well), the cross terms cancel and one finds the stated form. Check: \(u=r^2\cos2\theta\): \(u_{rr}=2\cos2\theta\), \(u_r/r=2\cos2\theta\), \(u_{\theta\theta}/r^2=-4\cos2\theta\); the sum is \(0=\Delta(x^2-y^2)\) ✓.</p></details></div>
+<div class="ex"><p><b>Example 20 (type changes with coordinates?).</b> Is \(u_{xx}+u_{yy}=0\) still elliptic in polar coordinates \(r,\theta\)?</p>
+<details><summary>Solution</summary>
+<p>In \((r,\theta)\): \(A=1,B=0,C=1/r^2\); \(\Delta=-4/r^2<0\): elliptic, as guaranteed by the invariance \(B'^2-4A'C'=J^2\Delta\) of Theorem 1 (here \(J=\partial(r,\theta)/\partial(x,y)=1/r\ne0\) away from the origin; indeed \(-4/r^2=(1/r)^2(-4)\)).</p></details></div>
+<div class="ex"><p><b>Example 21.</b> For which values of \(k\) is \(u_{xx}+2k\,u_{xy}+9u_{yy}=0\) hyperbolic, parabolic, elliptic?</p>
+<details><summary>Solution</summary>
+<p>Here \(B=2k\), \(\Delta=4k^2-36=4(k^2-9)\). Hyperbolic for \(|k|>3\), parabolic for \(k=\pm3\), elliptic for \(|k|<3\).</p></details></div>
+
+<h2>10. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li><b>Middle-term factor 2.</b> For \(Au_{xx}+2Bu_{xy}+Cu_{yy}\) the discriminant is \(B^2-AC\) and the characteristic equation is \(A\lambda^2-2B\lambda+C=0\). Mixing conventions gives the wrong type.</li>
+<li><b>Sign of the middle term</b> in the characteristic equation: \(A\,dy^2-B\,dx\,dy+C\,dx^2\), not \(+B\).</li>
+<li>For elliptic equations, use the real and imaginary parts of the complex characteristic <i>separately</i> as \(\xi,\eta\); do not use the complex variable itself.</li>
+<li>For parabolic equations the second variable \(\eta\) is arbitrary but must keep \(J\ne0\); choose it to make arithmetic easy.</li>
+<li>After transforming, always check that the coefficients that should vanish are zero. If they are not, a derivative was mis-computed.</li>
+<li>Do not forget the first-order terms produced by \(\xi_{xx},\eta_{xx}\) etc. when the coefficients are variable (as in Examples 4, 5, 6).</li>
+<li>Type is determined point-wise: the same equation may be of different types in different regions.</li>
+<li>In constant-coefficient problems: repeated factor means an extra factor \(x\) (or \(y\) if the factor is \(D'-\ldots\)); arbitrary functions, not constants, appear in the CF.</li>
+<li>For \(F(a,b)=0\), do not divide by zero: use the resonance rule.</li>
+<li>Time-saver: \(u_{xy}=0\Rightarrow u=f(x)+g(y)\); \(u_{xx}=0\Rightarrow u=xf(y)+g(y)\).</li>
+</ul></div>
+
+<h2>11. Formula and summary sheet</h2>
+<div class="box">
+<ul>
+<li>\(Au_{xx}+Bu_{xy}+Cu_{yy}=F\): \(\Delta=B^2-4AC\): \(>0\) hyperbolic, \(=0\) parabolic, \(<0\) elliptic.</li>
+<li>Characteristics: \(A\,dy^2-B\,dx\,dy+C\,dx^2=0\Rightarrow dy/dx=\dfrac{B\pm\sqrt\Delta}{2A}\).</li>
+<li>Hyperbolic: \(\xi=\varphi_1,\eta=\varphi_2\Rightarrow u_{\xi\eta}=\Phi\). Parabolic: \(\xi=\varphi\), \(\eta\) free \(\Rightarrow u_{\eta\eta}=\Phi\). Elliptic: \(\xi=\mathrm{Re}\,\varphi,\eta=\mathrm{Im}\,\varphi\Rightarrow u_{\xi\xi}+u_{\eta\eta}=\Phi\).</li>
+<li>\(A'=A\xi_x^2+B\xi_x\xi_y+C\xi_y^2\); \(B'=2A\xi_x\eta_x+B(\xi_x\eta_y+\xi_y\eta_x)+2C\xi_y\eta_y\); \(C'\) analogous in \(\eta\); \(B'^2-4A'C'=J^2\Delta\).</li>
+<li>\(u_{xy}+au_x+bu_y+cu=0\): \(u=e^{-bx-ay}v\Rightarrow v_{xy}+(c-ab)v=0\).</li>
+<li>CF: \((D-mD')\to\phi(y+mx)\); repeated \(\to\phi_1+x\phi_2\); \((D-mD'-a)\to e^{ax}\phi(y+mx)\).</li>
+<li>PI: \(e^{ax+by}/F(a,b)\); \(\sin/\cos\): \(D^2\to-a^2,DD'\to-ab,D'^2\to-b^2\); resonance: \(xe^{ax+by}/F_D(a,b)\); shift rule \(e^{ax+by}V\to e^{ax+by}F(D+a,D'+b)^{-1}V\).</li>
+</ul></div>
+
+<h2>12. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> Classify \(u_{xx}-5u_{xy}+6u_{yy}=0\) and solve it.</p>
+<details><summary>Answer</summary><p>\(\Delta=25-24=1>0\): hyperbolic. \(dy/dx=\frac{B\pm\sqrt\Delta}{2A}=\frac{-5\pm1}2=-2,-3\), so \(\xi=y+2x,\ \eta=y+3x\) and \(u=f(y+2x)+g(y+3x)\). Check on \(f(y+2x)\): \(4-5\cdot2+6=0\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Classify \(x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=0\) and solve.</p>
+<details><summary>Answer</summary><p>\(\Delta=4x^2y^2-4x^2y^2=0\): parabolic. \((x\,dy-y\,dx)^2=0\Rightarrow y/x=c\). Take \(\xi=y/x,\ \eta=x\). The operator equals \(\theta^2-\theta\) with \(\theta=x\partial_x+y\partial_y\), and \(\theta=\eta\,\partial_\eta\) at fixed \(\xi\), so the equation is \(\eta^2u_{\eta\eta}=0\), i.e. \(u_{\eta\eta}=0\): \(u=xf(y/x)+g(y/x)\). Check by Euler's theorem: for \(u\) homogeneous of degree \(n\) the left side is \(n(n-1)u\), zero for \(n=0,1\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Reduce \(u_{xx}+2u_{xy}+17u_{yy}=0\) to canonical form.</p>
+<details><summary>Answer</summary><p>\(\Delta=4-68=-64<0\): elliptic. \(dy/dx=1\pm4i\), so \(\xi=y-x,\ \eta=4x\). Then \(u_{xx}=u_{\xi\xi}-8u_{\xi\eta}+16u_{\eta\eta}\), \(u_{xy}=-u_{\xi\xi}+4u_{\xi\eta}\), \(u_{yy}=u_{\xi\xi}\); the sum is \(16(u_{\xi\xi}+u_{\eta\eta})\). Canonical form: \(u_{\xi\xi}+u_{\eta\eta}=0\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Determine the type of \((1-x^2)u_{xx}-2xu_{xy}-u_{yy}=0\).</p>
+<details><summary>Answer</summary><p>\(\Delta=4x^2+4(1-x^2)=4>0\): hyperbolic everywhere.</p></details></div>
+<div class="ex"><p><b>P5.</b> Solve \((D^2-4DD'+4D'^2)z=e^{2x+y}\).</p>
+<details><summary>Answer</summary><p>\(F=(D-2D')^2\): CF \(=\phi_1(y+2x)+x\phi_2(y+2x)\). \(F(2,1)=0\) (double resonance). Applying \((D-2D')\) twice to \(x^2e^{2x+y}\): first gives \(2xe^{2x+y}\), second gives \(2e^{2x+y}\). So PI \(=\tfrac12x^2e^{2x+y}\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Solve \((D^2+DD'-6D'^2)z=\cos(x+y)\).</p>
+<details><summary>Answer</summary><p>\(F=(D+3D')(D-2D')\): CF \(=\phi_1(y-3x)+\phi_2(y+2x)\). With \(a=b=1\): \(F\to-1-1+6=4\). PI \(=\tfrac14\cos(x+y)\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Reduce \(u_{xx}-4u_{xy}+4u_{yy}=0\) and solve.</p>
+<details><summary>Answer</summary><p>\(\Delta=0\). \((dy+2dx)^2=0\Rightarrow y+2x=c\). \(\xi=y+2x,\ \eta=x\) (\(J=-1\)). \(u_x=2u_\xi+u_\eta,\ u_y=u_\xi\); \(u_{xx}=4u_{\xi\xi}+4u_{\xi\eta}+u_{\eta\eta}\), \(u_{xy}=2u_{\xi\xi}+u_{\xi\eta}\), \(u_{yy}=u_{\xi\xi}\). Sum \(=u_{\eta\eta}\). So \(u=xf(y+2x)+g(y+2x)\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Reduce \(u_{xy}+2u_x+3u_y+6u=0\) and solve.</p>
+<details><summary>Answer</summary><p>\(a=2,b=3,c=6\): \(c-ab=0\). With \(u=e^{-3x-2y}v\): \(v_{xy}=0\), \(v=f(x)+g(y)\), so \(u=e^{-3x-2y}[f(x)+g(y)]\). (Equivalently \((D+3)(D'+2)u=0\).)</p></details></div>
+<div class="ex"><p><b>P9.</b> Solve \((D-D'-1)(D+2D'-3)z=0\).</p>
+<details><summary>Answer</summary><p>First factor: \(m=1,a=1\). Second: \(m=-2,a=3\). \(z=e^x\phi_1(y+x)+e^{3x}\phi_2(y-2x)\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Solve \((D^2-D'^2)z=\sin x\).</p>
+<details><summary>Answer</summary><p>CF \(=\phi_1(y+x)+\phi_2(y-x)\). For \(\sin x\): \(a=1,b=0\), \(F\to-1\), PI \(=-\sin x\) (check: \(z_{xx}=\sin x\)).</p></details></div>
+<div class="ex"><p><b>P11.</b> Classify \(u_{xx}+2u_{xy}+(1+y^2)u_{yy}=0\).</p>
+<details><summary>Answer</summary><p>\(\Delta=4-4(1+y^2)=-4y^2\): elliptic for \(y\ne0\), parabolic on \(y=0\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Reduce \(u_{xx}-x^2u_{yy}=0\) \((x\ne0)\) to canonical form.</p>
+<details><summary>Answer</summary><p>\(\Delta=4x^2>0\); \(dy/dx=\pm x\), \(\xi=y+x^2/2,\ \eta=y-x^2/2\). \(A'=C'=0\), \(B'=-4x^2\), first-order: \(u_\xi-u_\eta\) (from \(\xi_{xx}=1,\eta_{xx}=-1\)). Equation \(-4x^2u_{\xi\eta}+u_\xi-u_\eta=0\) with \(x^2=\xi-\eta\): \(u_{\xi\eta}=\dfrac{u_\xi-u_\eta}{4(\xi-\eta)}\).</p></details></div>
+
+<h2>13. PYQ-style questions with full solutions</h2>
+<div class="ex"><p><b>Q1.</b> Reduce \(x^2u_{xx}-2xyu_{xy}+y^2u_{yy}+xu_x+yu_y=0\) to canonical form and solve. (15 marks)</p>
+<details><summary>Solution</summary><p>\(\Delta=4x^2y^2-4x^2y^2=0\): parabolic. Characteristic equation \(x^2dy^2+2xy\,dx\,dy+y^2dx^2=(x\,dy+y\,dx)^2=0\Rightarrow xy=c\). Take \(\xi=xy,\ \eta=x\) (\(J=-x\ne0\)).<br>
+\(u_x=yu_\xi+u_\eta,\ u_y=xu_\xi\). \(u_{xx}=y^2u_{\xi\xi}+2yu_{\xi\eta}+u_{\eta\eta}\); \(u_{xy}=u_\xi+xyu_{\xi\xi}+xu_{\xi\eta}\); \(u_{yy}=x^2u_{\xi\xi}\).<br>
+Second-order terms: \(u_{\xi\xi}(x^2y^2-2x^2y^2+x^2y^2)=0\); \(u_{\xi\eta}(2x^2y-2x^2y)=0\); \(u_{\eta\eta}\): \(x^2\). First-order: \(u_\xi(-2xy+xy+xy)=0\), \(u_\eta\): \(x\). Hence \(x^2u_{\eta\eta}+xu_\eta=0\), i.e. (with \(\eta=x\))
+\[u_{\eta\eta}+\frac1\eta u_\eta=0.\]
+Then \((\eta u_\eta)_\eta=0\), \(\eta u_\eta=h(\xi)\), \(u=h(\xi)\ln\eta+g(\xi)\): \(u=f(xy)\ln x+g(xy)\). (Check \(u=\ln x\): \(-1+1=0\).)</p></details></div>
+<div class="ex"><p><b>Q2.</b> Show that \(y^2u_{xx}-2xyu_{xy}+x^2u_{yy}=\dfrac{y^2}xu_x+\dfrac{x^2}yu_y\) is parabolic, reduce it to canonical form and solve. (15 marks)</p>
+<details><summary>Solution</summary><p>\(\Delta=4x^2y^2-4x^2y^2=0\). Characteristic equation \(y^2dy^2+2xy\,dx\,dy+x^2dx^2=(y\,dy+x\,dx)^2=0\Rightarrow x^2+y^2=c\). Take \(\xi=x^2+y^2,\ \eta=x\) (\(J=-2y\ne0\)).<br>
+\(u_x=2xu_\xi+u_\eta,\ u_y=2yu_\xi\). \(u_{xx}=2u_\xi+4x^2u_{\xi\xi}+4xu_{\xi\eta}+u_{\eta\eta}\), \(u_{xy}=2y(2xu_{\xi\xi}+u_{\xi\eta})\), \(u_{yy}=2u_\xi+4y^2u_{\xi\xi}\).<br>
+Left side: \(u_{\xi\xi}(4x^2y^2-8x^2y^2+4x^2y^2)=0\); \(u_{\xi\eta}(4xy^2-4xy^2)=0\); \(u_{\eta\eta}\): \(y^2\); \(u_\xi\): \(2y^2+2x^2\). Right side: \(\frac{y^2}x(2xu_\xi+u_\eta)+\frac{x^2}y(2yu_\xi)=2(x^2+y^2)u_\xi+\frac{y^2}xu_\eta\). Equating: \(y^2u_{\eta\eta}=\frac{y^2}xu_\eta\), so
+\[u_{\eta\eta}=\frac1\eta u_\eta.\]
+\(u_\eta=\eta h(\xi)\), \(u=\tfrac12\eta^2h(\xi)+g(\xi)\): \(u=x^2F(x^2+y^2)+G(x^2+y^2)\). (Check \(u=x^2\): left \(2y^2\), right \(\frac{y^2}x\cdot2x=2y^2\).)</p></details></div>
+<div class="ex"><p><b>Q3.</b> Classify \(u_{xx}+xu_{yy}=0\) in the plane and find the characteristics in the hyperbolic region. (10 marks)</p>
+<details><summary>Solution</summary><p>\(A=1,B=0,C=x\): \(\Delta=-4x\). Elliptic for \(x>0\), parabolic on \(x=0\), hyperbolic for \(x<0\). In \(x<0\): \(dy^2+x\,dx^2=0\Rightarrow dy=\pm\sqrt{-x}\,dx\). Since \(\int\sqrt{-x}\,dx=-\tfrac23(-x)^{3/2}\), the characteristics are \(y+\tfrac23(-x)^{3/2}=c_1\) and \(y-\tfrac23(-x)^{3/2}=c_2\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Solve \((D^2+DD'-6D'^2)z=y\cos x\). (15 marks)</p>
+<details><summary>Solution</summary><p>CF \(=\phi_1(y-3x)+\phi_2(y+2x)\). PI \(=\mathrm{Re}\,\dfrac1{F(D,D')}\,ye^{ix}=\mathrm{Re}\;e^{ix}\dfrac1{F(D+i,D')}y\). \(F(D+i,D')=-1+2iD+D^2+iD'+DD'-6D'^2\). On \(y\) (no \(x\)-dependence, \(D'^2y=0\)) only \(-1+iD'\) matters: \(\dfrac1{-1+iD'}y=-(1+iD'+\cdots)y=-(y+i)\). So PI \(=\mathrm{Re}\{-e^{ix}(y+i)\}=\sin x-y\cos x\).<br>
+Check: \(z_{xx}=-\sin x+y\cos x,\ z_{xy}=\sin x,\ z_{yy}=0\): \(z_{xx}+z_{xy}-6z_{yy}=y\cos x\) ✓.<br>
+\(z=\phi_1(y-3x)+\phi_2(y+2x)+\sin x-y\cos x\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Determine the type, reduce to canonical form and remove the first-order terms: \(u_{xx}-2u_{xy}-3u_{yy}+2u_x+6u_y=0\). (15 marks)</p>
+<details><summary>Solution</summary><p>\(\Delta=4+12=16>0\): hyperbolic. \(dy/dx=\frac{-2\pm4}2=1,-3\): \(\xi=y-x,\ \eta=y+3x\). \(u_x=-u_\xi+3u_\eta,\ u_y=u_\xi+u_\eta\); \(u_{xx}=u_{\xi\xi}-6u_{\xi\eta}+9u_{\eta\eta}\); \(u_{xy}=-u_{\xi\xi}+2u_{\xi\eta}+3u_{\eta\eta}\); \(u_{yy}=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta}\).<br>
+\(u_{\xi\xi}\): \(1+2-3=0\). \(u_{\eta\eta}\): \(9-6-3=0\). \(u_{\xi\eta}\): \(-6-4-6=-16\). First-order: \(2(-u_\xi+3u_\eta)+6(u_\xi+u_\eta)=4u_\xi+12u_\eta\). So
+\[u_{\xi\eta}=\tfrac14u_\xi+\tfrac34u_\eta.\]
+To remove first-order terms use \(u_{\xi\eta}+au_\xi+bu_\eta+cu=0\) with \(a=-\tfrac14,b=-\tfrac34,c=0\): \(u=e^{-b\xi-a\eta}v=e^{(3\xi+\eta)/4}v\) gives \(v_{\xi\eta}+(c-ab)v=v_{\xi\eta}-\tfrac3{16}v=0\). (Direct check: \(u_{\xi\eta}-\tfrac14u_\xi-\tfrac34u_\eta=e^{(3\xi+\eta)/4}\big[v_{\xi\eta}-\tfrac3{16}v\big]\).)</p></details></div>
+<div class="ex"><p><b>Q6.</b> For constant \(A\neq0,B,C\) with \(\Delta=B^2-4AC>0\), prove that \(u=f(y-\mu_1x)+g(y-\mu_2x)\), \(\mu_{1,2}=\dfrac{B\pm\sqrt\Delta}{2A}\)... (10 marks)</p>
+<details><summary>Solution</summary><p>Show \(u=f(y-\mu x)\) solves \(Au_{xx}+Bu_{xy}+Cu_{yy}=0\) iff \(A\mu^2-B\mu+C=0\). Indeed \(u_{xx}=\mu^2f'',\ u_{xy}=-\mu f'',\ u_{yy}=f''\), so the left side is \((A\mu^2-B\mu+C)f''\). The roots are \(\mu_{1,2}=\dfrac{B\pm\sqrt\Delta}{2A}\), real and distinct when \(\Delta>0\). By linearity the sum solves the equation. These are all solutions: with \(\xi=y-\mu_1x,\ \eta=y-\mu_2x\) (\(J=\mu_1-\mu_2\ne0\)) the equation reduces to \(u_{\xi\eta}=0\) (Theorem 3(1)), whose general solution is \(f(\xi)+g(\eta)\). (Example: \(u_{xx}-u_{yy}=0\): \(\mu=\pm1\), \(u=f(y-x)+g(y+x)\).)</p></details></div>
+
+<hr>
+<p class="nav"><a href="22-pde-first-order.html">&larr; Previous: 22. First-order PDE</a> | <a href="index.html">Index</a> | <a href="24-wave-heat-laplace.html">Next: 24. Wave, heat and Laplace &rarr;</a></p>
+</body></html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13. Multiple Integrals and Applications</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>13. Double and Triple Integrals; Areas, Volumes, Surface Area, Centre of Mass</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Double and triple integrals; change of order; change of variables (Jacobian, polar, cylindrical, spherical); Dirichlet integrals; areas (Cartesian, parametric, polar); rectification (arc length); volumes and surfaces of solids of revolution; surface area of a given surface \(z=f(x,y)\); centre of mass and moment of inertia; Pappus' theorems.</p>
+<p><b>Prerequisites:</b> Chapters 11 and 12 (Jacobian, Beta-Gamma, Riemann integral); polar and parametric curves from Chapter 10.</p>
+<p><b>UPSC weightage / style:</b> One to two questions per year (15-25 marks): change the order of integration and evaluate, area/volume/surface of a named solid, rectification of a standard curve (cycloid, cardioid, astroid), centre of gravity or moment of inertia of a lamina/solid.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>A single integral measures accumulation along a line. Over regions of the plane or space, the same idea gives area, volume, mass, moments. The computational heart is reducing a multiple integral to iterated one-dimensional integrals (Fubini) and choosing coordinates adapted to the symmetry of the region.</p>
+
+<h2>2. Double Integrals</h2>
+<div class="def">
+<p>For a bounded \(f\) on a rectangle \(R=[a,b]\times[c,d]\), partition both sides and form upper/lower sums exactly as in Chapter 12. \(\iint_Rf\,dA\) is the common value when it exists; for a bounded region \(D\) extend \(f\) by \(0\) outside \(D\) and integrate over a rectangle containing \(D\). Continuous \(f\) on a region bounded by finitely many smooth curves is integrable. \(\iint_D1\,dA=\) area of \(D\).</p>
+</div>
+<div class="thm">
+<p><b>Theorem 1 (Fubini).</b> If \(f\) is continuous on \(R\): \(\displaystyle\iint_Rf\,dA=\int_a^b\Big(\int_c^df\,dy\Big)dx=\int_c^d\Big(\int_a^bf\,dx\Big)dy\). For a type I region \(D=\{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}\): \(\iint_Df=\int_a^b\int_{g_1(x)}^{g_2(x)}f\,dy\,dx\); type II similarly with the roles interchanged.</p>
+<p><i>Proof (sketch).</i> Take a partition of \(R\) into cells \(R_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j]\) with \(m_{ij}\le f\le M_{ij}\) on \(R_{ij}\). For any \(x\in[x_{i-1},x_i]\), \(\sum_jm_{ij}\Delta y_j\le\int_c^df(x,y)dy\le\sum_jM_{ij}\Delta y_j\). Put \(g(x)=\int_c^df(x,y)dy\); multiplying by \(\Delta x_i\) and summing gives \(L(P)\le\)(a Riemann sum of \(g\))\(\le U(P)\). Since \(f\) is continuous, \(U(P)-L(P)\to0\), so \(g\) is integrable and \(\int_a^bg=\iint_Rf\). Reversing the roles of \(x,y\) gives the other order. \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Theorem 2 (change of variables).</b> Let \(T:(u,v)\mapsto(x,y)\) be a one-one \(C^1\) map from \(D'\) onto \(D\) with \(J=\frac{\partial(x,y)}{\partial(u,v)}\ne0\). Then \(\iint_Df(x,y)\,dx\,dy=\iint_{D'}f(x(u,v),y(u,v))\,|J|\,du\,dv\).</p>
+<p><i>Idea.</i> A small rectangle \([u,u+du]\times[v,v+dv]\) maps approximately to a parallelogram spanned by \((x_udu,y_udu)\) and \((x_vdv,y_vdv)\), of area \(|x_uy_v-x_vy_u|du\,dv=|J|\,du\,dv\). Summing and passing to the limit gives the formula. \(\square\)</p>
+<p>Standard cases: polar \(dx\,dy=r\,dr\,d\theta\); cylindrical \(dV=r\,dr\,d\theta\,dz\); spherical \(dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\) (\(x=\rho\sin\phi\cos\theta,y=\rho\sin\phi\sin\theta,z=\rho\cos\phi\)).</p>
+</div>
+
+<div class="ex"><p><b>Example 1.</b> Evaluate \(\iint_Dxy\,dA\), where \(D\) is the region between \(y=x\) and \(y=x^2\).</p>
+<details><summary>Solution</summary><p>The curves meet at \((0,0),(1,1)\); for \(0\le x\le1\), \(x^2\le y\le x\). \(\int_0^1x\Big[\frac{y^2}2\Big]_{x^2}^x dx=\frac12\int_0^1(x^3-x^5)dx=\frac12\Big(\frac14-\frac16\Big)=\frac1{24}\).</p></details></div>
+<div class="ex"><p><b>Example 2 (change of order).</b> Evaluate \(\displaystyle\int_0^1\int_x^1e^{y^2}\,dy\,dx\).</p>
+<details><summary>Solution</summary><p>\(e^{y^2}\) has no elementary antiderivative; reverse the order. Region: \(0\le x\le y\le1\), i.e. \(0\le y\le1,\ 0\le x\le y\). \(\int_0^1e^{y^2}\Big(\int_0^ydx\Big)dy=\int_0^1ye^{y^2}dy=\frac{e-1}2\).</p></details></div>
+<div class="ex"><p><b>Example 3.</b> Evaluate \(\displaystyle\int_0^1\int_x^1\frac{\sin y}y\,dy\,dx\).</p>
+<details><summary>Solution</summary><p>Region \(0\le x\le y\le1\). Reverse: \(\int_0^1\frac{\sin y}y\cdot y\,dy=\int_0^1\sin y\,dy=1-\cos1\).</p></details></div>
+<div class="ex"><p><b>Example 4.</b> Show \(\displaystyle\int_0^\infty e^{-x^2}dx=\frac{\sqrt\pi}2\) by a double integral.</p>
+<details><summary>Solution</summary><p>\(I^2=\int_0^\infty\!\!\int_0^\infty e^{-(x^2+y^2)}dx\,dy\). Polar, first quadrant: \(\int_0^{\pi/2}\int_0^\infty e^{-r^2}r\,dr\,d\theta=\frac\pi2\cdot\frac12=\frac\pi4\). So \(I=\frac{\sqrt\pi}2\).</p></details></div>
+<div class="ex"><p><b>Example 5.</b> Evaluate \(\iint_D e^{\frac{y-x}{y+x}}dx\,dy\), \(D:\ x,y\ge0,\ x+y\le1\).</p>
+<details><summary>Solution</summary><p>Put \(u=y+x,v=y-x\). \(x=\frac{u-v}2,y=\frac{u+v}2\), \(\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}\frac12&-\frac12\\\frac12&\frac12\end{vmatrix}=\frac12\). Region: \(0\le u\le1\), \(x\ge0\Rightarrow v\le u\), \(y\ge0\Rightarrow v\ge-u\). Integral \(=\frac12\int_0^1\int_{-u}^ue^{v/u}dv\,du=\frac12\int_0^1u(e-e^{-1})du=\frac{e-e^{-1}}4\).</p></details></div>
+<div class="ex"><p><b>Example 6.</b> Evaluate \(\displaystyle\int_0^a\int_0^{\sqrt{a^2-x^2}}(x^2+y^2)dy\,dx\).</p>
+<details><summary>Solution</summary><p>Quarter disc: \(\int_0^{\pi/2}\int_0^ar^2\cdot r\,dr\,d\theta=\frac\pi2\cdot\frac{a^4}4=\frac{\pi a^4}8\).</p></details></div>
+<div class="note"><p><b>Dirichlet integral.</b> Over \(x,y\ge0,\ x+y\le1\): \(\iint x^{l-1}y^{m-1}dx\,dy=\dfrac{\Gamma(l)\Gamma(m)}{\Gamma(l+m+1)}\); over the simplex \(x,y,z\ge0,x+y+z\le1\): \(\iiint x^{l-1}y^{m-1}z^{n-1}dV=\dfrac{\Gamma(l)\Gamma(m)\Gamma(n)}{\Gamma(l+m+n+1)}\). (Proof: integrate out one variable using \(\int_0^{1-x}y^{m-1}(1-x-y)^{k}dy=(1-x)^{m+k}B(m,k+1)\) and induct, using the Beta-Gamma relation.)</p></div>
+
+<h2>3. Triple Integrals</h2>
+<p>\(\iiint_Vf\,dV=\int\!\!\int\!\!\int f\,dz\,dy\,dx\) over \(V=\{(x,y)\in D,\ h_1(x,y)\le z\le h_2(x,y)\}\): \(\iint_D\Big(\int_{h_1}^{h_2}f\,dz\Big)dA\). Volume \(=\iiint1\,dV\). Choose cylindrical coordinates for axial symmetry, spherical for a sphere/cone.</p>
+<div class="ex"><p><b>Example 7.</b> Volume of the ellipsoid \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1\).</p>
+<details><summary>Solution</summary><p>\(x=au,y=bv,z=cw\): \(J=abc\); the region becomes the unit ball. \(V=abc\cdot\frac{4\pi}3\) (volume of unit ball \(\int_0^{2\pi}\int_0^\pi\int_0^1\rho^2\sin\phi\,d\rho\,d\phi\,d\theta=2\pi\cdot2\cdot\frac13\)). \(V=\frac{4\pi abc}3\).</p></details></div>
+<div class="ex"><p><b>Example 8.</b> Evaluate \(\iiint xyz\,dV\) over \(x,y,z\ge0,\ x+y+z\le1\).</p>
+<details><summary>Solution</summary><p>Dirichlet with \(l=m=n=2\): \(\frac{\Gamma(2)^3}{\Gamma(7)}=\frac1{720}\).</p></details></div>
+<div class="ex"><p><b>Example 9.</b> Volume bounded by the paraboloid \(z=x^2+y^2\) and the plane \(z=4\).</p>
+<details><summary>Solution</summary><p>Cylindrical: \(r^2\le z\le4\), \(0\le r\le2\). \(V=\int_0^{2\pi}\int_0^2(4-r^2)r\,dr\,d\theta=2\pi\Big[2r^2-\frac{r^4}4\Big]_0^2=2\pi(8-4)=8\pi\).</p></details></div>
+<div class="ex"><p><b>Example 10.</b> Volume of the "ice-cream cone" inside the sphere \(\rho=a\) and above the cone \(z=\sqrt{x^2+y^2}\).</p>
+<details><summary>Solution</summary><p>Cone: \(\phi=\frac\pi4\). \(V=\int_0^{2\pi}\int_0^{\pi/4}\int_0^a\rho^2\sin\phi\,d\rho\,d\phi\,d\theta=2\pi\cdot\frac{a^3}3\cdot\Big(1-\frac1{\sqrt2}\Big)=\frac{2\pi a^3}3\Big(1-\frac1{\sqrt2}\Big)\).</p></details></div>
+<div class="ex"><p><b>Example 11.</b> Volume bounded by the cylinder \(x^2+y^2=4\), the plane \(z=0\) and the plane \(y+z=4\).</p>
+<details><summary>Solution</summary><p>\(z\) from \(0\) to \(4-y\). \(V=\iint_{x^2+y^2\le4}(4-y)\,dA=4\cdot4\pi-\iint y\,dA=16\pi-0=16\pi\) (the second integral vanishes by symmetry \(y\to-y\)).</p></details></div>
+<div class="ex"><p><b>Example 12.</b> Volume common to the cylinders \(x^2+y^2=a^2\) and \(x^2+z^2=a^2\).</p>
+<details><summary>Solution</summary><p>For each \((x,y)\) in the disc, \(|z|\le\sqrt{a^2-x^2}\). \(V=\iint_{x^2+y^2\le a^2}2\sqrt{a^2-x^2}\,dy\,dx=\int_{-a}^a2\sqrt{a^2-x^2}\cdot2\sqrt{a^2-x^2}\,dx=4\int_{-a}^a(a^2-x^2)dx=4\cdot\frac{4a^3}3=\frac{16a^3}3\).</p></details></div>
+
+<h2>4. Areas and Rectification</h2>
+<div class="thm">
+<p><b>Area.</b> Cartesian: \(A=\int_a^b(y_{\text{upper}}-y_{\text{lower}})dx\). Parametric (curve \(x(t),y(t)\) traversed once above the \(x\)-axis): \(A=\int y\,\frac{dx}{dt}dt\). Polar: \(A=\frac12\int_{\alpha}^{\beta}r^2d\theta\). (Proof of polar: a thin sector of angle \(d\theta\) and radius \(r\) has area \(\frac12r^2d\theta\); more rigorously, \(\iint r\,dr\,d\theta=\int\frac{r^2}2d\theta\).)</p>
+<p><b>Arc length.</b> \(s=\int\sqrt{1+y_1^2}\,dx=\int\sqrt{x'^2+y'^2}\,dt=\int\sqrt{r^2+r_1^2}\,d\theta\). <i>Derivation:</i> the chord of a small piece has length \(\sqrt{\Delta x^2+\Delta y^2}\), and by LMVT this equals \(\sqrt{1+y_1(\xi)^2}\Delta x\) (for a \(C^1\) curve the sum of chords converges to the integral).</p>
+</div>
+<div class="ex"><p><b>Example 13.</b> Area between the parabolas \(y^2=4ax\) and \(x^2=4ay\).</p>
+<details><summary>Solution</summary><p>Intersections \(x=0,4a\). \(A=\int_0^{4a}\Big(2\sqrt{ax}-\frac{x^2}{4a}\Big)dx=2\sqrt a\cdot\frac23(4a)^{3/2}-\frac{(4a)^3}{12a}=\frac{32a^2}3-\frac{16a^2}3=\frac{16a^2}3\).</p></details></div>
+<div class="ex"><p><b>Example 14.</b> Area and perimeter of the cardioid \(r=a(1+\cos\theta)\); area of the lemniscate \(r^2=a^2\cos2\theta\).</p>
+<details><summary>Solution</summary><p>Area \(=\frac12\int_0^{2\pi}a^2(1+\cos\theta)^2d\theta=\frac{a^2}2\Big(2\pi+0+\pi\Big)=\frac{3\pi a^2}2\). Perimeter: \(r^2+r_1^2=2a^2(1+\cos\theta)=4a^2\cos^2\frac\theta2\), \(ds=2a\cos\frac\theta2\,d\theta\); \(s=2\int_0^\pi2a\cos\frac\theta2d\theta=2\cdot4a=8a\). Lemniscate: \(A=4\cdot\frac12\int_0^{\pi/4}a^2\cos2\theta\,d\theta=2a^2\cdot\frac12=a^2\).</p></details></div>
+<div class="ex"><p><b>Example 15.</b> Astroid \(x=a\cos^3t,y=a\sin^3t\): area and perimeter.</p>
+<details><summary>Solution</summary><p>\(dx=-3a\cos^2t\sin t\,dt\). \(A=4\int_0^{\pi/2}y|dx|=4\int_0^{\pi/2}a\sin^3t\cdot3a\cos^2t\sin t\,dt=12a^2\int_0^{\pi/2}\sin^4t\cos^2t\,dt=12a^2\cdot\frac\pi{32}=\frac{3\pi a^2}8\). \(ds=\sqrt{x'^2+y'^2}dt=3a\sin t\cos t\,dt\) (first quadrant); \(s=4\int_0^{\pi/2}3a\sin t\cos t\,dt=4\cdot\frac{3a}2=6a\).</p></details></div>
+<div class="ex"><p><b>Example 16.</b> Cycloid \(x=a(t-\sin t),y=a(1-\cos t)\), \(0\le t\le2\pi\): area under one arch and length.</p>
+<details><summary>Solution</summary><p>\(A=\int_0^{2\pi}y\,x'\,dt=a^2\int_0^{2\pi}(1-\cos t)^2dt=a^2(2\pi+\pi)=3\pi a^2\) (using \(\int\cos^2=\pi\), \(\int\cos=0\)). \(ds=\sqrt{x'^2+y'^2}\,dt=2a\sin\frac t2\,dt\); \(s=\int_0^{2\pi}2a\sin\frac t2dt=2a\Big[-2\cos\frac t2\Big]_0^{2\pi}=8a\).</p></details></div>
+<div class="ex"><p><b>Example 17.</b> Length of \(y=x^{3/2}\) from \(x=0\) to \(4\).</p>
+<details><summary>Solution</summary><p>\(y_1=\frac32\sqrt x\), \(1+y_1^2=1+\frac{9x}4\). \(s=\int_0^4\sqrt{1+\frac{9x}4}dx=\frac49\cdot\frac23\Big[\Big(1+\frac{9x}4\Big)^{3/2}\Big]_0^4=\frac8{27}(10^{3/2}-1)=\frac8{27}(10\sqrt{10}-1)\).</p></details></div>
+
+<h2>5. Volumes and Surfaces of Revolution</h2>
+<div class="thm">
+<p><b>Volume.</b> About the \(x\)-axis: \(V=\pi\int_a^by^2dx\) (discs); washers: \(\pi\int(y_2^2-y_1^2)dx\). About the \(y\)-axis (shells): \(V=2\pi\int_a^bxy\,dx\) for \(0\le a<b\). Parametric: \(\pi\int y^2\frac{dx}{dt}dt\). Polar about the initial line: \(\frac{2\pi}3\int r^3\sin\theta\,d\theta\).<br>
+<b>Surface area.</b> About the \(x\)-axis: \(S=2\pi\int y\,ds=2\pi\int y\sqrt{1+y_1^2}\,dx\) (derived from frusta of cones: a small arc \(ds\) at height \(y\) sweeps out lateral area \(2\pi y\,ds\)).</p>
+<p><b>Surface area of \(z=f(x,y)\) over \(D\):</b> \(S=\iint_D\sqrt{1+z_x^2+z_y^2}\,dA\). <i>Derivation:</i> the tangent parallelogram over \(dx\,dy\) is spanned by \((1,0,z_x)dx,(0,1,z_y)dy\) whose cross product has length \(\sqrt{1+z_x^2+z_y^2}\,dx\,dy\).</p>
+</div>
+<div class="thm">
+<p><b>Pappus' theorems.</b> (I) The volume of the solid generated by revolving a plane region of area \(A\) about a coplanar axis not crossing it is \(V=2\pi\bar dA\), \(\bar d\) the distance of its centroid from the axis. (II) The surface area generated by revolving an arc of length \(L\) is \(S=2\pi\bar dL\).</p>
+<p><i>Proof (I).</i> By shells, \(V=\iint2\pi y\,dA=2\pi A\cdot\frac{\iint y\,dA}A=2\pi A\bar y\) (axis the \(x\)-axis). (II) is the same with \(\int y\,ds\). \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 18.</b> Volume generated by revolving the region between \(y=x^2\) and \(y=\sqrt x\) about the \(x\)-axis.</p>
+<details><summary>Solution</summary><p>Intersections \(x=0,1\). Washers: \(\pi\int_0^1(x-x^4)dx=\pi\Big(\frac12-\frac15\Big)=\frac{3\pi}{10}\).</p></details></div>
+<div class="ex"><p><b>Example 19.</b> Revolve one arch of the cycloid about the \(x\)-axis: volume and surface area.</p>
+<details><summary>Solution</summary><p>\(V=\pi\int y^2x'dt=\pi a^3\int_0^{2\pi}(1-\cos t)^3dt=\pi a^3\int(1-3\cos t+3\cos^2t-\cos^3t)dt=\pi a^3(2\pi+3\pi)=5\pi^2a^3\). \(S=2\pi\int y\,ds=2\pi\int_0^{2\pi}a\cdot2\sin^2\frac t2\cdot2a\sin\frac t2\,dt=8\pi a^2\int_0^{2\pi}\sin^3\frac t2dt=16\pi a^2\int_0^\pi\sin^3u\,du=16\pi a^2\cdot\frac43=\frac{64\pi a^2}3\).</p></details></div>
+<div class="ex"><p><b>Example 20.</b> Surface area of the sphere and volume of torus by Pappus.</p>
+<details><summary>Solution</summary><p>Sphere: \(S=2\pi\int_{-a}^a\sqrt{a^2-x^2}\cdot\frac a{\sqrt{a^2-x^2}}dx=2\pi a\cdot2a=4\pi a^2\). Torus: circle of radius \(r\) with centre at distance \(R>r\) from the axis: \(V=2\pi R\cdot\pi r^2=2\pi^2Rr^2\); surface \(2\pi R\cdot2\pi r=4\pi^2Rr\).</p></details></div>
+<div class="ex"><p><b>Example 21.</b> Surface area of the part of the sphere \(x^2+y^2+z^2=a^2\) inside the cylinder \(x^2+y^2=ax\).</p>
+<details><summary>Solution</summary><p>Upper half: \(z=\sqrt{a^2-r^2}\), \(\sqrt{1+z_x^2+z_y^2}=\frac a{\sqrt{a^2-r^2}}\). The cylinder in polar: \(r=a\cos\theta\), \(-\frac\pi2\le\theta\le\frac\pi2\). \(S_{\text{upper}}=\int_{-\pi/2}^{\pi/2}\int_0^{a\cos\theta}\frac{ar}{\sqrt{a^2-r^2}}dr\,d\theta=\int a\big[a-\sqrt{a^2-a^2\cos^2\theta}\big]d\theta=a^2\int_{-\pi/2}^{\pi/2}(1-|\sin\theta|)d\theta=a^2(\pi-2)\). Including the lower half: \(S=2a^2(\pi-2)\).</p></details></div>
+<div class="ex"><p><b>Example 22.</b> Surface area of the paraboloid \(z=x^2+y^2\) below \(z=1\).</p>
+<details><summary>Solution</summary><p>\(\sqrt{1+4x^2+4y^2}=\sqrt{1+4r^2}\). \(S=\int_0^{2\pi}\int_0^1\sqrt{1+4r^2}\,r\,dr\,d\theta=2\pi\cdot\frac1{12}\Big[(1+4r^2)^{3/2}\Big]_0^1=\frac\pi6(5\sqrt5-1)\).</p></details></div>
+
+<h2>6. Centre of Mass and Moment of Inertia</h2>
+<div class="def">
+<p>For a lamina (surface density \(\sigma\)) occupying \(D\): mass \(M=\iint\sigma\,dA\); centre of mass \(\bar x=\frac{\iint x\sigma\,dA}M\), \(\bar y=\frac{\iint y\sigma\,dA}M\). For a solid: \(\bar x=\frac{\iiint x\,\rho\,dV}M\) etc. Moment of inertia about an axis: \(I=\iint\sigma\,d^2\,dA\) (\(d\) the distance to the axis). <b>Parallel axis theorem:</b> \(I=I_{cm}+Md^2\). <b>Perpendicular axis (lamina):</b> \(I_z=I_x+I_y\). For uniform bodies \(\sigma,\rho\) cancel and \(\bar x\) is the centroid. For a plane region with symmetry about an axis, the centroid lies on it.</p>
+</div>
+<div class="ex"><p><b>Example 23.</b> Centroid of the region under \(y=x^2\), \(0\le x\le1\); and of a semicircular lamina of radius \(a\).</p>
+<details><summary>Solution</summary><p>\(A=\frac13\). \(\bar x=\frac{\int_0^1x\cdot x^2dx}A=\frac{1/4}{1/3}=\frac34\). \(\bar y=\frac{\frac12\int_0^1x^4dx}A=\frac{1/10}{1/3}=\frac3{10}\). Semicircle \(0\le\theta\le\pi\): \(\bar x=0\), \(\bar y=\frac{\int_0^\pi\int_0^ar\sin\theta\cdot r\,dr\,d\theta}{\pi a^2/2}=\frac{\frac{a^3}3\cdot2}{\pi a^2/2}=\frac{4a}{3\pi}\).</p></details></div>
+<div class="ex"><p><b>Example 24.</b> Centre of mass of a uniform solid hemisphere of radius \(a\); moment of inertia of a uniform disc and solid sphere.</p>
+<details><summary>Solution</summary><p>Hemisphere \(z\ge0\): by slicing, cross-section at height \(z\) has area \(\pi(a^2-z^2)\). \(\int_0^az\pi(a^2-z^2)dz=\pi\Big(\frac{a^4}2-\frac{a^4}4\Big)=\frac{\pi a^4}4\); \(V=\frac{2\pi a^3}3\). \(\bar z=\frac{\pi a^4/4}{2\pi a^3/3}=\frac{3a}8\). Disc (mass \(M\), radius \(a\)) about the axis through the centre perpendicular to its plane: \(I=\int_0^{2\pi}\int_0^a\frac M{\pi a^2}r^2\cdot r\,dr\,d\theta=\frac{M}{\pi a^2}\cdot2\pi\frac{a^4}4=\frac{Ma^2}2\). Solid sphere about a diameter: \(\frac25Ma^2\) (use \(I=\iiint\rho(x^2+y^2)dV=\frac23\iiint\rho\,\rho_s^2dV\) with \(\rho_s\) the radial distance: \(\frac23\cdot\frac{M}{4\pi a^3/3}\cdot4\pi\frac{a^5}5=\frac25Ma^2\)).</p></details></div>
+
+<h2>7. Common Mistakes and Tricks</h2>
+<ul>
+<li>When reversing the order, sketch the region and rewrite the limits; do not just swap them. The new limits of the inner variable depend on the outer.</li>
+<li>Forget the Jacobian factor (\(r\) in polar, \(\rho^2\sin\phi\) in spherical) and results are wrong; use \(|J|\).</li>
+<li>Pick coordinates adapted to the region: circle through origin \(r=2a\cos\theta\) (\(-\frac\pi2\le\theta\le\frac\pi2\)); cylinder \(\Rightarrow\) cylindrical; sphere/cone \(\Rightarrow\) spherical.</li>
+<li>Symmetry shortcuts: odd integrand over symmetric region is \(0\); multiply by \(2,4,8\) for symmetric pieces but keep the integrand positive.</li>
+<li>Polar area for curves that wind more than once (e.g. \(r=a\cos2\theta\), \(\theta\in[0,2\pi]\)) — decide the correct range for one petal/loop, and watch for \(r<0\).</li>
+<li>Cycloid and astroid: compute \(\sqrt{x'^2+y'^2}\) with the correct sign (\(\sin\frac t2\ge0\) on \([0,2\pi]\); \(|\sin t\cos t|\)).</li>
+<li>Surface of revolution uses \(ds\), not \(dx\): \(2\pi\int y\,ds\).</li>
+<li>Washer method subtracts squares of radii, not the square of the difference.</li>
+</ul>
+
+<h2>8. Summary / Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>\(dA=r\,dr\,d\theta\); \(dV=r\,dr\,d\theta\,dz=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\); general \(|J|\).</li>
+<li>Area polar \(\frac12\int r^2d\theta\); arc length \(\int\sqrt{1+y_1^2}dx=\int\sqrt{r^2+r_1^2}d\theta=\int\sqrt{x'^2+y'^2}dt\).</li>
+<li>Volume of revolution \(\pi\int y^2dx\); surface \(2\pi\int y\,ds\); surface of \(z=f\): \(\iint\sqrt{1+z_x^2+z_y^2}\).</li>
+<li>Standard results: cardioid area \(\frac{3\pi a^2}2\), length \(8a\); astroid area \(\frac{3\pi a^2}8\), length \(6a\); cycloid arch: area \(3\pi a^2\), length \(8a\), volume about base \(5\pi^2a^3\), surface \(\frac{64\pi a^2}3\); lemniscate area \(a^2\); ellipsoid \(\frac{4\pi abc}3\).</li>
+<li>Pappus: \(V=2\pi\bar dA\), \(S=2\pi\bar dL\). Centroids: semicircle \(\frac{4a}{3\pi}\), hemisphere \(\frac{3a}8\), hemispherical shell \(\frac a2\).</li>
+<li>Dirichlet: \(\iiint x^{l-1}y^{m-1}z^{n-1}=\frac{\Gamma(l)\Gamma(m)\Gamma(n)}{\Gamma(l+m+n+1)}\).</li>
+</ul>
+</div>
+
+<h2>9. Practice Problems</h2>
+<ol>
+<li>\(\iint_{[0,1]\times[0,2]}(x+y)\,dA\).<details><summary>Answer</summary>\(\int_0^1(2x+2)dx=3\).</details></li>
+<li>Evaluate \(\int_0^2\int_0^{x}\!xy\,dy\,dx\).<details><summary>Answer</summary>\(\int_0^2\frac{x^3}2dx=2\).</details></li>
+<li>Area between \(y=x^2\) and \(y=x+2\).<details><summary>Answer</summary>\(\int_{-1}^2(x+2-x^2)dx=\frac92\).</details></li>
+<li>Total area of the three-petalled rose \(r=a\sin3\theta\).<details><summary>Answer</summary>One petal \(\frac12\int_0^{\pi/3}a^2\sin^23\theta\,d\theta=\frac{\pi a^2}{12}\); total \(\frac{\pi a^2}4\).</details></li>
+<li>Area inside \(r=2\cos\theta\) and outside \(r=1\).<details><summary>Answer</summary>\(\int_0^{\pi/3}(4\cos^2\theta-1)d\theta=\frac\pi3+\frac{\sqrt3}2\).</details></li>
+<li>Volume of the ellipsoid obtained by revolving \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\) about the \(x\)-axis.<details><summary>Answer</summary>\(\pi\int_{-a}^ab^2\big(1-\frac{x^2}{a^2}\big)dx=\frac{4\pi ab^2}3\).</details></li>
+<li>Length of \(y=\ln\sec x\), \(0\le x\le\frac\pi4\).<details><summary>Answer</summary>\(y_1=\tan x\), \(\int\sec x=\ln(\sec x+\tan x)\big|_0^{\pi/4}=\ln(1+\sqrt2)\).</details></li>
+<li>\(\iiint z\,dV\) over the solid hemisphere \(x^2+y^2+z^2\le a^2,z\ge0\).<details><summary>Answer</summary>\(\frac{\pi a^4}4\).</details></li>
+<li>\(\int_0^\infty\!\!\int_0^\infty e^{-(x^2+y^2)}dx\,dy\).<details><summary>Answer</summary>\(\frac\pi4\).</details></li>
+<li>Volume of the tetrahedron bounded by the coordinate planes and \(\frac xa+\frac yb+\frac zc=1\).<details><summary>Answer</summary>\(\frac{abc}6\) (Dirichlet with \(l=m=n=1\), scaled by \(abc\)).</details></li>
+<li>Evaluate \(\int_0^1\int_{\sqrt y}^1\sin(x^3)\,dx\,dy\) by reversing the order.<details><summary>Answer</summary>Region \(0\le y\le x^2\le1\): \(\int_0^1x^2\sin(x^3)dx=\frac{1-\cos1}3\).</details></li>
+<li>Surface area of the cone \(z=\sqrt{x^2+y^2}\), \(0\le z\le h\).<details><summary>Answer</summary>\(\sqrt{1+z_x^2+z_y^2}=\sqrt2\); area \(\sqrt2\pi h^2\).</details></li>
+<li>Moment of inertia of a thin uniform rod (mass \(M\), length \(l\)) about its end.<details><summary>Answer</summary>\(\int_0^l\frac Ml x^2dx=\frac{Ml^2}3\).</details></li>
+<li>Centroid of the region bounded by \(y=x\) and \(y=x^2\).<details><summary>Answer</summary>\(A=\frac16\); \(\bar x=\frac{\int_0^1x(x-x^2)dx}{1/6}=\frac{1/12}{1/6}=\frac12\); \(\bar y=\frac{\frac12\int(x^2-x^4)}{1/6}=\frac{\frac12\cdot\frac2{15}}{1/6}=\frac25\).</details></li>
+</ol>
+
+<h2>10. UPSC-Style (PYQ-type) Questions</h2>
+<p><i>Written in the style of past Paper I questions; not reproductions and no year is claimed.</i></p>
+<div class="ex"><p><b>Q1.</b> Change the order of integration and evaluate \(\displaystyle\int_0^\infty\int_x^\infty\frac{e^{-y}}y\,dy\,dx\). (8 marks)</p>
+<details><summary>Solution</summary><p>Region \(0\le x\le y<\infty\). Reverse: \(\int_0^\infty\frac{e^{-y}}y\Big(\int_0^ydx\Big)dy=\int_0^\infty e^{-y}dy=1\).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Find the area common to the circles \(r=a\) and \(r=2a\cos\theta\). (12 marks)</p>
+<details><summary>Solution</summary><p>Intersection \(\cos\theta=\frac12\), \(\theta=\pm\frac\pi3\). Upper half: for \(0\le\theta\le\frac\pi3\) the nearer boundary is \(r=a\); for \(\frac\pi3\le\theta\le\frac\pi2\) it is \(r=2a\cos\theta\). Half-area \(=\frac12\int_0^{\pi/3}a^2d\theta+\frac12\int_{\pi/3}^{\pi/2}4a^2\cos^2\theta\,d\theta=\frac{\pi a^2}6+a^2\Big[\theta+\frac{\sin2\theta}2\Big]_{\pi/3}^{\pi/2}=\frac{\pi a^2}6+a^2\Big(\frac\pi6-\frac{\sqrt3}4\Big)\). Total \(=2\times\) that \(=a^2\Big(\frac{2\pi}3-\frac{\sqrt3}2\Big)\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Find the volume of the solid bounded by \(x^2+y^2=4\), \(z=0\) and \(y+z=4\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 11: \(16\pi\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Find the area of the portion of the sphere \(x^2+y^2+z^2=a^2\) lying inside the cylinder \(x^2+y^2=ax\). (15 marks)</p>
+<details><summary>Solution</summary><p>Example 21: \(2a^2(\pi-2)\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Find the volume and the curved surface area of the solid generated by revolving one arch of the cycloid \(x=a(t-\sin t),y=a(1-\cos t)\) about its base (the \(x\)-axis). (15 marks)</p>
+<details><summary>Solution</summary><p>Example 19: \(V=5\pi^2a^3\), \(S=\frac{64\pi a^2}3\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Find the centre of gravity of a uniform solid hemisphere of radius \(a\), and the perimeter of the cardioid \(r=a(1+\cos\theta)\). (12 marks)</p>
+<details><summary>Solution</summary><p>Examples 24 and 14: \(\bar z=\frac{3a}8\) from the centre along the axis of symmetry; perimeter \(8a\).</p></details></div>
+<div class="ex"><p><b>Q7.</b> Evaluate \(\displaystyle\iint_De^{\frac{y-x}{y+x}}dx\,dy\) over the triangle \(x,y\ge0,\ x+y\le1\) using a suitable transformation. (10 marks)</p>
+<details><summary>Solution</summary><p>Example 5: \(\frac{e-e^{-1}}4\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="12-riemann-integration.html">&larr; Previous: 12. Riemann integration</a> | <a href="index.html">Index</a> | <a href="14-coordinates-plane-line.html">Next: 14. 3-D coordinates, plane, line &rarr;</a></p>
+</body></html>

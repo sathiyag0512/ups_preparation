@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25. Roots of Equations, Finite Differences and Interpolation</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>25. Numerical Analysis I: Roots of Equations, Finite Differences, Interpolation</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Solution of algebraic and transcendental equations: bisection, regula falsi (false position), secant, Newton-Raphson, fixed-point (iteration) methods, order of convergence; finite differences (forward, backward, central), shift and averaging operators; Newton's forward and backward formulae; Lagrange interpolation; divided differences and Newton's divided-difference formula; Gauss, Stirling and Bessel central-difference formulae; inverse interpolation; error terms; numerical differentiation from interpolation formulae.</p>
+<p><b>Prerequisites:</b> Intermediate Value Theorem, Rolle's theorem and Taylor's theorem (Chapter 09), binomial series; calculator-level arithmetic.</p>
+<p><b>UPSC question style:</b> (a) "Find a real root of ... correct to 3 decimals by Newton-Raphson/regula falsi", (b) "Derive Newton-Raphson formula and show its convergence is quadratic", (c) "Using Lagrange / Newton's divided differences find \(f(x)\) at ...", (d) "Prove \(\Delta^nx^n=n!h^n\)" or operator identities such as \(\Delta=E-1\), \(\delta=E^{1/2}-E^{-1/2}\), (e) "Derive the error in Lagrange interpolation". Most numeric questions demand a clear iteration table and a stated stopping criterion.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Most equations \(f(x)=0\) met in practice (\(x^3-2x-5=0\), \(x=\cos x\), \(xe^x=1\)) have no closed form solution, and tabulated functions are known only at discrete points. Numerical analysis supplies (i) iterative schemes that produce a sequence \(x_n\to\alpha\) with controllable error and (ii) polynomials that agree with a function at the tabulated nodes, which then allow estimation of in-between values (interpolation), of derivatives and of integrals (Chapter 26). The skills examined are: apply an algorithm accurately, justify why it converges, and estimate the error.</p>
+
+<h2>2. Part A: Solution of \(f(x)=0\)</h2>
+<h3>2.1 Locating a root; bisection</h3>
+<div class="thm"><p><b>Theorem 1 (bisection).</b> Let \(f\) be continuous on \([a,b]\) with \(f(a)f(b)<0\). Define \(c_n=\frac{a_n+b_n}2\), starting with \([a_0,b_0]=[a,b]\), and keep the half in which \(f\) changes sign. Then \(c_n\to\alpha\), a root of \(f\) in \([a,b]\), and \(|c_n-\alpha|\le\dfrac{b-a}{2^{n+1}}\). To guarantee error \(<\varepsilon\), it suffices that \(n\ge\log_2\dfrac{b-a}\varepsilon-1\).</p></div>
+<p><b>Proof.</b> By the Intermediate Value Theorem a root exists in \([a,b]\). Each step halves the interval, so \(b_n-a_n=\frac{b-a}{2^n}\). The nested intervals \([a_n,b_n]\) shrink to a single point \(\alpha\), and since \(f(a_n)f(b_n)\le0\) for all \(n\), continuity gives \(f(\alpha)^2\le0\), so \(f(\alpha)=0\). As \(\alpha\) and \(c_n\) both lie in \([a_n,b_n]\), \(|c_n-\alpha|\le\frac{b_n-a_n}2=\frac{b-a}{2^{n+1}}\). \(\square\)</p>
+<div class="ex"><p><b>Example 1.</b> Find a root of \(x^3-x-1=0\) in \([1,2]\) by bisection (8 steps) and state the error bound.</p>
+<details><summary>Solution</summary><p>\(f(1)=-1<0,\ f(2)=5>0\).</p>
+<table><tr><th>n</th><th>interval</th><th>mid \(c\)</th><th>\(f(c)\)</th></tr>
+<tr><td>1</td><td>[1,2]</td><td>1.5</td><td>+0.8750</td></tr>
+<tr><td>2</td><td>[1,1.5]</td><td>1.25</td><td>-0.2969</td></tr>
+<tr><td>3</td><td>[1.25,1.5]</td><td>1.375</td><td>+0.2246</td></tr>
+<tr><td>4</td><td>[1.25,1.375]</td><td>1.3125</td><td>-0.0515</td></tr>
+<tr><td>5</td><td>[1.3125,1.375]</td><td>1.34375</td><td>+0.0826</td></tr>
+<tr><td>6</td><td>[1.3125,1.34375]</td><td>1.328125</td><td>+0.0146</td></tr>
+<tr><td>7</td><td>[1.3125,1.328125]</td><td>1.3203125</td><td>-0.0187</td></tr>
+<tr><td>8</td><td>[1.3203125,1.328125]</td><td>1.32421875</td><td>-0.0021</td></tr></table>
+<p>Root \(\approx1.3242\); error bound \(\frac{1}{2^{9}}\approx0.002\). (True root \(1.324718\).) The number of steps for accuracy \(10^{-3}\) on \([1,2]\): \(n\ge\log_21000-1\approx 9\).</p></details></div>
+
+<h3>2.2 Regula falsi (false position) and secant</h3>
+<div class="def"><p><b>Regula falsi.</b> With \(f(a)f(b)<0\), take the chord through \((a,f(a)),(b,f(b))\), meeting the \(x\)-axis at
+\[c=\frac{af(b)-bf(a)}{f(b)-f(a)},\]
+and replace \(a\) or \(b\) by \(c\) so that the sign change is retained. <b>Secant method</b> uses the same formula with the two latest iterates, \(x_{n+1}=x_n-f(x_n)\dfrac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}\), without sign retention.</p></div>
+<div class="ex"><p><b>Example 2.</b> Regula falsi for \(x^3-x-1=0\) on \([1,2]\); then the secant method with \(x_0=1,x_1=2\).</p>
+<details><summary>Solution</summary><p>Regula falsi: \(c_1=\frac{1\cdot5-2(-1)}{5+1}=\frac76=1.16667\), \(f=-0.5787<0\) so \(a=1.16667\). \(c_2=1.25311\) (\(f=-0.2854\)), \(c_3=1.29344\) (\(-0.1295\)), \(c_4=1.31128\) (\(-0.0566\)), \(c_5=1.31899\) (\(-0.0243\)). It is converging monotonically but slowly because \(b=2\) never moves (linear convergence).<br>
+Secant: \(x_2=1.16667,\ x_3=1.25311,\ x_4=1.33721,\ x_5=1.32385,\ x_6=1.32471,\ x_7=1.324718\). Much faster (order \(\approx1.618\)).</p></details></div>
+
+<h3>2.3 Newton-Raphson</h3>
+<div class="thm"><p><b>Theorem 2.</b> Let \(f\in C^2\) near a simple root \(\alpha\) (\(f(\alpha)=0,\ f'(\alpha)\ne0\)). The Newton-Raphson iteration
+\[x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}\]
+converges to \(\alpha\) if \(x_0\) is close enough, and the error \(e_n=x_n-\alpha\) satisfies
+\[e_{n+1}=\frac{f''(\xi_n)}{2f'(x_n)}\,e_n^2,\qquad \lim\frac{e_{n+1}}{e_n^2}=\frac{f''(\alpha)}{2f'(\alpha)}:\]
+quadratic convergence (the number of correct digits roughly doubles each step).</p></div>
+<p><b>Proof.</b> Geometrically the tangent at \((x_n,f(x_n))\) is \(y=f(x_n)+f'(x_n)(x-x_n)\), meeting \(y=0\) at \(x_{n+1}\) above. Taylor's theorem with Lagrange remainder: \(0=f(\alpha)=f(x_n)+f'(x_n)(\alpha-x_n)+\tfrac12f''(\xi_n)(\alpha-x_n)^2\). Divide by \(f'(x_n)\): \(\alpha-x_n+\dfrac{f(x_n)}{f'(x_n)}=-\dfrac{f''(\xi_n)}{2f'(x_n)}(\alpha-x_n)^2\), i.e. \(\alpha-x_{n+1}=-\dfrac{f''(\xi_n)}{2f'(x_n)}e_n^2\), so \(e_{n+1}=\dfrac{f''(\xi_n)}{2f'(x_n)}e_n^2\). Choose \(\delta>0\) with \(|f'|\ge m>0,\ |f''|\le M\) on \(I=[\alpha-\delta,\alpha+\delta]\) and \(K=\frac M{2m}\), \(K\delta<1\). If \(|e_0|\le\delta\), then \(|e_1|\le K e_0^2\le K\delta|e_0|<|e_0|\), so \(x_1\in I\) and inductively \(|e_n|\le(K\delta)^n\delta\to0\); then \(\xi_n\to\alpha\) and the limit follows. \(\square\)</p>
+<div class="note"><p><b>Practical sufficient condition (Fourier):</b> if \(f(a)f(b)<0\), and \(f',f''\) do not change sign on \([a,b]\), start with the endpoint where \(f(x_0)f''(x_0)>0\); then the iterates move monotonically to the root. Newton fails if \(f'(x_n)=0\) or near it, or if started far away.</p></div>
+
+<div class="ex"><p><b>Example 3 (classic).</b> Find the real root of \(x^3-2x-5=0\) by Newton-Raphson, correct to 5 decimals.</p>
+<details><summary>Solution</summary><p>\(f(2)=-1,\ f(3)=16\), root in \((2,3)\); \(f'=3x^2-2\), \(f''=6x>0\). \(f(3)f''(3)>0\) hints 3, but \(x_0=2\) is much closer; Newton from 2: \(f(2)f''(2)<0\), the first step overshoots, which is fine.<br>
+\(x_1=2-\frac{-1}{10}=2.1\); \(f(2.1)=0.061\), \(f'(2.1)=11.23\): \(x_2=2.1-0.005431=2.094569\); \(f(x_2)=1.86\times10^{-4}\), \(f'\approx11.16\): \(x_3=2.0945515\). \(x_4=2.0945515\) (stable). Root \(\approx2.09455\).</p></details></div>
+
+<div class="ex"><p><b>Example 4 (iterative formulae from Newton).</b> Derive Newton's iteration for (a) \(\sqrt N\), (b) \(1/N\), (c) \(\sqrt[k]N\). Evaluate \(\sqrt2\), \(1/7\) and \(\sqrt[3]{12}\).</p>
+<details><summary>Solution</summary><p>(a) \(f=x^2-N\): \(x_{n+1}=x_n-\frac{x_n^2-N}{2x_n}=\frac12\left(x_n+\frac N{x_n}\right)\). \(N=2,x_0=1.5\): \(1.416667,\ 1.414216,\ 1.4142136\). <br>
+(b) \(f=\frac1x-N\): \(f'=-\frac1{x^2}\), \(x_{n+1}=x_n+x_n^2\left(\frac1{x_n}-N\right)=x_n(2-Nx_n)\) (division-free). \(N=7,x_0=0.1\): \(0.13,\ 0.1417,\ 0.142848,\ 0.1428571\) (\(1/7=0.142857\)). Converges iff \(0<x_0<2/N\) (error recursion \(1-Nx_{n+1}=(1-Nx_n)^2\)).<br>
+(c) \(f=x^k-N\): \(x_{n+1}=\frac1k\left[(k-1)x_n+\frac N{x_n^{k-1}}\right]\). \(N=12,k=3,x_0=2\): \(2.33333,\ 2.29025,\ 2.289429,\ 2.2894285\). So \(\sqrt[3]{12}\approx2.28943\).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Find the positive root of \(x-\cos x=0\) and the root of \(xe^x=1\) by Newton's method.</p>
+<details><summary>Solution</summary><p>(i) \(f=x-\cos x,\ f'=1+\sin x\), \(x_0=0.5\): \(x_1=0.5-\frac{0.5-0.87758}{1.47943}=0.755222\), \(x_2=0.739142\), \(x_3=0.7390851\), \(x_4=0.7390851\). Root \(0.739085\).<br>
+(ii) \(f=xe^x-1,\ f'=e^x(1+x)\), \(x_0=0.5\): \(0.571020,\ 0.567156,\ 0.567143\). Root \(0.56714\) (the omega constant).</p></details></div>
+
+<h3>2.4 Fixed-point iteration</h3>
+<div class="thm"><p><b>Theorem 3 (contraction).</b> Rewrite \(f(x)=0\) as \(x=g(x)\). If \(g\) maps \([a,b]\) into itself and \(|g'(x)|\le k<1\) on \([a,b]\), then \(g\) has exactly one fixed point \(\alpha\in[a,b]\), the iteration \(x_{n+1}=g(x_n)\) converges to \(\alpha\) for every \(x_0\in[a,b]\), and
+\[|x_n-\alpha|\le k^n|x_0-\alpha|,\qquad|x_n-\alpha|\le\frac{k}{1-k}|x_n-x_{n-1}|.\]</p></div>
+<p><b>Proof.</b> Existence: \(h(x)=g(x)-x\) satisfies \(h(a)\ge0\ge h(b)\) (since \(g\) maps into \([a,b]\)); by IVT \(h\) has a zero. Uniqueness and convergence: by the mean value theorem \(|x_{n+1}-\alpha|=|g(x_n)-g(\alpha)|=|g'(\eta)||x_n-\alpha|\le k|x_n-\alpha|\), so \(|x_n-\alpha|\le k^n|x_0-\alpha|\to0\); if \(\alpha,\beta\) were two fixed points, \(|\alpha-\beta|\le k|\alpha-\beta|\), forcing equality. For the second estimate, \(|x_n-\alpha|\le|x_{n+1}-x_n|+|x_{n+1}-\alpha|\le|x_{n+1}-x_n|+k|x_n-\alpha|\Rightarrow|x_n-\alpha|\le\frac1{1-k}|x_{n+1}-x_n|\le\frac k{1-k}|x_n-x_{n-1}|\). \(\square\)</p>
+<p>Moreover the convergence is <b>linear</b> with ratio \(|g'(\alpha)|\); if \(g'(\alpha)=0\), \(g''(\alpha)\neq0\) it is quadratic (Newton's method is the case \(g=x-f/f'\), \(g'(\alpha)=0\)).</p>
+<div class="ex"><p><b>Example 6.</b> Show that \(x=\sqrt[3]{x+1}\) converges to the root of \(x^3-x-1=0\) from \(x_0=1.5\), and that \(x=x^3-1\) does not.</p>
+<details><summary>Solution</summary><p>\(g(x)=(x+1)^{1/3}\): on \([1,2]\), \(g\in[1.26,1.44]\subset[1,2]\), \(g'=\frac13(x+1)^{-2/3}\le\frac13\cdot2^{-2/3}\approx0.21<1\). Iterates: \(1.35721,\ 1.33086,\ 1.32588,\ 1.32494,\ 1.32476,\ 1.32473\to1.32472\). For \(g=x^3-1\), \(g'=3x^2\approx5.3>1\) at the root: the iteration diverges. Lesson: the same equation can be arranged into many \(g\); test \(|g'(\alpha)|<1\).</p></details></div>
+<div class="ex"><p><b>Example 7.</b> Solve \(x=\cos x\) by iteration from \(x_0=0.5\) and estimate the error after 10 steps.</p>
+<details><summary>Solution</summary><p>\(g'=-\sin x\), on \([0.5,1]\) \(|g'|\le\sin1=0.8415=k\). Iterates: \(0.8776,\ 0.6390,\ 0.8027,\ 0.6948,\ 0.7682,\ 0.7192,\ 0.7524,\ 0.7301,\ 0.7451,\ 0.7350\) oscillating around \(0.7391\). Error after 10 steps \(\le\frac{k}{1-k}|x_{10}-x_9|=\frac{0.8415}{0.1585}(0.0101)\approx0.054\) (actual \(0.004\)). Convergence is slow; Newton (Example 5) needs 4 steps.</p></details></div>
+
+<h3>2.5 Order of convergence and multiple roots</h3>
+<div class="def"><p>A sequence \(x_n\to\alpha\) has <b>order</b> \(p\) and asymptotic constant \(C\) if \(|e_{n+1}|\approx C|e_n|^p\). Bisection and regula falsi: \(p=1\) (linear); secant: \(p=\frac{1+\sqrt5}2\approx1.618\); Newton at a simple root: \(p=2\); fixed point with \(g'(\alpha)\ne0\): \(p=1\). Secant's order follows from the error recursion \(e_{n+1}\approx\frac{f''}{2f'}e_ne_{n-1}\), which gives \(p^2=p+1\).</p></div>
+<div class="ex"><p><b>Example 8 (multiple root).</b> Apply Newton to \(f=(x-1)^2(x+2)\) from \(x_0=2\). Then use \(x_{n+1}=x_n-2f/f'\).</p>
+<details><summary>Solution</summary><p>Errors \(x_n-1\) for plain Newton: \(0.5556,\ 0.2979,\ 0.1554,\ 0.0796,\ 0.0403,\dots\): each step roughly halves the error (linear, ratio \(\frac{m-1}m=\frac12\) for multiplicity \(m=2\)). With the modified formula (factor \(m=2\)): errors \(0.1111,\ 0.00195,\ 6.3\times10^{-7},\ 7\times10^{-14}\): quadratic again. Rule: for a root of multiplicity \(m\), use \(x_{n+1}=x_n-m\frac{f(x_n)}{f'(x_n)}\); or apply Newton to \(f/f'\).</p></details></div>
+
+<h2>3. Part B: Finite differences</h2>
+<p>Let \(y_i=f(x_i)\), \(x_i=x_0+ih\) (equal spacing \(h\)).</p>
+<div class="def"><ul>
+<li>Forward difference \(\Delta y_i=y_{i+1}-y_i\); \(\Delta^ky_i=\Delta^{k-1}y_{i+1}-\Delta^{k-1}y_i\).</li>
+<li>Backward difference \(\nabla y_i=y_i-y_{i-1}\).</li>
+<li>Central difference \(\delta y_i=y_{i+1/2}-y_{i-1/2}\), i.e. \(\delta f(x)=f(x+\frac h2)-f(x-\frac h2)\).</li>
+<li>Shift \(Ef(x)=f(x+h)\); averaging \(\mu f(x)=\frac12[f(x+\frac h2)+f(x-\frac h2)]\); differentiation \(D=d/dx\).</li>
+</ul></div>
+<div class="thm"><p><b>Theorem 4 (operator relations).</b> (i) \(\Delta=E-1\), \(\nabla=1-E^{-1}\), \(\delta=E^{1/2}-E^{-1/2}\), \(\mu=\frac12(E^{1/2}+E^{-1/2})\). (ii) \(E=e^{hD}\), hence \(hD=\ln(1+\Delta)=-\ln(1-\nabla)=2\sinh^{-1}(\delta/2)\). (iii) \(\nabla=E^{-1}\Delta=\Delta E^{-1}\), \(\delta=E^{-1/2}\Delta\), \(\Delta=\nabla E\), \(\mu^2=1+\frac14\delta^2\). (iv) \(\Delta^ny_0=\sum_{k=0}^n(-1)^k\binom nky_{n-k}\) and \(y_n=E^ny_0=\sum_{k=0}^n\binom nk\Delta^ky_0\).</p></div>
+<p><b>Proof.</b> (i) is the definition: \(\Delta f=f(x+h)-f(x)=(E-1)f\); \(\nabla f=f(x)-f(x-h)=(1-E^{-1})f\); \(\delta f=E^{1/2}f-E^{-1/2}f\). (ii) Taylor: \(f(x+h)=\sum\frac{h^kD^kf}{k!}=e^{hD}f\). Hence \(1+\Delta=e^{hD}\) and \(hD=\ln(1+\Delta)\); similarly \(E^{-1}=e^{-hD}\Rightarrow\nabla=1-e^{-hD}\); and \(\delta=e^{hD/2}-e^{-hD/2}=2\sinh\frac{hD}2\). (iii) \(E^{-1}\Delta=E^{-1}(E-1)=1-E^{-1}=\nabla\), \(E^{-1/2}\Delta=E^{-1/2}(E-1)=E^{1/2}-E^{-1/2}=\delta\), and \(\mu^2=\frac14(E+2+E^{-1})=1+\frac14(E-2+E^{-1})=1+\frac14\delta^2\). (iv) Binomial theorem applied to the commuting operators \(E\) and \(-1\) in \((E-1)^n\), and to \(E^n=(1+\Delta)^n\). \(\square\)</p>
+
+<div class="thm"><p><b>Theorem 5 (differences of a polynomial).</b> If \(f(x)=a_nx^n+\dots+a_0\) is a polynomial of degree \(n\), then \(\Delta^nf=n!\,a_nh^n\) (a constant) and \(\Delta^{n+1}f=0\). Also \(\Delta^m\)'s lower order terms drop one degree each time. The converse is the practical use: if the \(n\)-th differences of a table are (nearly) constant, the data come from (nearly) a polynomial of degree \(n\).</p></div>
+<p><b>Proof.</b> \(\Delta x^k=(x+h)^k-x^k=khx^{k-1}+\dots\) is a polynomial of degree \(k-1\) with leading coefficient \(kh\). By induction \(\Delta^m x^n=n(n-1)\cdots(n-m+1)h^mx^{n-m}+\ldots\); for \(m=n\) it is \(n!h^n\). Lower-degree terms of \(f\) are killed earlier. \(\square\)</p>
+
+<div class="ex"><p><b>Example 9.</b> Form the difference table of \(f(x)=2x^3-3x^2+x+5\) for \(x=0,1,\dots,5\) and verify Theorem 5.</p>
+<details><summary>Solution</summary><p>\(y\): 5, 5, 11, 35, 89, 185. \(\Delta y\): 0, 6, 24, 54, 96. \(\Delta^2y\): 6, 18, 30, 42. \(\Delta^3y\): 12, 12, 12. \(\Delta^4y=0\). Indeed \(3!\cdot2\cdot1^3=12\) ✓.</p></details></div>
+<div class="ex"><p><b>Example 10 (identities).</b> Prove (a) \(\Delta\nabla=\nabla\Delta=\delta^2\); (b) \(\Delta^n y_k=\nabla^ny_{k+n}\); (c) \(\mu\delta=\frac12(\Delta+\nabla)\) (applied at the same point).</p>
+<details><summary>Solution</summary><p>(a) \(\Delta\nabla=(E-1)(1-E^{-1})=E-2+E^{-1}=(E^{1/2}-E^{-1/2})^2=\delta^2\); the operators commute. (b) \(\nabla=E^{-1}\Delta\Rightarrow\nabla^n=E^{-n}\Delta^n\), so \(\nabla^ny_{k+n}=\Delta^ny_k\). (c) \(\mu\delta=\frac12(E^{1/2}+E^{-1/2})(E^{1/2}-E^{-1/2})=\frac12(E-E^{-1})\) and \(\frac12(\Delta+\nabla)=\frac12(E-1+1-E^{-1})=\frac12(E-E^{-1})\) ✓.</p></details></div>
+<div class="ex"><p><b>Example 11.</b> Evaluate \(\Delta^n\!\big(\tfrac1x\big)\) and \(\Delta\,(a^x)\), \(\Delta\sin x\).</p>
+<details><summary>Solution</summary><p>\(\Delta\frac1x=\frac1{x+h}-\frac1x=\frac{-h}{x(x+h)}\); in general \(\Delta^n\frac1x=\frac{(-1)^nn!h^n}{x(x+h)\cdots(x+nh)}\) (induction). \(\Delta a^x=a^x(a^h-1)\), so \(\Delta^na^x=(a^h-1)^na^x\). \(\Delta\sin x=2\sin\frac h2\cos(x+\frac h2)\).</p></details></div>
+<div class="ex"><p><b>Example 12 (missing term).</b> The table \(x=0,1,2,3,4\) has \(y=1,\ 3,\ 9,\ ?,\ 81\) and \(y\) is a cubic polynomial in \(x\). Find the missing value.</p>
+<details><summary>Solution</summary><p>Cubic \(\Rightarrow\Delta^4y_0=0\): \(y_4-4y_3+6y_2-4y_1+y_0=0\Rightarrow81-4y_3+54-12+1=0\Rightarrow4y_3=124\Rightarrow y_3=31\). (Check: table 1,3,9,31,81: \(\Delta\): 2,6,22,50; \(\Delta^2\): 4,16,28; \(\Delta^3\): 12,12 constant ✓.)</p></details></div>
+
+<h2>4. Part C: Interpolation with equal spacing</h2>
+<p>Problem: given \((x_i,y_i)\), \(i=0,\dots,n\), find a polynomial \(P_n\) of degree \(\le n\) with \(P_n(x_i)=y_i\); use it to estimate \(f(x)\) at non-nodal \(x\). Interpolation means \(x\) lies in the range of nodes; outside it is extrapolation (less reliable).</p>
+<div class="thm"><p><b>Theorem 6 (existence and uniqueness).</b> For distinct nodes \(x_0,\dots,x_n\) there is exactly one polynomial of degree \(\le n\) through the \(n+1\) points.</p></div>
+<p><b>Proof.</b> Existence follows from the explicit Lagrange formula below. Uniqueness: if \(P,Q\) both interpolate, \(P-Q\) has degree \(\le n\) and \(n+1\) zeros, hence is identically zero. \(\square\)</p>
+
+<div class="thm"><p><b>Theorem 7 (Newton's forward formula).</b> With \(x=x_0+ph\),
+\[y_p=y_0+p\Delta y_0+\frac{p(p-1)}{2!}\Delta^2y_0+\frac{p(p-1)(p-2)}{3!}\Delta^3y_0+\cdots+\frac{p(p-1)\cdots(p-n+1)}{n!}\Delta^ny_0.\]
+<b>Newton's backward formula</b> with \(x=x_n+ph\) (\(p<0\) typically):
+\[y_p=y_n+p\nabla y_n+\frac{p(p+1)}{2!}\nabla^2y_n+\frac{p(p+1)(p+2)}{3!}\nabla^3y_n+\cdots.\]
+The first is used near the beginning of the table, the second near its end.</p></div>
+<p><b>Proof.</b> \(f(x_0+ph)=E^pf(x_0)=(1+\Delta)^pf(x_0)\). Expanding by the binomial theorem \((1+\Delta)^p=\sum_k\binom pk\Delta^k\), \(\binom pk=\frac{p(p-1)\cdots(p-k+1)}{k!}\), and truncating at \(k=n\) (higher differences of the tabulated data being unavailable/zero) gives the polynomial, which agrees with \(y_i\) at \(p=0,1,\dots,n\): for integer \(p=i\le n\), the formula is exactly the finite binomial expansion \(E^i=(1+\Delta)^i\) of Theorem 4(iv). By uniqueness (Theorem 6) it is the interpolating polynomial. Backward: \(E^p=(1-\nabla)^{-p}=\sum\binom{-p}k(-\nabla)^k=\sum\frac{p(p+1)\cdots(p+k-1)}{k!}\nabla^k\). \(\square\)</p>
+
+<div class="ex"><p><b>Example 13 (forward).</b> From \(\sin45^\circ=0.7071,\ \sin50^\circ=0.7660,\ \sin55^\circ=0.8192,\ \sin60^\circ=0.8660\), find \(\sin52^\circ\).</p>
+<details><summary>Solution</summary><p>\(h=5,\ p=\frac{52-45}5=1.4\). Differences: \(\Delta y\): 0.0589, 0.0532, 0.0468; \(\Delta^2y\): -0.0057, -0.0064; \(\Delta^3y\): -0.0007.
+\[y=0.7071+1.4(0.0589)+\frac{1.4(0.4)}2(-0.0057)+\frac{1.4(0.4)(-0.6)}6(-0.0007)\]
+\(=0.7071+0.08246-0.001596+0.000039=0.78802\). True \(\sin52^\circ=0.788011\).</p></details></div>
+<div class="ex"><p><b>Example 14 (backward).</b> Using the table of Example 9 (\(f=2x^3-3x^2+x+5\) at \(x=0,\ldots,5\)) find \(f(4.5)\), and \(f(0.5)\) by the forward formula.</p>
+<details><summary>Solution</summary><p>Backward: \(x_n=5,\ p=-0.5\); \(\nabla y_5=96,\ \nabla^2y_5=42,\ \nabla^3y_5=12\). \(f=185+(-0.5)(96)+\frac{(-0.5)(0.5)}2(42)+\frac{(-0.5)(0.5)(1.5)}6(12)=185-48-5.25-0.75=131\). Exact: \(2(91.125)-3(20.25)+4.5+5=131\) ✓ (cubic reproduced exactly).<br>
+Forward: \(p=0.5\): \(5+0.5(0)+\frac{0.5(-0.5)}2(6)+\frac{0.5(-0.5)(-1.5)}6(12)=5-0.75+0.75=5\). Exact \(f(0.5)=0.25-0.75+0.5+5=5\) ✓.</p></details></div>
+<div class="ex"><p><b>Example 15 (find the polynomial).</b> Find the polynomial through (0,5),(1,5),(2,11),(3,35) and hence \(f(4)\).</p>
+<details><summary>Solution</summary><p>\(\Delta y_0=0,\ \Delta^2y_0=6,\ \Delta^3y_0=12\). \(f(x)=5+0\cdot x+\frac{x(x-1)}2\cdot6+\frac{x(x-1)(x-2)}6\cdot12=5+3x(x-1)+2x(x-1)(x-2)=2x^3-3x^2+x+5\). \(f(4)=128-48+4+5=89\) ✓.</p></details></div>
+
+<h2>5. Interpolation with unequal spacing</h2>
+<div class="thm"><p><b>Theorem 8 (Lagrange).</b> The interpolating polynomial through \((x_i,y_i)\), \(i=0..n\), is
+\[P_n(x)=\sum_{i=0}^ny_i\,L_i(x),\qquad L_i(x)=\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}.\]</p></div>
+<p><b>Proof.</b> \(L_i\) is a polynomial of degree \(n\) with \(L_i(x_k)=\delta_{ik}\) (zero at \(x_k\), \(k\ne i\), and \(1\) at \(x_i\)). Hence \(P_n(x_k)=y_k\) and \(\deg P_n\le n\); by Theorem 6 it is the unique interpolant. \(\square\)</p>
+<div class="thm"><p><b>Theorem 9 (error).</b> If \(f\in C^{n+1}[a,b]\) and \(x_0,\dots,x_n\in[a,b]\), then for each \(x\in[a,b]\) there is \(\xi\in(a,b)\) with
+\[f(x)-P_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\,\omega(x),\qquad\omega(x)=\prod_{i=0}^n(x-x_i).\]</p></div>
+<p><b>Proof.</b> If \(x=x_i\) both sides vanish. Otherwise fix \(x\) and let \(\lambda=\dfrac{f(x)-P_n(x)}{\omega(x)}\), \(F(t)=f(t)-P_n(t)-\lambda\omega(t)\). Then \(F\) vanishes at \(x_0,\dots,x_n\) and at \(t=x\): \(n+2\) distinct zeros. Rolle's theorem applied repeatedly gives that \(F'\) has \(n+1\) zeros, ..., \(F^{(n+1)}\) has a zero \(\xi\). But \(P_n^{(n+1)}=0\) and \(\omega^{(n+1)}=(n+1)!\), so \(0=f^{(n+1)}(\xi)-\lambda(n+1)!\). \(\square\)</p>
+<p><b>Corollary.</b> For linear interpolation between \(x_0,x_1=x_0+h\): \(|E|\le\frac{h^2}8\max|f''|\) because \(|(x-x_0)(x-x_1)|\le h^2/4\). For example, linear interpolation in a table of \(\sin x\) with step \(h=0.01\) gives error \(\le\frac{10^{-4}}8=1.25\times10^{-5}\).</p>
+
+<div class="ex"><p><b>Example 16 (Lagrange).</b> Given \(f(5)=12,\ f(6)=13,\ f(9)=14,\ f(11)=16\), find \(f(10)\).</p>
+<details><summary>Solution</summary><p>\(x=10\): 
+\(L_0=\frac{(10-6)(10-9)(10-11)}{(5-6)(5-9)(5-11)}=\frac{4\cdot1\cdot(-1)}{(-1)(-4)(-6)}=\frac{-4}{-24}=\frac16\).<br>
+\(L_1=\frac{(10-5)(10-9)(10-11)}{(6-5)(6-9)(6-11)}=\frac{5\cdot1\cdot(-1)}{1\cdot(-3)(-5)}=-\frac13\).<br>
+\(L_2=\frac{(10-5)(10-6)(10-11)}{(9-5)(9-6)(9-11)}=\frac{5\cdot4\cdot(-1)}{4\cdot3\cdot(-2)}=\frac56\).<br>
+\(L_3=\frac{(10-5)(10-6)(10-9)}{(11-5)(11-6)(11-9)}=\frac{20}{60}=\frac13\). (Sum \(=\frac16-\frac13+\frac56+\frac13=1\) ✓.)<br>
+\(f(10)=12\cdot\frac16-13\cdot\frac13+14\cdot\frac56+16\cdot\frac13=2-\frac{13}3+\frac{35}3+\frac{16}3=2+\frac{38}3=\frac{44}3\approx14.667\).</p></details></div>
+
+<div class="def"><p><b>Divided differences.</b> \(f[x_i]=f(x_i)\); \(f[x_i,x_{i+1},\dots,x_{i+k}]=\dfrac{f[x_{i+1},\dots,x_{i+k}]-f[x_i,\dots,x_{i+k-1}]}{x_{i+k}-x_i}\).</p></div>
+<div class="thm"><p><b>Theorem 10.</b> (i) Divided differences are symmetric in their arguments. (ii) <b>Newton's divided-difference formula:</b>
+\[P_n(x)=f[x_0]+f[x_0,x_1](x-x_0)+f[x_0,x_1,x_2](x-x_0)(x-x_1)+\cdots+f[x_0..x_n](x-x_0)\cdots(x-x_{n-1}),\]
+with error \(f(x)-P_n(x)=f[x_0,\dots,x_n,x]\,\omega(x)\). (iii) \(f[x_0,\dots,x_k]=\dfrac{f^{(k)}(\xi)}{k!}\). (iv) For equal spacing \(f[x_0,\dots,x_k]=\dfrac{\Delta^ky_0}{k!\,h^k}\).</p></div>
+<p><b>Proof.</b> (i) By induction one shows \(f[x_0..x_k]=\sum_{i=0}^k\dfrac{f(x_i)}{\prod_{j\ne i}(x_i-x_j)}\), which is symmetric. (ii) Define \(P_k\) as the interpolant on \(x_0,\dots,x_k\). \(P_k-P_{k-1}\) has degree \(\le k\), vanishes at \(x_0..x_{k-1}\), so equals \(c_k(x-x_0)\cdots(x-x_{k-1})\); comparing leading coefficients with the Lagrange form (leading coefficient of \(P_k\) is \(\sum f(x_i)/\prod_{j\ne i}(x_i-x_j)=f[x_0..x_k]\), by (i)) gives \(c_k=f[x_0..x_k]\). Summing telescopically gives the formula; the error formula follows by applying it with the extra node \(x\) (\(f(x)=P_n(x)+f[x_0..x_n,x]\omega(x)\)). (iii) Compare (ii) with Theorem 9: \(f[x_0..x_n,x]=\frac{f^{(n+1)}(\xi)}{(n+1)!}\); i.e. \(f[x_0..x_k]=f^{(k)}(\xi)/k!\). (iv) For equal spacing \(f[x_i,x_{i+1}]=\Delta y_i/h\), and induction using \(x_{i+k}-x_i=kh\) gives \(\frac{\Delta^ky_i}{k!h^k}\). \(\square\)</p>
+<div class="ex"><p><b>Example 17.</b> Using divided differences find \(f(x)\) from \(f(0)=2,f(1)=3,f(2)=12,f(5)=147\) and evaluate \(f(3)\).</p>
+<details><summary>Solution</summary><p>First differences: \(\frac{3-2}1=1,\ \frac{12-3}1=9,\ \frac{147-12}3=45\). Second: \(\frac{9-1}{2-0}=4,\ \frac{45-9}{5-1}=9\). Third: \(\frac{9-4}{5-0}=1\).
+\[f(x)=2+1\cdot x+4x(x-1)+1\cdot x(x-1)(x-2)=x^3+x^2-x+2.\]
+\(f(3)=27+9-3+2=35\). (Check with Lagrange gives the same.)</p></details></div>
+<div class="ex"><p><b>Example 18 (same data, Example 16).</b> Use Newton's divided differences to get \(f(10)\).</p>
+<details><summary>Solution</summary><p>Table for \(x=5,6,9,11\), \(y=12,13,14,16\): first: \(1,\ \frac13,\ 1\); second: \(\frac{1/3-1}{9-5}=-\frac16,\ \frac{1-1/3}{11-6}=\frac2{15}\); third: \(\frac{2/15+1/6}{11-5}=\frac{9/30}{6}=\frac1{20}\).
+\(f(10)=12+1(5)-\frac16(5)(4)+\frac1{20}(5)(4)(1)=12+5-\frac{10}3+1=\frac{44}3\) ✓.</p></details></div>
+
+<h2>6. Central-difference formulae (Gauss, Stirling, Bessel)</h2>
+<p>For \(x\) near the middle of a table with \(x=x_0+ph\), the following use differences straddling \(x_0\). Notation: \(\delta y_{1/2}=y_1-y_0\), etc.
+<ul>
+<li><b>Gauss forward:</b> \(y_p=y_0+p\Delta y_0+\frac{p(p-1)}{2!}\Delta^2y_{-1}+\frac{(p+1)p(p-1)}{3!}\Delta^3y_{-1}+\frac{(p+1)p(p-1)(p-2)}{4!}\Delta^4y_{-2}+\cdots\)</li>
+<li><b>Gauss backward:</b> \(y_p=y_0+p\Delta y_{-1}+\frac{(p+1)p}{2!}\Delta^2y_{-1}+\frac{(p+1)p(p-1)}{3!}\Delta^3y_{-2}+\frac{(p+2)(p+1)p(p-1)}{4!}\Delta^4y_{-2}+\cdots\)</li>
+<li><b>Stirling</b> (mean of the two Gauss formulae; best for \(|p|\le\frac12\)): \(y_p=y_0+p\,\mu\delta y_0+\frac{p^2}{2!}\delta^2y_0+\frac{p(p^2-1)}{3!}\mu\delta^3y_0+\frac{p^2(p^2-1)}{4!}\delta^4y_0+\cdots\)</li>
+<li><b>Bessel</b> (best for \(p\approx\frac12\)): \(y_p=\mu y_{1/2}+(p-\tfrac12)\delta y_{1/2}+\frac{p(p-1)}{2!}\mu\delta^2y_{1/2}+\frac{(p-\frac12)p(p-1)}{3!}\delta^3y_{1/2}+\cdots\), where \(\mu y_{1/2}=\frac{y_0+y_1}2\).</li>
+</ul></p>
+<p>The Stirling formula follows by averaging the two Gauss formulae: the average of \(\Delta y_0\) and \(\Delta y_{-1}\) is \(\mu\delta y_0\); the coefficient of \(\delta^2y_0\) is \(\frac{p(p-1)}{2}\) and \(\frac{p(p+1)}2\) averaged \(=\frac{p^2}2\); and so on. Bessel's formula is the average of Gauss forward from \(x_0\) and Gauss backward from \(x_1\).</p>
+<div class="ex"><p><b>Example 19 (Stirling).</b> Given \(\sin20^\circ=0.34202,\ \sin25^\circ=0.42262,\ \sin30^\circ=0.5,\ \sin35^\circ=0.57358,\ \sin40^\circ=0.64279\), find \(\sin31^\circ\).</p>
+<details><summary>Solution</summary><p>\(x_0=30\), \(h=5\), \(p=0.2\). Differences: \(\Delta y\): 0.0806, 0.07738, 0.07358, 0.06921; \(\Delta^2y\): -0.00322, -0.0038, -0.00437; \(\Delta^3y\): -0.00058, -0.00057; \(\Delta^4y\): 0.00001.<br>
+\(\mu\delta y_0=\frac{0.57358-0.42262}2=0.07548\); \(\delta^2y_0=-0.0038\); \(\mu\delta^3y_0=\frac{-0.00058-0.00057}2=-0.000575\); \(\delta^4y_0=0.00001\).<br>
+\(y=0.5+0.2(0.07548)+\frac{0.04}2(-0.0038)+\frac{0.2(0.04-1)}6(-0.000575)+\frac{0.04(0.04-1)}{24}(0.00001)\)<br>
+\(=0.5+0.015096-0.000076+0.0000184-0.00000002=0.515038\). True value \(0.515038\) ✓.</p></details></div>
+
+<h2>7. Inverse interpolation</h2>
+<p>To find \(x\) with \(f(x)=y^*\) given a table: (i) if the \(y_i\) are unequally spaced, apply Lagrange (or divided differences) with the roles of \(x\) and \(y\) interchanged: \(x=\sum x_iL_i(y^*)\), valid when \(f\) is monotone on the range; (ii) if \(x_i\) are equally spaced, invert Newton's forward formula iteratively: \(p=\frac1{\Delta y_0}\big[y^*-y_0-\frac{p(p-1)}2\Delta^2y_0-\cdots\big]\), starting from \(p^{(0)}=\frac{y^*-y_0}{\Delta y_0}\).</p>
+<div class="ex"><p><b>Example 20.</b> From \(e^x\): \(x=0,0.1,0.2,0.3\); \(y=1,\ 1.1052,\ 1.2214,\ 1.3499\), find \(x\) with \(e^x=1.25\).</p>
+<details><summary>Solution</summary><p>Lagrange in \(y\) with nodes \(y_i=1,1.1052,1.2214,1.3499\) and values \(x_i=0,0.1,0.2,0.3\) at \(y^*=1.25\) gives \(x=0.22314\) (exact \(\ln1.25=0.223144\)). (The weights are products such as \(\frac{(1.25-1)(1.25-1.2214)(1.25-1.3499)}{\cdots}\) and are computed as in Example 16.) Alternative with differences: \(\Delta y_0=0.1052,\ \Delta^2y_0=0.011,\ \Delta^3y_0=0.0013\); \(p^{(0)}=2.376\); iterate \(p=\frac{0.25-\frac{p(p-1)}2(0.011)-\frac{p(p-1)(p-2)}6(0.0013)}{0.1052}\) to get \(p\approx2.231\), i.e. \(x\approx0.2231\).</p></details></div>
+
+<h2>8. Numerical differentiation from interpolation</h2>
+<p>Differentiate Newton's forward formula with respect to \(x=x_0+ph\) (\(d/dx=\frac1h\,d/dp\)):
+\[y'(x_0)=\frac1h\Big[\Delta y_0-\frac{\Delta^2y_0}2+\frac{\Delta^3y_0}3-\frac{\Delta^4y_0}4+\cdots\Big],\qquad y''(x_0)=\frac1{h^2}\Big[\Delta^2y_0-\Delta^3y_0+\frac{11}{12}\Delta^4y_0-\cdots\Big].\]
+These follow from \(hD=\ln(1+\Delta)\) (Theorem 4(ii)) and \(h^2D^2=[\ln(1+\Delta)]^2\). For a general \(x\), differentiate the formula in \(p\): \(y'(x)=\frac1h\big[\Delta y_0+\frac{2p-1}2\Delta^2y_0+\frac{3p^2-6p+2}6\Delta^3y_0+\cdots\big]\). At the end of the table use \(\nabla\): \(hD=-\ln(1-\nabla)=\nabla+\frac{\nabla^2}2+\frac{\nabla^3}3+\cdots\).</p>
+<div class="ex"><p><b>Example 21.</b> From the table of Example 9, find \(f'(0)\), \(f''(0)\) and \(f'(5)\).</p>
+<details><summary>Solution</summary><p>\(f'(0)=0-\frac62+\frac{12}3=1\) (exact \(f'(0)=1\)). \(f''(0)=6-12=-6\) (exact \(f''=12x-6=-6\)) ✓. At \(x=5\) (backward): \(\nabla y_5=96,\nabla^2=42,\nabla^3=12\): \(f'(5)=96+21+4=121\); exact \(6\cdot25-30+1=121\) ✓.</p></details></div>
+
+<h2>9. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li><b>Radian mode.</b> For \(\cos x,\ \sin x\) iterations use radians; a calculator in degrees is the most common silent error.</li>
+<li><b>Sign change retention.</b> In regula falsi, replace the endpoint whose \(f\) has the same sign as \(f(c)\), not the "worse" one. In the secant method no such rule exists.</li>
+<li><b>Stopping rule.</b> Stop when \(|x_{n+1}-x_n|<\varepsilon\) (and, for safety, \(|f(x_{n+1})|\) small). "Correct to 3 decimals" means \(|e|<0.0005\); carry 1-2 extra digits during computation.</li>
+<li><b>Newton pitfalls:</b> \(f'(x_0)\approx0\), cycling (e.g. \(x^3-2x+2\) from 0), and convergence to a different root. Check with a rough sketch or sign table.</li>
+<li><b>Fixed point:</b> \(|g'|<1\) is needed; solve the equation for the <i>variable raised to the lowest power</i> or take a root to flatten the slope (e.g. \(x=\sqrt[3]{x+1}\) not \(x=x^3-1\)).</li>
+<li><b>Choice of formula:</b> forward near the top of the table, backward near the bottom, Stirling/Bessel/Gauss in the middle, Lagrange/divided differences when spacing is unequal. Newton's equal-spacing formulae are wrong if the \(x_i\) are not equally spaced.</li>
+<li><b>Definition of \(p\):</b> forward \(p=\frac{x-x_0}h\), backward \(p=\frac{x-x_n}h\) (negative). The coefficients are \(p(p-1)\cdots\) forward but \(p(p+1)\cdots\) backward.</li>
+<li><b>Difference table checks:</b> constant \(k\)-th differences signal a degree-\(k\) polynomial; a single error spreads in a binomial pattern \(1,-3,3,-1\) in higher columns and can be located this way.</li>
+<li><b>Lagrange check:</b> \(\sum L_i(x)=1\) for every \(x\) (interpolating the constant function 1).</li>
+<li><b>Operators:</b> \(\Delta\ne D\); \(\Delta^2\ne\) the square of a number; \(\delta y_{1/2}\) is a difference at a half-point, \(\delta^2y_0\) lives on a node.</li>
+</ul></div>
+
+<h2>10. Formula and summary sheet</h2>
+<div class="box"><ul>
+<li>Bisection: \(n\ge\log_2\frac{b-a}\varepsilon-1\); regula falsi \(c=\frac{af(b)-bf(a)}{f(b)-f(a)}\); secant \(x_{n+1}=x_n-f_n\frac{x_n-x_{n-1}}{f_n-f_{n-1}}\) (order 1.618); Newton \(x_{n+1}=x_n-f/f'\) (order 2, \(e_{n+1}\approx\frac{f''}{2f'}e_n^2\)); multiple root of multiplicity \(m\): \(x-mf/f'\).</li>
+<li>Iteration \(x=g(x)\): converges if \(|g'|\le k<1\); error \(\le\frac k{1-k}|x_n-x_{n-1}|\).</li>
+<li>\(\sqrt N\): \(\frac12(x+N/x)\); \(1/N\): \(x(2-Nx)\); \(\sqrt[k]N\): \(\frac1k[(k-1)x+N/x^{k-1}]\).</li>
+<li>\(\Delta=E-1\), \(\nabla=1-E^{-1}\), \(\delta=E^{1/2}-E^{-1/2}\), \(\mu^2=1+\delta^2/4\), \(E=e^{hD}\), \(hD=\ln(1+\Delta)\); \(\Delta^nx^n=n!h^n\); \(\Delta^ny_0=\sum(-1)^k\binom nky_{n-k}\).</li>
+<li>Newton forward: \(\sum\binom p k\Delta^ky_0\); backward: \(\sum\frac{p(p+1)\cdots(p+k-1)}{k!}\nabla^ky_n\).</li>
+<li>Lagrange: \(\sum y_iL_i\); error \(\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod(x-x_i)\); linear error \(\le\frac{h^2}8M_2\).</li>
+<li>Divided differences: \(f[x_0..x_k]=\frac{\Delta^ky_0}{k!h^k}=\frac{f^{(k)}(\xi)}{k!}\).</li>
+<li>Stirling: \(y_0+p\mu\delta y_0+\frac{p^2}2\delta^2y_0+\frac{p(p^2-1)}6\mu\delta^3y_0+\frac{p^2(p^2-1)}{24}\delta^4y_0\).</li>
+<li>\(y'(x_0)=\frac1h[\Delta-\frac{\Delta^2}2+\frac{\Delta^3}3-\cdots]y_0\); \(y''(x_0)=\frac1{h^2}[\Delta^2-\Delta^3+\frac{11}{12}\Delta^4-\cdots]y_0\).</li>
+</ul></div>
+
+<h2>11. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> How many bisection steps are needed to find a root in \([2,3]\) with error \(<10^{-3}\)?</p><details><summary>Answer</summary><p>\(\frac1{2^{n+1}}<10^{-3}\Rightarrow2^{n+1}>1000\Rightarrow n+1\ge10\Rightarrow n\ge9\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Compute \(\sqrt{17}\) with Newton, \(x_0=4\), two steps.</p><details><summary>Answer</summary><p>\(x_1=\frac12(4+\frac{17}4)=4.125\); \(x_2=\frac12(4.125+4.121212)=4.123106\) (true \(4.1231056\)).</p></details></div>
+<div class="ex"><p><b>P3.</b> Find the root of \(\cos x=xe^x\) near \(0.5\) by Newton.</p><details><summary>Answer</summary><p>\(f=\cos x-xe^x\), \(f'=-\sin x-e^x(1+x)\). \(x_1=0.51803,\ x_2=0.517757,\ x_3=0.5177574\). Root \(0.51776\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Regula falsi on \([2,3]\) for \(x^3-4x-9=0\), four iterations.</p><details><summary>Answer</summary><p>\(f(2)=-9,f(3)=6\). \(c_1=2.6,\ c_2=2.69325,\ c_3=2.70492,\ c_4=2.70633\) (root \(2.70653\)).</p></details></div>
+<div class="ex"><p><b>P5.</b> Show \(x=e^{-x}\) converges by iteration and give 4 iterates from \(x_0=0.5\).</p><details><summary>Answer</summary><p>On \([0.4,0.7]\): \(g=e^{-x}\) maps into \([0.497,0.670]\subset[0.4,0.7]\) and \(|g'|=e^{-x}\le e^{-0.4}=0.67<1\). Iterates \(0.60653,\ 0.54524,\ 0.57970,\ 0.56006\to0.56714\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Prove \(\Delta(u_iv_i)=u_{i+1}\Delta v_i+v_i\Delta u_i\).</p><details><summary>Answer</summary><p>\(u_{i+1}v_{i+1}-u_iv_i=u_{i+1}(v_{i+1}-v_i)+v_i(u_{i+1}-u_i)\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Find \(\Delta^3(e^{2x})\) at \(x=0\) for \(h=1\).</p><details><summary>Answer</summary><p>\(\Delta^ne^{ax}=(e^{ah}-1)^ne^{ax}\); with \(a=2,h=1,x=0\): \((e^2-1)^3=(6.389056)^3\approx260.8\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Using Newton's forward formula for \(y=x^3\) at \(x=1,\ldots,5\), find \(f(2.5)\).</p><details><summary>Answer</summary><p>\(p=1.5\); \(\Delta\): 7,19,37,61; \(\Delta^2\): 12,18,24; \(\Delta^3\): 6. \(1+1.5(7)+\frac{1.5(0.5)}2(12)+\frac{1.5(0.5)(-0.5)}6(6)=1+10.5+4.5-0.375=15.625=2.5^3\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Find the quadratic through \((0,1),(1,3),(3,19)\) and evaluate at \(x=2\).</p><details><summary>Answer</summary><p>Divided differences: 2, 8; second \(\frac{8-2}3=2\). \(P=1+2x+2x(x-1)=2x^2+1\). \(P(2)=9\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Data \((1,0),(2,3),(4,15),(5,24)\). Find \(f(3)\).</p><details><summary>Answer</summary><p>Divided differences: 3, 6, 9; second: 1, 1; third 0. \(P=0+3(x-1)+1(x-1)(x-2)=x^2-1\). \(f(3)=8\).</p></details></div>
+<div class="ex"><p><b>P11.</b> The values \(y_1=1,\ y_2=4,\ y_3=?,\ y_4=16\) belong to a quadratic. Find \(y_3\).</p><details><summary>Answer</summary><p>\(\Delta^3y_1=0\): \(y_4-3y_3+3y_2-y_1=0\Rightarrow16-3y_3+12-1=0\Rightarrow y_3=9\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Express \(\Delta^3y_0\) in terms of the ordinates and deduce that \(\Delta^3y_0=0\) for \(y=x^2\).</p><details><summary>Answer</summary><p>\(\Delta^3y_0=y_3-3y_2+3y_1-y_0\). For \(x^2\) at \(0,1,2,3\) (\(h=1\)): \(9-12+3-0=0\).</p></details></div>
+<div class="ex"><p><b>P13.</b> Two secant steps for \(x^2-2=0\), \(x_0=1,x_1=2\).</p><details><summary>Answer</summary><p>\(x_2=2-\frac{2(1)}{3}=1.33333\); \(x_3=1.4\).</p></details></div>
+<div class="ex"><p><b>P14.</b> Newton for \(x\log_{10}x=1.2\) from \(x_0=2\).</p><details><summary>Answer</summary><p>\(f'=\log_{10}x+0.43429\). \(x_1=2.8132,\ x_2=2.7411,\ x_3=2.74065\). Root \(2.7406\).</p></details></div>
+<div class="ex"><p><b>P15.</b> Using \(\Delta\) of the sine table of Example 19 estimate \(\frac{d}{dx}\sin x\) at \(30^\circ\) and compare with \(\cos30^\circ\).</p><details><summary>Answer</summary><p>Central: \(y'(x_0)=\frac1h[\mu\delta y_0-\frac16\mu\delta^3y_0]=\frac1{5\cdot\pi/180}[0.07548+0.0000958]=\frac{0.075576}{0.0872665}=0.86603\) (per radian), \(\cos30^\circ=0.866025\) ✓.</p></details></div>
+
+<h2>12. PYQ-style questions with full solutions</h2>
+<div class="ex"><p><b>Q1.</b> Derive the Newton-Raphson formula, show that it has quadratic convergence, and use it to find the real root of \(3x-\cos x-1=0\) correct to 5 decimals. (15 marks)</p>
+<details><summary>Solution</summary><p>Derivation and proof: Theorem 2. Numerics: \(f=3x-\cos x-1\), \(f'=3+\sin x\); \(f(0.6)=1.8-0.825336-1=-0.025336\); \(f(0.7)>0\), so root in \((0.6,0.7)\). \(x_0=0.6\): \(f'=3.564642\), \(x_1=0.6+0.007107=0.607107\); \(f(x_1)\approx2.1\times10^{-5}\) gives \(x_2=0.6071016\) and \(x_3\) is unchanged. Root \(\approx0.60710\). (The fixed-point rearrangement \(x=\frac{1+\cos x}3\) also converges: \(|g'|=\frac{\sin x}3\le0.2\), but needs 6 steps.)</p></details></div>
+<div class="ex"><p><b>Q2.</b> Prove that the error in Lagrange interpolation is \(f(x)-P_n(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\prod(x-x_i)\). Using linear interpolation in a table of \(\ln x\) with spacing \(0.01\) near \(x\approx5\), bound the error. (15 marks)</p>
+<details><summary>Solution</summary><p>Proof: Theorem 9. \(f''=-1/x^2\), \(|f''|\le\frac1{25}\) for \(x\ge5\). Bound \(\frac{h^2}8\cdot\frac1{25}=\frac{10^{-4}}{200}=5\times10^{-7}\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Establish (a) \(\Delta=E-1\), \(\delta=E^{1/2}-E^{-1/2}\); (b) \(hD=\ln(1+\Delta)\); (c) \(\Delta^n x^n=n!h^n\). Hence find \(\Delta^4\) of \(f(x)=x^4\) with \(h=1\). (10 marks)</p>
+<details><summary>Solution</summary><p>Theorem 4 and Theorem 5. \(\Delta^4x^4=4!\cdot1\cdot1=24\) (constant, for all \(x\)).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Given \(f(0)=1,f(1)=3,f(2)=7,f(3)=13,f(4)=21,f(5)=31\), obtain the interpolating polynomial by Newton's forward formula and find \(f(0.5)\) and \(f'(0)\). (15 marks)</p>
+<details><summary>Solution</summary><p>\(\Delta y\): 2,4,6,8,10; \(\Delta^2y\): 2,2,2,2; \(\Delta^3=0\). \(f(x)=1+2x+\frac{x(x-1)}2\cdot2=x^2+x+1\). \(f(0.5)=0.25+0.5+1=1.75\) (check via \(p=0.5\): \(1+1-0.25=1.75\) ✓). \(f'(0)=\frac1h[\Delta y_0-\frac{\Delta^2y_0}2]=2-1=1\) ✓ (\(f'=2x+1\)).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Find the cube root of 12 to 5 decimals using a Newton iteration, and show the iteration converges quadratically. (10 marks)</p>
+<details><summary>Solution</summary><p>\(f=x^3-12\); \(x_{n+1}=\frac{2x_n+12/x_n^2}3\). \(x_0=2\): \(2.33333,\ 2.290249,\ 2.2894288,\ 2.2894285\). Cube root \(\approx2.28943\). Here \(g(x)=\frac{2x+12x^{-2}}3\), \(g'(\alpha)=\frac{2-24\alpha^{-3}}3=\frac{2-2}3=0\) since \(\alpha^3=12\); \(g''(\alpha)=\frac{72\alpha^{-4}}3\neq0\): quadratic convergence (Theorem 2 or the fixed-point remark).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Explain why the secant method has order \(\frac{1+\sqrt5}2\) and compare the cost per correct digit with Newton's method. Apply it to \(x^3-x-1=0\) with \(x_0=1,x_1=2\) until two successive iterates agree to 4 decimals. (15 marks)</p>
+<details><summary>Solution</summary><p>With \(e_n=x_n-\alpha\), \(x_{n+1}=x_n-f(x_n)\frac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}\) gives \(e_{n+1}\approx\frac{f''(\alpha)}{2f'(\alpha)}e_ne_{n-1}\) (divided differences: \(f[x_{n-1},x_n]\approx f'\), \(f[x_{n-1},x_n,\alpha]\approx f''/2\)). If \(|e_{n+1}|\sim C|e_n|^p\) then \(|e_n|^p\sim|e_n||e_{n-1}|\Rightarrow|e_{n-1}|\sim|e_n|^{p-1}\), \(|e_n|\sim|e_{n-1}|^p=|e_n|^{p(p-1)}\), so \(p(p-1)=1\), \(p^2-p-1=0\), \(p=\frac{1+\sqrt5}2\approx1.618\). The secant method needs one function evaluation per step (\(1.618\) per-evaluation efficiency index) versus Newton's two (\(f,f'\); index \(\sqrt2\approx1.414\)), so secant is cheaper per digit if \(f'\) is costly. Numerics: iterates \(1.16667,\ 1.25311,\ 1.33721,\ 1.32385,\ 1.32471,\ 1.324718,\ 1.324718\); agreement to 4 decimals at \(x_7\): root \(1.3247\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="24-wave-heat-laplace.html">&larr; Previous: 24. Wave, heat and Laplace</a> | <a href="index.html">Index</a> | <a href="26-numerical-integration-ode.html">Next: 26. Numerical integration and ODE &rarr;</a></p>
+</body></html>

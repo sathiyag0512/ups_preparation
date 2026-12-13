@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06. Change of Basis, Diagonal, Triangular, Jordan Forms – Maths Paper I</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>06. Change of Basis; Diagonal, Triangular and Jordan Canonical Forms</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics covered:</b> Change of basis and similarity; diagonalizability and criteria; computing powers; triangularization; Jordan blocks and Jordan canonical form; minimal polynomial and its relation to the Jordan form; classification of similarity classes.</p>
+<p><b>Prerequisites:</b> Chapters 02&ndash;05 (bases, matrix of a linear map, eigenvalues, Cayley&ndash;Hamilton, minimal polynomial).</p>
+<p><b>UPSC weightage / style:</b> Regular: "diagonalize the matrix and find \(A^n\)", "prove \(A\) is diagonalizable iff ...", "find the Jordan canonical form of ...", "show that every complex square matrix is similar to a triangular matrix", "determine whether two matrices are similar". Commonly 10&ndash;15 marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>The matrix of an operator depends on the basis. The goal is to choose a basis in which the matrix is as simple as possible: diagonal if possible; if not, Jordan form, which is the best that can be done over \(\mathbb C\). Computing \(A^n\), \(e^{A}\), or solving \(x'=Ax\) becomes easy in such a basis.</p>
+
+<h2>2. Change of basis and similarity</h2>
+<div class="box def"><b>Transition matrix.</b> Let \(B=(v_1,\dots,v_n)\) and \(B'=(v_1',\dots,v_n')\) be ordered bases of \(V\). Write \(v_j'=\sum_ip_{ij}v_i\). The matrix \(P=(p_{ij})\) (columns = the new basis vectors in old coordinates) is invertible and
+\[[v]_B=P\,[v]_{B'}.\]</div>
+<div class="box thm"><b>Theorem 1.</b> If \(T:V\to V\) has matrix \(A=[T]_B\) and \(A'=[T]_{B'}\), then \(A'=P^{-1}AP\). More generally, for \(T:V\to W\) with new bases \(P\) (in \(V\)) and \(Q\) (in \(W\)): \([T]_{B'}^{C'}=Q^{-1}[T]_B^CP\).</div>
+<p><b>Proof.</b> For any \(v\): \([Tv]_B=A[v]_B\). Put \([v]_B=P[v]_{B'}\) and \([Tv]_B=P[Tv]_{B'}\): \(P[Tv]_{B'}=AP[v]_{B'}\), so \([Tv]_{B'}=P^{-1}AP[v]_{B'}\); by uniqueness of the matrix, \(A'=P^{-1}AP\). The general case is identical with \(Q\) in the codomain. \(\blacksquare\)</p>
+<div class="box def"><b>Similarity.</b> \(A,B\in M_n(F)\) are <i>similar</i> (\(A\sim B\)) if \(B=P^{-1}AP\) for some invertible \(P\). Similarity is an equivalence relation; similar matrices represent the same operator in different bases. Invariants: characteristic polynomial, minimal polynomial, eigenvalues with multiplicities (both \(\mu_a,\mu_g\)), trace, determinant, rank, nullity of \(p(A)\) for every polynomial \(p\). <b>Equivalence</b> (\(B=Q^{-1}AP\)) is different and only preserves rank.</div>
+
+<div class="box ex"><b>Example 1.</b> Operator \(T(x,y)=(x+2y,\ 3x-y)\), new basis \(B'=\{(1,1),(1,-1)\}\).
+<details><summary>Solution</summary>\(A=\begin{pmatrix}1&2\\3&-1\end{pmatrix}\), \(P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), \(P^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\). \(AP=\begin{pmatrix}3&-1\\2&4\end{pmatrix}\). \(P^{-1}AP=\frac12\begin{pmatrix}5&3\\1&-5\end{pmatrix}=\begin{pmatrix}5/2&3/2\\1/2&-5/2\end{pmatrix}\), agreeing with the direct computation of Chapter 03. Trace \(0\), det \(-7\) preserved.</details></div>
+
+<div class="box ex"><b>Example 2.</b> Reflection \(R\) in the line \(y=x\) in \(\mathbb R^2\): matrix in the basis \(\{(1,1),(1,-1)\}\)?
+<details><summary>Solution</summary>\(R(1,1)=(1,1)\), \(R(1,-1)=(-1,1)=-(1,-1)\). Matrix \(\operatorname{diag}(1,-1)\), simpler than \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\).</details></div>
+
+<h2>3. Diagonalization</h2>
+<div class="box def">\(T\) (or \(A\)) is <i>diagonalizable</i> if some basis of \(V\) makes the matrix diagonal; equivalently \(P^{-1}AP=D\) diagonal for some invertible \(P\).</div>
+<div class="box thm"><b>Theorem 2 (criteria).</b> For \(A\in M_n(F)\) the following are equivalent:
+<ol>
+<li>\(A\) is diagonalizable over \(F\);</li>
+<li>\(F^n\) has a basis of eigenvectors of \(A\);</li>
+<li>\(p_A\) splits into linear factors over \(F\) and \(\mu_g(\lambda)=\mu_a(\lambda)\) for every eigenvalue;</li>
+<li>\(\sum_\lambda\dim E_\lambda=n\);</li>
+<li>the minimal polynomial \(m_A\) is a product of <i>distinct</i> linear factors over \(F\).</li>
+</ol>
+In particular \(n\) distinct eigenvalues \(\Rightarrow\) diagonalizable. When \(A\) is diagonalizable, \(P\) has the eigenvectors as columns and \(D\) the matching eigenvalues.</div>
+<p><b>Proof.</b> (1)\(\Leftrightarrow\)(2): \(AP=PD\) means \(Ap_j=d_jp_j\) column by column, and \(P\) invertible means the columns form a basis. (2)\(\Leftrightarrow\)(4): eigenspaces for distinct eigenvalues are independent (Chapter 05, Theorem 3), so \(\sum\dim E_\lambda\) is the dimension of their sum; it equals \(n\) iff the eigenvectors span. (3)\(\Leftrightarrow\)(4): \(\dim E_\lambda\le\mu_a(\lambda)\) and \(\sum\mu_a\le n\) with equality iff \(p_A\) splits; so \(\sum\dim E_\lambda=n\) iff \(p_A\) splits and each \(\mu_g=\mu_a\). (1)\(\Rightarrow\)(5): if \(A\sim D\) with distinct diagonal values \(\lambda_1,\dots,\lambda_k\), then \(q(\lambda)=\prod(\lambda-\lambda_i)\) gives \(q(D)=0\), so \(m_A\mid q\) (and \(m_A\) has all \(\lambda_i\) as roots, so \(m_A=q\)). (5)\(\Rightarrow\)(2): let \(m_A=\prod_{i=1}^k(\lambda-\lambda_i)\) with distinct \(\lambda_i\). Define \(L_i(\lambda)=\prod_{j\ne i}\frac{\lambda-\lambda_j}{\lambda_i-\lambda_j}\). The polynomial \(\sum L_i-1\) has degree \(<k\) and vanishes at the \(k\) points \(\lambda_i\), so \(\sum_iL_i=1\). Hence any \(v=\sum L_i(A)v\). And \((A-\lambda_iI)L_i(A)v=c\,m_A(A)v=0\) for a constant \(c\), so \(L_i(A)v\in E_{\lambda_i}\). Thus eigenvectors span. \(\blacksquare\)</p>
+
+<div class="box note"><b>Checklist for "is \(A\) diagonalizable?"</b> (i) compute \(p_A\); (ii) distinct roots \(\Rightarrow\) yes; (iii) repeated root \(\lambda\): compute \(\operatorname{rank}(A-\lambda I)\); need \(n-\operatorname{rank}=\mu_a\); (iv) over \(\mathbb R\), complex roots \(\Rightarrow\) not diagonalizable over \(\mathbb R\) (but maybe over \(\mathbb C\)).</div>
+
+<div class="box ex"><b>Example 3 (diagonalization and powers).</b> \(A=\begin{pmatrix}1&2\\4&3\end{pmatrix}\); find \(P\), \(D\), \(A^n\).
+<details><summary>Solution</summary>Eigenvalues \(5,-1\) with eigenvectors \((1,2)\), \((1,-1)\) (Chapter 05). \(P=\begin{pmatrix}1&1\\2&-1\end{pmatrix}\), \(D=\operatorname{diag}(5,-1)\), \(P^{-1}=\frac13\begin{pmatrix}1&1\\2&-1\end{pmatrix}\) (\(\det P=-3\)). \(A^n=PD^nP^{-1}=\frac13\begin{pmatrix}5^n&(-1)^n\\2\cdot5^n&-(-1)^n\end{pmatrix}\begin{pmatrix}1&1\\2&-1\end{pmatrix}=\frac13\begin{pmatrix}5^n+2(-1)^n&5^n-(-1)^n\\2\cdot5^n-2(-1)^n&2\cdot5^n+(-1)^n\end{pmatrix}\). Check \(n=1\): \(\frac13\begin{pmatrix}3&6\\12&9\end{pmatrix}=A\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 4.</b> \(A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}\): diagonalize and find \(A^n\).
+<details><summary>Solution</summary>Eigenvalues \(4,1,1\); eigenvectors \((1,1,1)\), \((1,-1,0)\), \((1,0,-1)\). \(P=\begin{pmatrix}1&1&1\\1&-1&0\\1&0&-1\end{pmatrix}\), \(D=\operatorname{diag}(4,1,1)\); \(\det P=1(1)-1(-1)+1(1)=3\ne0\). For \(A^n\): \(A=I+J\), \(J^2=3J\), so \((I+J)^n=I+\sum_{k\ge1}\binom nk3^{k-1}J=I+\frac{4^n-1}{3}J\). So all diagonal entries are \(1+\frac{4^n-1}3\) and all off-diagonals \(\frac{4^n-1}3\). (\(n=1\): off-diagonal \(1\) &#10003;.)</details></div>
+
+<div class="box ex"><b>Example 5.</b> Is \(A=\begin{pmatrix}2&2&1\\1&3&1\\1&2&2\end{pmatrix}\) diagonalizable? If so find \(P\).
+<details><summary>Solution</summary>tr \(=7\), \(\det A=2(6-2)-2(2-1)+1(2-3)=5\). \(p=(\lambda-5)(\lambda-1)^2\) (\(5+1+1=7\), \(5\cdot1\cdot1=5\), and \(S_2=(6-2)+(4-1)+(6-2)=11=5+5+1\) &#10003;). \(\lambda=5\): \((1,1,1)\). \(\lambda=1\): \(A-I\) has all rows \((1,2,1)\) (row 2 is \((1,2,1)\), row 3 \((1,2,1)\)), rank 1, so \(\mu_g=2=\mu_a\): eigenvectors \((-2,1,0),(-1,0,1)\). Diagonalizable with \(P=\begin{pmatrix}1&-2&-1\\1&1&0\\1&0&1\end{pmatrix}\), \(\det P=1(1)+2(1)-1(-1)=4\ne0\); \(D=\operatorname{diag}(5,1,1)\).</details></div>
+
+<div class="box ex"><b>Example 6.</b> Over \(\mathbb C\), diagonalize \(R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\).
+<details><summary>Solution</summary>\(\lambda=i\): \((1,-i)\); \(\lambda=-i\): \((1,i)\). \(P=\begin{pmatrix}1&1\\-i&i\end{pmatrix}\), \(D=\operatorname{diag}(i,-i)\). Not diagonalizable over \(\mathbb R\). Real normal form: itself, a rotation block \(\begin{pmatrix}a&-b\\b&a\end{pmatrix}\) for eigenvalue \(a\pm ib\).</details></div>
+
+<div class="box ex"><b>Example 7.</b> Which of the following are diagonalizable? (a) \(A^2=A\); (b) \(A^k=I\) over \(\mathbb C\); (c) nilpotent \(N\ne0\).
+<details><summary>Solution</summary>(a) \(m_A\mid\lambda(\lambda-1)\): distinct roots, yes. (b) \(m_A\mid\lambda^k-1\), which has \(k\) distinct complex roots: yes. (c) \(m_N=\lambda^j\) with \(j\ge2\): repeated root, not diagonalizable (its only eigenvalue is 0, so diagonalizable would mean \(N=0\)).</details></div>
+
+<div class="box ex"><b>Example 8.</b> Diagonalize \(A=\begin{pmatrix}1&1\\0&2\end{pmatrix}\) and find \(A^n\).
+<details><summary>Solution</summary>Eigenvalues \(1,2\): eigenvectors \((1,0)\) and \((1,1)\). \(P=\begin{pmatrix}1&1\\0&1\end{pmatrix}\), \(P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\). \(A^n=P\operatorname{diag}(1,2^n)P^{-1}=\begin{pmatrix}1&2^n\\0&2^n\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}=\begin{pmatrix}1&2^n-1\\0&2^n\end{pmatrix}\). Check \(n=2\): \(A^2=\begin{pmatrix}1&3\\0&4\end{pmatrix}\) &#10003;.</details></div>
+
+<h2>4. Simultaneous diagonalization</h2>
+<div class="box thm"><b>Theorem 3.</b> Commuting diagonalizable matrices \(A,B\) can be simultaneously diagonalized (same \(P\)).</div>
+<p><b>Proof.</b> \(B\) preserves each eigenspace \(E_\lambda(A)\) (\(ABv=BAv=\lambda Bv\)). \(B|_{E_\lambda}\) is diagonalizable (its minimal polynomial divides that of \(B\), which has distinct roots); choose a basis of \(E_\lambda\) of eigenvectors of \(B\); combine over all \(\lambda\). \(\blacksquare\)</p>
+
+<h2>5. Triangularization</h2>
+<div class="box thm"><b>Theorem 4.</b> Let \(F=\mathbb C\) (or any field over which \(p_A\) splits). Every \(A\in M_n(F)\) is similar to an upper triangular matrix, whose diagonal consists of the eigenvalues of \(A\).</div>
+<p><b>Proof.</b> Induct on \(n\); \(n=1\) is trivial. \(A\) has an eigenvalue \(\lambda_1\) with eigenvector \(v_1\); extend to a basis \(v_1,\dots,v_n\) of \(F^n\), \(Q=[v_1\cdots v_n]\). Then \(Q^{-1}AQ=\begin{pmatrix}\lambda_1&*\\0&A_1\end{pmatrix}\) with \(A_1\in M_{n-1}\) (first column \(=\lambda_1e_1\)). By induction \(R^{-1}A_1R=U_1\) is upper triangular. With \(S=\operatorname{diag}(1,R)\), \((QS)^{-1}A(QS)=\begin{pmatrix}\lambda_1&*\\0&U_1\end{pmatrix}\) is upper triangular. The diagonal entries are the roots of the characteristic polynomial. \(\blacksquare\)</p>
+<p>(If one chooses orthonormal bases at each step, \(Q\) can be unitary: the <i>Schur decomposition</i>.) Consequences: \(\det A=\prod\lambda_i\), \(\operatorname{tr}A=\sum\lambda_i\) and eigenvalues of \(p(A)\) are \(p(\lambda_i)\) (as \(p(U)\) is triangular with diagonal \(p(\lambda_i)\)); and a proof of Cayley&ndash;Hamilton for \(F=\mathbb C\).</p>
+
+<div class="box ex"><b>Example 9.</b> Triangularize \(A=\begin{pmatrix}1&-1\\1&3\end{pmatrix}\).
+<details><summary>Solution</summary>tr \(=4\), det \(=4\): \(\lambda=2\) (double). \(A-2I=\begin{pmatrix}-1&-1\\1&1\end{pmatrix}\): eigenvector \(v_1=(1,-1)\). Extend by \(v_2=(0,1)\). \(Av_2=(-1,3)=-1\cdot v_1+2v_2\) (since \(-(1,-1)+2(0,1)=(-1,3)\) &#10003;). With \(P=\begin{pmatrix}1&0\\-1&1\end{pmatrix}\): \(P^{-1}AP=\begin{pmatrix}2&-1\\0&2\end{pmatrix}\).</details></div>
+
+<h2>6. Jordan canonical form</h2>
+<div class="box def"><b>Jordan block</b> \(J_k(\lambda)=\begin{pmatrix}\lambda&1&&\\&\lambda&\ddots&\\&&\ddots&1\\&&&\lambda\end{pmatrix}\in M_k\) (\(\lambda\) on the diagonal, \(1\) on the superdiagonal). \(J_k(\lambda)=\lambda I+N_k\) where \(N_k\) is nilpotent of index \(k\). A <b>Jordan form</b> is a block-diagonal matrix \(J=J_{k_1}(\lambda_1)\oplus\cdots\oplus J_{k_s}(\lambda_s)\).</div>
+<div class="box thm"><b>Theorem 5 (Jordan canonical form).</b> Let \(A\in M_n(\mathbb C)\) (or over a field where \(p_A\) splits). Then \(A\) is similar to a Jordan form \(J\), unique up to the order of the blocks. Moreover for each eigenvalue \(\lambda\):
+<ol>
+<li>the number of blocks with eigenvalue \(\lambda\) \(=\mu_g(\lambda)=\dim\ker(A-\lambda I)\);</li>
+<li>the sum of the sizes of those blocks \(=\mu_a(\lambda)\);</li>
+<li>the size of the largest block \(=\) multiplicity of \((x-\lambda)\) in \(m_A\);</li>
+<li>the number of blocks of size \(\ge k\) is \(\dim\ker(A-\lambda I)^k-\dim\ker(A-\lambda I)^{k-1}\); hence the number of blocks of size exactly \(k\) is \(2d_k-d_{k-1}-d_{k+1}\), where \(d_k=\dim\ker(A-\lambda I)^k\).</li>
+</ol></div>
+
+<p><b>Proof sketch.</b> <i>Existence.</i> (a) Primary decomposition: \(V=\bigoplus_\lambda V_\lambda\), \(V_\lambda=\ker(A-\lambda I)^{\mu_a(\lambda)}\) (generalized eigenspaces), each \(A\)-invariant, and \(A-\lambda I\) is nilpotent on \(V_\lambda\). This follows from \(p_A=\prod(x-\lambda_i)^{m_i}\) by the same Lagrange-type argument as in Theorem 2, applied to coprime factors. (b) Nilpotent case: let \(N\) be nilpotent on \(W\); induct on \(\dim W\). \(N(W)\subsetneq W\) is \(N\)-invariant, so by induction it has a basis of chains \(u_i,Nu_i,\dots,N^{k_i-1}u_i\) with \(N^{k_i}u_i=0\). Choose \(w_i\in W\) with \(Nw_i=u_i\). The chain ends \(N^{k_i-1}u_i\) lie in \(\ker N\) and are independent; extend them by vectors \(z_1,\dots,z_t\) to a basis of \(\ker N\). Then the chains \(w_i,u_i,\dots,N^{k_i-1}u_i\) together with \(z_1,\dots,z_t\) are independent and number \(\operatorname{rank}N+\#\text{chains}+(\dim\ker N-\#\text{chains})=\dim W\): a Jordan basis. <i>Counting statements.</i> On a block \(J_k(0)\), \(\dim\ker N^j=\min(j,k)\); summing over blocks gives (4) and thus (1) (\(j=1\)); \(\dim\ker N^j\) stabilises at the sum of sizes (2); \(N^j=0\) on a block iff \(j\ge k\), giving (3). Since these numbers are determined by \(A\) alone, they fix the blocks: uniqueness. \(\blacksquare\)</p>
+
+<div class="box note"><b>Procedure to find \(J\) and \(P\).</b> For each eigenvalue \(\lambda\): compute \(r_j=\operatorname{rank}(A-\lambda I)^j\), hence \(d_j=n-r_j\), until \(d_j=\mu_a\); read off block counts by (4). To find \(P\): for a block of size \(k\) find \(v\in\ker(A-\lambda I)^k\setminus\ker(A-\lambda I)^{k-1}\) and form the chain \(v_k=v,\ v_{k-1}=(A-\lambda I)v_k,\ \dots,\ v_1=(A-\lambda I)^{k-1}v\); the columns \(v_1,\dots,v_k\) (in this order) give \(AP=PJ_k(\lambda)\) since \(Av_j=\lambda v_j+v_{j-1}\). Choose chains for different blocks so that all vectors are independent.</div>
+
+<h3>Consequences for small sizes</h3>
+<table>
+<tr><th>\(p_A\)</th><th>possible Jordan forms (\(m_A\))</th></tr>
+<tr><td>\((x-a)^2\)</td><td>\(\operatorname{diag}(a,a)\) (\(x-a\)); \(J_2(a)\) (\((x-a)^2\))</td></tr>
+<tr><td>\((x-a)^3\)</td><td>\(aI\) (\(x-a\)); \(J_2\oplus J_1\) (\((x-a)^2\)); \(J_3\) (\((x-a)^3\))</td></tr>
+<tr><td>\((x-a)^4\)</td><td>5 forms: partitions \(4;\ 3+1;\ 2+2;\ 2+1+1;\ 1+1+1+1\); note \(2+2\) and \(2+1+1\) have the same \(p_A,m_A\) but differ in \(\mu_g\) (2 vs 3)</td></tr>
+<tr><td>\((x-a)^2(x-b)\)</td><td>\(\operatorname{diag}(a,a,b)\); \(J_2(a)\oplus(b)\)</td></tr>
+</table>
+<p>For \(n\le3\), \(p_A\) and \(m_A\) determine the similarity class; for \(n\ge4\) one also needs \(\mu_g\) (or the ranks of powers).</p>
+
+<div class="box ex"><b>Example 10 (\(2\times2\), defective).</b> \(A=\begin{pmatrix}3&1\\-1&1\end{pmatrix}\). Find \(J\), \(P\) and \(A^n\).
+<details><summary>Solution</summary>\(p=\lambda^2-4\lambda+4=(\lambda-2)^2\). \(N=A-2I=\begin{pmatrix}1&1\\-1&-1\end{pmatrix}\neq0\), rank 1: one block \(J_2(2)\). Chain: pick \(v_2\notin\ker N\), e.g. \(v_2=(1,0)\); \(v_1=Nv_2=(1,-1)\). \(P=[v_1\ v_2]=\begin{pmatrix}1&1\\-1&0\end{pmatrix}\). Check: \(Av_1=(2,-2)=2v_1\); \(Av_2=(3,-1)=v_1+2v_2=(1,-1)+(2,0)\) &#10003;. \(P^{-1}AP=\begin{pmatrix}2&1\\0&2\end{pmatrix}\). Powers: \(A^n=(2I+N)^n=2^nI+n2^{n-1}N=\begin{pmatrix}2^n+n2^{n-1}&n2^{n-1}\\-n2^{n-1}&2^n-n2^{n-1}\end{pmatrix}\). Check \(n=2\): \(\begin{pmatrix}8&4\\-4&0\end{pmatrix}=A^2\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 11 (\(3\times3\), eigenvalue 2 triple).</b> \(A=\begin{pmatrix}3&-1&0\\1&1&0\\1&-1&2\end{pmatrix}\).
+<details><summary>Solution</summary>\(N=A-2I=\begin{pmatrix}1&-1&0\\1&-1&0\\1&-1&0\end{pmatrix}\); rank 1; \(N^2=0\) (row \((1,-1,0)\) times column \((1,1,1)^T\) is \(0\)). Characteristic polynomial \((\lambda-2)^3\) (triangular after reordering / \(A=2I+N\), \(N\) nilpotent). \(\mu_g=3-1=2\): two blocks; \(m_A=(\lambda-2)^2\): largest block 2. So \(J=J_2(2)\oplus J_1(2)\). Jordan basis: \(\ker N=\{x=y\}\), spanned by \((1,1,0),(0,0,1)\). Choose \(w=(1,0,0)\notin\ker N\); \(Nw=(1,1,1)=u\in\ker N\). Chain \(u,w\). Third vector \(z=(0,0,1)\in\ker N\), independent of \(u\). \(P=[u\ w\ z]=\begin{pmatrix}1&1&0\\1&0&0\\1&0&1\end{pmatrix}\) (\(\det=-1\)). Then \(Au=2u\), \(Aw=2w+u\), \(Az=2z\), so \(P^{-1}AP=\begin{pmatrix}2&1&0\\0&2&0\\0&0&2\end{pmatrix}\).</details></div>
+
+<div class="box ex"><b>Example 12.</b> Find the Jordan form of \(A=\begin{pmatrix}1&1&0\\0&1&1\\0&0&2\end{pmatrix}\) and a Jordan basis.
+<details><summary>Solution</summary>Eigenvalues \(1,1,2\). \(A-I=\begin{pmatrix}0&1&0\\0&0&1\\0&0&1\end{pmatrix}\), rank 2, so \(\mu_g(1)=1<2\): one block \(J_2(1)\); and \(J_1(2)\). \(J=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}\). Chain for \(\lambda=1\): \(\ker(A-I)^2\): \((A-I)^2=\begin{pmatrix}0&0&1\\0&0&1\\0&0&1\end{pmatrix}\), kernel \(z=0\); take \(v_2=(0,1,0)\), \(v_1=(A-I)v_2=(1,0,0)\). For \(\lambda=2\): \((A-2I)v=0\): \(-x+y=0\), \(-y+z=0\): \(v=(1,1,1)\). \(P=\begin{pmatrix}1&0&1\\0&1&1\\0&0&1\end{pmatrix}\).</details></div>
+
+<div class="box ex"><b>Example 13 (from rank data).</b> A \(6\times6\) complex matrix has \(p_A=(x-3)^4(x-5)^2\), \(\dim\ker(A-3I)=2\), \(\dim\ker(A-3I)^2=3\), \(m_A=(x-3)^3(x-5)\). Find \(J\).
+<details><summary>Solution</summary>Eigenvalue 3: \(d_1=2\) blocks; \(d_2-d_1=1\) block of size \(\ge2\); largest block is 3 (from \(m_A\)), so \(d_3=4\), \(d_3-d_2=1\) block of size \(\ge3\); sizes sum to 4: \(3+1\). Eigenvalue 5: \((x-5)\) appears once in \(m_A\): blocks of size 1 only, two of them. \(J=J_3(3)\oplus J_1(3)\oplus J_1(5)\oplus J_1(5)\).</details></div>
+
+<div class="box ex"><b>Example 14.</b> Show \(J_2(0)\oplus J_2(0)\) and \(J_2(0)\oplus J_1(0)\oplus J_1(0)\) have the same \(p_A\) and \(m_A\) but are not similar.
+<details><summary>Solution</summary>Both have \(p=x^4\), \(m=x^2\). But ranks differ: rank 2 vs rank 1 (equivalently nullity 2 vs 3), a similarity invariant.</details></div>
+
+<div class="box ex"><b>Example 15.</b> Find all possible Jordan forms of a \(5\times5\) nilpotent matrix and the one with rank \(N=3\), \(N^3=0\ne N^2\).
+<details><summary>Solution</summary>Partitions of 5: \(5;\,4{+}1;\,3{+}2;\,3{+}1{+}1;\,2{+}2{+}1;\,2{+}1{+}1{+}1;\,1^5\) (7 forms). Rank of \(J_{k_1}\oplus\cdots\) is \(\sum(k_i-1)=5-(\text{number of blocks})\): rank 3 \(\Rightarrow\) 2 blocks. \(N^3=0\) means all blocks \(\le3\), \(N^2\neq0\) means some block of size 3: \(3+2\). Check rank \(=2+1=3\) &#10003;.</details></div>
+
+<h2>7. Powers and functions via Jordan form</h2>
+<p>\(J_k(\lambda)^m=\sum_{j=0}^{k-1}\binom mj\lambda^{m-j}N^j\). For \(k=2\): \(\begin{pmatrix}\lambda^m&m\lambda^{m-1}\\0&\lambda^m\end{pmatrix}\); for \(k=3\) the \((1,3)\) entry is \(\binom m2\lambda^{m-2}\). Then \(A^m=PJ^mP^{-1}\); likewise \(e^{tA}=Pe^{tJ}P^{-1}\) with \(e^{tJ_k(\lambda)}=e^{\lambda t}\sum_{j<k}\frac{t^j}{j!}N^j\), the key to systems of ODEs with repeated eigenvalues.</p>
+
+<h2>8. Common mistakes and tricks</h2>
+<ul>
+<li>Order consistency: the \(j\)-th column of \(P\) must correspond to the \(j\)-th diagonal entry of \(D\).</li>
+<li>Chains for Jordan blocks: \(Av_j=\lambda v_j+v_{j-1}\) (superdiagonal \(1\)). Reverse the order for the lower-triangular convention.</li>
+<li>Repeated eigenvalues do <i>not</i> by themselves imply non-diagonalizability; check ranks.</li>
+<li>Choosing the "top" vector \(v_k\) inside \(\ker(A-\lambda)^k\) but not in \(\ker(A-\lambda)^{k-1}\); random choices that are only in \(\ker(A-\lambda)\) fail.</li>
+<li>Do not confuse similarity with row-equivalence; \(P^{-1}AP\) requires the same \(P\) on both sides.</li>
+<li>\(A\) real with complex eigenvalues: diagonalizable over \(\mathbb C\) only.</li>
+<li>Minimal polynomial: multiplicity of \((x-\lambda)\) is the size of the biggest block, not \(\mu_a\).</li>
+<li>Powers: when \(A=\lambda I+N\), skip diagonalization and use the binomial theorem.</li>
+</ul>
+
+<h2>9. Summary / formula sheet</h2>
+<div class="box"><ul>
+<li>Change of basis: \([T]_{B'}=P^{-1}[T]_BP\), \(P\) = new basis in old coordinates.</li>
+<li>Diagonalizable \(\iff\) \(n\) independent eigenvectors \(\iff\mu_g=\mu_a\) for all \(\lambda\) (and \(p_A\) splits) \(\iff m_A\) has distinct roots.</li>
+<li>\(A^n=PD^nP^{-1}\); \(A=\lambda I+N\Rightarrow A^n=\sum\binom nj\lambda^{n-j}N^j\).</li>
+<li>Complex matrices are triangularizable (Schur: unitarily).</li>
+<li>Jordan: #blocks \(=\mu_g\); sum of sizes \(=\mu_a\); max size \(=\) multiplicity in \(m_A\); \(\#\{\text{blocks of size }k\}=2d_k-d_{k-1}-d_{k+1}\).</li>
+<li>Similar \(\Rightarrow\) same \(p,m,\operatorname{rank}(A-\lambda)^j\). For \(n\le3\), \((p,m)\) classify; \(n=4\) needs more.</li>
+</ul></div>
+
+<h2>10. Practice problems (with answers)</h2>
+<ol>
+<li>Diagonalize \(\begin{pmatrix}1&2\\2&1\end{pmatrix}\).<details><summary>Answer</summary>Eigenvalues \(3,-1\); \(P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), \(D=\operatorname{diag}(3,-1)\).</details></li>
+<li>Is \(\begin{pmatrix}2&1\\0&2\end{pmatrix}\) diagonalizable?<details><summary>Answer</summary>No; it is \(J_2(2)\).</details></li>
+<li>Is \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) similar to \(I\)?<details><summary>Answer</summary>No. \(P^{-1}IP=I\) for every \(P\).</details></li>
+<li>Find \(A^n\) for \(A=\begin{pmatrix}1&1\\0&2\end{pmatrix}\).<details><summary>Answer</summary>\(\begin{pmatrix}1&2^n-1\\0&2^n\end{pmatrix}\).</details></li>
+<li>For which \(a\) is \(\begin{pmatrix}1&0&0\\a&1&0\\0&0&2\end{pmatrix}\) diagonalizable?<details><summary>Answer</summary>Eigenvalue 1 has \(\mu_a=2\); \(A-I=\begin{pmatrix}0&0&0\\a&0&0\\0&0&1\end{pmatrix}\) has rank 2 if \(a\ne0\) (not diagonalizable), rank 1 if \(a=0\) (diagonalizable). So iff \(a=0\).</details></li>
+<li>Find \(A^n\) for \(A=\begin{pmatrix}4&-1\\1&2\end{pmatrix}\).<details><summary>Answer</summary>\(p=(\lambda-3)^2\), \(N=A-3I=\begin{pmatrix}1&-1\\1&-1\end{pmatrix}\), \(N^2=0\). \(A^n=3^nI+n3^{n-1}N=\begin{pmatrix}3^n+n3^{n-1}&-n3^{n-1}\\n3^{n-1}&3^n-n3^{n-1}\end{pmatrix}\).</details></li>
+<li>Minimal polynomial of \(J_2(1)\oplus J_1(1)\oplus J_1(2)\).<details><summary>Answer</summary>\((x-1)^2(x-2)\).</details></li>
+<li>List all Jordan forms with \(p_A=(x-2)^3(x-3)\).<details><summary>Answer</summary>\(\operatorname{diag}(2,2,2,3)\); \(J_2(2)\oplus(2)\oplus(3)\); \(J_3(2)\oplus(3)\): 3 forms.</details></li>
+<li>If \(A\) is \(4\times4\) with \(A^2=0\), \(\operatorname{rank}A=2\), find \(J\).<details><summary>Answer</summary>Blocks: number \(=4-2=2\), all of size \(\le2\): \(J_2(0)\oplus J_2(0)\).</details></li>
+<li>Show: \(A\) diagonalizable and invertible \(\Rightarrow A^{-1}\) diagonalizable with same \(P\).<details><summary>Answer</summary>\(A^{-1}=PD^{-1}P^{-1}\).</details></li>
+<li>If \(A\) is diagonalizable with eigenvalues all \(\pm1\), show \(A^2=I\); conversely?<details><summary>Answer</summary>\(A^2=PD^2P^{-1}=I\). Conversely \(A^2=I\Rightarrow m_A\mid(x-1)(x+1)\Rightarrow\) diagonalizable with eigenvalues \(\pm1\) (char \(\ne2\)).</details></li>
+<li>Triangularize \(\begin{pmatrix}0&1\\-1&2\end{pmatrix}\).<details><summary>Answer</summary>\(p=(\lambda-1)^2\); eigenvector \((1,1)\); extend with \((0,1)\): \(A(0,1)=(1,2)=1\cdot(1,1)+1\cdot(0,1)\). \(P=\begin{pmatrix}1&0\\1&1\end{pmatrix}\), \(P^{-1}AP=\begin{pmatrix}1&1\\0&1\end{pmatrix}\).</details></li>
+<li>Diagonalize \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) over \(\mathbb C\).<details><summary>Answer</summary>\(P=\begin{pmatrix}1&1\\-i&i\end{pmatrix}\), \(D=\operatorname{diag}(i,-i)\).</details></li>
+<li>True/False: if \(A,B\) have the same \(p\) and \(m\) they are similar.<details><summary>Answer</summary>False in general (size \(\ge4\)), e.g. Example 14.</details></li>
+</ol>
+
+<h2>11. UPSC-style (PYQ-pattern) questions</h2>
+<p><i>Written in the pattern of Mains questions; not reproductions of any specific year's paper.</i></p>
+
+<div class="box ex"><b>Q1.</b> Show that \(A=\begin{pmatrix}2&2&1\\1&3&1\\1&2&2\end{pmatrix}\) is diagonalizable; find a matrix \(P\) with \(P^{-1}AP\) diagonal.
+<details><summary>Solution</summary>Example 5: \(P=\begin{pmatrix}1&-2&-1\\1&1&0\\1&0&1\end{pmatrix}\), \(D=\operatorname{diag}(5,1,1)\).</details></div>
+
+<div class="box ex"><b>Q2.</b> Prove that a square matrix is diagonalizable iff it has \(n\) linearly independent eigenvectors. Hence show that a matrix with \(n\) distinct eigenvalues is diagonalizable, and that \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) is not.
+<details><summary>Solution</summary>Theorem 2 (1)&ndash;(2) with Chapter 05 Theorem 3. The matrix has the single eigenvalue 1 with eigenspace \(\operatorname{span}\{(1,0)\}\) of dimension 1 &lt; 2.</details></div>
+
+<div class="box ex"><b>Q3.</b> Prove that every square complex matrix is similar to an upper triangular matrix.
+<details><summary>Solution</summary>Theorem 4.</details></div>
+
+<div class="box ex"><b>Q4.</b> Find the Jordan canonical form of \(A=\begin{pmatrix}3&-1&0\\1&1&0\\1&-1&2\end{pmatrix}\) together with a transforming matrix.
+<details><summary>Solution</summary>Example 11: \(J=J_2(2)\oplus J_1(2)\), \(P=\begin{pmatrix}1&1&0\\1&0&0\\1&0&1\end{pmatrix}\). Verification of \(AP=PJ\): \(Aw=A(1,0,0)^T=(3,1,1)=2(1,0,0)+(1,1,1)\) &#10003;.</details></div>
+
+<div class="box ex"><b>Q5.</b> A \(3\times3\) complex matrix \(A\) satisfies \((A-I)(A-2I)=0\) and \(\operatorname{tr}A=4\). Find its Jordan form, \(\det A\) and \(p_A\).
+<details><summary>Solution</summary>\(m_A\mid(x-1)(x-2)\): diagonalizable with eigenvalues in \(\{1,2\}\). If \(k\) eigenvalues equal 2 (and \(3-k\) equal 1): \(2k+3-k=4\Rightarrow k=1\). \(J=\operatorname{diag}(1,1,2)\), \(\det A=2\), \(p_A=(x-1)^2(x-2)\).</details></div>
+
+<div class="box ex"><b>Q6.</b> Let \(A=\begin{pmatrix}4&-1\\1&2\end{pmatrix}\). Find \(A^n\) and show \(A\) is not diagonalizable.
+<details><summary>Solution</summary>Practice 6: \(A^n=3^nI+n3^{n-1}(A-3I)\). Not diagonalizable: \(A-3I\ne0\) while \(p_A=(x-3)^2\), so \(m_A=(x-3)^2\) has a repeated root.</details></div>
+
+<div class="box ex"><b>Q7.</b> If \(A,B\in M_n(\mathbb C)\) are diagonalizable and commute, prove they are simultaneously diagonalizable.
+<details><summary>Solution</summary>Theorem 3.</details></div>
+
+<div class="box ex"><b>Q8.</b> Let \(A\) be \(4\times4\) over \(\mathbb C\) with \(p_A=x^4\). Show that there are exactly 5 similarity classes, and give the invariants distinguishing them.
+<details><summary>Solution</summary>Similarity classes correspond to partitions of 4: \(4,\ 3{+}1,\ 2{+}2,\ 2{+}1{+}1,\ 1^4\). Invariants: \((\operatorname{rank}A,\operatorname{rank}A^2,\operatorname{rank}A^3)=(3,2,1),\ (2,1,0),\ (2,0,0),\ (1,0,0),\ (0,0,0)\). (Check \(3{+}1\): rank \(=2\), \(A^2\): block \(J_3^2\) has rank 1, \(J_1\) 0, total 1, \(A^3=0\). So \((2,1,0)\) &#10003;. \(2{+}2\): rank 2, \(A^2=0\): \((2,0,0)\) &#10003;.) The pair \((p_A,m_A)\) fails to distinguish \(2{+}2\) from \(2{+}1{+}1\); \(\operatorname{rank}A\) does.</details></div>
+
+<hr>
+<div class="nav">
+<a href="05-eigenvalues-cayley-hamilton.html">&larr; Prev: 05. Eigenvalues, Cayley&ndash;Hamilton</a>
+<a href="07-special-matrices.html">Next: 07. Special matrices &rarr;</a>
+</div>
+</body></html>

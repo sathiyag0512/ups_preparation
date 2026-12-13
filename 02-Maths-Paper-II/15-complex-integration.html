@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15. Complex Integration: Cauchy's Theorem, Integral Formula, Liouville</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>15. Complex Integration: Cauchy's Theorem, Cauchy's Integral Formula, Liouville's Theorem</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Contours and contour integrals; the \(ML\)-inequality; primitives and the fundamental theorem; Cauchy-Goursat theorem; deformation of contours; Cauchy's integral formula and formula for derivatives; analytic functions are infinitely differentiable; Morera's theorem; Cauchy's inequalities; Liouville's theorem; Fundamental Theorem of Algebra; mean value property; maximum modulus principle.</p>
+<p><b>Prerequisites:</b> Chapter 14 (analytic functions, CR equations), line integrals of real functions (Green's theorem helps but is not needed), uniform continuity and compactness (Chapter 13), parametrised curves.</p>
+<p><b>UPSC question style:</b> (i) evaluate \(\oint_C\frac{g(z)}{(z-a)^n}dz\) for a given circle, using Cauchy's formula/partial fractions; (ii) show that an entire function with a stated bound or range restriction is constant or polynomial (Liouville, Cauchy estimates); (iii) prove the Fundamental Theorem of Algebra; (iv) prove Cauchy's integral formula or Morera's/Liouville's theorem; (v) use \(ML\)-estimates to show an integral tends to \(0\); (vi) maximum modulus on a region. Roughly 15 to 30 marks per year across the paper.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>For a real function, \(\int_a^bf\) integrates along an interval. In the plane there are infinitely many paths from \(a\) to \(b\); the value of \(\int f(z)\,dz\) normally depends on the path (Example 1). The great discovery of Cauchy is that for <i>analytic</i> functions it does not (in a simply connected region). The consequence is extraordinary: the values of \(f\) inside a circle are determined by its values on the circle, derivatives of every order exist, bounded entire functions are constant, and every non-constant polynomial has a root. All the machinery of residues (Chapter 17) and series (Chapter 16) is built on the theorems of this chapter.</p>
+
+<h2>2. Definitions</h2>
+<div class="def">
+<p><b>Path, contour.</b> A <i>smooth path</i> is \(\gamma:[a,b]\to\mathbb C\), continuously differentiable with \(\gamma'\ne0\). A <i>contour</i> (piecewise smooth path) is a finite concatenation of smooth paths. It is <i>closed</i> if \(\gamma(a)=\gamma(b)\), <i>simple</i> if it does not cross itself. The standard positively oriented circle is \(\gamma(t)=a+Re^{it}\), \(0\le t\le2\pi\). \(-\gamma\) denotes the reversed path.</p>
+<p><b>Contour integral.</b> For \(f\) continuous on \(\gamma\),
+\[ \int_\gamma f(z)\,dz=\int_a^bf(\gamma(t))\gamma'(t)\,dt.\]
+Writing \(f=u+iv\), \(dz=dx+i\,dy\): \(\int_\gamma f\,dz=\int_\gamma(u\,dx-v\,dy)+i\int_\gamma(v\,dx+u\,dy)\). The integral with respect to arc length is \(\int_\gamma|f|\,|dz|=\int_a^b|f(\gamma(t))||\gamma'(t)|dt\); the length of \(\gamma\) is \(L(\gamma)=\int_a^b|\gamma'(t)|dt\).</p>
+<p><b>Primitive.</b> \(F\) is a primitive (antiderivative) of \(f\) on \(G\) if \(F'=f\) on \(G\).</p>
+<p><b>Simply connected domain.</b> A domain in which every closed curve can be continuously shrunk to a point (informally: no holes). Discs, half-planes, slit planes are simply connected; an annulus and \(\mathbb C\setminus\{0\}\) are not.</p>
+<p><b>Winding number.</b> For a closed contour \(\gamma\) and \(a\notin\gamma\): \(n(\gamma,a)=\dfrac1{2\pi i}\oint_\gamma\dfrac{dz}{z-a}\), an integer counting how many times \(\gamma\) winds counter-clockwise around \(a\).</p>
+</div>
+
+<h2>3. Elementary properties</h2>
+<div class="thm"><p><b>Theorem 1.</b> (a) Linearity; additivity over concatenation; \(\int_{-\gamma}f=-\int_\gamma f\). (b) Reparametrisation invariance (for orientation-preserving changes of parameter). (c) <b>ML-inequality:</b> \(\Big|\int_\gamma f\,dz\Big|\le\int_\gamma|f||dz|\le M\,L(\gamma)\) where \(M=\max_\gamma|f|\). (d) <b>Fundamental theorem:</b> if \(f\) has a primitive \(F\) on a set containing \(\gamma\), then \(\int_\gamma f\,dz=F(\gamma(b))-F(\gamma(a))\); in particular \(\oint_\gamma f\,dz=0\) for closed \(\gamma\).</p></div>
+<p><b>Proof.</b> (a), (b) follow from the real change-of-variable. (c) For a complex-valued \(g\) on \([a,b]\), \(|\int g|\le\int|g|\): write \(\int g=Re^{i\alpha}\), then \(R=\operatorname{Re}\int e^{-i\alpha}g=\int\operatorname{Re}(e^{-i\alpha}g)\le\int|g|\). Apply with \(g=f(\gamma(t))\gamma'(t)\). (d) \(\dfrac d{dt}F(\gamma(t))=F'(\gamma(t))\gamma'(t)=f(\gamma(t))\gamma'(t)\); integrate. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 2 (the fundamental example).</b> For \(n\in\mathbb Z\) and a circle \(C:|z-a|=R\) (positive orientation),
+\[ \oint_C(z-a)^n\,dz=\begin{cases}2\pi i,&n=-1,\\0,&n\ne-1.\end{cases}\]</p></div>
+<p><b>Proof.</b> \(z=a+Re^{it}\), \(dz=iRe^{it}dt\): integral \(=iR^{n+1}\int_0^{2\pi}e^{i(n+1)t}dt\). For \(n=-1\) this is \(i\cdot2\pi\). For \(n\ne-1\), \(\int_0^{2\pi}e^{i(n+1)t}dt=0\). (For \(n\ne-1\) it also follows from the primitive \((z-a)^{n+1}/(n+1)\); for \(n=-1\) no single-valued primitive exists on the circle.) \(\blacksquare\)</p>
+
+<h2>4. Cauchy's theorem</h2>
+<div class="thm"><p><b>Theorem 3 (Cauchy-Goursat for a triangle).</b> If \(f\) is analytic on an open set containing a closed triangle \(\Delta\) (with its interior), then \(\oint_{\partial\Delta}f\,dz=0\).</p></div>
+<p><b>Proof.</b> Let \(I=\oint_{\partial\Delta}f\) and \(L\) the perimeter of \(\Delta\). Joining midpoints of the sides divides \(\Delta\) into four congruent triangles \(\Delta^{(1)},\dots,\Delta^{(4)}\) (boundaries oriented consistently); the integrals over interior edges cancel in pairs, so \(I=\sum_{j=1}^4\oint_{\partial\Delta^{(j)}}f\). Hence for some \(j\), \(|\oint_{\partial\Delta^{(j)}}f|\ge|I|/4\); call that triangle \(\Delta_1\). Repeat to get nested closed triangles \(\Delta\supset\Delta_1\supset\Delta_2\supset\cdots\) with
+\[\Big|\oint_{\partial\Delta_n}f\Big|\ge\frac{|I|}{4^n},\qquad\text{perimeter}(\Delta_n)=\frac L{2^n},\ \ \operatorname{diam}\Delta_n\le\frac L{2^n}.\]
+By Cantor's theorem (Chapter 13) \(\bigcap\Delta_n=\{z_0\}\). \(f\) is differentiable at \(z_0\): given \(\varepsilon>0\) there is \(\delta>0\) with \(|f(z)-f(z_0)-f'(z_0)(z-z_0)|\le\varepsilon|z-z_0|\) for \(|z-z_0|<\delta\). For large \(n\), \(\Delta_n\subset D(z_0,\delta)\). The linear function \(f(z_0)+f'(z_0)(z-z_0)\) has a primitive, so its integral over the closed curve \(\partial\Delta_n\) is \(0\). Hence by the \(ML\)-inequality
+\[\Big|\oint_{\partial\Delta_n}f\Big|=\Big|\oint_{\partial\Delta_n}[f(z)-f(z_0)-f'(z_0)(z-z_0)]dz\Big|\le\varepsilon\frac L{2^n}\cdot\frac L{2^n}.\]
+Therefore \(|I|\le4^n\cdot\varepsilon L^2/4^n=\varepsilon L^2\). As \(\varepsilon\) is arbitrary, \(I=0\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 4 (existence of a primitive on a disc; Cauchy's theorem for a disc).</b> If \(f\) is analytic on a disc \(D\), then \(f\) has a primitive on \(D\), and \(\oint_\gamma f\,dz=0\) for every closed contour \(\gamma\subset D\).</p></div>
+<p><b>Proof.</b> Let \(D=D(c,\rho)\) and define \(F(z)=\int_{[c,z]}f(w)\,dw\) (straight segment). For \(z,z+h\in D\), the triangle with vertices \(c,z,z+h\) lies in \(D\); by Theorem 3, \(F(z+h)-F(z)=\int_{[z,z+h]}f(w)\,dw\). Then
+\[\Big|\frac{F(z+h)-F(z)}h-f(z)\Big|=\Big|\frac1h\int_{[z,z+h]}(f(w)-f(z))dw\Big|\le\max_{w\in[z,z+h]}|f(w)-f(z)|\to0\]
+by continuity of \(f\) (ML-inequality, length \(|h|\)). So \(F'=f\). The second claim follows from Theorem 1(d). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 5 (Cauchy's theorem, simply connected form).</b> If \(f\) is analytic on a simply connected domain \(G\) and \(\gamma\) is a closed contour in \(G\), then \(\oint_\gamma f\,dz=0\). Equivalently, \(\int_\gamma f\,dz\) depends only on the end points and \(f\) has a primitive on \(G\).</p></div>
+<p><b>Proof (star-shaped domains; sufficient for many exam contours).</b> A domain \(G\) is <b>star-shaped about \(z_0\in G\)</b> if for every \(z\in G\) the line segment \([z_0,z]\subset G\). Suppose \(G\) is star-shaped about \(z_0\) and \(f\) is analytic on \(G\). For \(z\in G\) define
+\[ F(z)=\int_{[z_0,z]} f(w)\,dw \]
+(the integral along the straight segment). If \(z+h\in G\) for small \(|h|\), the triangle with vertices \(z_0,z,z+h\) lies in \(G\). The boundary \(\partial\Delta\) is closed; Cauchy–Goursat for a triangle (Theorem 3) gives \(\oint_{\partial\Delta}f=0\), and the three sides are \([z_0,z]\), \([z,z+h]\), \([z+h,z_0]\), so
+\[ F(z+h)-F(z)=\int_{[z,z+h]}f(w)\,dw.\]
+As in the proof of Theorem 4, \(\big|\frac{F(z+h)-F(z)}h-f(z)\big|\le\max_{w\in[z,z+h]}|f(w)-f(z)|\to0\), hence \(F'=f\) on \(G\). In particular \(f\) has a primitive on \(G\), and for every closed contour \(\gamma\subset G\), Theorem 1(d) gives \(\oint_\gamma f=0\). \(\blacksquare\)</p>
+<p><b>Simply connected domains.</b> If \(G\) is simply connected, every closed \(\gamma\subset G\) is homotopic to a point in \(G\). One may show (as in standard texts) that the integral \(\oint_\gamma f\) is unchanged under such a homotopy and therefore equals the integral over the constant curve, which is \(0\) by the star-shaped argument applied on small discs along the homotopy. For UPSC, applying Theorem 5 on star-shaped regions (discs, half-planes, sectors, rectangles) and quoting the simply connected form for annuli-with-one-hole via Theorem 6 is usually enough.</p>
+
+<div class="thm"><p><b>Theorem 6 (deformation / multiply connected form).</b> Let \(C\) be a positively oriented simple closed contour and \(C_1,\dots,C_k\) positively oriented simple closed contours inside \(C\), mutually exterior. If \(f\) is analytic on an open set containing \(C\), the \(C_j\) and the region between them, then
+\[\oint_Cf\,dz=\sum_{j=1}^k\oint_{C_j}f\,dz.\]</p></div>
+<p><b>Proof (one hole, \(k=1\)).</b> Draw two cross-cuts \(\sigma_1,\sigma_2\) joining \(C_1\) to \(C\). They split the region into two simply connected pieces. Applying Theorem 5 to the boundary of each piece (traversed positively), the integrals along the cross-cuts occur once in each direction and cancel, leaving \(\oint_Cf-\oint_{C_1}f=0\), with \(C_1\) counted counter-clockwise. The general case adds one hole at a time. \(\blacksquare\)</p>
+
+<h2>5. Cauchy's integral formula and consequences</h2>
+<div class="thm"><p><b>Theorem 7 (Cauchy's integral formula).</b> Let \(f\) be analytic on an open set containing the closed disc \(\bar D(a,R)\), \(C:|w-a|=R\) positively oriented. For every \(z\) with \(|z-a|<R\),
+\[ f(z)=\frac1{2\pi i}\oint_C\frac{f(w)}{w-z}\,dw.\]
+More generally, for any simple closed positively oriented contour \(C\) and \(f\) analytic on and inside \(C\), the formula holds for \(z\) inside \(C\), and \(\oint_C\frac{f(w)}{w-z}dw=0\) for \(z\) outside \(C\).</p></div>
+<p><b>Proof.</b> Fix \(z\) inside, choose \(\varepsilon>0\) so small that \(\bar D(z,\varepsilon)\subset D(a,R)\). The function \(w\mapsto f(w)/(w-z)\) is analytic on the region between \(C\) and \(C_\varepsilon:|w-z|=\varepsilon\), so by Theorem 6
+\[\oint_C\frac{f(w)}{w-z}dw=\oint_{C_\varepsilon}\frac{f(w)}{w-z}dw=f(z)\oint_{C_\varepsilon}\frac{dw}{w-z}+\oint_{C_\varepsilon}\frac{f(w)-f(z)}{w-z}dw.\]
+The first integral is \(2\pi if(z)\) by Theorem 2. For the second, \(f\) is continuous at \(z\): on \(C_\varepsilon\), \(\Big|\frac{f(w)-f(z)}{w-z}\Big|\le\dfrac{\max_{C_\varepsilon}|f(w)-f(z)|}\varepsilon\), so the \(ML\)-bound is \(\le2\pi\max_{|w-z|=\varepsilon}|f(w)-f(z)|\to0\) as \(\varepsilon\to0\). But the left-hand side does not depend on \(\varepsilon\), hence the second integral is \(0\). For \(z\) outside \(C\), \(f(w)/(w-z)\) is analytic inside \(C\) and Theorem 5 gives \(0\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 8 (derivatives; analytic \(\Rightarrow\) infinitely differentiable).</b> Under the hypotheses of Theorem 7, \(f\) has derivatives of all orders in \(D(a,R)\), and
+\[ f^{(n)}(z)=\frac{n!}{2\pi i}\oint_C\frac{f(w)}{(w-z)^{n+1}}dw,\qquad n=0,1,2,\dots\]
+In particular \(f'\) is analytic, so \(u=\operatorname{Re}f\), \(v=\operatorname{Im}f\) are \(C^\infty\) (completing the proof that they are harmonic, Chapter 14).</p></div>
+<p><b>Proof (case \(n=1\); the rest by induction).</b> Let \(\delta=R-|z-a|>0\) and \(|h|<\delta/2\). By Theorem 7,
+\[\frac{f(z+h)-f(z)}h-\frac1{2\pi i}\oint_C\frac{f(w)}{(w-z)^2}dw=\frac1{2\pi i}\oint_Cf(w)\Big[\frac1{h}\Big(\frac1{w-z-h}-\frac1{w-z}\Big)-\frac1{(w-z)^2}\Big]dw.\]
+The bracket equals \(\dfrac1{(w-z-h)(w-z)}-\dfrac1{(w-z)^2}=\dfrac h{(w-z-h)(w-z)^2}\). On \(C\), \(|w-z|\ge\delta\), \(|w-z-h|\ge\delta/2\), \(|f|\le M\), so the modulus of the right side is \(\le\dfrac1{2\pi}M\cdot2\pi R\cdot\dfrac{|h|}{(\delta/2)\delta^2}\to0\). Hence \(f'(z)=\frac1{2\pi i}\oint\frac{f(w)}{(w-z)^2}dw\). The same computation with \((w-z)^{-n-1}\) in place of \((w-z)^{-1}\) (using \(\frac{(w-z-h)^{-n}-(w-z)^{-n}}h\to n(w-z)^{-n-1}\) uniformly) gives the general case. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 9 (Morera).</b> If \(f\) is continuous on an open set \(G\) and \(\oint_{\partial\Delta}f\,dz=0\) for every closed triangle \(\Delta\subset G\), then \(f\) is analytic on \(G\).</p></div>
+<p><b>Proof.</b> Fix a disc \(D\subset G\) with centre \(c\). Define \(F(z)=\int_{[c,z]}f\). As in the proof of Theorem 4, the triangle hypothesis gives \(F'=f\) on \(D\). So \(F\) is analytic, hence (Theorem 8) infinitely differentiable, and \(f=F'\) is analytic on \(D\). Discs cover \(G\). \(\blacksquare\)</p>
+<p>(Application: a locally uniform limit of analytic functions is analytic; integrals \(\int f(z,t)dt\) with analytic dependence on \(z\) are analytic.)</p>
+
+<div class="thm"><p><b>Theorem 10 (Cauchy's inequalities).</b> If \(f\) is analytic on a neighbourhood of \(\bar D(a,R)\) and \(|f(w)|\le M\) on \(|w-a|=R\), then
+\[|f^{(n)}(a)|\le\frac{n!\,M}{R^n},\qquad n=0,1,2,\dots\]</p></div>
+<p><b>Proof.</b> By Theorem 8 at \(z=a\): \(|f^{(n)}(a)|\le\dfrac{n!}{2\pi}\cdot\dfrac M{R^{n+1}}\cdot2\pi R\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 11 (Liouville).</b> A bounded entire function is constant.</p></div>
+<p><b>Proof.</b> Let \(|f|\le M\) on \(\mathbb C\). For any \(a\) and any \(R\), Theorem 10 with \(n=1\) gives \(|f'(a)|\le M/R\). Let \(R\to\infty\): \(f'(a)=0\) for all \(a\). By Chapter 14 Theorem 5(a), \(f\) is constant. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 12 (extended Liouville).</b> If \(f\) is entire and \(|f(z)|\le A+B|z|^k\) for all \(z\), with real \(k\ge0\), then \(f\) is a polynomial of degree \(\le\lfloor k\rfloor\).</p></div>
+<p><b>Proof.</b> Let \(m=\lfloor k\rfloor+1>k\). For fixed \(a\) and \(R>|a|\), on \(|w-a|=R\) we have \(|w|\le|a|+R\), so \(M(R)\le A+B(|a|+R)^k\). By Theorem 10, \(|f^{(m)}(a)|\le m!\,\dfrac{A+B(|a|+R)^k}{R^m}\to0\) as \(R\to\infty\) because \(m>k\). So \(f^{(m)}\equiv0\) on \(\mathbb C\); integrating \(m\) times (via Chapter 14 Theorem 5(a), repeatedly applied to \(f^{(m-1)},\dots\)) shows \(f\) is a polynomial of degree \(\le m-1=\lfloor k\rfloor\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 13 (Fundamental Theorem of Algebra).</b> Every non-constant polynomial \(p\) with complex coefficients has a zero in \(\mathbb C\); hence a polynomial of degree \(n\) has exactly \(n\) zeros counted with multiplicity.</p></div>
+<p><b>Proof.</b> Let \(p(z)=a_nz^n+\dots+a_0\), \(a_n\ne0\), \(n\ge1\). Then \(|p(z)|\ge|a_n||z|^n-\sum_{j<n}|a_j||z|^j\to\infty\) as \(|z|\to\infty\); choose \(R\) with \(|p(z)|\ge1\) for \(|z|\ge R\). Suppose \(p\) has no zero. Then \(g=1/p\) is entire. On \(|z|\ge R\), \(|g|\le1\); on the compact disc \(|z|\le R\) the continuous function \(|g|\) is bounded. So \(g\) is bounded and entire, hence constant by Liouville, and so \(p\) is constant: contradiction. For the second part divide \(p(z)\) by \((z-z_1)\), obtaining a polynomial of degree \(n-1\), and induct. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 14 (mean value property).</b> If \(f\) is analytic on a neighbourhood of \(\bar D(a,R)\), then \(f(a)=\dfrac1{2\pi}\displaystyle\int_0^{2\pi}f(a+Re^{it})\,dt\). Consequently \(u=\operatorname{Re}f\) and any harmonic function (real part of an analytic function locally) satisfy the same average property.</p></div>
+<p><b>Proof.</b> Cauchy's formula with \(z=a\), \(w=a+Re^{it}\), \(dw=iRe^{it}dt\): \(f(a)=\dfrac1{2\pi i}\int_0^{2\pi}\dfrac{f(a+Re^{it})}{Re^{it}}iRe^{it}dt\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 15 (maximum modulus principle).</b> Let \(f\) be analytic and non-constant on a domain \(G\). Then \(|f|\) has no local maximum in \(G\). Consequently, if \(G\) is bounded and \(f\) is continuous on \(\bar G\) and analytic on \(G\), then \(\max_{\bar G}|f|\) is attained on the boundary \(\partial G\) only (never at an interior point unless \(f\) is constant). If \(f\) has no zeros, the same holds for the minimum modulus.</p></div>
+<p><b>Proof.</b> Suppose \(|f(z)|\le|f(a)|\) for all \(z\) in \(D(a,\rho)\). For \(0<r<\rho\), by Theorem 14, \(|f(a)|\le\dfrac1{2\pi}\int_0^{2\pi}|f(a+re^{it})|dt\le|f(a)|\). So equality holds throughout, and since \(t\mapsto|f(a+re^{it})|\) is continuous and \(\le|f(a)|\), it equals \(|f(a)|\) for every \(t\). Thus \(|f|\equiv|f(a)|\) on \(D(a,\rho)\), so \(f\) is constant on that disc (Chapter 14 Theorem 5(c)), and hence constant on \(G\) by the identity theorem (Chapter 16, Theorem 3). For the boundary statement: \(|f|\) is continuous on the compact set \(\bar G\) and attains a max; if at an interior point, then \(f\) would be constant. For the minimum apply the result to \(1/f\). \(\blacksquare\)</p>
+
+<div class="note"><p><b>Harmonic version.</b> A non-constant harmonic function on a domain has no interior maximum or minimum (same proof using mean values). Note the maximum principle fails for real-variable analytic functions on the real line and for \(|z|\) on a closed disc (not analytic); and it fails for \(\bar z\)-dependent functions.</p></div>
+
+<h2>6. Solved examples (easy to UPSC level)</h2>
+
+<div class="ex"><p><b>Example 1 (path dependence for a non-analytic function).</b> Compute \(\int\bar z\,dz\) from \(0\) to \(1+i\) along (a) the segment, (b) \(0\to1\to1+i\).</p>
+<details><summary>Solution</summary>
+<p>(a) \(z=t(1+i)\), \(\bar z=t(1-i)\), \(dz=(1+i)dt\): \(\int_0^1t(1-i)(1+i)dt=2\cdot\frac12=1\). (b) On \([0,1]\): \(\int_0^1x\,dx=\frac12\). On \(z=1+iy\): \(\bar z=1-iy\), \(dz=i\,dy\): \(\int_0^1(1-iy)i\,dy=\int_0^1(i+y)dy=i+\frac12\). Total \(1+i\ne1\). The integral depends on the path because \(\bar z\) is not analytic.</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Evaluate \(\oint_{|z|=1}\bar z\,dz\) and \(\oint_{|z|=2}\dfrac{dz}{z^2+1}\).</p>
+<details><summary>Solution</summary>
+<p>On \(|z|=1\), \(\bar z=1/z\): \(\oint\frac{dz}z=2\pi i\) (Theorem 2). Second: \(\frac1{z^2+1}=\frac1{2i}\Big(\frac1{z-i}-\frac1{z+i}\Big)\). Both \(\pm i\) are inside \(|z|=2\): \(\frac{1}{2i}(2\pi i-2\pi i)=0\). (\(ML\) check: it is \(\le\frac{4\pi}{3}\), not contradicted.)</p></details></div>
+
+<div class="ex"><p><b>Example 3 (Cauchy formula).</b> Evaluate \(\oint_{|z|=2}\dfrac{e^z}{z-1}dz\) and \(\oint_{|z|=2}\dfrac{e^z}{z(z-3)}dz\).</p>
+<details><summary>Solution</summary>
+<p>First: \(f=e^z\), \(a=1\) inside: \(2\pi ie\). Second: only \(z=0\) lies inside \(|z|=2\) (\(3\) is outside); \(g(z)=\dfrac{e^z}{z-3}\) is analytic inside and on \(C\); \(\oint\frac{g(z)}zdz=2\pi ig(0)=2\pi i\cdot\frac{1}{-3}=-\dfrac{2\pi i}3\).</p></details></div>
+
+<div class="ex"><p><b>Example 4 (partial fractions, two points inside).</b> \(\oint_{|z|=2}\dfrac{3z+1}{z(z-1)}dz\).</p>
+<details><summary>Solution</summary>
+<p>\(\frac{3z+1}{z(z-1)}=\frac{A}z+\frac B{z-1}\) with \(A=\frac{1}{-1}=-1\), \(B=\frac41=4\). Both poles inside: \(2\pi i(-1+4)=6\pi i\).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> \(\oint_{|z|=2}\dfrac{z}{(z-1)(z-3)}dz\).</p>
+<details><summary>Solution</summary>
+<p>Only \(z=1\) is inside. \(g(z)=\dfrac z{z-3}\) is analytic in \(|z|\le2\). \(2\pi ig(1)=2\pi i\cdot\frac1{-2}=-\pi i\).</p></details></div>
+
+<div class="ex"><p><b>Example 6 (derivative formula).</b> \(\oint_{|z|=1}\dfrac{e^{2z}}{z^4}dz\) and \(\oint_{|z|=3}\dfrac{\cos z}{(z-1)^2}dz\).</p>
+<details><summary>Solution</summary>
+<p>\(\oint\frac{f(z)}{(z-a)^{n+1}}dz=\frac{2\pi i}{n!}f^{(n)}(a)\). First: \(n=3\), \(f=e^{2z}\), \(f'''(0)=8\): \(\frac{2\pi i\cdot8}{6}=\frac{8\pi i}3\). Second: \(n=1\), \(f=\cos z\), \(f'(1)=-\sin1\): \(-2\pi i\sin1\).</p></details></div>
+
+<div class="ex"><p><b>Example 7 (centre not at the origin).</b> \(\oint_{|z-i|=2}\dfrac{dz}{z^2+4}\).</p>
+<details><summary>Solution</summary>
+<p>Poles \(\pm2i\). \(|2i-i|=1<2\) inside; \(|-2i-i|=3>2\) outside. \(\frac1{z^2+4}=\frac{g(z)}{z-2i}\), \(g=\frac1{z+2i}\); \(g(2i)=\frac1{4i}\). Integral \(=2\pi i\cdot\frac1{4i}=\frac\pi2\).</p></details></div>
+
+<div class="ex"><p><b>Example 8 (mean value property and a real integral).</b> Show \(\displaystyle\int_0^{2\pi}e^{\cos t}\cos(\sin t)\,dt=2\pi\) and \(\displaystyle\int_0^{2\pi}e^{\cos t}\cos(nt-\sin t)\,dt=\frac{2\pi}{n!}\).</p>
+<details><summary>Solution</summary>
+<p>For \(f=e^z\), \(a=0\), \(R=1\): \(1=f(0)=\frac1{2\pi}\int_0^{2\pi}e^{e^{it}}dt=\frac1{2\pi}\int_0^{2\pi}e^{\cos t}[\cos(\sin t)+i\sin(\sin t)]dt\). The real part gives the first formula. For the second: \(\oint_{|z|=1}\frac{e^z}{z^{n+1}}dz=\frac{2\pi i}{n!}\); with \(z=e^{it}\) the left side is \(i\int_0^{2\pi}e^{e^{it}}e^{-int}dt=i\int_0^{2\pi}e^{\cos t}e^{i(\sin t-nt)}dt\). Equate: \(\int_0^{2\pi}e^{\cos t}e^{i(\sin t-nt)}dt=\frac{2\pi}{n!}\); real part: \(\int e^{\cos t}\cos(nt-\sin t)dt=\frac{2\pi}{n!}\).</p></details></div>
+
+<div class="ex"><p><b>Example 9 (\(ML\)-inequality).</b> Let \(\Gamma_R\) be the upper semicircle \(|z|=R\), \(\operatorname{Im}z\ge0\), \(R>1\). Show \(\int_{\Gamma_R}\dfrac{dz}{z^2+1}\to0\) as \(R\to\infty\); bound \(\Big|\oint_{|z|=3}\dfrac{e^z}{z^2+1}dz\Big|\).</p>
+<details><summary>Solution</summary>
+<p>On \(\Gamma_R\), \(|z^2+1|\ge|z|^2-1=R^2-1\), length \(\pi R\): \(|\int|\le\frac{\pi R}{R^2-1}\to0\). On \(|z|=3\): \(|e^z|=e^x\le e^3\), \(|z^2+1|\ge8\), length \(6\pi\): bound \(\frac{6\pi e^3}8=\frac{3\pi e^3}4\).</p></details></div>
+
+<div class="ex"><p><b>Example 10 (Liouville: omitted values).</b> Show an entire function with \(\operatorname{Re}f(z)\ge0\) everywhere is constant; also if \(|f(z)-w_0|\ge r>0\) for all \(z\), then \(f\) is constant.</p>
+<details><summary>Solution</summary>
+<p>\(g=e^{-f}\) is entire and \(|g|=e^{-\operatorname{Re}f}\le1\); Liouville: \(g\) constant; \(g'=-f'g=0\), \(g\ne0\), so \(f'\equiv0\), \(f\) constant. Second: \(h=1/(f-w_0)\) is entire (denominator non-zero) and \(|h|\le1/r\); \(h\) constant, so \(f\) constant. (By Picard's little theorem more is true: a non-constant entire function omits at most one value.)</p></details></div>
+
+<div class="ex"><p><b>Example 11 (extended Liouville).</b> If \(f\) entire and \(|f(z)|\le|z|^{3/2}+5\), show \(f\) is a polynomial of degree \(\le1\).</p>
+<details><summary>Solution</summary>
+<p>By Theorem 12 with \(k=3/2\), \(\lfloor k\rfloor=1\): \(m=2\), \(|f''(a)|\le2\frac{5+(|a|+R)^{3/2}}{R^2}\to0\). So \(f''\equiv0\), \(f(z)=\alpha z+\beta\).</p></details></div>
+
+<div class="ex"><p><b>Example 12 (periodic entire function).</b> If \(f\) is entire and \(f(z+1)=f(z)=f(z+i)\) for all \(z\), show \(f\) is constant.</p>
+<details><summary>Solution</summary>
+<p>Every \(z\) is congruent mod \(1\) and \(i\) to a point in the unit square \(Q=[0,1]\times[0,1]i\): there are integers \(m,n\) with \(z-m-in\in Q\), so \(f(z)=f(z-m-in)\). \(|f|\) is bounded on the compact set \(Q\) so on \(\mathbb C\). Liouville: constant.</p></details></div>
+
+<div class="ex"><p><b>Example 13 (maximum modulus).</b> Find \(\max_{|z|\le1}|z^2-z|\) and \(\max_{|z|\le1}|z^2+z+1|\).</p>
+<details><summary>Solution</summary>
+<p>The maximum over the closed disc is attained on \(|z|=1\). (i) \(|z^2-z|=|z||z-1|=|z-1|\le2\), equality at \(z=-1\). Maximum \(2\). (ii) With \(z=e^{it}\): \(z^2+z+1=z(z+1+\bar z)=z(1+2\cos t)\), modulus \(|1+2\cos t|\le3\) at \(t=0\), i.e. \(z=1\): \(3\). Maximum \(3\) (consistent with the triangle inequality bound \(1+1+1\)).</p></details></div>
+
+<div class="ex"><p><b>Example 14 (Schwarz-type use of max modulus).</b> If \(f\) is analytic in \(|z|\le R\) with \(|f|\le M\) on \(|z|=R\) and \(f(0)=0\), show \(|f(z)|\le M|z|/R\) there.</p>
+<details><summary>Solution</summary>
+<p>\(g(z)=f(z)/z\) (with \(g(0)=f'(0)\)) is analytic in \(|z|\le R\) (removable singularity; Chapter 16). On \(|z|=R\): \(|g|\le M/R\). Max modulus: \(|g|\le M/R\) throughout, so \(|f(z)|\le M|z|/R\).</p></details></div>
+
+<div class="ex"><p><b>Example 15 (integral of a non-analytic function around a circle).</b> Compute \(\oint_{|z|=R}\bar z^{\,n}dz\) for integer \(n\ge1\), and \(\oint_{|z|=1}|z|^2dz\).</p>
+<details><summary>Solution</summary>
+<p>\(z=Re^{it}\), \(\bar z^n=R^ne^{-int}\), \(dz=iRe^{it}dt\): \(iR^{n+1}\int_0^{2\pi}e^{-i(n-1)t}dt=2\pi iR^2\) if \(n=1\) and \(0\) if \(n\ge2\). \(|z|^2=1\) on the unit circle: \(\oint dz=0\).</p></details></div>
+
+<h2>6A. More worked examples</h2>
+
+<div class="ex"><p><b>Example 16.</b> \(\oint_{|z|=3}\dfrac{2z-1}{z^2-z}dz\).</p>
+<details><summary>Solution</summary><p>\(\frac{2z-1}{z(z-1)}=\frac1z+\frac1{z-1}\) (note \(2z-1=(z^2-z)'\)). Both poles lie inside: \(2\pi i+2\pi i=4\pi i\).</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> \(\oint_{|z|=2}\dfrac{\cosh z}{(z-1)^3}dz\).</p>
+<details><summary>Solution</summary><p>\(\frac{2\pi i}{2!}(\cosh)''(1)=\pi i\cosh1\).</p></details></div>
+
+<div class="ex"><p><b>Example 18 (second-order poles, \(ML\)).</b> \(\oint_{|z|=R}\dfrac{dz}{(z^2+1)^2}\), \(R>1\).</p>
+<details><summary>Solution</summary><p>The integral is independent of \(R>1\) (Theorem 6: the integrand is analytic for \(|z|>1\) off the circles). On \(|z|=R\), \(|z^2+1|\ge R^2-1\), so \(|\oint|\le\frac{2\pi R}{(R^2-1)^2}\to0\) as \(R\to\infty\). Since it is constant in \(R\), it equals \(0\). (Direct check: the derivative formula gives contributions \(\frac1{4i}\cdot2\pi i=\frac\pi2\) at \(i\) and \(-\frac\pi2\) at \(-i\).)</p></details></div>
+
+<div class="ex"><p><b>Example 19 (real integral by Cauchy's formula).</b> \(\displaystyle\int_0^{2\pi}\frac{d\theta}{5-3\cos\theta}\).</p>
+<details><summary>Solution</summary><p>Put \(z=e^{i\theta}\): \(d\theta=\frac{dz}{iz}\), \(\cos\theta=\frac{z+z^{-1}}2\). \(5-3\cos\theta=\frac{-3z^2+10z-3}{2z}=\frac{-3(z-3)(z-\frac13)}{2z}\). Integral \(=\oint_{|z|=1}\frac{2\,dz}{i\cdot(-3)(z-3)(z-\frac13)}\). Only \(z=\frac13\) is inside; with \(g=\frac1{z-3}\), \(g(\frac13)=-\frac38\): value \(=\frac2{-3i}\cdot2\pi i\cdot\left(-\frac38\right)=\frac\pi2\). Check with the standard formula \(\frac{2\pi}{\sqrt{a^2-b^2}}=\frac{2\pi}4\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 20 (contour not a circle).</b> \(\oint_C\dfrac{dz}{z}\) where \(C\) is the boundary of the square with vertices \(\pm1\pm i\), positively oriented.</p>
+<details><summary>Solution</summary><p>\(C\) and the circle \(|z|=\frac12\) bound a region where \(1/z\) is analytic; by deformation (Theorem 6) \(\oint_C\frac{dz}z=\oint_{|z|=1/2}\frac{dz}z=2\pi i\). Cauchy's formula holds for any simple closed positively oriented contour.</p></details></div>
+
+<div class="ex"><p><b>Example 21 (Liouville).</b> If \(f\) is entire and \(|f(z)|\le\sqrt{|z|}+1\), show \(f\) is constant. If \(|f(z)|\le|z|^{5/2}\), what can be said?</p>
+<details><summary>Solution</summary><p>First: \(k=\frac12\), \(\lfloor k\rfloor=0\): \(f\) is a polynomial of degree \(0\). Second: \(k=\frac52\), polynomial of degree \(\le2\); also \(f(0)=0\) and \(f(z)/z\to0\) at \(0\) (since \(|f/z|\le|z|^{3/2}\)), so \(f(z)=cz^2\).</p></details></div>
+
+<h2>7. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li><b>Location of singularities.</b> Cauchy's formula needs \(f\) analytic <i>on and inside</i> \(C\). Check every zero of the denominator against the contour, including contours with off-centre circles (Example 7). If a singularity lies on \(C\), the integral is not defined by these theorems.</li>
+<li><b>\(\oint\frac{dz}{z-a}=2\pi i\) only if \(a\) is inside.</b> Zero if outside; for several poles, use partial fractions or deformation (Theorem 6) and add contributions.</li>
+<li><b>Orientation.</b> The formulas assume counter-clockwise. Clockwise gives the negative.</li>
+<li><b>Not every integral over a closed curve vanishes.</b> \(\oint_{|z|=1}\bar z\,dz=2\pi i\), \(\oint\frac{dz}z=2\pi i\) despite the integrand having a perfectly good antiderivative \(\log z\) locally: \(\log\) is multi-valued on the circle.</li>
+<li><b>Higher-order poles.</b> \(\oint\frac{f(z)}{(z-a)^{n+1}}=\frac{2\pi i}{n!}f^{(n)}(a)\): note \(n+1\) in the exponent gives the \(n\)-th derivative. Do not forget \(n!\).</li>
+<li><b>\(ML\) is an inequality.</b> It gives upper bounds, used to show integrals vanish in limits (Chapter 17), not exact values.</li>
+<li><b>Liouville needs entire and bounded.</b> \(\sin z\) is entire but unbounded; \(1/(1+z^2)\) is bounded for large \(|z|\) but not entire.</li>
+<li><b>Maximum modulus needs analytic and a bounded region.</b> \(f(z)=1/z\) on \(0<|z|\le1\) has no maximum.</li>
+<li><b>Trick.</b> If the integrand is \(g(z)/(z-a)\) with \(g\) analytic inside and \(a\) inside, the answer is \(2\pi ig(a)\) regardless of how complicated \(g\) is. If the integrand contains \(\bar z\) on a circle, replace \(\bar z\) by \(R^2/z\).</li>
+</ul></div>
+
+<h2>8. Formula and summary sheet</h2>
+<div class="box">
+<ul>
+<li>\(\int_\gamma f\,dz=\int f(\gamma(t))\gamma'(t)dt\); \(ML\): \(|\int_\gamma f|\le M\,L(\gamma)\); with a primitive: \(F(\text{end})-F(\text{start})\).</li>
+<li>\(\oint_{|z-a|=R}(z-a)^ndz=2\pi i\) if \(n=-1\), else \(0\).</li>
+<li>Cauchy-Goursat: \(f\) analytic on a simply connected domain \(\Rightarrow\oint_\gamma f=0\). Deformation: \(\oint_C=\sum\oint_{C_j}\).</li>
+<li>CIF: \(f(a)=\frac1{2\pi i}\oint\frac{f(w)}{w-a}dw\); \(f^{(n)}(a)=\frac{n!}{2\pi i}\oint\frac{f(w)}{(w-a)^{n+1}}dw\).</li>
+<li>Cauchy inequalities \(|f^{(n)}(a)|\le n!M/R^n\); Liouville; FTA; Morera; mean value \(f(a)=\frac1{2\pi}\int f(a+Re^{it})dt\); maximum modulus on the boundary.</li>
+<li>Winding number: \(\oint_\gamma\frac{f(w)}{w-a}dw=2\pi i\,n(\gamma,a)f(a)\) for \(f\) analytic on a simply connected domain containing \(\gamma\).</li>
+</ul></div>
+
+<h2>9. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> \(\oint_{|z|=1}\dfrac{dz}{z-2}\) and \(\oint_{|z|=2}\dfrac{z^2}{z-1}dz\).</p>
+<details><summary>Answer</summary><p>First: \(2\) is outside, integrand analytic inside: \(0\). Second: \(2\pi i\cdot1^2=2\pi i\).</p></details></div>
+<div class="ex"><p><b>P2.</b> \(\oint_{|z|=1}\dfrac{\cos z}{z^3}dz\).</p>
+<details><summary>Answer</summary><p>\(\frac{2\pi i}{2!}(\cos)''(0)=\pi i(-1)=-\pi i\).</p></details></div>
+<div class="ex"><p><b>P3.</b> \(\oint_{|z|=2}\dfrac{e^z}{z^2+1}dz\).</p>
+<details><summary>Answer</summary><p>\(\frac1{z^2+1}=\frac1{2i}(\frac1{z-i}-\frac1{z+i})\): \(2\pi i\cdot\frac1{2i}(e^i-e^{-i})=\pi\cdot2i\sin1=2\pi i\sin1\).</p></details></div>
+<div class="ex"><p><b>P4.</b> \(\oint_{|z-1|=1}\dfrac{dz}{z^2-1}\).</p>
+<details><summary>Answer</summary><p>\(z=1\) is the centre (inside), \(z=-1\) is at distance \(2\) (outside). \(g=\frac1{z+1}\), \(g(1)=\frac12\): \(\pi i\).</p></details></div>
+<div class="ex"><p><b>P5.</b> \(\oint_{|z|=1}\dfrac{e^z-1}{z^2}dz\).</p>
+<details><summary>Answer</summary><p>\(\oint\frac{e^z}{z^2}=2\pi i\,(e^z)'(0)=2\pi i\); \(\oint\frac1{z^2}=0\). Total \(2\pi i\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Show \(\displaystyle\int_0^{2\pi}\cos^{2n}t\,dt=\frac{2\pi}{4^n}\binom{2n}n\).</p>
+<details><summary>Answer</summary><p>With \(z=e^{it}\): \(2\cos t=z+1/z\), \(dt=\frac{dz}{iz}\). \(\int_0^{2\pi}(2\cos t)^{2n}dt=\frac1i\oint\frac{(z+1/z)^{2n}}zdz=2\pi\cdot[\text{constant term of }(z+1/z)^{2n}]=2\pi\binom{2n}n\) (by Theorem 2, only the \(z^{-1}\) term of the integrand, i.e. \(z^0\) term of \((z+1/z)^{2n}\), contributes). Divide by \(4^n\). Check \(n=1\): \(\pi\).</p></details></div>
+<div class="ex"><p><b>P7.</b> If \(f\) is entire and \(|f(z)|\ge1\) for all \(z\), show \(f\) is constant.</p>
+<details><summary>Answer</summary><p>\(f\) has no zeros, so \(1/f\) is entire with \(|1/f|\le1\). Liouville: \(1/f\) constant.</p></details></div>
+<div class="ex"><p><b>P8.</b> If \(f\) is entire and \(|f(z)|\le|e^z|\) for all \(z\), show \(f(z)=ce^z\).</p>
+<details><summary>Answer</summary><p>\(g=fe^{-z}\) is entire with \(|g|\le1\); constant.</p></details></div>
+<div class="ex"><p><b>P9.</b> If \(f\) is entire and \(\operatorname{Im}f\) is bounded below, show \(f\) is constant.</p>
+<details><summary>Answer</summary><p>\(\operatorname{Im}f\ge-K\). \(g=e^{if}\), \(|g|=e^{-\operatorname{Im}f}\le e^K\). Bounded entire, so constant; \(g'=if'g=0\), \(g\ne0\Rightarrow f'=0\).</p></details></div>
+<div class="ex"><p><b>P10.</b> \(f\) is analytic on \(|z|\le2\) with \(|f|\le5\) on \(|z|=2\). Bound \(|f'(0)|\) and \(|f'''(0)|\).</p>
+<details><summary>Answer</summary><p>Cauchy inequalities: \(|f'(0)|\le5/2\); \(|f'''(0)|\le6\cdot5/8=15/4\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Evaluate \(\oint_{|z|=2}\dfrac{dz}{(z-1)^2(z+3)}\) and \(\oint_{|z|=4}\dfrac{dz}{(z-1)^2(z+3)}\).</p>
+<details><summary>Answer</summary><p>First: only \(z=1\) inside; \(g=\frac1{z+3}\), \(g'=-\frac1{(z+3)^2}\), \(g'(1)=-\frac1{16}\): \(2\pi i\cdot(-\frac1{16})=-\frac{\pi i}8\). Second: both inside; the total over a large circle is \(\to0\) as radius \(\to\infty\) (\(ML\): \(\sim2\pi R/R^3\)) and does not depend on the radius once both singularities are inside, so it is \(0\). (Contribution at \(z=-3\) is \(+\frac{\pi i}8\): \(\frac{2\pi i}{(−3−1)^2}=\frac{\pi i}8\). \(\checkmark\))</p></details></div>
+<div class="ex"><p><b>P12.</b> Prove \(\left|\oint_{|z|=2}\dfrac{dz}{z^2-1}\right|\le\dfrac{4\pi}{3}\), and compare with the exact value.</p>
+<details><summary>Answer</summary><p>\(|z^2-1|\ge|z|^2-1=3\), length \(4\pi\): bound \(\frac{4\pi}3\). Exact value \(0\) (partial fractions). The inequality is far from sharp.</p></details></div>
+<div class="ex"><p><b>P13.</b> Let \(f\) be analytic in the closed unit disc and \(|f(z)|\le M\) on \(|z|=1\). Show \(|f^{(n)}(0)|\le n!M\).</p>
+<details><summary>Answer</summary><p>Cauchy inequality with \(R=1\).</p></details></div>
+
+<h2>10. PYQ-style questions with full solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> Evaluate \(\displaystyle\oint_{|z|=3}\frac{\sin\pi z^2+\cos\pi z^2}{(z-1)(z-2)}dz\).</p>
+<details><summary>Solution</summary><p>Let \(f(z)=\sin\pi z^2+\cos\pi z^2\), entire. \(\frac1{(z-1)(z-2)}=\frac1{z-2}-\frac1{z-1}\). Both \(1,2\) lie inside \(|z|=3\). By Cauchy: \(\oint\frac{f}{z-2}=2\pi if(2)=2\pi i(\sin4\pi+\cos4\pi)=2\pi i\); \(\oint\frac f{z-1}=2\pi if(1)=2\pi i(\sin\pi+\cos\pi)=-2\pi i\). Difference: \(2\pi i-(-2\pi i)=4\pi i\).</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> If \(f\) is entire and \(\operatorname{Re}f(z)\le M\) for all \(z\), prove \(f\) is constant.</p>
+<details><summary>Solution</summary><p>\(g=e^{f}\) is entire with \(|g|=e^{\operatorname{Re}f}\le e^M\). By Liouville \(g\) is constant; \(g'=f'g\equiv0\) and \(g\ne0\) give \(f'\equiv0\). So \(f\) is constant.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> State and prove the Fundamental Theorem of Algebra using Liouville's theorem.</p>
+<details><summary>Solution</summary><p>Theorem 13 above. Key steps: \(|p(z)|\to\infty\); a zero-free \(p\) makes \(1/p\) entire and bounded; Liouville gives \(p\) constant.</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Evaluate \(\oint_{|z|=2}\dfrac{dz}{z^3(z+4)}\).</p>
+<details><summary>Solution</summary><p>Only \(z=0\) is inside (\(-4\) is outside). \(g(z)=\frac1{z+4}\): \(g''(z)=\frac2{(z+4)^3}\), \(g''(0)=\frac2{64}=\frac1{32}\). Integral \(=\frac{2\pi i}{2!}g''(0)=\pi i\cdot\frac1{32}=\frac{\pi i}{32}\).</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> If \(f\) is analytic in \(|z|<1\) and \(|f(z)|\le\dfrac1{1-|z|}\), show \(|f^{(n)}(0)|\le e\,(n+1)!\) for \(n\ge1\).</p>
+<details><summary>Solution</summary><p>Take \(R=\frac n{n+1}<1\). On \(|z|=R\), \(|f|\le\frac1{1-R}=n+1\). Cauchy: \(|f^{(n)}(0)|\le\dfrac{n!(n+1)}{R^n}=(n+1)!\Big(1+\frac1n\Big)^n<e\,(n+1)!\), since \((1+\frac1n)^n<e\).</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Let \(f\) be analytic on a neighbourhood of the closed unit disc with \(|f(z)|=1\) on \(|z|=1\). Show that either \(f\) is a constant (of modulus 1) or \(f\) has a zero in the open disc.</p>
+<details><summary>Solution</summary><p>Suppose \(f\) has no zero in the closed disc (none on the circle as \(|f|=1\) there). By the maximum modulus principle \(|f|\le1\) inside. Also \(1/f\) is analytic on the closed disc with \(|1/f|=1\) on the circle, so \(|1/f|\le1\) inside, i.e. \(|f|\ge1\). Hence \(|f|\equiv1\) in the disc and \(f\) is constant (Chapter 14 Theorem 5c). So a non-constant such \(f\) must vanish somewhere in the open disc.</p></details></div>
+
+<h2>11. How to answer typical UPSC questions in this chapter</h2>
+<div class="box">
+<p><b>(A) "Evaluate \(\oint_C g(z)\,dz\)."</b></p>
+<ol>
+<li>Factor the denominator and list every singularity of the integrand (zeros of denominators, branch points).</li>
+<li>For each singularity decide inside / outside / on \(C\) by computing the distance from the centre of \(C\). Say so explicitly in the answer: this is where marks are awarded.</li>
+<li>If a singularity is on \(C\), the integral is not covered by these theorems; the question will normally avoid this.</li>
+<li>Use partial fractions if the denominator has several simple factors; otherwise isolate \(\dfrac{f(z)}{(z-a)^{n+1}}\) with \(f\) analytic in and on \(C\) and apply \(f^{(n)}(a)\).</li>
+<li>If no singularity lies inside \(C\), the answer is \(0\) by Cauchy's theorem; if all singularities lie inside and the integrand decays like \(|z|^{-2}\), enlarge \(C\) and use the \(ML\)-inequality to get \(0\) (Example 18).</li>
+</ol>
+<p><b>(B) "Prove that an entire function with property P is constant/polynomial."</b> Find an auxiliary entire function bounded on \(\mathbb C\): \(e^{\pm f}\) if a half-plane of values is omitted (\(\operatorname{Re}f\) bounded on one side), \(1/(f-w_0)\) if a disc around \(w_0\) is omitted, \(f/e^z\) or \(f/p(z)\) if a growth comparison is given. Then Liouville; or, for polynomial growth, Cauchy's inequalities for the \(m\)-th derivative.</p>
+<p><b>(C) "State and prove."</b> The expected proof chain is: Goursat (triangle, by subdivision) \(\Rightarrow\) primitive in a disc \(\Rightarrow\) Cauchy for a disc \(\Rightarrow\) deformation \(\Rightarrow\) CIF \(\Rightarrow\) derivatives \(\Rightarrow\) Liouville/FTA/Morera/max modulus. Write the \(\varepsilon\)-estimate steps explicitly; they are what is being examined.</p>
+<p><b>(D) "Show that the integral tends to \(0\)."</b> Bound the integrand on the curve by \(M(R)\) (use \(|z^2+1|\ge|z|^2-1\) and \(|e^{iz}|=e^{-\operatorname{Im}z}\le1\) in the upper half-plane), multiply by the length (\(\pi R\) for a semicircle), and show the product \(\to0\). Chapter 17 uses this for real integrals.</p>
+<p><b>(E) "Maximum modulus / Schwarz-type questions."</b> Identify the function to which the principle applies (often \(g=f/z\) or \(1/f\), after checking that the singularity is removable and \(f\) has no zeros). Bound \(|g|\) on the boundary circle, conclude inside, then let the radius tend to its limit. For a polynomial or rational function, test the boundary by parametrising \(z=e^{it}\) and maximising \(|f(e^{it})|\) in \(t\) (Example 13).</p>
+</div>
+
+<p>
+<a href="14-analytic-functions-cr.html">&larr; Previous: Analytic functions, Cauchy-Riemann</a> |
+<a href="index.html">Index</a> |
+<a href="16-series-singularities.html">Next: Taylor and Laurent series, singularities &rarr;</a></p>
+</body></html>

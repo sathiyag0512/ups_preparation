@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20. Duality, Dual Simplex Method and Sensitivity Analysis</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>20. Duality, Dual Simplex Method and Sensitivity Analysis</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Formation of the dual of an LPP (symmetric and unsymmetric); weak and strong duality theorems; complementary slackness; economic interpretation (shadow prices); reading the dual solution from the primal simplex tableau; the dual simplex method; sensitivity (post-optimality) analysis: changes in the right-hand side, in the cost coefficients, addition of a variable or a constraint.</p>
+<p><b>Prerequisites:</b> Chapter 19 (simplex tableau, \(z_j-c_j\), BFS, Big-M).</p>
+<p><b>UPSC question style:</b> "Write the dual of the following LPP and solve it; hence find the solution of the primal"; "State and prove the weak/strong duality theorem"; "Use the dual simplex method to solve"; "Use complementary slackness to verify/find the optimum"; "How far can the RHS/cost vary without changing the optimal basis". Usually 10-20 marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Every LPP has a twin, its <b>dual</b>. If the primal is "maximise profit from given resources", the dual is "price the resources so that the total resource value is as small as possible while every product earns at least its profit". At the optimum the two values coincide, and the optimal resource prices (shadow prices) tell the manager what an extra unit of each resource is worth. Practically, duality (i) sometimes makes a problem much smaller (swap \(m\) and \(n\)), (ii) gives a certificate of optimality, (iii) underlies the dual simplex method and sensitivity analysis.</p>
+
+<h2>2. Formation of the Dual</h2>
+<div class="def">
+<p><b>Symmetric form.</b> Primal (P): \(\max Z=c^{\mathsf T}x\) subject to \(Ax\le b,\ x\ge0\). Dual (D): \(\min W=b^{\mathsf T}y\) subject to \(A^{\mathsf T}y\ge c,\ y\ge0\). One dual variable \(y_i\) for each primal constraint, one dual constraint for each primal variable; the cost vector and the RHS exchange roles; the coefficient matrix is transposed.</p></div>
+<p><b>General rules</b> (primal max \(\leftrightarrow\) dual min):</p>
+<table>
+<tr><th>Primal (max)</th><th>Dual (min)</th></tr>
+<tr><td>constraint \(i\): \(\le\)</td><td>variable \(y_i\ge0\)</td></tr>
+<tr><td>constraint \(i\): \(\ge\)</td><td>variable \(y_i\le0\)</td></tr>
+<tr><td>constraint \(i\): \(=\)</td><td>variable \(y_i\) unrestricted</td></tr>
+<tr><td>variable \(x_j\ge0\)</td><td>constraint \(j\): \(\ge\)</td></tr>
+<tr><td>variable \(x_j\le0\)</td><td>constraint \(j\): \(\le\)</td></tr>
+<tr><td>variable \(x_j\) unrestricted</td><td>constraint \(j\): \(=\)</td></tr>
+</table>
+<p>For a primal <i>minimisation</i> use the same table read right-to-left (primal min \(\leftrightarrow\) dual max; primal \(\ge\) constraint \(\leftrightarrow\) dual variable \(\ge0\)). Quick method: convert a min problem's constraints to \(\ge\) and a max problem's to \(\le\); then every variable of the dual is non-negative except those from equalities.</p>
+<div class="thm"><p><b>Theorem 1 (dual of the dual).</b> The dual of the dual is the primal.</p></div>
+<p><b>Proof.</b> Write (D) as \(\max(-b)^{\mathsf T}y\) s.t. \(-A^{\mathsf T}y\le-c,\ y\ge0\). By the symmetric rule its dual is \(\min(-c)^{\mathsf T}x\) s.t. \((-A^{\mathsf T})^{\mathsf T}x\ge-b,\ x\ge0\), i.e. \(\max c^{\mathsf T}x\) s.t. \(Ax\le b,\ x\ge0\): the primal. \(\blacksquare\)</p>
+<p><b>Equality constraints.</b> The primal \(\max c^{\mathsf T}x,\ Ax=b,\ x\ge0\) equals \(\max c^{\mathsf T}x\) with \(Ax\le b\) and \(-Ax\le-b\). Its dual has two sets of non-negative variables \(y',y''\), appearing as \(y'-y''=y\), which is an unrestricted vector. Hence "equality \(\leftrightarrow\) free variable".</p>
+
+<div class="ex"><p><b>Example 1.</b> Write the dual of: Max \(Z=3x_1+5x_2\) s.t. \(x_1\le4,\ 2x_2\le12,\ 3x_1+2x_2\le18\), \(x_1,x_2\ge0\).</p>
+<details><summary>Solution</summary><p>Three constraints \(\Rightarrow\) three dual variables \(y_1,y_2,y_3\ge0\). Min \(W=4y_1+12y_2+18y_3\) s.t. \(y_1+3y_3\ge3\) (column of \(x_1\): coefficients \(1,0,3\)), \(2y_2+2y_3\ge5\) (column of \(x_2\): \(0,2,2\)), \(y_i\ge0\).</p></details></div>
+
+<div class="ex"><p><b>Example 2 (mixed constraints).</b> Write the dual of Max \(Z=3x_1+2x_2+x_3\) s.t. \(x_1+x_2+x_3\le10\), \(2x_1-x_2\ge3\), \(x_1+2x_3=8\), \(x_1,x_2\ge0\), \(x_3\) unrestricted.</p>
+<details><summary>Solution</summary><p>Variables: \(y_1\ge0\) (for \(\le\)), \(y_2\le0\) (for \(\ge\) in a max problem), \(y_3\) free (for \(=\)). Constraints: \(x_1\ge0\to\ y_1+2y_2+y_3\ge3\); \(x_2\ge0\to\ y_1-y_2\ge2\); \(x_3\) free \(\to\ y_1+2y_3=1\). Objective Min \(W=10y_1+3y_2+8y_3\).</p>
+<p><i>Check via the other route:</i> multiply the \(\ge\) row by \(-1\): \(-2x_1+x_2\le-3\), dual variable \(y_2'=-y_2\ge0\): constraints become \(y_1-2y_2'+y_3\ge3\), \(y_1+y_2'\ge2\), same as above with \(y_2=-y_2'\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 3 (min problem).</b> Dual of Min \(Z=2x_1+3x_2\) s.t. \(x_1+x_2\ge4\), \(x_1+3x_2\ge6\), \(x_1,x_2\ge0\); solve the dual graphically and deduce the primal solution.</p>
+<details><summary>Solution</summary><p>Dual: Max \(W=4y_1+6y_2\) s.t. \(y_1+y_2\le2\), \(y_1+3y_2\le3\), \(y_i\ge0\). Corners: \((0,0),(2,0),(\frac32,\frac12),(0,1)\); \(W=0,8,9,6\). Maximum \(9\) at \(y=(\frac32,\frac12)\). By strong duality \(\min Z=9\). Both \(y_i>0\), so (complementary slackness) both primal constraints are tight: \(x_1+x_2=4,\ x_1+3x_2=6\Rightarrow x=(3,1)\), and \(2\cdot3+3\cdot1=9\) \(\checkmark\).</p></details></div>
+
+<h2>3. The Duality Theorems</h2>
+<div class="thm"><p><b>Theorem 2 (weak duality).</b> If \(x\) is feasible for (P) and \(y\) is feasible for (D), then \(c^{\mathsf T}x\le b^{\mathsf T}y\).</p></div>
+<p><b>Proof.</b> Since \(x\ge0\) and \(A^{\mathsf T}y\ge c\): \(c^{\mathsf T}x\le(A^{\mathsf T}y)^{\mathsf T}x=y^{\mathsf T}Ax\). Since \(y\ge0\) and \(Ax\le b\): \(y^{\mathsf T}Ax\le y^{\mathsf T}b\). \(\blacksquare\)</p>
+<p><b>Corollaries.</b> (i) If \(c^{\mathsf T}x^*=b^{\mathsf T}y^*\) for feasible \(x^*,y^*\), both are optimal (any other feasible \(x\) has \(c^{\mathsf T}x\le b^{\mathsf T}y^*=c^{\mathsf T}x^*\), etc.). (ii) If (P) is unbounded, (D) is infeasible (a feasible \(y\) would bound \(c^{\mathsf T}x\) above). (iii) If (D) is unbounded, (P) is infeasible.</p>
+
+<div class="thm"><p><b>Theorem 3 (strong duality).</b> If (P) has an optimal solution, so does (D), and the optimal values are equal. Moreover, an optimal dual solution is \(y^*=c_B^{\mathsf T}B^{-1}\), where \(B\) is the optimal basis of the simplex tableau.</p></div>
+<p><b>Proof.</b> Add slacks: (P) becomes \(\max c^{\mathsf T}x\), \([A\ I]\binom xs=b\). Let \(B\) be the final optimal basis and \(y^{*\mathsf T}=c_B^{\mathsf T}B^{-1}\). At optimality all \(z_j-c_j\ge0\). For a structural column \(a_j\): \(z_j-c_j=y^{*\mathsf T}a_j-c_j\ge0\), i.e. \(A^{\mathsf T}y^*\ge c\). For a slack column \(e_i\) (cost \(0\)): \(z-0=y^{*\mathsf T}e_i=y_i^*\ge0\), i.e. \(y^*\ge0\). So \(y^*\) is feasible for (D). Its objective value is \(b^{\mathsf T}y^*=c_B^{\mathsf T}B^{-1}b=Z^*\), the optimal primal value. By Corollary (i), \(y^*\) is optimal for (D). \(\blacksquare\)</p>
+<p><b>Possibilities for a primal-dual pair:</b></p>
+<table>
+<tr><th>Primal \(\backslash\) Dual</th><th>optimal</th><th>unbounded</th><th>infeasible</th></tr>
+<tr><td>optimal</td><td>possible (values equal)</td><td>impossible</td><td>impossible</td></tr>
+<tr><td>unbounded</td><td>impossible</td><td>impossible</td><td>possible</td></tr>
+<tr><td>infeasible</td><td>impossible</td><td>possible</td><td>possible</td></tr>
+</table>
+<div class="ex"><p><b>Example 4.</b> Show that Max \(Z=x_1+x_2\), \(x_1-x_2\le1\), \(-x_1+x_2\le1\), \(x\ge0\), is unbounded (along the direction \((1,1)\)) and its dual is infeasible.</p>
+<details><summary>Solution</summary><p>\((t,t)\) is feasible for all \(t\ge0\) with \(Z=2t\to\infty\). Dual: Min \(y_1+y_2\), \(y_1-y_2\ge1\), \(-y_1+y_2\ge1\), \(y\ge0\). Adding the two constraints gives \(0\ge2\): infeasible, as predicted by Corollary (ii).</p></details></div>
+
+<div class="thm"><p><b>Theorem 4 (complementary slackness).</b> Let \(x\) be feasible for (P) and \(y\) feasible for (D). They are both optimal if and only if
+\[y_i\,(b_i-(Ax)_i)=0\ \ \forall i,\qquad x_j\,((A^{\mathsf T}y)_j-c_j)=0\ \ \forall j.\]
+</p></div>
+<p><b>Proof.</b> From the weak-duality computation,
+\[b^{\mathsf T}y-c^{\mathsf T}x=\underbrace{\sum_iy_i\big(b_i-(Ax)_i\big)}_{\ge0}+\underbrace{\sum_jx_j\big((A^{\mathsf T}y)_j-c_j\big)}_{\ge0}.\]
+(Indeed the sum equals \(y^{\mathsf T}b-y^{\mathsf T}Ax+x^{\mathsf T}A^{\mathsf T}y-x^{\mathsf T}c\).) Every term is non-negative, so the gap is \(0\) iff every term is \(0\). By strong duality and Corollary (i), the gap is \(0\) iff both are optimal. \(\blacksquare\)</p>
+<p><b>In words:</b> if a primal constraint is slack, the corresponding dual variable is \(0\); if a dual variable is positive, the primal constraint is tight; likewise for primal variables and dual constraints.</p>
+<div class="ex"><p><b>Example 5.</b> Verify that \(x=(2,6)\) is optimal for Max \(Z=4x_1+3x_2\), \(2x_1+x_2\le10\), \(x_1+x_2\le8\), \(x_1\le4\); and find the dual optimum.</p>
+<details><summary>Solution</summary><p>Constraint 3 is slack (\(2<4\)), so \(y_3=0\). Since \(x_1,x_2>0\), both dual constraints are tight: \(2y_1+y_2=4,\ y_1+y_2=3\Rightarrow y_1=1,y_2=2\). Dual feasible (\(y\ge0\), and the \(x_1\le4\) column gives \(2y_1+y_2+y_3=4\ge4\) \(\checkmark\)). \(W=10+16=26=Z\). By Corollary (i), both are optimal.</p></details></div>
+
+<h2>4. Economic Interpretation and Reading the Dual from the Tableau</h2>
+<p>If \(B\) stays the optimal basis, \(Z^*=y^{*\mathsf T}b\) is linear in \(b\), so \(\dfrac{\partial Z^*}{\partial b_i}=y_i^*\): the <b>shadow price</b> of resource \(i\) is the increase of the optimum per extra unit of that resource. A tight resource has a positive shadow price; an unused (slack) resource has zero shadow price. The dual constraint \(\sum_ia_{ij}y_i\ge c_j\) says the imputed value of resources used by one unit of product \(j\) is at least its profit; the quantity \(z_j-c_j\) is the <i>reduced cost</i>.</p>
+<p><b>Reading the dual solution:</b> in the final tableau of a max problem with slacks as the initial basis, \(y_i^*=z_{s_i}-c_{s_i}=z_{s_i}\) (the entry of the \(Z\)-row under the slack \(s_i\)); with an artificial \(R_i\) (Big-M), \(y_i^*=z_{R_i}-c_{R_i}-(\text{the }M)\). The entries of the \(Z\)-row under the structural variables are the dual surplus variables.</p>
+<div class="ex"><p><b>Example 6.</b> From the optimal tableau of Chapter 19 Example 10 read the dual solution of Example 1.</p>
+<details><summary>Solution</summary>
+<table><tr><th>Basis</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(s_1\)</th><th>\(s_2\)</th><th>\(s_3\)</th><th>RHS</th></tr>
+<tr><td>\(s_1\)</td><td>0</td><td>0</td><td>1</td><td>1/3</td><td>-1/3</td><td>2</td></tr>
+<tr><td>\(x_2\)</td><td>0</td><td>1</td><td>0</td><td>1/2</td><td>0</td><td>6</td></tr>
+<tr><td>\(x_1\)</td><td>1</td><td>0</td><td>0</td><td>-1/3</td><td>1/3</td><td>2</td></tr>
+<tr><td>\(z_j-c_j\)</td><td>0</td><td>0</td><td>0</td><td>3/2</td><td>1</td><td>36</td></tr></table>
+<p>\(y^*=(y_1,y_2,y_3)=(0,\frac32,1)\), \(W=4\cdot0+12\cdot\frac32+18\cdot1=36=Z^*\). Dual feasibility: \(y_1+3y_3=3\ge3\) and \(2y_2+2y_3=5\ge5\) (both tight since \(x_1,x_2>0\)). Interpretation: resource 1 (\(x_1\le4\)) has slack \(s_1=2\): price \(0\); one more unit of resource 2 or 3 is worth \(1.5\) or \(1\).</p></details></div>
+<p><b>Using duality to solve a problem with few constraints:</b> if a primal has 2 constraints and many variables, its dual has 2 variables and can be solved graphically.</p>
+<div class="ex"><p><b>Example 7.</b> Solve Min \(Z=4x_1+12x_2+18x_3\) s.t. \(x_1+3x_3\ge3\), \(2x_2+2x_3\ge5\), \(x\ge0\).</p>
+<details><summary>Solution</summary><p>Dual: Max \(W=3y_1+5y_2\); the columns of the primal are \(x_1:(1,0)\), \(x_2:(0,2)\), \(x_3:(3,2)\), giving \(y_1\le4\), \(2y_2\le12\), \(3y_1+2y_2\le18\). This is Chapter 19 Example 5: \(y=(2,6)\), \(W=36\). So \(\min Z=36\). Complementary slackness: the dual constraint 1 (\(y_1\le4\)) is slack at \(y_1=2\), so \(x_1=0\); \(y_1,y_2>0\) means both primal constraints are tight: \(3x_3=3\Rightarrow x_3=1\); \(2x_2+2=5\Rightarrow x_2=\frac32\). \(Z=12\cdot\frac32+18=36\) \(\checkmark\). (The primal solution \(x=(0,\frac32,1)\) is exactly the set of \(Z\)-row entries under the slacks of the dual's final tableau, Chapter 19 Example 10.)</p></details></div>
+
+<h2>5. The Dual Simplex Method</h2>
+<p>The ordinary (primal) simplex keeps primal feasibility (\(b\ge0\)) and works towards dual feasibility (\(z_j-c_j\ge0\)). The <b>dual simplex</b> does the reverse: it starts from a basis that is <i>optimal but infeasible</i> (all \(z_j-c_j\ge0\), but some basic variable is negative) and pivots to restore feasibility while keeping all \(z_j-c_j\ge0\). It is the natural method when a problem is given with \(\ge\) constraints and a minimisation objective with non-negative costs (no artificial variables are needed), and when a new constraint is added to an optimal tableau.</p>
+<div class="note"><p><b>Algorithm (for a max-form tableau).</b> 1. Start with all \(z_j-c_j\ge0\) (convert \(\ge\) rows by multiplying by \(-1\), so that the slack has coefficient \(+1\) and RHS may be negative). 2. If all RHS \(\ge0\), stop: optimal. 3. <b>Leaving row</b> \(r\): the most negative RHS. 4. If every entry \(y_{rj}\ge0\) in row \(r\), stop: the problem is <b>infeasible</b>. 5. <b>Entering column</b> \(k\): among \(j\) with \(y_{rj}<0\), minimise \(\dfrac{z_j-c_j}{|y_{rj}|}\). 6. Pivot and repeat.</p></div>
+<div class="thm"><p><b>Theorem 5 (validity).</b> The entering rule keeps all \(z_j-c_j\ge0\) after the pivot, and the objective value does not increase (in max form).</p></div>
+<p><b>Proof.</b> Row \(r\) has \(b_r<0\) and pivot entry \(y_{rk}<0\). After the pivot the new net evaluations are \(z_j'-c_j'=(z_j-c_j)-\dfrac{y_{rj}}{y_{rk}}(z_k-c_k)\). If \(y_{rj}\ge0\) then \(\frac{y_{rj}}{y_{rk}}\le0\) and the term subtracted is \(\le0\) (since \(z_k-c_k\ge0\)), so \(z_j'-c_j'\ge z_j-c_j\ge0\). If \(y_{rj}<0\): \(z_j'-c_j'=|y_{rj}|\left[\dfrac{z_j-c_j}{|y_{rj}|}-\dfrac{z_k-c_k}{|y_{rk}|}\right]\ge0\) exactly when \(k\) minimises the ratio. The RHS of the pivot row becomes \(b_r/y_{rk}>0\), and the value in the \(Z\)-row changes by \(-\dfrac{b_r}{y_{rk}}(z_k-c_k)\le0\): the (max-form) objective decreases monotonically towards its optimum, approached from above, i.e. in a min problem the cost \(Z=-Z'\) rises. If every \(y_{rj}\ge0\), row \(r\) reads \(\sum_jy_{rj}x_j=b_r<0\) with \(x\ge0\): impossible, so the problem is infeasible. \(\blacksquare\)</p>
+
+<div class="ex"><p><b>Example 8.</b> Solve by the dual simplex method: Min \(Z=2x_1+x_2\) s.t. \(3x_1+x_2\ge3\), \(4x_1+3x_2\ge6\), \(x_1+x_2\le3\).</p>
+<details open><summary>Solution</summary><p>Write \(\max Z'=-2x_1-x_2\). Multiply the \(\ge\) rows by \(-1\): \(-3x_1-x_2+s_1=-3\), \(-4x_1-3x_2+s_2=-6\), \(x_1+x_2+s_3=3\). Initial basis \(\{s_1,s_2,s_3\}\); \(z_j-c_j=(2,1,0,0,0)\ge0\), so the start is dual feasible but infeasible (RHS \(-3,-6\)).</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th></tr>
+<tr><td>s1</td><td>-3</td><td>-1</td><td>1</td><td>0</td><td>0</td><td>-3</td></tr>
+<tr><td>s2</td><td>-4</td><td>-3</td><td>0</td><td>1</td><td>0</td><td>-6</td></tr>
+<tr><td>s3</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>3</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>2</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Ratio</td><td>1/2</td><td>1/3</td><td></td><td></td><td></td><td></td></tr></table>
+<p>Iteration 0: leaving <b>s2</b>, entering <b>x2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th></tr>
+<tr><td>s1</td><td>-5/3</td><td>0</td><td>1</td><td>-1/3</td><td>0</td><td>-1</td></tr>
+<tr><td>x2</td><td>4/3</td><td>1</td><td>0</td><td>-1/3</td><td>0</td><td>2</td></tr>
+<tr><td>s3</td><td>-1/3</td><td>0</td><td>0</td><td>1/3</td><td>1</td><td>1</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>2/3</td><td>0</td><td>0</td><td>1/3</td><td>0</td><td>-2</td></tr>
+<tr><td>Ratio</td><td>2/5</td><td></td><td></td><td>1</td><td></td><td></td></tr></table>
+<p>Iteration 1: leaving <b>s1</b>, entering <b>x1</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>-3/5</td><td>1/5</td><td>0</td><td>3/5</td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>4/5</td><td>-3/5</td><td>0</td><td>6/5</td></tr>
+<tr><td>s3</td><td>0</td><td>0</td><td>-1/5</td><td>2/5</td><td>1</td><td>6/5</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>2/5</td><td>1/5</td><td>0</td><td>-12/5</td></tr>
+<tr><td>Ratio</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Iteration 2: RHS &ge; 0 and all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>Optimal: \(x_1=\frac35,\ x_2=\frac65\), \(Z'=-\frac{12}5\), so \(Z_{\min}=\frac{12}5\). The \(Z\)-row entries under \(s_1,s_2\) give the dual solution \(y=(\frac25,\frac15)\), with \(3y_1+6y_2=\frac{12}5\) \(\checkmark\). (\(s_3=\frac65\): the third constraint \(x_1+x_2\le3\) is slack.)</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Min \(Z=5x_1+6x_2\), \(x_1+x_2\ge2\), \(4x_1+x_2\ge4\).</p>
+<details><summary>Solution</summary>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>RHS</th></tr>
+<tr><td>s1</td><td>-1</td><td>-1</td><td>1</td><td>0</td><td>-2</td></tr>
+<tr><td>s2</td><td>-4</td><td>-1</td><td>0</td><td>1</td><td>-4</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>5</td><td>6</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Ratio</td><td>5/4</td><td>6</td><td></td><td></td><td></td></tr></table>
+<p>Iteration 0: leaving <b>s2</b>, entering <b>x1</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>RHS</th></tr>
+<tr><td>s1</td><td>0</td><td>-3/4</td><td>1</td><td>-1/4</td><td>-1</td></tr>
+<tr><td>x1</td><td>1</td><td>1/4</td><td>0</td><td>-1/4</td><td>1</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>19/4</td><td>0</td><td>5/4</td><td>-5</td></tr>
+<tr><td>Ratio</td><td></td><td>19/3</td><td></td><td>5</td><td></td></tr></table>
+<p>Iteration 1: leaving <b>s1</b>, entering <b>s2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>RHS</th></tr>
+<tr><td>s2</td><td>0</td><td>3</td><td>-4</td><td>1</td><td>4</td></tr>
+<tr><td>x1</td><td>1</td><td>1</td><td>-1</td><td>0</td><td>2</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>1</td><td>5</td><td>0</td><td>-10</td></tr>
+<tr><td>Ratio</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Iteration 2: RHS &ge; 0 and all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>\(Z_{\min}=10\) at \((x_1,x_2)=(2,0)\); the shadow prices are \((5,0)\): the first constraint (\(x_1+x_2\ge2\)) is tight, the second (\(4x_1+x_2=8\ge4\)) has surplus \(s_2=4\). Dual check: Max \(2y_1+4y_2\), \(y_1+4y_2\le5\), \(y_1+y_2\le6\): optimum \((5,0)\), \(W=10\).</p></details></div>
+
+<h2>6. Sensitivity (Post-optimality) Analysis</h2>
+<p>After solving, we ask how the optimal solution changes when the data change, without re-solving from scratch. Throughout use the final tableau, in which the columns of the initial slack variables contain \(B^{-1}\). For the problem of Chapter 19 Example 10 (Max \(3x_1+5x_2\); \(x_1\le4\), \(2x_2\le12\), \(3x_1+2x_2\le18\)) the optimal basis is \(\{s_1,x_2,x_1\}\) and
+\[B^{-1}=\begin{pmatrix}1&\tfrac13&-\tfrac13\\0&\tfrac12&0\\0&-\tfrac13&\tfrac13\end{pmatrix},\quad x_B=B^{-1}b=\begin{pmatrix}2\\6\\2\end{pmatrix},\quad y^*=(0,\tfrac32,1).\]
+</p>
+<p><b>(a) Change in a RHS element \(b_i\to b_i+\Delta\).</b> The basis stays optimal (the \(z_j-c_j\) do not depend on \(b\)) as long as \(x_B=B^{-1}(b+\Delta e_i)\ge0\). Then \(Z^*\) changes by \(y_i^*\Delta\).</p>
+<div class="ex"><p><b>Example 10.</b> Find the range of \(b_2\) (now 12) and \(b_3\) (now 18) over which the basis \(\{s_1,x_2,x_1\}\) stays optimal, and the new profit if \(b_3\) is raised to 21.</p>
+<details><summary>Solution</summary><p>\(b_2\to12+\Delta\): \(x_B=\left(2+\frac\Delta3,\ 6+\frac\Delta2,\ 2-\frac\Delta3\right)\ge0\Rightarrow-6\le\Delta\le6\), i.e. \(6\le b_2\le18\). \(b_3\to18+\Delta\): \(x_B=\left(2-\frac\Delta3,\ 6,\ 2+\frac\Delta3\right)\Rightarrow-6\le\Delta\le6\), i.e. \(12\le b_3\le24\). \(b_1\to4+\Delta\): \(x_B=(2+\Delta,6,2)\), so \(\Delta\ge-2\): \(b_1\ge2\) (no upper limit; shadow price \(0\)). For \(b_3=21\) (\(\Delta=3\), inside the range): \(x_B=(1,6,3)\) so \((x_1,x_2)=(3,6)\), \(Z=9+30=39=36+1\cdot3\) \(\checkmark\).</p></details></div>
+
+<p><b>(b) Change in a cost coefficient \(c_k\).</b> If \(x_k\) is <i>nonbasic</i>, only \(z_k-c_k=y^{*\mathsf T}a_k-c_k\) changes: the basis stays optimal while \(c_k\le y^{*\mathsf T}a_k\) (max problem). If \(x_k\) is <i>basic</i> (in row \(r\)), put \(c_k\to c_k+\delta\): then \(z_j-c_j\) changes by \(\delta\,y_{rj}\) for every nonbasic \(j\); require all new \(z_j-c_j\ge0\).</p>
+<div class="ex"><p><b>Example 11.</b> Find the range of \(c_1\) (now 3) and \(c_2\) (now 5) for which \((2,6)\) stays optimal.</p>
+<details><summary>Solution</summary><p>\(x_1\) is basic in row 3 with nonbasic entries \(y_{3,s_2}=-\frac13\), \(y_{3,s_3}=\frac13\). With \(c_1=3+\delta\): \(z_{s_2}=5\cdot\frac12+c_1\cdot(-\frac13)=\frac52-\frac{3+\delta}3=\frac32-\frac\delta3\ge0\Rightarrow\delta\le\frac92\); \(z_{s_3}=c_1\cdot\frac13=\frac{3+\delta}3\ge0\Rightarrow\delta\ge-3\). So \(0\le c_1\le\frac{15}2\). For \(x_2\) (row 2, entries \(\frac12\) under \(s_2\), \(0\) under \(s_3\)) with \(c_2=5+\delta\): \(z_{s_2}=\frac{5+\delta}2-\frac33\ge0\Rightarrow\delta\ge-3\); \(z_{s_3}=\frac13\cdot3=1\) unchanged. So \(c_2\ge2\) (no upper limit). Geometrically: the slope of the iso-profit line must stay between those of the two binding constraints: \(0\le\frac{c_1}{c_2}\le\frac32\).</p></details></div>
+
+<p><b>(c) Adding a new variable \(x_{\text{new}}\)</b> with cost \(c\) and column \(a\): compute \(z-c=y^{*\mathsf T}a-c\). If \(\ge0\) (max), the current solution remains optimal. Otherwise bring the new column \(B^{-1}a\) into the tableau and continue the simplex.</p>
+<div class="ex"><p><b>Example 12.</b> A third product needs 0, 3 and 2 hours of the three resources. At what profit does it become worthwhile? If its profit is 7, find the new optimum.</p>
+<details><summary>Solution</summary><p>\(y^{*\mathsf T}a=0\cdot0+\frac32\cdot3+1\cdot2=\frac{13}2\). Worthwhile iff \(c>\frac{13}2\). For \(c=7\): \(z-c=-\frac12<0\): enter. Column \(B^{-1}a=\left(\frac13,\ \frac32,\ -\frac13\right)^{\mathsf T}\); ratios \(\frac{2}{1/3}=6\), \(\frac{6}{3/2}=4\): \(x_2\) leaves, \(\theta=4\). New solution: \(x_3=4\), \(x_2=0\), \(s_1=2-\frac43=\frac23\), \(x_1=2+\frac43=\frac{10}3\), \(Z=36+\frac12\cdot4=38\). One more look at the \(z_j-c_j\) of this tableau (nonbasic \(x_2,s_2,s_3\): \(\frac13,\frac53,1\), all \(\ge0\)) shows it is optimal. Check feasibility: \(3x_1+2x_2+2x_3=10+0+8=18\), \(2x_2+3x_3=12\) \(\checkmark\); \(Z=3\cdot\frac{10}3+7\cdot4=38\) \(\checkmark\).</p></details></div>
+
+<p><b>(d) Adding a new constraint.</b> Substitute the current optimal solution. If it satisfies the constraint, it stays optimal. If not, add the constraint (with its slack) to the tableau, eliminate the basic variables from the new row, and use the <b>dual simplex</b> (the \(z_j-c_j\) are still \(\ge0\), only the new RHS is negative).</p>
+<div class="ex"><p><b>Example 13.</b> Add the constraint \(x_1+x_2\le7\) to the problem of Chapter 19 Example 10.</p>
+<details><summary>Solution</summary><p>At \((2,6)\): \(x_1+x_2=8>7\): violated. From the final tableau \(x_1=2+\frac13s_2-\frac13s_3\), \(x_2=6-\frac12s_2\), so \(x_1+x_2=8-\frac16s_2-\frac13s_3\), and the new row \(x_1+x_2+s_4=7\) becomes \(-\frac16s_2-\frac13s_3+s_4=-1\). Dual simplex:</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>s4</th><th>RHS</th></tr>
+<tr><td>s1</td><td>0</td><td>0</td><td>1</td><td>1/3</td><td>-1/3</td><td>0</td><td>2</td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>0</td><td>1/2</td><td>0</td><td>0</td><td>6</td></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>0</td><td>-1/3</td><td>1/3</td><td>0</td><td>2</td></tr>
+<tr><td>s4</td><td>0</td><td>0</td><td>0</td><td>-1/6</td><td>-1/3</td><td>1</td><td>-1</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>0</td><td>3/2</td><td>1</td><td>0</td><td>36</td></tr>
+<tr><td>Ratio</td><td></td><td></td><td></td><td>9</td><td>3</td><td></td><td></td></tr></table>
+<p>Iteration 0: leaving <b>s4</b>, entering <b>s3</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>s4</th><th>RHS</th></tr>
+<tr><td>s1</td><td>0</td><td>0</td><td>1</td><td>1/2</td><td>0</td><td>-1</td><td>3</td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>0</td><td>1/2</td><td>0</td><td>0</td><td>6</td></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>0</td><td>-1/2</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>s3</td><td>0</td><td>0</td><td>0</td><td>1/2</td><td>1</td><td>-3</td><td>3</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>3</td><td>33</td></tr>
+<tr><td>Ratio</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>Iteration 1: RHS &ge; 0 and all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>New optimum: \(x_1=1,\ x_2=6\), \(Z=3+30=33\) (\(s_1=3\), \(s_3=3\)). Direct check: with \(x_2\le6\) and \(x_1+x_2\le7\), \(3x_1+5x_2=3(x_1+x_2)+2x_2\le21+12=33\).</p></details></div>
+
+<h2>7. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Dual variable signs:</b> in a max primal, a \(\ge\) constraint gives \(y\le0\); to avoid sign errors, first convert to the canonical form (max with \(\le\), or min with \(\ge\)).</li>
+<li><b>Transposing:</b> the dual constraint \(j\) uses <i>column</i> \(j\) of \(A\); the dual objective uses \(b\); the dual RHS is \(c\).</li>
+<li><b>Direction:</b> primal max \(\Rightarrow\) dual min with \(\ge\) constraints; primal min \(\Rightarrow\) dual max with \(\le\) constraints.</li>
+<li><b>Reading duals from the tableau:</b> take the \(Z\)-row entries under the <i>initial</i> slack columns, and for artificial columns remove the \(M\). For a \(\ge\) constraint converted by \(-1\), the sign of \(y\) flips back.</li>
+<li><b>Complementary slackness:</b> use it both ways, but only on <i>optimal</i> pairs; the product conditions are necessary and sufficient (Theorem 4).</li>
+<li><b>Dual simplex pivot:</b> choose the leaving row first (most negative RHS), then the entering column by the minimum ratio over negative entries only. Never use a non-negative entry.</li>
+<li><b>Sensitivity ranges</b> are valid only while the basis does not change and for one parameter at a time.</li>
+<li><b>Infeasibility test:</b> a negative RHS row with no negative coefficient means the problem is infeasible.</li>
+</ul>
+
+<h2>8. Formula and Summary Sheet</h2>
+<div class="box">
+<ul>
+<li>(P) \(\max c^{\mathsf T}x,\ Ax\le b,\ x\ge0\) \(\leftrightarrow\) (D) \(\min b^{\mathsf T}y,\ A^{\mathsf T}y\ge c,\ y\ge0\). Dual of dual = primal.</li>
+<li>Max-primal: \(\le\leftrightarrow y\ge0\); \(\ge\leftrightarrow y\le0\); \(=\leftrightarrow y\) free; \(x\ge0\leftrightarrow\ge\); \(x\) free \(\leftrightarrow=\).</li>
+<li>Weak: \(c^{\mathsf T}x\le b^{\mathsf T}y\). Strong: optimal values equal; \(y^*=c_B^{\mathsf T}B^{-1}\). Table: primal unbounded \(\Rightarrow\) dual infeasible.</li>
+<li>Complementary slackness: \(y_i(b_i-(Ax)_i)=0\), \(x_j((A^{\mathsf T}y)_j-c_j)=0\).</li>
+<li>Shadow price \(=y_i^*=\partial Z^*/\partial b_i\).</li>
+<li>Dual simplex: leaving row = most negative RHS; entering = \(\min\frac{z_j-c_j}{|y_{rj}|}\), \(y_{rj}<0\); none \(\Rightarrow\) infeasible.</li>
+<li>Sensitivity: RHS: \(B^{-1}(b+\Delta e_i)\ge0\). Cost of a basic variable: all \(z_j-c_j+\delta y_{rj}\ge0\). New variable: \(y^{*\mathsf T}a-c\ge0\) keeps optimality. New constraint: dual simplex.</li>
+</ul></div>
+
+<h2>9. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Write the dual of Max \(Z=5x_1+12x_2+4x_3\), \(x_1+2x_2+x_3\le5\), \(2x_1-x_2+3x_3=2\), \(x\ge0\), and find both optimal solutions.</p><details><summary>Answer</summary><p>Dual: Min \(W=5y_1+2y_2\), \(y_1+2y_2\ge5\), \(2y_1-y_2\ge12\), \(y_1+3y_2\ge4\), \(y_1\ge0\), \(y_2\) free. Primal optimum \(x=(\frac95,\frac85,0)\), \(Z=\frac{141}5\) (Big-M simplex); dual optimum \(y=(\frac{29}5,-\frac25)\): the first two dual constraints are tight (\(\frac{29}5-\frac45=5\), \(\frac{58}5+\frac25=12\)), the third is \(\frac{29}5-\frac65=\frac{23}5>4\) so \(x_3=0\) \(\checkmark\); \(W=29-\frac45=\frac{141}5\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Solve by the dual simplex method: Min \(Z=3x_1+x_2\), \(x_1+x_2\ge1\), \(2x_1+3x_2\ge2\).</p><details><summary>Answer</summary><p>\(Z_{\min}=1\) at \((0,1)\); dual solution \(y=(1,0)\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Write the dual of Min \(Z=x_1+2x_2+3x_3\), \(x_1-x_2+x_3=4\), \(x_1+x_2+2x_3\ge6\), \(x\ge0\).</p><details><summary>Answer</summary><p>Max \(W=4y_1+6y_2\), \(y_1+y_2\le1\), \(-y_1+y_2\le2\), \(y_1+2y_2\le3\); \(y_1\) free, \(y_2\ge0\).</p></details></div>
+<div class="ex"><p><b>P4.</b> For Max \(Z=3x_1+2x_2\), \(x_1+x_2\le4\), \(2x_1+x_2\le6\), verify optimality of \((2,2)\) by complementary slackness.</p><details><summary>Answer</summary><p>Both constraints are tight and \(x_1,x_2>0\): \(y_1+2y_2=3\), \(y_1+y_2=2\Rightarrow y=(1,1)\ge0\); \(W=4+6=10=Z\).</p></details></div>
+<div class="ex"><p><b>P5.</b> In the tables/chairs problem (Chapter 19 Example 1) find the shadow prices.</p><details><summary>Answer</summary><p>Optimum \((20,30)\), both constraints tight: \(3y_1+y_2=25\), \(2y_1+y_2=20\Rightarrow y=(5,10)\); \(W=600+500=1100\). An extra carpentry hour is worth 5, an extra finishing hour 10.</p></details></div>
+<div class="ex"><p><b>P6.</b> Prove that if (P) and (D) are both feasible, both have optimal solutions.</p><details><summary>Answer</summary><p>By weak duality \(c^{\mathsf T}x\le b^{\mathsf T}y_0\) for all feasible \(x\): (P) is bounded above and feasible, hence has an optimum (fundamental theorem); similarly (D). Strong duality then gives equal values.</p></details></div>
+<div class="ex"><p><b>P7.</b> If (P) is unbounded, why is (D) infeasible?</p><details><summary>Answer</summary><p>If \(y_0\) were dual feasible, weak duality would give \(c^{\mathsf T}x\le b^{\mathsf T}y_0\) for every primal feasible \(x\), contradicting unboundedness.</p></details></div>
+<div class="ex"><p><b>P8.</b> For Wyndor, how far can the cost \(c_1=3\) fall without changing the optimal solution? What is the lower limit of \(b_1\)?</p><details><summary>Answer</summary><p>\(c_1\ge0\) (decrease of up to 3); \(b_1\ge2\).</p></details></div>
+<div class="ex"><p><b>P9.</b> In Example 12, for what profit of the third product does it enter at a zero level but give no gain?</p><details><summary>Answer</summary><p>\(c=\frac{13}2\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Add the constraint \(x_1\le1\) to Wyndor and re-optimise.</p><details><summary>Answer</summary><p>\((2,6)\) violates it. Using \(x_1=2+\frac13s_2-\frac13s_3\), the new row \(x_1+s_4=1\) becomes \(s_4+\frac13s_2-\frac13s_3=-1\). Leaving \(s_4\); the only negative entry is under \(s_3\), so \(s_3\) enters (ratio \(\frac{1}{1/3}=3\)). Then \(s_3=3+s_2+3s_4\), \(x_1=1-s_4\), \(x_2=6-\frac12s_2\): \((x_1,x_2)=(1,6)\), \(Z=33\). Direct check: \(x_1\le1,\ x_2\le6\) and \(3+12=15\le18\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Show that the dual of Max \(c^{\mathsf T}x\), \(Ax=b\), \(x\ge0\) is Min \(b^{\mathsf T}y\), \(A^{\mathsf T}y\ge c\), \(y\) free.</p><details><summary>Answer</summary><p>Replace the equations by \(Ax\le b\), \(-Ax\le-b\); dual variables \(y',y''\ge0\); the dual constraint is \(A^{\mathsf T}(y'-y'')\ge c\) and objective \(b^{\mathsf T}(y'-y'')\). Set \(y=y'-y''\).</p></details></div>
+<div class="ex"><p><b>P12.</b> A primal has optimal value 10. A dual feasible \(y\) gives \(b^{\mathsf T}y=12\). Can this \(y\) be optimal?</p><details><summary>Answer</summary><p>No: the optimal dual value equals 10 (strong duality), so \(y\) is not optimal; the gap 2 measures its sub-optimality.</p></details></div>
+
+<h2>10. UPSC-Style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> State and prove the weak and strong duality theorems of linear programming. (20 marks)</p>
+<details><summary>Solution</summary><p>Theorems 2 and 3 above; mention that strong duality was proved from the optimality criterion of the simplex method (final basis \(B\), \(y^*=c_B^{\mathsf T}B^{-1}\)).</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> Prove the complementary slackness theorem. Use it to show that \(x=(0,\frac32,1)\) is optimal for Min \(Z=4x_1+12x_2+18x_3\), \(x_1+3x_3\ge3\), \(2x_2+2x_3\ge5\). (15 marks)</p>
+<details><summary>Solution</summary><p>Theorem 4. For the verification: dual is Max \(3y_1+5y_2\), \(y_1\le4\), \(2y_2\le12\), \(3y_1+2y_2\le18\). Primal constraints are tight (\(3\cdot1=3\), \(3+2=5\)) so \(y_1,y_2\) may be positive; \(x_2,x_3>0\) forces dual constraints 2 and 3 tight: \(2y_2=12\), \(3y_1+2y_2=18\Rightarrow y=(2,6)\). Dual constraint 1: \(2\le4\) (slack) agrees with \(x_1=0\). \(y\) is dual feasible and \(3\cdot2+5\cdot6=36=4\cdot0+12\cdot\frac32+18\cdot1\). Hence both optimal.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Solve by the dual simplex method: Min \(Z=2x_1+x_2\) s.t. \(3x_1+x_2\ge3\), \(4x_1+3x_2\ge6\), \(x_1+x_2\le3\). (15 marks)</p>
+<details><summary>Solution</summary><p>Example 8: \(x=(\frac35,\frac65)\), \(Z_{\min}=\frac{12}5\); the tableaux are reproduced there (pivot rows \(s_2\) then \(s_1\); entering variables \(x_2\) then \(x_1\)).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Write the dual of: Min \(Z=x_1-3x_2-2x_3\) s.t. \(3x_1-x_2+2x_3\le7\), \(2x_1-4x_2\ge12\), \(-4x_1+3x_2+8x_3=10\), \(x_1,x_2\ge0\), \(x_3\) unrestricted. (10 marks)</p>
+<details><summary>Solution</summary><p>Min problem: \(\le\) row \(\to y_1\le0\); \(\ge\) row \(\to y_2\ge0\); \(=\) row \(\to y_3\) free. Dual constraints from the columns: \(x_1\ge0\): \(3y_1+2y_2-4y_3\le1\); \(x_2\ge0\): \(-y_1-4y_2+3y_3\le-3\); \(x_3\) free: \(2y_1+8y_3=-2\). Objective: Max \(W=7y_1+12y_2+10y_3\). (Equivalent with \(y_1'=-y_1\ge0\): Max \(-7y_1'+12y_2+10y_3\) s.t. \(-3y_1'+2y_2-4y_3\le1\), \(y_1'-4y_2+3y_3\le-3\), \(-2y_1'+8y_3=-2\).)</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> For the LPP Max \(Z=3x_1+5x_2\), \(x_1\le4\), \(2x_2\le12\), \(3x_1+2x_2\le18\): (a) write the dual and its solution, (b) find the range of \(c_2\) and \(b_2\) preserving the optimal basis, (c) re-optimise after adding \(x_1+x_2\le7\). (20 marks)</p>
+<details><summary>Solution</summary><p>(a) Example 1 and Example 6: \(y=(0,\frac32,1)\), \(W=36\). (b) \(c_2\ge2\) (Example 11); \(6\le b_2\le18\) (Example 10). (c) Example 13: \((1,6)\), \(Z=33\).</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Solve the LPP Min \(Z=5x_1+6x_2\), \(x_1+x_2\ge2\), \(4x_1+x_2\ge4\) by the dual simplex method and read the solution of its dual. (15 marks)</p>
+<details><summary>Solution</summary><p>Example 9: \(Z_{\min}=10\) at \((2,0)\); dual \(y=(5,0)\), \(W=2\cdot5+4\cdot0=10\).</p></details></div>
+
+<div class="ex"><p><b>Q7.</b> Show that the dual of the dual is the primal, and that the dual of an LPP with an equality constraint has an unrestricted variable. (10 marks)</p>
+<details><summary>Solution</summary><p>Theorem 1 and the "Equality constraints" paragraph of Section 2.</p></details></div>
+
+<hr>
+<p class="nav"><a href="19-lpp-graphical-simplex.html">&larr; Previous: 19. LPP, graphical, simplex</a> | <a href="index.html">Index</a> | <a href="21-transportation-assignment-tsp.html">Next: 21. Transportation, assignment, TSP &rarr;</a></p>
+</body></html>

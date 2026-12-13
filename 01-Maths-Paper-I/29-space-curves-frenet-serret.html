@@ -1,0 +1,137 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>29. Space curves, Frenet–Serret formulae</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>29. Space curves, Frenet–Serret formulae</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Space curves; arc length; tangent, principal normal, binormal; curvature and torsion; Frenet–Serret formulae; osculating, normal and rectifying planes; formulae for $\kappa,\tau$ in an arbitrary parameter; helices (Lancret's theorem), plane curves, spherical curves.</p>
+<p><b>Prerequisites:</b> Chapter 26 (vector differentiation, triple products); curvature of plane curves (Chapter 10).</p>
+<p><b>UPSC weightage / style:</b> A 10-mark question on "derive the Frenet–Serret formulae", "find curvature and torsion of the curve $\mathbf r=(\ldots)$", "show $\tau/\kappa$ is constant for a helix", or "find the osculating plane at a point". Usually combined with a numerical computation of $\kappa$ and $\tau$.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Curvature measures how fast a curve bends, torsion how fast it twists out of the plane. Together, $\kappa(s)$ and $\tau(s)$ determine a space curve up to a rigid motion, like the intrinsic equation of a plane curve. The moving frame $(\mathbf T,\mathbf N,\mathbf B)$ also gives the natural components of velocity and acceleration of a particle.</p>
+
+<h2>2. Arc length and the tangent</h2>
+<div class='box def'>Let $\mathbf r(t)$ be a smooth curve with $\mathbf r'(t)\neq\mathbf 0$ (regular). Arc length from $t_0$: $s(t)=\displaystyle\int_{t_0}^t|\mathbf r'(u)|\,du$, so $\dfrac{ds}{dt}=|\mathbf r'|$ (speed). The <b>unit tangent</b> is $\mathbf T=\dfrac{d\mathbf r}{ds}=\dfrac{\mathbf r'}{|\mathbf r'|}$. Throughout, a dash on a quantity with $s$ as variable denotes $\dfrac d{ds}$; with $t$ a general parameter dots/primes denote $\dfrac d{dt}$ (the context is stated).</div>
+<div class='box def'><b>Curvature and principal normal.</b> Since $|\mathbf T|=1$, $\mathbf T\cdot\dfrac{d\mathbf T}{ds}=0$. The <b>curvature</b> is $\kappa=\Big|\dfrac{d\mathbf T}{ds}\Big|\ge0$, the radius of curvature $\rho=\dfrac1\kappa$. If $\kappa\neq0$ the <b>principal normal</b> is $\mathbf N=\dfrac1\kappa\dfrac{d\mathbf T}{ds}$ (a unit vector perpendicular to $\mathbf T$, pointing to the concave side); the <b>binormal</b> is $\mathbf B=\mathbf T\times\mathbf N$. $(\mathbf T,\mathbf N,\mathbf B)$ is a right-handed orthonormal frame at each point.</div>
+
+<h2>3. The Frenet–Serret formulae</h2>
+<div class='box thm'><b>Theorem 1.</b> There is a scalar $\tau(s)$, the <b>torsion</b>, such that
+$$\frac{d\mathbf T}{ds}=\kappa\mathbf N,\qquad\frac{d\mathbf N}{ds}=-\kappa\mathbf T+\tau\mathbf B,\qquad\frac{d\mathbf B}{ds}=-\tau\mathbf N.$$
+<p><i>Proof.</i> The first is the definition of $\mathbf N$. Next, $\mathbf B\cdot\mathbf B=1$ gives $\mathbf B'\perp\mathbf B$. Also $\mathbf B'=\mathbf T'\times\mathbf N+\mathbf T\times\mathbf N'=\kappa\mathbf N\times\mathbf N+\mathbf T\times\mathbf N'=\mathbf T\times\mathbf N'$, which is perpendicular to $\mathbf T$. A vector perpendicular to both $\mathbf T$ and $\mathbf B$ is parallel to $\mathbf N$: $\mathbf B'=-\tau\mathbf N$ (defining $\tau$; $\tau=-\mathbf B'\cdot\mathbf N$). Finally $\mathbf N=\mathbf B\times\mathbf T$, so $\mathbf N'=\mathbf B'\times\mathbf T+\mathbf B\times\mathbf T'=-\tau\mathbf N\times\mathbf T+\kappa\mathbf B\times\mathbf N=\tau\mathbf B-\kappa\mathbf T$ (since $\mathbf N\times\mathbf T=-\mathbf B$, $\mathbf B\times\mathbf N=-\mathbf T$). $\blacksquare$</p>
+In matrix form $\dfrac d{ds}(\mathbf T,\mathbf N,\mathbf B)^{\top}=\begin{pmatrix}0&\kappa&0\\-\kappa&0&\tau\\0&-\tau&0\end{pmatrix}(\mathbf T,\mathbf N,\mathbf B)^{\top}$; the matrix is skew-symmetric (as for any rotating orthonormal frame). Darboux vector: $\boldsymbol\omega=\tau\mathbf T+\kappa\mathbf B$ satisfies $\mathbf T'=\boldsymbol\omega\times\mathbf T$, etc.</div>
+<div class='box thm'><b>Theorem 2 (fundamental theorem, statement).</b> Given continuous $\kappa(s)>0$ and $\tau(s)$, there is a space curve with these curvature and torsion, unique up to a rigid motion.</div>
+
+<h2>4. Planes and lines associated with a point</h2>
+<div class='box def'>At a point $\mathbf r$ of the curve with frame $(\mathbf T,\mathbf N,\mathbf B)$, for a running point $\mathbf R$:
+<ul>
+<li><b>Tangent line:</b> $\mathbf R=\mathbf r+\lambda\mathbf T$. <b>Principal normal line:</b> $\mathbf R=\mathbf r+\lambda\mathbf N$. <b>Binormal line:</b> $\mathbf R=\mathbf r+\lambda\mathbf B$.</li>
+<li><b>Osculating plane</b> (contains $\mathbf T,\mathbf N$): $(\mathbf R-\mathbf r)\cdot\mathbf B=0$, equivalently $[\mathbf R-\mathbf r,\ \mathbf r',\ \mathbf r'']=0$.</li>
+<li><b>Normal plane</b> (contains $\mathbf N,\mathbf B$): $(\mathbf R-\mathbf r)\cdot\mathbf T=0$.</li>
+<li><b>Rectifying plane</b> (contains $\mathbf T,\mathbf B$): $(\mathbf R-\mathbf r)\cdot\mathbf N=0$.</li>
+</ul></div>
+
+<h2>5. Formulae for a general parameter</h2>
+<div class='box thm'><b>Theorem 3.</b> For $\mathbf r(t)$ with $\dot s=|\mathbf r'|$ ($'=d/dt$):
+$$\kappa=\frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3},\qquad\tau=\frac{[\mathbf r'\ \mathbf r''\ \mathbf r''']}{|\mathbf r'\times\mathbf r''|^2},\qquad\mathbf B=\frac{\mathbf r'\times\mathbf r''}{|\mathbf r'\times\mathbf r''|},\qquad\mathbf N=\mathbf B\times\mathbf T.$$
+Also $\mathbf v=\dot s\mathbf T$ and $\mathbf a=\ddot s\,\mathbf T+\kappa\dot s^2\mathbf N$.
+<p><i>Proof.</i> $\mathbf r'=\dot s\mathbf T$. $\mathbf r''=\ddot s\mathbf T+\dot s\dfrac{d\mathbf T}{dt}=\ddot s\mathbf T+\dot s^2\kappa\mathbf N$. Hence $\mathbf r'\times\mathbf r''=\dot s^3\kappa\,\mathbf T\times\mathbf N=\dot s^3\kappa\mathbf B$, giving $\kappa=\dfrac{|\mathbf r'\times\mathbf r''|}{\dot s^3}$ and the formula for $\mathbf B$ ($\kappa>0$). Differentiating again, the only term in $\mathbf r'''$ with a $\mathbf B$-component comes from $\dot s^2\kappa\dfrac{d\mathbf N}{dt}=\dot s^2\kappa\dot s(-\kappa\mathbf T+\tau\mathbf B)$: $\mathbf r'''=(\dots)\mathbf T+(\dots)\mathbf N+\dot s^3\kappa\tau\mathbf B$. Then $[\mathbf r'\mathbf r''\mathbf r''']=(\mathbf r'\times\mathbf r'')\cdot\mathbf r'''=\dot s^3\kappa\cdot\dot s^3\kappa\tau=\dot s^6\kappa^2\tau$, and $|\mathbf r'\times\mathbf r''|^2=\dot s^6\kappa^2$; divide. $\blacksquare$</p></div>
+<div class='box thm'><b>Plane curve $y=f(x)$:</b> $\kappa=\dfrac{|y''|}{(1+y'^2)^{3/2}}$, $\tau=0$. A straight line has $\kappa=0$.
+<p><i>Proof.</i> Take $\mathbf r=(x,f(x),0)$: $\mathbf r'=(1,y',0)$, $\mathbf r''=(0,y'',0)$, $\mathbf r'\times\mathbf r''=(0,0,y'')$; apply the formula. $\kappa\equiv0$ iff $\mathbf T$ constant iff the curve is a straight line. $\blacksquare$</p></div>
+<div class='box thm'><b>Theorem 4.</b> A curve with $\kappa\neq0$ is a plane curve iff $\tau\equiv0$.
+<p><i>Proof.</i> If the curve lies in a plane, $\mathbf T,\mathbf N$ lie in it, so $\mathbf B$ is a fixed unit normal, $\mathbf B'=0$, $\tau=0$. Conversely, $\tau=0\Rightarrow\mathbf B'=0\Rightarrow\mathbf B=\mathbf b$ constant. Then $\dfrac d{ds}(\mathbf r\cdot\mathbf b)=\mathbf T\cdot\mathbf b=0$, so $\mathbf r\cdot\mathbf b=$ const: the curve lies in a plane. $\blacksquare$</p></div>
+
+<h2>6. Worked examples</h2>
+<div class='box ex'><b>Example 1 (circular helix).</b> $\mathbf r=(a\cos t,a\sin t,bt)$, $a>0$. Find $\mathbf T,\mathbf N,\mathbf B,\kappa,\tau$.
+<details><summary>Solution</summary>$\mathbf r'=(-a\sin t,a\cos t,b)$, $|\mathbf r'|=\sqrt{a^2+b^2}=c$ (constant speed; $s=ct$). $\mathbf r''=(-a\cos t,-a\sin t,0)$. $\mathbf r'\times\mathbf r''=(ab\sin t,\,-ab\cos t,\,a^2)$, $|\cdot|=ac$. $\mathbf r'''=(a\sin t,-a\cos t,0)$; $[\mathbf r'\mathbf r''\mathbf r''']=(ab\sin t)(a\sin t)+(-ab\cos t)(-a\cos t)=a^2b$. Hence
+$$\kappa=\frac{ac}{c^3}=\frac a{a^2+b^2},\qquad\tau=\frac{a^2b}{a^2c^2}=\frac b{a^2+b^2}.$$
+$\mathbf T=\dfrac1c(-a\sin t,a\cos t,b)$, $\mathbf N=(-\cos t,-\sin t,0)$ (towards the axis), $\mathbf B=\dfrac1c(b\sin t,-b\cos t,a)$ ($=\mathbf T\times\mathbf N$ ✓). Both $\kappa$ and $\tau$ are constant, and $\tau/\kappa=b/a$. For $b=0$: circle with $\kappa=1/a$, $\tau=0$.</details></div>
+<div class='box ex'><b>Example 2 (twisted cubic).</b> $\mathbf r=(t,t^2,t^3)$.
+<details><summary>Solution</summary>$\mathbf r'=(1,2t,3t^2)$, $\mathbf r''=(0,2,6t)$, $\mathbf r'''=(0,0,6)$. $\mathbf r'\times\mathbf r''=(12t^2-6t^2,\ -6t,\ 2)=(6t^2,-6t,2)$; $|\cdot|^2=36t^4+36t^2+4$. $\kappa=\dfrac{2\sqrt{9t^4+9t^2+1}}{(1+4t^2+9t^4)^{3/2}}$; $[\mathbf r'\mathbf r''\mathbf r''']=12$, $\tau=\dfrac{12}{36t^4+36t^2+4}=\dfrac3{9t^4+9t^2+1}$. At $t=0$: $\kappa=2$, $\tau=3$, $\mathbf T=(1,0,0)$, $\mathbf N=(0,1,0)$, $\mathbf B=(0,0,1)$.</details></div>
+<div class='box ex'><b>Example 3 ($\kappa=\tau$).</b> $x=3t,\ y=3t^2,\ z=2t^3$. Show $\kappa=\tau=\dfrac2{3(1+2t^2)^2}$.
+<details><summary>Solution</summary>$\mathbf r'=(3,6t,6t^2)$, $|\mathbf r'|=3(1+2t^2)$; $\mathbf r''=(0,6,12t)$; $\mathbf r'''=(0,0,12)$. $\mathbf r'\times\mathbf r''=(72t^2-36t^2,\ -36t,\ 18)=(36t^2,-36t,18)$, $|\cdot|=18\sqrt{4t^4+4t^2+1}=18(2t^2+1)$. $\kappa=\dfrac{18(1+2t^2)}{27(1+2t^2)^3}=\dfrac2{3(1+2t^2)^2}$. $[\mathbf r'\mathbf r''\mathbf r''']=18\cdot12=216$; $\tau=\dfrac{216}{324(1+2t^2)^2}=\dfrac2{3(1+2t^2)^2}$ ✓.</details></div>
+<div class='box ex'><b>Example 4.</b> Planes at $t=1$ of the twisted cubic $\mathbf r=(t,t^2,t^3)$.
+<details><summary>Solution</summary>Point $(1,1,1)$; $\mathbf r'=(1,2,3)$; $\mathbf r'\times\mathbf r''=(6,-6,2)\parallel\mathbf B=(3,-3,1)$. Normal plane: $(x-1)+2(y-1)+3(z-1)=0\Rightarrow x+2y+3z=6$. Osculating: $3(x-1)-3(y-1)+(z-1)=0\Rightarrow3x-3y+z=1$. Rectifying: normal $\mathbf N\parallel\mathbf B\times\mathbf T=(3,-3,1)\times(1,2,3)=(-11,-8,9)$; $11(x-1)+8(y-1)-9(z-1)=0\Rightarrow11x+8y-9z=10$.</details></div>
+<div class='box ex'><b>Example 5 (conical spiral).</b> $\mathbf r=e^t(\cos t,\sin t,1)$. Find $\kappa,\tau$.
+<details><summary>Solution</summary>$\mathbf r'=e^t(\cos t-\sin t,\ \sin t+\cos t,\ 1)$, $|\mathbf r'|=\sqrt3e^t$. $\mathbf r''=e^t(-2\sin t,\ 2\cos t,\ 1)$. $\mathbf r'\times\mathbf r''=e^{2t}(\sin t-\cos t,\ -(\sin t+\cos t),\ 2)$, $|\cdot|^2=6e^{4t}$. $\kappa=\dfrac{\sqrt6e^{2t}}{3\sqrt3e^{3t}}=\dfrac{\sqrt2}3e^{-t}$. $\mathbf r'''=e^t(-2\sin t-2\cos t,\ 2\cos t-2\sin t,\ 1)$; $[\mathbf r'\mathbf r''\mathbf r''']=e^{3t}\big[-2(\sin^2t-\cos^2t)-2(\cos^2t-\sin^2t)+2\big]=2e^{3t}$. $\tau=\dfrac{2e^{3t}}{6e^{4t}}=\dfrac{e^{-t}}3$. Note $\tau/\kappa=\dfrac1{\sqrt2}$ is constant: a general helix on a cone.</details></div>
+<div class='box ex'><b>Example 6 (plane curve).</b> Curvature of $y=\ln\cos x$ and of $y=x^2$ at the vertex.
+<details><summary>Solution</summary>$y'=-\tan x$, $y''=-\sec^2x$: $\kappa=\dfrac{\sec^2x}{\sec^3x}=\cos x$. $y=x^2$: $\kappa=\dfrac2{(1+4x^2)^{3/2}}$, at $x=0$: $2$, $\rho=\tfrac12$.</details></div>
+<div class='box ex'><b>Example 7 (acceleration components).</b> Particle on the helix with $t$ = time and $b\neq0$: find $a_t$, $a_n$.
+<details><summary>Solution</summary>$\dot s=c$ constant so $a_t=0$; $a_n=\kappa\dot s^2=\dfrac a{c^2}c^2=a$. Check: $\mathbf r''=(-a\cos t,-a\sin t,0)$ has magnitude $a$ ✓.</details></div>
+
+<h2>7. Helices and spherical curves</h2>
+<div class='box thm'><b>Theorem 5 (Lancret).</b> A curve ($\kappa\neq0$) is a <b>general helix</b> (its tangent makes a constant angle $\alpha$ with a fixed direction $\mathbf a$) iff $\dfrac\tau\kappa$ is constant ($=\pm\cot\alpha$).
+<p><i>Proof.</i> ($\Rightarrow$) Let $\mathbf T\cdot\mathbf a=\cos\alpha$ with $\mathbf a$ a fixed unit vector. Differentiate: $\kappa\mathbf N\cdot\mathbf a=0$, so $\mathbf a\perp\mathbf N$ and $\mathbf a=\cos\alpha\,\mathbf T+\varepsilon\sin\alpha\,\mathbf B$ with $\varepsilon=\pm1$ (constant by continuity). Differentiate again: $\mathbf 0=\cos\alpha\,\kappa\mathbf N-\varepsilon\sin\alpha\,\tau\mathbf N$, so $\dfrac\tau\kappa=\varepsilon\cot\alpha$, a constant. ($\Leftarrow$) If $\tau=\kappa\cot\alpha$ (constant), set $\mathbf a=\cos\alpha\mathbf T+\sin\alpha\mathbf B$; $\mathbf a'=(\kappa\cos\alpha-\tau\sin\alpha)\mathbf N=0$. So $\mathbf a$ is constant and $\mathbf T\cdot\mathbf a=\cos\alpha$. $\blacksquare$</p>
+The circular helix ($\tau/\kappa=b/a$) is the case with both constant; and Example 5 is a non-circular general helix.</div>
+<div class='box thm'><b>Theorem 6 (spherical curves).</b> If a curve with $\kappa,\tau\neq0$ lies on a sphere of radius $R$, then $\rho^2+(\sigma\rho')^2=R^2$ (with $\rho=1/\kappa$, $\sigma=1/\tau$, $'=d/ds$); the converse holds as well.
+<p><i>Proof.</i> If $|\mathbf r-\mathbf c|^2=R^2$, then $(\mathbf r-\mathbf c)\cdot\mathbf T=0$, so $\mathbf r-\mathbf c=\lambda\mathbf N+\mu\mathbf B$. Differentiating: $\mathbf T=\lambda'\mathbf N+\lambda(-\kappa\mathbf T+\tau\mathbf B)+\mu'\mathbf B-\mu\tau\mathbf N$. Comparing $\mathbf T$: $1=-\lambda\kappa\Rightarrow\lambda=-\rho$. Comparing $\mathbf N$: $0=\lambda'-\mu\tau\Rightarrow\mu=\sigma\lambda'=-\sigma\rho'$. Hence $R^2=\lambda^2+\mu^2=\rho^2+(\sigma\rho')^2$. $\blacksquare$</p></div>
+
+<h2>8. Common mistakes</h2>
+<ul class='box note'>
+<li>Using $\kappa=\dfrac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|}$ (missing the cube) or $\tau=\dfrac{[\ldots]}{|\mathbf r'\times\mathbf r''|}$ (missing the square).</li>
+<li>Differentiating $\mathbf T$ with respect to $t$ and forgetting to divide by $\dot s$ to get $d\mathbf T/ds$.</li>
+<li>Forgetting that $\mathbf N$ is defined only where $\kappa\ne0$; and sign errors in $d\mathbf B/ds=-\tau\mathbf N$.</li>
+<li>Computing the triple product $[\mathbf r'\mathbf r''\mathbf r''']$ in the wrong order (sign of $\tau$); the sign of $\tau$ matters (right- vs left-handed helix: $\tau>0$ iff $b>0$ in Example 1).</li>
+<li>Confusing osculating plane (normal $\mathbf B$) with normal plane (normal $\mathbf T$).</li>
+<li>Assuming $\kappa=\tau$ implies the curve is a helix of constant $\kappa$: only the ratio must be constant.</li>
+</ul>
+
+<h2>9. Summary / formula sheet</h2>
+<ul>
+<li>$\mathbf T=\dfrac{d\mathbf r}{ds}$, $\mathbf T'=\kappa\mathbf N$, $\mathbf B=\mathbf T\times\mathbf N$; $\mathbf N'=-\kappa\mathbf T+\tau\mathbf B$; $\mathbf B'=-\tau\mathbf N$.</li>
+<li>$\kappa=\dfrac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}$, $\tau=\dfrac{[\mathbf r'\mathbf r''\mathbf r''']}{|\mathbf r'\times\mathbf r''|^2}$, $\mathbf B\parallel\mathbf r'\times\mathbf r''$.</li>
+<li>Helix $(a\cos t,a\sin t,bt)$: $\kappa=\dfrac a{a^2+b^2}$, $\tau=\dfrac b{a^2+b^2}$.</li>
+<li>Planes: osculating $\perp\mathbf B$, normal $\perp\mathbf T$, rectifying $\perp\mathbf N$.</li>
+<li>Plane curve $\iff\tau=0$; general helix $\iff\tau/\kappa$ constant; sphere: $\rho^2+(\sigma\rho')^2=R^2$.</li>
+<li>$\mathbf a=\ddot s\mathbf T+\kappa\dot s^2\mathbf N$.</li>
+</ul>
+
+<h2>10. Practice problems</h2>
+<ol>
+<li>Find $\kappa,\tau$ for the helix $a=3$, $b=4$.
+<details><summary>Answer</summary>$\kappa=\dfrac3{25}$, $\tau=\dfrac4{25}$.</details></li>
+<li>Find $\mathbf T,\mathbf N,\mathbf B$ of $\mathbf r=(t,t^2,t^3)$ at $t=0$.
+<details><summary>Answer</summary>$(1,0,0),(0,1,0),(0,0,1)$.</details></li>
+<li>Find $\kappa$ and $\tau$ of $(t,t^2,t^3)$ at $t=1$.
+<details><summary>Answer</summary>$\kappa=\dfrac{2\sqrt{19}}{14^{3/2}}$, $\tau=\dfrac3{19}$.</details></li>
+<li>Show $\kappa=\tau$ for $x=3t,y=3t^2,z=2t^3$.
+<details><summary>Answer</summary>Example 3.</details></li>
+<li>Curvature of $y=\ln\cos x$.
+<details><summary>Answer</summary>$\cos x$.</details></li>
+<li>Equation of the osculating plane of $(t,t^2,t^3)$ at $t=1$.
+<details><summary>Answer</summary>$3x-3y+z=1$.</details></li>
+<li>Normal and rectifying planes there.
+<details><summary>Answer</summary>$x+2y+3z=6$ and $11x+8y-9z=10$.</details></li>
+<li>Prove $\tau=0$ implies a plane curve.
+<details><summary>Answer</summary>Theorem 4.</details></li>
+<li>Show $\tau/\kappa$ for $e^t(\cos t,\sin t,1)$ is constant and find $\rho$ and the radius of torsion.
+<details><summary>Answer</summary>$\tau/\kappa=\tfrac1{\sqrt2}$; $\rho=\dfrac{3e^t}{\sqrt2}$; $\sigma=3e^t$.</details></li>
+<li>For a particle on the helix with $t$ as time, find the tangential and normal acceleration.
+<details><summary>Answer</summary>$a_t=0$, $a_n=a$.</details></li>
+<li>Show that a curve of constant curvature $\kappa$ and zero torsion is a circle.
+<details><summary>Answer</summary>Plane (Theorem 4) with $\kappa=$ const $\Rightarrow$ circle of radius $1/\kappa$ (e.g. $\mathbf T'=\kappa\mathbf N$, $\mathbf N'=-\kappa\mathbf T$ gives $\mathbf r+\mathbf N/\kappa=$ const).</details></li>
+<li>Prove $\kappa=\dfrac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}$.
+<details><summary>Answer</summary>Theorem 3.</details></li>
+<li>Show that for the circular helix the angle between $\mathbf T$ and the $z$-axis is constant, and compute it.
+<details><summary>Answer</summary>$\cos\alpha=\dfrac bc=\dfrac b{\sqrt{a^2+b^2}}$; also $\cot\alpha=b/a=\tau/\kappa$ ✓.</details></li>
+</ol>
+
+<h2>11. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>Derive the Frenet–Serret formulae for a space curve.
+<details><summary>Solution</summary>Theorem 1.</details></li>
+<li>Find the curvature and torsion of the circular helix $\mathbf r=(a\cos t,a\sin t,bt)$ and show that the tangent makes a constant angle with the axis.
+<details><summary>Solution</summary>Example 1 and Practice 13.</details></li>
+<li>Prove that a curve is a general helix iff the ratio of torsion to curvature is constant.
+<details><summary>Solution</summary>Theorem 5.</details></li>
+<li>For the curve $x=3t,y=3t^2,z=2t^3$ prove $\kappa=\tau=\dfrac2{3(1+2t^2)^2}$.
+<details><summary>Solution</summary>Example 3.</details></li>
+<li>Find the equations of the tangent, the principal normal, the binormal and the osculating plane to the curve $\mathbf r=(t,t^2,t^3)$ at $t=1$.
+<details><summary>Solution</summary>Point $(1,1,1)$; $\mathbf T\parallel(1,2,3)$; $\mathbf B\parallel(3,-3,1)$; $\mathbf N\parallel\mathbf B\times\mathbf T\parallel(-11,-8,9)$. Tangent: $\dfrac{x-1}1=\dfrac{y-1}2=\dfrac{z-1}3$. Principal normal: $\dfrac{x-1}{-11}=\dfrac{y-1}{-8}=\dfrac{z-1}9$. Binormal: $\dfrac{x-1}3=\dfrac{y-1}{-3}=\dfrac{z-1}1$. Osculating plane: $3x-3y+z=1$.</details></li>
+<li>Prove that a curve is a plane curve iff its torsion is identically zero, and find the curvature of $y=x^3$ at $x=1$ as a plane curve.
+<details><summary>Solution</summary>Theorem 4. $y'=3$, $y''=6$: $\kappa=\dfrac{6}{(1+9)^{3/2}}=\dfrac6{10\sqrt{10}}=\dfrac{3}{5\sqrt{10}}\approx0.19$.</details></li>
+<li>Show that a curve lies on a sphere of radius $R$ only if $\rho^2+(\sigma\rho')^2=R^2$.
+<details><summary>Solution</summary>Theorem 6.</details></li>
+<li>For the curve $\mathbf r=e^t(\cos t,\sin t,1)$ find $\kappa,\tau$ and show that it is a general helix.
+<details><summary>Solution</summary>Example 5: $\kappa=\tfrac{\sqrt2}3e^{-t}$, $\tau=\tfrac13e^{-t}$, ratio $\tfrac1{\sqrt2}$ constant, so by Lancret it is a general helix (it lies on the cone, with tangent at constant angle $\alpha=\cot^{-1}\tfrac1{\sqrt2}$ to the axis direction).</details></li>
+</ol>
+
+<div class='nav'><a href='28-integral-theorems.html'>← Line/surface/volume integrals, Green, Gauss, Stokes</a><span></span></div></body></html>

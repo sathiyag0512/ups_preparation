@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10. Asymptotes, Curvature, Singular Points, Curve Tracing</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>10. Asymptotes, Curvature, Singular Points, Curve Tracing</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Asymptotes (Cartesian and polar); curvature and radius of curvature (Cartesian, parametric, polar, pedal forms); centre of curvature and evolute; singular points (node, cusp, conjugate point); tracing of standard curves (Cartesian, parametric, polar).</p>
+<p><b>Prerequisites:</b> Chapter 08-09 (limits, derivatives), parametric and polar coordinates, basic conics.</p>
+<p><b>UPSC weightage / style:</b> Usually one question of 8-15 marks: "find the asymptotes of ...", "find the radius of curvature at ... ", "find the nature of the singular point at the origin", or "trace the curve ...". Curve tracing for a named curve (folium, cissoid, astroid, cardioid, lemniscate) appears frequently.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Asymptotes describe the behaviour of a curve at infinity; curvature measures how fast the direction of the tangent turns (how "bent" a curve is); singular points are where a curve fails to be a smooth one-dimensional manifold. Together with symmetry and region analysis they let us sketch the global shape of a curve without a plotter.</p>
+
+<h2>2. Asymptotes</h2>
+<div class="def">
+<p>A straight line \(L\) is an <b>asymptote</b> of a curve if the perpendicular distance from a point \(P\) on the curve to \(L\) tends to \(0\) as \(P\to\infty\) along some branch. Types: <b>vertical</b> \(x=a\) (\(y\to\pm\infty\) as \(x\to a\)), <b>horizontal</b> \(y=b\) (\(y\to b\) as \(x\to\pm\infty\)), <b>oblique</b> \(y=mx+c\).</p>
+</div>
+
+<h3>2.1 Explicit functions \(y=f(x)\)</h3>
+<p>Vertical: points \(a\) where \(f(x)\to\pm\infty\) as \(x\to a^\pm\). Oblique/horizontal as \(x\to+\infty\) (and separately \(-\infty\)):
+\[m=\lim_{x\to\infty}\frac{f(x)}x,\qquad c=\lim_{x\to\infty}\big(f(x)-mx\big),\]
+both finite. Horizontal is \(m=0\).</p>
+
+<div class="ex"><p><b>Example 1.</b> Asymptotes of \(y=\dfrac{x^2}{x-1}\).</p>
+<details><summary>Solution</summary><p>Vertical: \(x=1\). \(m=\lim\frac{x}{x-1}=1\); \(c=\lim\big(\frac{x^2}{x-1}-x\big)=\lim\frac{x}{x-1}=1\). Oblique asymptote \(y=x+1\) (same at \(-\infty\)). Indeed \(y=x+1+\frac1{x-1}\).</p></details></div>
+
+<h3>2.2 Algebraic curves \(f(x,y)=0\) of degree \(n\)</h3>
+<p>Write \(f=\phi_n(x,y)+\phi_{n-1}(x,y)+\dots+\phi_0\), where \(\phi_k\) is homogeneous of degree \(k\). Put \(y=mx\): \(\phi_k(x,mx)=x^k\phi_k(1,m)\); write \(\phi_k(m)\) for \(\phi_k(1,m)\).</p>
+<div class="thm">
+<p><b>Theorem 1 (oblique asymptotes).</b> The slopes \(m\) of the asymptotes are the real roots of \(\phi_n(m)=0\). For a simple root \(m\) the asymptote is \(y=mx+c\) with
+\[c=-\frac{\phi_{n-1}(m)}{\phi_n'(m)}.\]
+If \(m\) is a root with \(\phi_n'(m)=0\) (a repeated root) and \(\phi_{n-1}(m)=0\), then \(c\) satisfies \(\dfrac{c^2}{2!}\phi_n''(m)+c\,\phi_{n-1}'(m)+\phi_{n-2}(m)=0\), giving two parallel asymptotes.</p>
+<p><i>Proof (simple-root case).</i> Substitute \(y=mx+c\) into \(f=0\): the result is a polynomial in \(x\) of degree \(n\):
+\[x^n\phi_n(m)+x^{n-1}\big[c\,\phi_n'(m)+\phi_{n-1}(m)\big]+x^{n-2}\Big[\tfrac{c^2}{2}\phi_n''(m)+c\,\phi_{n-1}'(m)+\phi_{n-2}(m)\Big]+\cdots=0\]
+(Taylor expansion of \(\phi_k(1,m+c/x)\) in \(c/x\)). The line is an asymptote iff it meets the curve at two points at infinity, i.e. the coefficients of \(x^n\) and \(x^{n-1}\) vanish: \(\phi_n(m)=0\) and \(c\phi_n'(m)+\phi_{n-1}(m)=0\). In the repeated-root case \(\phi_n'(m)=0\), so the \(x^{n-1}\) coefficient reduces to \(\phi_{n-1}(m)\) (must vanish) and the \(x^{n-2}\) coefficient must vanish, giving the quadratic in \(c\). \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Theorem 2 (asymptotes parallel to axes).</b> Asymptotes parallel to the \(x\)-axis are obtained by equating to zero the coefficient of the highest power of \(x\) in \(f(x,y)\) (a polynomial in \(y\)); those parallel to the \(y\)-axis by equating to zero the coefficient of the highest power of \(y\). (These correspond to the roots \(m=0\) and \(m=\infty\) of \(\phi_n\), which the equation \(\phi_n(m)=0\) cannot see when \(\phi_n\) lacks \(x^n\) or \(y^n\).)</p>
+</div>
+<div class="note"><p><b>Number of asymptotes.</b> A curve of degree \(n\) has at most \(n\) asymptotes. The \(n\) points at infinity: an asymptote meets the curve in at most \(n-2\) further finite points.</p></div>
+
+<div class="ex"><p><b>Example 2.</b> Asymptotes of the folium \(x^3+y^3=3axy\).</p>
+<details><summary>Solution</summary><p>\(\phi_3=x^3+y^3\Rightarrow\phi_3(m)=1+m^3\); real root \(m=-1\). \(\phi_2=-3axy\Rightarrow\phi_2(m)=-3am\); \(\phi_3'(m)=3m^2\). At \(m=-1\): \(\phi_2=3a\), \(\phi_3'=3\), \(c=-\frac{3a}3=-a\). Asymptote \(y=-x-a\), i.e. \(x+y+a=0\). Only one (the other two roots of \(1+m^3\) are complex).</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Asymptotes of \(y^2(x-2a)=x^3-a^3\).</p>
+<details><summary>Solution</summary><p>Expand: \(xy^2-2ay^2-x^3+a^3=0\). \(\phi_3=xy^2-x^3\Rightarrow\phi_3(m)=m^2-1\), roots \(m=\pm1\). \(\phi_2=-2ay^2\Rightarrow\phi_2(m)=-2am^2\); \(\phi_3'(m)=2m\). \(c=\frac{2am^2}{2m}=am\). So \(y=x+a\) and \(y=-x-a\). Parallel to \(y\)-axis: coefficient of \(y^2\) is \(x-2a\): \(x=2a\). Three asymptotes (degree 3).</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Asymptotes of \(x^3+3x^2y-4y^3-x+y+3=0\).</p>
+<details><summary>Solution</summary><p>\(\phi_3(m)=1+3m-4m^3=-(m-1)(2m+1)^2\). \(\phi_2\equiv0\), \(\phi_1(m)=-1+m\), \(\phi_0=3\). Simple root \(m=1\): \(\phi_3'(1)=3-12=-9\), \(c=-\frac{0}{-9}=0\): asymptote \(y=x\). Repeated root \(m=-\frac12\): \(\phi_3'(m)=3-12m^2=0\) \(\checkmark\), \(\phi_2(m)=0\) \(\checkmark\). \(\phi_3''(m)=-24m=12\). Equation: \(\frac{c^2}2\cdot12+c\phi_2'(m)+\phi_1(m)=0\Rightarrow6c^2+0+(-1-\frac12)=0\Rightarrow c^2=\frac14\), \(c=\pm\frac12\). Asymptotes \(y=-\frac x2\pm\frac12\), i.e. \(x+2y=\pm1\). Total three.</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Asymptotes of \(x^2y-xy^2+x+y+1=0\).</p>
+<details><summary>Solution</summary><p>Highest power of \(x\) is \(x^2\) with coefficient \(y\): \(y=0\). Highest power of \(y\) is \(y^2\) with coefficient \(-x\): \(x=0\). \(\phi_3=xy(x-y)\Rightarrow\phi_3(m)=m-m^2\), root \(m=1\) (besides \(0,\infty\)); \(\phi_3'(1)=1-2=-1\); \(\phi_2=0\), so \(c=0\): \(y=x\). Asymptotes \(x=0,y=0,y=x\).</p></details></div>
+
+<h3>2.3 Polar asymptotes</h3>
+<div class="thm"><p><b>Theorem 3.</b> For \(r=f(\theta)\), let \(u=1/r\). If \(u(\alpha)=0\) (i.e. \(r\to\infty\) as \(\theta\to\alpha\)) and \(u'(\alpha)\ne0\), the curve has the asymptote \(r\sin(\theta-\alpha)=p\), \(p=\dfrac1{u'(\alpha)}\).</p>
+<p><i>Proof.</i> The distance of \((r,\theta)\) from the line through the origin with direction \(\alpha\) is \(|r\sin(\theta-\alpha)|=\frac{\sin(\theta-\alpha)}{u(\theta)}\). As \(\theta\to\alpha\), \(u(\theta)\approx u'(\alpha)(\theta-\alpha)\), so this tends to \(\frac1{u'(\alpha)}=p\). The line parallel to direction \(\alpha\) at signed distance \(p\) is the asymptote. \(\square\)</p></div>
+
+<div class="ex"><p><b>Example 6.</b> Asymptotes of \(r=a\tan\theta\) and of \(r\theta=a\).</p>
+<details><summary>Solution</summary><p>(i) \(u=\frac{\cot\theta}a\), zero at \(\alpha=\frac\pi2\). \(u'=-\frac{\csc^2\theta}a\to-\frac1a\), \(p=-a\). Line: \(r\sin(\theta-\frac\pi2)=-a\Rightarrow-r\cos\theta=-a\Rightarrow x=a\). (Also \(u=0\) at \(\alpha=\frac{3\pi}2\) etc. which give the same line.)<br>
+(ii) \(u=\frac\theta a\), zero at \(\alpha=0\), \(u'=\frac1a\), \(p=a\): \(r\sin\theta=a\), i.e. \(y=a\).</p></details></div>
+
+<h2>3. Curvature</h2>
+<div class="def">
+<p>Let \(\psi\) be the angle the tangent makes with the \(x\)-axis and \(s\) the arc length. The <b>curvature</b> is \(\kappa=\dfrac{d\psi}{ds}\); the <b>radius of curvature</b> is \(\rho=\dfrac1\kappa\) (usually taken positive). A circle of radius \(a\) has \(\kappa=\frac1a\); a line has \(\kappa=0\).</p>
+</div>
+<div class="thm">
+<p><b>Theorem 4 (formulae).</b></p>
+<ol>
+<li>Cartesian \(y=f(x)\): \(\displaystyle\rho=\frac{(1+y_1^2)^{3/2}}{y_2}\).</li>
+<li>Parametric \(x(t),y(t)\): \(\displaystyle\rho=\frac{(x'^2+y'^2)^{3/2}}{x'y''-y'x''}\).</li>
+<li>Polar \(r=f(\theta)\): \(\displaystyle\rho=\frac{(r^2+r_1^2)^{3/2}}{r^2+2r_1^2-rr_2}\) (\(r_k=d^kr/d\theta^k\)).</li>
+<li>Pedal \(p=p(r)\): \(\rho=r\,\dfrac{dr}{dp}\).</li>
+</ol>
+<p><i>Proof of (1) and (2).</i> \(\tan\psi=y_1\Rightarrow\sec^2\psi\,\frac{d\psi}{dx}=y_2\Rightarrow\frac{d\psi}{dx}=\frac{y_2}{1+y_1^2}\). Also \(\frac{ds}{dx}=\sqrt{1+y_1^2}\). So \(\kappa=\frac{d\psi}{ds}=\frac{y_2}{(1+y_1^2)^{3/2}}\). For (2), \(y_1=\frac{y'}{x'}\), \(y_2=\frac{x'y''-y'x''}{x'^3}\); substituting gives \(\kappa=\frac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}}\) (for \(x'>0\); the formula holds in general by direct differentiation of \(\psi=\tan^{-1}(y'/x')\)). (3) follows from (2) with \(x=r\cos\theta,y=r\sin\theta\): \(x'^2+y'^2=r^2+r_1^2\) and \(x'y''-y'x''=r^2+2r_1^2-rr_2\). \(\square\)</p>
+</div>
+<div class="note"><p><b>Short rules.</b> If the curve passes through the origin with the \(x\)-axis as tangent: \(\rho_0=\lim_{x\to0}\dfrac{x^2}{2y}\). If the \(y\)-axis is the tangent: \(\rho_0=\lim\dfrac{y^2}{2x}\). (Because \(y\approx\frac{y_2(0)}2x^2\) and \(y_1(0)=0\).) Newton's formula for general tangent: \(\rho=\lim\frac{x^2+y^2}{2p}\), \(p\) = distance to tangent.</p></div>
+
+<h3>Centre of curvature and evolute</h3>
+<p>The centre of curvature at \((x,y)\) is at distance \(\rho\) along the normal toward the concave side:
+\[\bar x=x-\frac{y_1(1+y_1^2)}{y_2},\qquad\bar y=y+\frac{1+y_1^2}{y_2}.\]
+The locus of centres of curvature is the <b>evolute</b>; the original curve is an <b>involute</b> of it. The osculating circle has centre \((\bar x,\bar y)\) and radius \(\rho\).</p>
+
+<div class="ex"><p><b>Example 7.</b> Radius of curvature of \(y=x^2\) at the origin and of \(y=e^x\) at \((0,1)\).</p>
+<details><summary>Solution</summary><p>\(y=x^2\): \(y_1(0)=0,y_2=2\); \(\rho=\frac{1}{2}\). \(y=e^x\): \(y_1=y_2=1\) at \(0\); \(\rho=\frac{(1+1)^{3/2}}1=2\sqrt2\).</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Radius of curvature of the cycloid \(x=a(t-\sin t),y=a(1-\cos t)\).</p>
+<details><summary>Solution</summary><p>\(x'=a(1-\cos t)=2a\sin^2\frac t2\), \(y'=a\sin t\), \(x''=a\sin t\), \(y''=a\cos t\). \(x'^2+y'^2=a^2(2-2\cos t)=4a^2\sin^2\frac t2\). \(x'y''-y'x''=a^2[(1-\cos t)\cos t-\sin^2t]=a^2(\cos t-1)=-2a^2\sin^2\frac t2\). \(|\rho|=\frac{8a^3\sin^3(t/2)}{2a^2\sin^2(t/2)}=4a\sin\frac t2\).</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Radius of curvature of the cardioid \(r=a(1+\cos\theta)\); show \(\rho^2\propto r\).</p>
+<details><summary>Solution</summary><p>\(r_1=-a\sin\theta\), \(r_2=-a\cos\theta\). \(r^2+r_1^2=a^2[(1+\cos\theta)^2+\sin^2\theta]=2a^2(1+\cos\theta)=2ar\). \(r^2+2r_1^2-rr_2=a^2[(1+c)^2+2s^2+(1+c)c]=a^2(3+3c)=3ar\) (using \(s^2=1-c^2\)). So \(\rho=\frac{(2ar)^{3/2}}{3ar}=\frac23\sqrt{2ar}\), hence \(\rho^2=\frac{8ar}9\propto r\).</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> For the parabola \(y^2=4ax\) find the centre of curvature at \((at^2,2at)\) and the evolute.</p>
+<details><summary>Solution</summary><p>\(y_1=\frac1t\), \(y_2=\frac{d(1/t)/dt}{dx/dt}=\frac{-1/t^2}{2at}=-\frac1{2at^3}\); \(1+y_1^2=\frac{1+t^2}{t^2}\). \(\bar x=at^2-\frac1t\cdot\frac{1+t^2}{t^2}\cdot(-2at^3)=at^2+2a(1+t^2)=3at^2+2a\). \(\bar y=2at+\frac{1+t^2}{t^2}(-2at^3)=-2at^3\). \(\rho=\frac{((1+t^2)/t^2)^{3/2}}{1/(2at^3)}=2a(1+t^2)^{3/2}\) in magnitude. Eliminating \(t\): \(t^2=\frac{\bar x-2a}{3a}\), \(\bar y^2=4a^2t^6=\frac{4(\bar x-2a)^3}{27a}\): evolute \(27a\,y^2=4(x-2a)^3\) (a semi-cubical parabola).</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Curvature of \(y^2=4ax\) at the vertex, and of \(y=x^2+x^3\) at the origin by the short rule.</p>
+<details><summary>Solution</summary><p>Parabola: tangent at vertex is the \(y\)-axis: \(\rho=\lim\frac{y^2}{2x}=\frac{4ax}{2x}=2a\). Second: tangent \(y=0\): \(\rho=\lim\frac{x^2}{2(x^2+x^3)}=\frac12\).</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Show that the equiangular spiral \(r=ae^{\theta\cot\alpha}\) has \(\rho=\dfrac{r}{\sin\alpha}\).</p>
+<details><summary>Solution</summary><p>\(r_1=r\cot\alpha\), \(r_2=r\cot^2\alpha\). \(r^2+r_1^2=r^2\csc^2\alpha\); \(r^2+2r_1^2-rr_2=r^2(1+2\cot^2\alpha-\cot^2\alpha)=r^2\csc^2\alpha\). \(\rho=\frac{r^3\csc^3\alpha}{r^2\csc^2\alpha}=r\csc\alpha\).</p></details></div>
+
+<h2>4. Singular Points</h2>
+<div class="def">
+<p>A point \(P\) on \(F(x,y)=0\) is <b>singular</b> if \(F_x=F_y=0\) at \(P\) (so the curve has no unique tangent from the implicit-function theorem). Singular points of multiplicity two (<b>double points</b>) are classified using \(F_{xx}=r,F_{xy}=s,F_{yy}=t\) at \(P\) with the quadratic \(r\,dx^2+2s\,dx\,dy+t\,dy^2=0\) giving the tangent directions:
+<ul>
+<li>\(s^2-rt>0\): two real distinct tangents, a <b>node</b> (curve crosses itself).</li>
+<li>\(s^2-rt=0\): two coincident tangents, usually a <b>cusp</b> (or tacnode / higher singularity; test further).</li>
+<li>\(s^2-rt<0\): no real tangents, a <b>conjugate (isolated) point</b>.</li>
+</ul></p>
+</div>
+<div class="note"><p><b>Origin shortcut.</b> If the curve passes through the origin and the lowest-degree terms are of degree 2 (\(ax^2+2hxy+by^2\)), then the tangents at the origin are \(ax^2+2hxy+by^2=0\): node if \(h^2>ab\), cusp if \(h^2=ab\), conjugate point if \(h^2<ab\). If the lowest degree is 1, the origin is an ordinary point with that tangent.</p>
+<p><b>Cusps.</b> At a cusp both branches touch the same tangent and stop there. Single cusp: the branches lie on opposite sides of the common tangent (e.g. \(y^2=x^3\), tangent \(y=0\), branches \(y=\pm x^{3/2}\)). Double cusp (ramphoid): both branches lie on the same side of the tangent (e.g. \((y-x^2)^2=x^5\), i.e. \(y=x^2\pm x^{5/2}\), both above \(y=0\)).</p></div>
+
+<div class="ex"><p><b>Example 13.</b> Singular points of \(x^3+y^3=3axy\).</p>
+<details><summary>Solution</summary><p>\(F_x=3x^2-3ay=0,F_y=3y^2-3ax=0\Rightarrow y=\frac{x^2}a,x=\frac{y^2}a\Rightarrow x=\frac{x^4}{a^3}\Rightarrow x=0\) or \(x=a\). \((a,a)\) gives \(F=2a^3-3a^3\ne0\), not on the curve. \((0,0)\) is on the curve; lowest degree terms \(-3axy\): \(h^2-ab=\frac{9a^2}4>0\) (with \(2h=-3a\)): node, tangents \(xy=0\), i.e. the axes.</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Nature of the origin on (i) \(y^2=x^2(x+1)\); (ii) \(y^2=x^3\); (iii) \(y^2=x^2(x-1)\).</p>
+<details><summary>Solution</summary><p>(i) lowest terms \(y^2-x^2=0\): tangents \(y=\pm x\), node. (ii) lowest terms \(y^2=0\): double tangent \(y=0\); points have \(x\ge0\), \(y=\pm x^{3/2}\): the branches \(y=\pm x^{3/2}\) lie on opposite sides of the tangent: a single cusp, pointing along the positive \(x\)-axis. (iii) lowest terms \(y^2+x^2=0\): no real tangents; \(x\) must satisfy \(x^2(x-1)\ge0\Rightarrow x\ge1\) or \(x=0\): isolated (conjugate) point.</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Find the double points of \(y^2=(x-2)^2(x-1)\) and classify them.</p>
+<details><summary>Solution</summary><p>\(F=y^2-(x-2)^2(x-1)\). \(F_y=2y=0\Rightarrow y=0\). \(F_x=-[2(x-2)(x-1)+(x-2)^2]=-(x-2)(3x-4)=0\Rightarrow x=2\) or \(\frac43\). On curve with \(y=0\): \(x=2\) works (\(F=0\)); \(x=\frac43\): \(F=-(\frac23)^2\cdot\frac13\ne0\). So singular point \((2,0)\). \(F_{xx}=-(6x-10)=-2\), \(F_{xy}=0\), \(F_{yy}=2\). \(s^2-rt=0-(-2)(2)=4>0\): node. Tangents: \(-2dx^2+2dy^2=0\Rightarrow dy=\pm dx\), i.e. \(y=\pm(x-2)\). The curve exists for \(x\ge1\).</p></details></div>
+
+<h2>5. Curve Tracing</h2>
+<div class="box">
+<p><b>Checklist (Cartesian \(f(x,y)=0\)).</b></p>
+<ol>
+<li><b>Symmetry:</b> only even powers of \(y\) \(\Rightarrow\) about \(x\)-axis; of \(x\) \(\Rightarrow\) about \(y\)-axis; \(f(-x,-y)=f(x,y)\Rightarrow\) about the origin; \(f(x,y)=f(y,x)\Rightarrow\) about \(y=x\).</li>
+<li><b>Origin:</b> does the curve pass through it? Tangents there (lowest-degree terms).</li>
+<li><b>Intersections with axes</b> and tangents there.</li>
+<li><b>Asymptotes</b> (all kinds).</li>
+<li><b>Region of existence:</b> solve for \(y\) (or \(x\)); where is the radicand negative? Bounds on \(x,y\).</li>
+<li><b>Derivative \(dy/dx\):</b> points of horizontal/vertical tangents; intervals of increase/decrease.</li>
+<li><b>Singular points and special points</b> (inflexions, maxima).</li>
+</ol>
+<p><b>Polar \(r=f(\theta)\):</b> symmetry (\(\theta\to-\theta\): about initial line; \(\theta\to\pi-\theta\): about the \(y\)-axis; \(r\to-r\): about the pole), values of \(\theta\) where \(r=0\) (tangent to the pole), where \(r\to\infty\) (asymptotes), maximum \(|r|\), the angle \(\phi\) between radius vector and tangent: \(\tan\phi=r\frac{d\theta}{dr}\), range of \(\theta\) where \(r\) is real (for \(r^2=\)expression).</p>
+</div>
+
+<h3>Tracing 1: Folium of Descartes \(x^3+y^3=3axy\) (\(a>0\))</h3>
+<ul>
+<li>Symmetric about \(y=x\) (interchange \(x,y\)). No other symmetry.</li>
+<li>Passes through origin, node there with tangents \(x=0\) and \(y=0\) (Example 13).</li>
+<li>Axes: \(y=0\Rightarrow x=0\); only the origin.</li>
+<li>Asymptote: \(x+y+a=0\) (Example 2).</li>
+<li>Parametric form: \(y=tx\): \(x=\dfrac{3at}{1+t^3}\), \(y=\dfrac{3at^2}{1+t^3}\). For \(t>0\), \(x,y>0\): a loop in the first quadrant, from origin (\(t=0\), tangent \(y=0\)) to origin (\(t\to\infty\), tangent \(x=0\)); farthest point \((\frac{3a}2,\frac{3a}2)\) at \(t=1\). For \(-1<t<0\): \(x<0\) and \(y>0\) (since \(3at<0\), \(1+t^3>0\)); as \(t\to-1^+\), \(x\to-\infty,y\to+\infty\): branch in the second quadrant asymptotic to \(x+y+a=0\). For \(t<-1\): \(1+t^3<0\), so \(x>0\) and \(y<0\): branch in the fourth quadrant, same asymptote.</li>
+<li>Horizontal tangent: \(\frac{dy}{dx}=-\frac{x^2-ay}{y^2-ax}=0\Rightarrow y=\frac{x^2}a\), with the curve: \(x^3=2a^3\), point \((2^{1/3}a,2^{2/3}a)\); vertical tangent by symmetry at \((2^{2/3}a,2^{1/3}a)\).</li>
+</ul>
+
+<h3>Tracing 2: Cissoid \(y^2(a-x)=x^3\) (\(a>0\))</h3>
+<ul>
+<li>Symmetric about the \(x\)-axis (only \(y^2\)).</li>
+<li>Origin on curve; lowest terms \(ay^2=0\): double tangent \(y=0\); a single cusp (\(y\approx\pm\frac{x^{3/2}}{\sqrt a}\) near 0).</li>
+<li>\(y^2=\frac{x^3}{a-x}\ge0\Rightarrow0\le x<a\). Asymptote: \(x=a\) (coefficient of \(y^2\) is \(a-x\)). \(y\to\pm\infty\) as \(x\to a^-\).</li>
+<li>\(\frac{dy}{dx}\) is zero only at origin; the curve rises monotonically for \(y>0\). Looks like two branches opening toward the line \(x=a\), joined by a cusp at the origin.</li>
+</ul>
+
+<h3>Tracing 3: Astroid \(x^{2/3}+y^{2/3}=a^{2/3}\) (\(x=a\cos^3t,y=a\sin^3t\))</h3>
+<ul>
+<li>Symmetric about both axes and the origin (and about \(y=\pm x\)).</li>
+<li>Intercepts \((\pm a,0),(0,\pm a)\); \(|x|\le a,|y|\le a\).</li>
+<li>\(\frac{dy}{dx}=\frac{3a\sin^2t\cos t}{-3a\cos^2t\sin t}=-\tan t\): vertical tangent (cusp) at \(t=0,\pi\), horizontal tangent (cusp) at \(t=\frac\pi2,\frac{3\pi}2\). At the four points \((\pm a,0),(0,\pm a)\) \(dx/dt=dy/dt=0\): cusps.</li>
+<li>No asymptotes (bounded). Total length \(6a\), area \(\frac{3\pi a^2}8\) (see Chapter 13).</li>
+</ul>
+
+<h3>Tracing 4: Cardioid \(r=a(1+\cos\theta)\)</h3>
+<ul>
+<li>Symmetric about the initial line. \(r\ge0\), \(r_{\max}=2a\) at \(\theta=0\); \(r=0\) at \(\theta=\pi\) (cusp at the pole, tangent the initial line).</li>
+<li>\(\theta\) from \(0\) to \(\pi\): \(r\) decreases from \(2a\) to \(0\) (upper half); reflect for the lower half. At \(\theta=\frac\pi2\), \(r=a\). \(\tan\phi=\frac{r}{dr/d\theta}=\frac{1+\cos\theta}{-\sin\theta}=-\cot\frac\theta2\), \(\phi=\frac\pi2+\frac\theta2\).</li>
+</ul>
+
+<h3>Tracing 5: Lemniscate \(r^2=a^2\cos2\theta\)</h3>
+<ul>
+<li>Symmetric about both axes and the pole. \(r\) real iff \(\cos2\theta\ge0\): \(-\frac\pi4\le\theta\le\frac\pi4\) and \(\frac{3\pi}4\le\theta\le\frac{5\pi}4\). \(r_{\max}=a\) at \(\theta=0,\pi\).</li>
+<li>\(r=0\) at \(\theta=\pm\frac\pi4\): tangents \(y=\pm x\) at the pole (node). Figure-eight with two loops.</li>
+</ul>
+
+<h2>6. Common Mistakes and Tricks</h2>
+<ul>
+<li>Forgetting asymptotes parallel to the axes when \(\phi_n\) has no \(x^n\) or \(y^n\) term.</li>
+<li>Using \(c=-\phi_{n-1}/\phi_n'\) when \(\phi_n'(m)=0\): switch to the quadratic for \(c\). Check \(\phi_{n-1}(m)=0\) first; if it is non-zero there is no asymptote for that \(m\).</li>
+<li>Take the absolute value of \(\rho\) unless the sign (concavity) is requested.</li>
+<li>Polar curvature: don't confuse \(r_1\) with \(dr/dx\). For parametric curves use \(t\)-derivatives consistently.</li>
+<li>For \(\rho\) at the origin of a curve with the axis as tangent, the short rule \(\lim x^2/2y\) saves lengthy differentiation, but needs that axis to be the tangent.</li>
+<li>Singular point must first lie on the curve: always substitute back into \(F=0\).</li>
+<li>When classifying with the origin shortcut, use the lowest-degree <i>homogeneous</i> part; if it is a perfect square, the cusp question needs a finer look.</li>
+<li>In tracing, state the region of existence and the behaviour at the ends explicitly; markers for symmetry earn marks.</li>
+</ul>
+
+<h2>7. Summary / Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>Oblique asymptotes: \(\phi_n(m)=0\), \(c=-\frac{\phi_{n-1}(m)}{\phi_n'(m)}\); repeated root: \(\frac{c^2}2\phi_n''+c\phi_{n-1}'+\phi_{n-2}=0\).</li>
+<li>Polar asymptote: \(u=1/r=0\) at \(\alpha\): \(r\sin(\theta-\alpha)=1/u'(\alpha)\).</li>
+<li>\(\rho=\frac{(1+y_1^2)^{3/2}}{y_2}=\frac{(x'^2+y'^2)^{3/2}}{x'y''-y'x''}=\frac{(r^2+r_1^2)^{3/2}}{r^2+2r_1^2-rr_2}=r\frac{dr}{dp}\).</li>
+<li>Centre of curvature: \(\bar x=x-\frac{y_1(1+y_1^2)}{y_2}\), \(\bar y=y+\frac{1+y_1^2}{y_2}\).</li>
+<li>Singular point: \(F=F_x=F_y=0\); \(s^2-rt\) \(>0\) node, \(=0\) cusp, \(<0\) conjugate.</li>
+<li>Standard \(\rho\): cycloid \(4a\sin\frac t2\); cardioid \(\frac23\sqrt{2ar}\); parabola \(y^2=4ax\): \(2a(1+t^2)^{3/2}\); ellipse at \((a,0)\): \(\frac{b^2}a\).</li>
+</ul>
+</div>
+
+<h2>8. Practice Problems</h2>
+<ol>
+<li>Asymptotes of \(y=\dfrac{x^3}{x^2-1}\).<details><summary>Answer</summary>\(x=\pm1\); \(m=1\), \(c=\lim\big(\frac{x^3}{x^2-1}-x\big)=\lim\frac x{x^2-1}=0\): \(y=x\).</details></li>
+<li>Find the asymptotes of \(x^3-2x^2y+xy^2+x^2-3xy+2y^2+2x+y+1=0\).<details><summary>Answer</summary>Coefficient of \(y^2\) is \(x+2\): \(x=-2\). \(\phi_3(m)=(1-m)^2\): repeated root \(m=1\), \(\phi_2(1)=1-3+2=0\); the equation \(\frac{c^2}2\cdot2+c\,\phi_2'(1)+\phi_1(1)=c^2+c+3=0\) has discriminant \(-11<0\): no real \(c\). Only asymptote: \(x=-2\).</details></li>
+<li>Asymptotes of \(x^2y^2=a^2x^2+a^2y^2\).<details><summary>Answer</summary>Coefficient of \(x^2\): \(y^2-a^2=0\Rightarrow y=\pm a\); of \(y^2\): \(x^2-a^2\Rightarrow x=\pm a\). Four asymptotes \(x=\pm a,y=\pm a\).</details></li>
+<li>\(\rho\) of \(y=\sin x\) at \(x=\frac\pi2\).<details><summary>Answer</summary>\(y_1=0,y_2=-1\): \(|\rho|=1\).</details></li>
+<li>\(\rho\) of the ellipse \(x=a\cos t,y=b\sin t\) at \(t=0\).<details><summary>Answer</summary>\(x'=0\) at \(t=0\) (\(x'=-a\sin t\)), \(y'=b\), \(x''=-a\), \(y''=0\): \(\rho=\frac{b^3}{ab}=\frac{b^2}a\).</details></li>
+<li>\(\rho\) of the catenary \(y=c\cosh\frac xc\).<details><summary>Answer</summary>\(y_1=\sinh\frac xc\), \(y_2=\frac1c\cosh\frac xc\): \(\rho=\frac{\cosh^3}{\cosh/c}=c\cosh^2\frac xc=\frac{y^2}c\).</details></li>
+<li>\(\rho\) for the spiral \(r=a\theta\).<details><summary>Answer</summary>\(r_1=a,r_2=0\): \(\rho=\frac{(a^2\theta^2+a^2)^{3/2}}{a^2\theta^2+2a^2}=\frac{a(1+\theta^2)^{3/2}}{\theta^2+2}\).</details></li>
+<li>\(\rho\) of the circle \(r=2a\cos\theta\).<details><summary>Answer</summary>\(r_1=-2a\sin\theta,r_2=-2a\cos\theta\): \(r^2+r_1^2=4a^2\); \(r^2+2r_1^2-rr_2=4a^2\cos^2\theta+8a^2\sin^2\theta+4a^2\cos^2\theta=8a^2\); \(\rho=\frac{8a^3}{8a^2}=a\).</details></li>
+<li>Nature of the origin on \(a^2y^2=x^2(a^2-x^2)\).<details><summary>Answer</summary>Lowest terms: \(a^2y^2-a^2x^2=0\): \(y=\pm x\), node.</details></li>
+<li>Nature of the origin on \(y^2=x^2(x-a)\), \(a>0\).<details><summary>Answer</summary>Lowest terms \(y^2+ax^2\): \(h^2-ab=-a<0\) (with coefficients \(a,0,1\)): conjugate (isolated) point.</details></li>
+<li>Singular point of \(y^2=(x-a)^2(x-b)\) and its nature.<details><summary>Answer</summary>\((a,0)\). \(F_{xx}=-[2(x-b)+4(x-a)]=-2(a-b)\) there, \(F_{xy}=0\), \(F_{yy}=2\): \(s^2-rt=4(a-b)\). Node if \(a>b\); conjugate point if \(a<b\); cusp if \(a=b\).</details></li>
+<li>Evolute of the ellipse \(x=a\cos t,y=b\sin t\).<details><summary>Answer</summary>Centre of curvature \(\bar x=\frac{a^2-b^2}a\cos^3t,\ \bar y=-\frac{a^2-b^2}b\sin^3t\); eliminating \(t\): \((ax)^{2/3}+(by)^{2/3}=(a^2-b^2)^{2/3}\).</details></li>
+</ol>
+
+<h2>9. UPSC-Style (PYQ-type) Questions</h2>
+<p><i>Written in the style of past Paper I questions; not reproductions and no year is claimed.</i></p>
+<div class="ex"><p><b>Q1.</b> Find all asymptotes of \(x^3+3x^2y-4y^3-x+y+3=0\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 4: \(y=x\), \(x+2y=1\), \(x+2y=-1\).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Show that the radius of curvature at the point \(t\) of the cycloid \(x=a(t+\sin t),y=a(1-\cos t)\) is \(4a\cos\frac t2\). (8 marks)</p>
+<details><summary>Solution</summary><p>\(x'=a(1+\cos t)=2a\cos^2\frac t2\), \(y'=a\sin t\), \(x''=-a\sin t\), \(y''=a\cos t\). \(x'^2+y'^2=a^2(2+2\cos t)=4a^2\cos^2\frac t2\). \(x'y''-y'x''=a^2[(1+\cos t)\cos t+\sin^2t]=a^2(1+\cos t)=2a^2\cos^2\frac t2\). \(\rho=\frac{8a^3\cos^3(t/2)}{2a^2\cos^2(t/2)}=4a\cos\frac t2\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Trace the curve \(y^2(a-x)=x^3\) (cissoid) giving all details. (15 marks)</p>
+<details><summary>Solution</summary><p>See Section 5, Tracing 2. Key points: symmetric about the \(x\)-axis; cusp at the origin with tangent \(y=0\); \(0\le x<a\); asymptote \(x=a\). In polar form the curve is \(r=\dfrac{a\sin^2\theta}{\cos\theta}\) (substitute \(x=r\cos\theta,y=r\sin\theta\) and divide by \(r^2\): \(a\sin^2\theta=r\cos\theta(\cos^2\theta+\sin^2\theta)\)).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Find the evolute of the parabola \(y^2=4ax\) and show it is a semi-cubical parabola. (10 marks)</p>
+<details><summary>Solution</summary><p>Example 10: \(27ay^2=4(x-2a)^3\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Find the nature of the singular point(s) of \(x^3+y^3=3axy\) and the equation of the tangents there; also find the asymptote. (10 marks)</p>
+<details><summary>Solution</summary><p>Examples 13 and 2: node at origin, tangents \(x=0,y=0\); asymptote \(x+y+a=0\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Find the radius of curvature at the origin of \(x^3+y^3=3axy\) and show that for the cardioid \(r=a(1+\cos\theta)\), \(\rho^2/r\) is constant. (12 marks)</p>
+<details><summary>Solution</summary><p>Near the origin, branch with tangent \(y=0\): \(3axy=x^3+y^3\Rightarrow y\approx\frac{x^2}{3a}\). So \(\rho=\lim\frac{x^2}{2y}=\frac{3a}2\) (same for the other branch by symmetry). Cardioid: Example 9, \(\rho^2=\frac{8ar}9\), so \(\rho^2/r=\frac{8a}9\), constant.</p></details></div>
+
+<hr>
+<p class="nav"><a href="09-indeterminate-maxima-minima.html">&larr; Previous: 09. Indeterminate forms, maxima and minima</a> | <a href="index.html">Index</a> | <a href="11-several-variables.html">Next: 11. Functions of several variables &rarr;</a></p>
+</body></html>

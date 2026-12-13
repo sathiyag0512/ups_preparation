@@ -1,0 +1,162 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>26. Vector algebra, triple products, differentiation of vectors</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>26. Vector algebra, triple products, differentiation of vectors</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Scalar and vector products; scalar and vector triple products; products of four vectors; reciprocal vectors; vector equations of lines and planes, shortest distance; vector functions of a scalar variable, differentiation and integration, velocity and acceleration; derivatives of products.</p>
+<p><b>Prerequisites:</b> Coordinate geometry in 3-D (Chapter 14), determinants (Chapter 04).</p>
+<p><b>UPSC weightage / style:</b> Short parts (5–8 marks) in Paper I Section A/C style: "prove the identity $[\mathbf a\times\mathbf b,\mathbf b\times\mathbf c,\mathbf c\times\mathbf a]=[\mathbf a\,\mathbf b\,\mathbf c]^2$", "solve the vector equation", derivative problems with $\mathbf r(t)$. The identities of §3 are used repeatedly in Chapters 27–29.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Vectors encode geometry and physics coordinate-free: forces, velocities, fields. Mastery of the triple products and their identities turns long coordinate computations into short derivations, and vector differentiation is the language of kinematics and curve theory.</p>
+
+<h2>2. Basics: products of two vectors</h2>
+<div class='box def'>
+For $\mathbf a=(a_1,a_2,a_3)$, $\mathbf b=(b_1,b_2,b_3)$:
+<ul>
+<li><b>Dot product</b> $\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta=a_1b_1+a_2b_2+a_3b_3$. Commutative, distributive; $\mathbf a\cdot\mathbf a=|\mathbf a|^2$; $\mathbf a\perp\mathbf b\iff\mathbf a\cdot\mathbf b=0$. Projection of $\mathbf a$ on $\mathbf b$: $\dfrac{\mathbf a\cdot\mathbf b}{|\mathbf b|}$.</li>
+<li><b>Cross product</b> $\mathbf a\times\mathbf b=|\mathbf a||\mathbf b|\sin\theta\,\hat{\mathbf n}=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}$. Anticommutative, distributive, not associative; $\mathbf a\parallel\mathbf b\iff\mathbf a\times\mathbf b=\mathbf 0$. $|\mathbf a\times\mathbf b|$ = area of the parallelogram; $\tfrac12|\mathbf a\times\mathbf b|$ = area of a triangle.</li>
+</ul>
+Identity: $|\mathbf a\times\mathbf b|^2=|\mathbf a|^2|\mathbf b|^2-(\mathbf a\cdot\mathbf b)^2$ (from $\sin^2+\cos^2=1$).</div>
+<div class='box ex'><b>Example 1.</b> Find the angle between $\mathbf a=(1,2,2)$, $\mathbf b=(3,4,0)$, and the area of the triangle with vertices $A(1,2,3)$, $B(2,3,5)$, $C(4,3,3)$.
+<details><summary>Solution</summary>$\cos\theta=\dfrac{3+8}{3\cdot5}=\dfrac{11}{15}$. $\overrightarrow{AB}=(1,1,2)$, $\overrightarrow{AC}=(3,1,0)$: $\overrightarrow{AB}\times\overrightarrow{AC}=(1\cdot0-2\cdot1,\ 2\cdot3-1\cdot0,\ 1\cdot1-1\cdot3)=(-2,6,-2)$, magnitude $\sqrt{44}=2\sqrt{11}$. Area $=\sqrt{11}$.</details></div>
+
+<h2>3. Triple products</h2>
+<div class='box def'><b>Scalar triple product</b> $[\mathbf a\ \mathbf b\ \mathbf c]=\mathbf a\cdot(\mathbf b\times\mathbf c)=\begin{vmatrix}a_1&a_2&a_3\\b_1&b_2&b_3\\c_1&c_2&c_3\end{vmatrix}$ (expand $\mathbf b\times\mathbf c$ along the first row and compare with the determinant expansion).</div>
+<div class='box thm'><b>Theorem 1.</b>
+<ol>
+<li>$[\mathbf a\,\mathbf b\,\mathbf c]=[\mathbf b\,\mathbf c\,\mathbf a]=[\mathbf c\,\mathbf a\,\mathbf b]=-[\mathbf b\,\mathbf a\,\mathbf c]$; also $\mathbf a\cdot(\mathbf b\times\mathbf c)=(\mathbf a\times\mathbf b)\cdot\mathbf c$.</li>
+<li>$|[\mathbf a\,\mathbf b\,\mathbf c]|$ is the volume of the parallelepiped on $\mathbf a,\mathbf b,\mathbf c$; tetrahedron volume is $\tfrac16|[\mathbf a\,\mathbf b\,\mathbf c]|$.</li>
+<li>$\mathbf a,\mathbf b,\mathbf c$ are coplanar iff $[\mathbf a\,\mathbf b\,\mathbf c]=0$. Four points $A,B,C,D$ are coplanar iff $[\overrightarrow{AB}\ \overrightarrow{AC}\ \overrightarrow{AD}]=0$.</li>
+<li>$[\mathbf a\,\mathbf b\,\mathbf c]$ is linear in each argument, and zero if two arguments are equal or parallel.</li>
+</ol>
+<p><i>Proof.</i> (1) Cyclic permutation of rows leaves the determinant unchanged; swapping two rows changes its sign. (2) The base area is $|\mathbf b\times\mathbf c|$, and the height is the projection of $\mathbf a$ on the unit normal $\widehat{\mathbf b\times\mathbf c}$: $\dfrac{|\mathbf a\cdot(\mathbf b\times\mathbf c)|}{|\mathbf b\times\mathbf c|}$. (3) Volume zero iff the three vectors lie in a plane. $\blacksquare$</p></div>
+<div class='box thm'><b>Theorem 2 (vector triple product, "BAC–CAB").</b> $\mathbf a\times(\mathbf b\times\mathbf c)=\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf c(\mathbf a\cdot\mathbf b)$.
+<p><i>Proof.</i> The $x$-component of the left side is $a_2(\mathbf b\times\mathbf c)_3-a_3(\mathbf b\times\mathbf c)_2=a_2(b_1c_2-b_2c_1)-a_3(b_3c_1-b_1c_3)=b_1(a_2c_2+a_3c_3)-c_1(a_2b_2+a_3b_3)$. Add and subtract $a_1b_1c_1$: $=b_1(\mathbf a\cdot\mathbf c)-c_1(\mathbf a\cdot\mathbf b)$. Similarly for $y,z$. $\blacksquare$</p>
+Consequences: $\mathbf a\times(\mathbf b\times\mathbf c)$ lies in the plane of $\mathbf b,\mathbf c$; $(\mathbf a\times\mathbf b)\times\mathbf c=\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf a(\mathbf b\cdot\mathbf c)$ (so $\times$ is not associative).</div>
+<div class='box thm'><b>Theorem 3 (identities).</b>
+<ol>
+<li><b>Jacobi:</b> $\mathbf a\times(\mathbf b\times\mathbf c)+\mathbf b\times(\mathbf c\times\mathbf a)+\mathbf c\times(\mathbf a\times\mathbf b)=\mathbf 0$.</li>
+<li><b>Lagrange:</b> $(\mathbf a\times\mathbf b)\cdot(\mathbf c\times\mathbf d)=(\mathbf a\cdot\mathbf c)(\mathbf b\cdot\mathbf d)-(\mathbf a\cdot\mathbf d)(\mathbf b\cdot\mathbf c)$.</li>
+<li>$(\mathbf a\times\mathbf b)\times(\mathbf c\times\mathbf d)=[\mathbf a\,\mathbf b\,\mathbf d]\mathbf c-[\mathbf a\,\mathbf b\,\mathbf c]\mathbf d=[\mathbf a\,\mathbf c\,\mathbf d]\mathbf b-[\mathbf b\,\mathbf c\,\mathbf d]\mathbf a$.</li>
+<li>$[\mathbf a\times\mathbf b,\ \mathbf b\times\mathbf c,\ \mathbf c\times\mathbf a]=[\mathbf a\,\mathbf b\,\mathbf c]^2$.</li>
+</ol>
+<p><i>Proofs.</i> (1) Expand each term by BAC–CAB: $\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf c(\mathbf a\cdot\mathbf b)+\mathbf c(\mathbf b\cdot\mathbf a)-\mathbf a(\mathbf b\cdot\mathbf c)+\mathbf a(\mathbf c\cdot\mathbf b)-\mathbf b(\mathbf c\cdot\mathbf a)=\mathbf 0$. (2) $(\mathbf a\times\mathbf b)\cdot(\mathbf c\times\mathbf d)=\mathbf a\cdot[\mathbf b\times(\mathbf c\times\mathbf d)]=\mathbf a\cdot[\mathbf c(\mathbf b\cdot\mathbf d)-\mathbf d(\mathbf b\cdot\mathbf c)]$. (3) Put $\mathbf p=\mathbf a\times\mathbf b$: $\mathbf p\times(\mathbf c\times\mathbf d)=\mathbf c(\mathbf p\cdot\mathbf d)-\mathbf d(\mathbf p\cdot\mathbf c)=[\mathbf a\,\mathbf b\,\mathbf d]\mathbf c-[\mathbf a\,\mathbf b\,\mathbf c]\mathbf d$. The second form comes from putting $\mathbf q=\mathbf c\times\mathbf d$ and expanding $(\mathbf a\times\mathbf b)\times\mathbf q=-\mathbf q\times(\mathbf a\times\mathbf b)=\mathbf b(\mathbf a\cdot\mathbf q)-\mathbf a(\mathbf b\cdot\mathbf q)$, with $\mathbf a\cdot\mathbf q=[\mathbf a\mathbf c\mathbf d]$, $\mathbf b\cdot\mathbf q=[\mathbf b\mathbf c\mathbf d]$. (4) $(\mathbf b\times\mathbf c)\times(\mathbf c\times\mathbf a)=[\mathbf b\,\mathbf c\,\mathbf a]\mathbf c-[\mathbf b\,\mathbf c\,\mathbf c]\mathbf a=[\mathbf a\,\mathbf b\,\mathbf c]\mathbf c$ by (3). Then $(\mathbf a\times\mathbf b)\cdot[\mathbf a\,\mathbf b\,\mathbf c]\mathbf c=[\mathbf a\,\mathbf b\,\mathbf c]^2$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 2.</b> $\mathbf a=(1,2,3)$, $\mathbf b=(1,1,0)$, $\mathbf c=(0,1,1)$. Compute $\mathbf a\times(\mathbf b\times\mathbf c)$ both ways, and $[\mathbf a\,\mathbf b\,\mathbf c]$.
+<details><summary>Solution</summary>$\mathbf b\times\mathbf c=(1\cdot1-0\cdot1,\ 0\cdot0-1\cdot1,\ 1\cdot1-1\cdot0)=(1,-1,1)$. $\mathbf a\times(1,-1,1)=(2\cdot1-3(-1),\ 3\cdot1-1\cdot1,\ 1(-1)-2\cdot1)=(5,2,-3)$. By formula: $\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf c(\mathbf a\cdot\mathbf b)=5(1,1,0)-3(0,1,1)=(5,2,-3)$ ✓. $[\mathbf a\,\mathbf b\,\mathbf c]=\mathbf a\cdot(1,-1,1)=1-2+3=2$.</details></div>
+<div class='box ex'><b>Example 3.</b> Volume of the parallelepiped on $(1,2,3),(0,1,4),(5,6,0)$; coplanarity of $(2,-1,1),(1,2,-3),(3,-4,5)$.
+<details><summary>Solution</summary>First: $1(0-24)-2(0-20)+3(0-5)=-24+40-15=1$, volume $1$. Second: $2(10-12)-(-1)(5+9)+1(-4-6)=-4+14-10=0$: coplanar.</details></div>
+<div class='box ex'><b>Example 4.</b> Show that $A(4,5,1)$, $B(0,-1,-1)$, $C(3,9,4)$, $D(-4,4,4)$ are coplanar.
+<details><summary>Solution</summary>$\overrightarrow{AB}=(-4,-6,-2)$, $\overrightarrow{AC}=(-1,4,3)$, $\overrightarrow{AD}=(-8,-1,3)$. Determinant: $-4(12+3)+6(-3+24)-2(1+32)=-60+126-66=0$.</details></div>
+
+<h2>4. Reciprocal vectors</h2>
+<div class='box def'>For non-coplanar $\mathbf a,\mathbf b,\mathbf c$ the <b>reciprocal system</b> is $\mathbf a'=\dfrac{\mathbf b\times\mathbf c}{[\mathbf a\,\mathbf b\,\mathbf c]}$, $\mathbf b'=\dfrac{\mathbf c\times\mathbf a}{[\mathbf a\,\mathbf b\,\mathbf c]}$, $\mathbf c'=\dfrac{\mathbf a\times\mathbf b}{[\mathbf a\,\mathbf b\,\mathbf c]}$.</div>
+<div class='box thm'><b>Theorem 4.</b> (i) $\mathbf a\cdot\mathbf a'=\mathbf b\cdot\mathbf b'=\mathbf c\cdot\mathbf c'=1$ and $\mathbf a\cdot\mathbf b'=\mathbf a\cdot\mathbf c'=\dots=0$. (ii) $[\mathbf a'\,\mathbf b'\,\mathbf c']=\dfrac1{[\mathbf a\,\mathbf b\,\mathbf c]}$. (iii) Any $\mathbf r=(\mathbf r\cdot\mathbf a')\mathbf a+(\mathbf r\cdot\mathbf b')\mathbf b+(\mathbf r\cdot\mathbf c')\mathbf c$. (iv) The reciprocal of the reciprocal system is the original.
+<p><i>Proof.</i> (i) $\mathbf a\cdot\mathbf a'=\dfrac{\mathbf a\cdot(\mathbf b\times\mathbf c)}{[\mathbf a\mathbf b\mathbf c]}=1$; $\mathbf a\cdot\mathbf b'\propto\mathbf a\cdot(\mathbf c\times\mathbf a)=0$. (ii) $\mathbf a'\times\mathbf b'=\dfrac{(\mathbf b\times\mathbf c)\times(\mathbf c\times\mathbf a)}{[\mathbf a\mathbf b\mathbf c]^2}=\dfrac{\mathbf c}{[\mathbf a\mathbf b\mathbf c]}$ (Theorem 3(3)), so $[\mathbf a'\mathbf b'\mathbf c']=\dfrac{\mathbf c\cdot(\mathbf a\times\mathbf b)}{[\mathbf a\mathbf b\mathbf c]^2}=\dfrac1{[\mathbf a\mathbf b\mathbf c]}$. (iii) Write $\mathbf r=x\mathbf a+y\mathbf b+z\mathbf c$ and dot with $\mathbf a'$: $x=\mathbf r\cdot\mathbf a'$ etc. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 5.</b> Find the reciprocal system of $\mathbf a=(1,0,0)$, $\mathbf b=(1,1,0)$, $\mathbf c=(1,1,1)$.
+<details><summary>Solution</summary>$[\mathbf a\mathbf b\mathbf c]=1$ (triangular determinant). $\mathbf a'=\mathbf b\times\mathbf c=(1,-1,0)$; $\mathbf b'=\mathbf c\times\mathbf a=(0,1,-1)$; $\mathbf c'=\mathbf a\times\mathbf b=(0,0,1)$. Check: $\mathbf b\cdot\mathbf b'=1$, $\mathbf c\cdot\mathbf c'=1$, $\mathbf c\cdot\mathbf a'=0$, $\mathbf c\cdot\mathbf b'=0$ ✓.</details></div>
+
+<h2>5. Vector equations, lines and planes</h2>
+<ul>
+<li><b>Line:</b> $\mathbf r=\mathbf a+t\mathbf b$ or $(\mathbf r-\mathbf a)\times\mathbf b=\mathbf 0$. <b>Plane:</b> $\mathbf r\cdot\mathbf n=d$ or $(\mathbf r-\mathbf a)\cdot\mathbf n=0$ or $[\mathbf r-\mathbf a,\mathbf b,\mathbf c]=0$.</li>
+<li>Distance of the point $\mathbf p$ from the plane $\mathbf r\cdot\mathbf n=d$: $\dfrac{|\mathbf p\cdot\mathbf n-d|}{|\mathbf n|}$.</li>
+<li>Shortest distance between skew lines $\mathbf r=\mathbf a_1+t\mathbf b_1$, $\mathbf r=\mathbf a_2+s\mathbf b_2$: $\dfrac{|(\mathbf a_2-\mathbf a_1)\cdot(\mathbf b_1\times\mathbf b_2)|}{|\mathbf b_1\times\mathbf b_2|}$. (Proof: the common perpendicular is along $\mathbf b_1\times\mathbf b_2$; the distance is the projection of $\mathbf a_2-\mathbf a_1$ on that direction.)</li>
+</ul>
+<div class='box thm'><b>Solving vector equations.</b> (a) $\mathbf a\times\mathbf x=\mathbf b$ is solvable iff $\mathbf a\cdot\mathbf b=0$ ($\mathbf a\ne0$); then $\mathbf x=\dfrac{\mathbf b\times\mathbf a}{a^2}+\lambda\mathbf a$. (b) $\mathbf a\cdot\mathbf x=\alpha$ and $\mathbf a\times\mathbf x=\mathbf b$ ($\mathbf a\cdot\mathbf b=0$): $\mathbf x=\dfrac{\alpha\mathbf a+\mathbf b\times\mathbf a}{a^2}$.
+<p><i>Proof.</i> Necessity: $\mathbf a\cdot(\mathbf a\times\mathbf x)=0$. Check: $\mathbf a\times\dfrac{\mathbf b\times\mathbf a}{a^2}=\dfrac{\mathbf b(\mathbf a\cdot\mathbf a)-\mathbf a(\mathbf a\cdot\mathbf b)}{a^2}=\mathbf b$, and $\mathbf a\times\lambda\mathbf a=0$. For (b), $\mathbf a\cdot\mathbf x=\lambda a^2=\alpha$ fixes $\lambda$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 6.</b> Distance between $\mathbf r=(1,2,3)+t(2,3,4)$ and $\mathbf r=(2,4,5)+s(3,4,5)$.
+<details><summary>Solution</summary>$\mathbf b_1\times\mathbf b_2=(15-16,\ 12-10,\ 8-9)=(-1,2,-1)$, magnitude $\sqrt6$. $\mathbf a_2-\mathbf a_1=(1,2,2)$; dot with $(-1,2,-1)$: $-1+4-2=1$. Distance $=\dfrac1{\sqrt6}$.</details></div>
+<div class='box ex'><b>Example 7.</b> Solve $\mathbf a\times\mathbf x=\mathbf b$ with $\mathbf a=(1,0,0)$, $\mathbf b=(0,0,2)$.
+<details><summary>Solution</summary>$\mathbf a\cdot\mathbf b=0$. $\mathbf b\times\mathbf a=(0,2,0)$. $\mathbf x=(0,2,0)+\lambda(1,0,0)$. Check: $(1,0,0)\times(0,2,0)=(0,0,2)$ ✓.</details></div>
+
+<h2>6. Vector functions of a scalar variable</h2>
+<div class='box def'>$\mathbf r(t)=(x(t),y(t),z(t))$. $\dfrac{d\mathbf r}{dt}=\lim_{h\to0}\dfrac{\mathbf r(t+h)-\mathbf r(t)}h=(x',y',z')$, defined componentwise. For a particle: velocity $\mathbf v=\dot{\mathbf r}$, speed $|\mathbf v|$, acceleration $\mathbf a=\ddot{\mathbf r}$. $\int\mathbf r\,dt$ is componentwise.</div>
+<div class='box thm'><b>Theorem 5 (rules).</b> For differentiable $\mathbf u,\mathbf v$ and scalar $\varphi$:
+$$(\mathbf u+\mathbf v)'=\mathbf u'+\mathbf v',\quad(\varphi\mathbf u)'=\varphi'\mathbf u+\varphi\mathbf u',\quad(\mathbf u\cdot\mathbf v)'=\mathbf u'\cdot\mathbf v+\mathbf u\cdot\mathbf v',\quad(\mathbf u\times\mathbf v)'=\mathbf u'\times\mathbf v+\mathbf u\times\mathbf v',$$
+$$[\mathbf u\,\mathbf v\,\mathbf w]'=[\mathbf u'\mathbf v\mathbf w]+[\mathbf u\mathbf v'\mathbf w]+[\mathbf u\mathbf v\mathbf w'].$$
+The order in the cross product must be kept. Chain rule: $\dfrac{d}{dt}\mathbf u(\varphi(t))=\varphi'\dfrac{d\mathbf u}{d\varphi}$.
+<p><i>Proof (cross).</i> $(\mathbf u\times\mathbf v)_1'=(u_2v_3-u_3v_2)'=u_2'v_3+u_2v_3'-u_3'v_2-u_3v_2'=(\mathbf u'\times\mathbf v)_1+(\mathbf u\times\mathbf v')_1$; same for other components. The dot product rule is analogous. $\blacksquare$</p></div>
+<div class='box thm'><b>Theorem 6.</b> (i) $|\mathbf r|$ is constant iff $\mathbf r\cdot\mathbf r'=0$ (for $\mathbf r\ne0$). (ii) $\mathbf r$ has constant direction iff $\mathbf r\times\mathbf r'=\mathbf 0$. (iii) $\dfrac d{dt}(\mathbf r\times\mathbf r')=\mathbf r\times\mathbf r''$; hence if $\mathbf r''\parallel\mathbf r$ (central acceleration) $\mathbf r\times\mathbf r'$ is constant. (iv) $\dfrac d{dt}[\mathbf r\,\mathbf r'\,\mathbf r'']=[\mathbf r\,\mathbf r'\,\mathbf r''']$.
+<p><i>Proof.</i> (i) $(\mathbf r\cdot\mathbf r)'=2\mathbf r\cdot\mathbf r'$. (ii) If $\mathbf r=f\hat{\mathbf e}$ with fixed $\hat{\mathbf e}$, $\mathbf r'=f'\hat{\mathbf e}$, cross product zero. Conversely write $\mathbf r=r\hat{\mathbf u}$; $\mathbf r'=r'\hat{\mathbf u}+r\hat{\mathbf u}'$; $\mathbf r\times\mathbf r'=r^2\hat{\mathbf u}\times\hat{\mathbf u}'$; since $|\hat{\mathbf u}|=1$, $\hat{\mathbf u}\perp\hat{\mathbf u}'$ by (i), so $|\hat{\mathbf u}\times\hat{\mathbf u}'|=|\hat{\mathbf u}'|$; zero implies $\hat{\mathbf u}'=0$. (iii) $\mathbf r'\times\mathbf r'=\mathbf 0$. (iv) The other two terms contain a repeated vector. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 8 (helix).</b> $\mathbf r=(\cos t,\sin t,t)$.
+<details><summary>Solution</summary>$\mathbf v=(-\sin t,\cos t,1)$, $|\mathbf v|=\sqrt2$; $\mathbf a=(-\cos t,-\sin t,0)$, $|\mathbf a|=1$; $\mathbf v\cdot\mathbf a=0$ (constant speed ⇒ $\mathbf v\perp\mathbf a$).</details></div>
+<div class='box ex'><b>Example 9.</b> $\mathbf r=\mathbf a\cos\omega t+\mathbf b\sin\omega t$ with constant vectors $\mathbf a,\mathbf b$. Show $\ddot{\mathbf r}=-\omega^2\mathbf r$ and $\mathbf r\times\dot{\mathbf r}=\omega\,\mathbf a\times\mathbf b$.
+<details><summary>Solution</summary>$\dot{\mathbf r}=\omega(-\mathbf a\sin\omega t+\mathbf b\cos\omega t)$, $\ddot{\mathbf r}=-\omega^2\mathbf r$. $\mathbf r\times\dot{\mathbf r}=\omega[\cos^2\omega t\,\mathbf a\times\mathbf b-\sin^2\omega t\,\mathbf b\times\mathbf a]=\omega\,\mathbf a\times\mathbf b$ (constant: an ellipse traversed with constant areal velocity).</details></div>
+<div class='box ex'><b>Example 10.</b> $\mathbf r=(t^3,t^2,t)$: find $\mathbf r'\times\mathbf r''$.
+<details><summary>Solution</summary>$\mathbf r'=(3t^2,2t,1)$, $\mathbf r''=(6t,2,0)$. $\mathbf r'\times\mathbf r''=(2t\cdot0-1\cdot2,\ 1\cdot6t-3t^2\cdot0,\ 3t^2\cdot2-2t\cdot6t)=(-2,6t,-6t^2)$.</details></div>
+<div class='box ex'><b>Example 11 (integration).</b> $\ddot{\mathbf r}=6t\,\mathbf i-12t^2\mathbf j+4\cos t\,\mathbf k$, $\dot{\mathbf r}(0)=\mathbf 0$, $\mathbf r(0)=\mathbf i$.
+<details><summary>Solution</summary>$\dot{\mathbf r}=(3t^2,\ -4t^3,\ 4\sin t)$. $\mathbf r=(t^3+1,\ -t^4,\ 4-4\cos t)$ (using $\mathbf r(0)=(1,0,0)$: $z=-4\cos t+C$, $C=4$).</details></div>
+
+<h2>7. Common mistakes</h2>
+<ul class='box note'>
+<li>Writing $\mathbf a\times(\mathbf b\times\mathbf c)=(\mathbf a\times\mathbf b)\times\mathbf c$ (false; they differ).</li>
+<li>BAC–CAB sign: $\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf c(\mathbf a\cdot\mathbf b)$: the middle vector of the bracket gets the dot of the outer two.</li>
+<li>Reversing the order in $(\mathbf u\times\mathbf v)'$; or differentiating $|\mathbf r|$ as $\mathbf r'$ (it is $\dfrac{\mathbf r\cdot\mathbf r'}{|\mathbf r|}$).</li>
+<li>Using $\mathbf a\times\mathbf x=\mathbf b$ without verifying $\mathbf a\cdot\mathbf b=0$.</li>
+<li>Forgetting the constant vector of integration, and that $\int\mathbf r\,dt$ needs one per component.</li>
+<li>In the skew-lines formula, not taking the absolute value, or using $\mathbf a_1-\mathbf a_2$ with the wrong cross product direction (sign only).</li>
+</ul>
+
+<h2>8. Summary / formula sheet</h2>
+<ul>
+<li>$|\mathbf a\times\mathbf b|^2=a^2b^2-(\mathbf a\cdot\mathbf b)^2$; volume $=|[\mathbf a\mathbf b\mathbf c]|$.</li>
+<li>$\mathbf a\times(\mathbf b\times\mathbf c)=\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf c(\mathbf a\cdot\mathbf b)$.</li>
+<li>Lagrange: $(\mathbf a\times\mathbf b)\cdot(\mathbf c\times\mathbf d)=(\mathbf a\cdot\mathbf c)(\mathbf b\cdot\mathbf d)-(\mathbf a\cdot\mathbf d)(\mathbf b\cdot\mathbf c)$.</li>
+<li>$(\mathbf a\times\mathbf b)\times(\mathbf c\times\mathbf d)=[\mathbf a\mathbf b\mathbf d]\mathbf c-[\mathbf a\mathbf b\mathbf c]\mathbf d$; $[\mathbf a\times\mathbf b,\mathbf b\times\mathbf c,\mathbf c\times\mathbf a]=[\mathbf a\mathbf b\mathbf c]^2$.</li>
+<li>Reciprocal: $\mathbf a'=\frac{\mathbf b\times\mathbf c}{[\mathbf a\mathbf b\mathbf c]}$ etc.; $[\mathbf a'\mathbf b'\mathbf c']=1/[\mathbf a\mathbf b\mathbf c]$.</li>
+<li>Skew lines: $d=\dfrac{|(\mathbf a_2-\mathbf a_1)\cdot(\mathbf b_1\times\mathbf b_2)|}{|\mathbf b_1\times\mathbf b_2|}$.</li>
+<li>$(\mathbf u\times\mathbf v)'=\mathbf u'\times\mathbf v+\mathbf u\times\mathbf v'$; $|\mathbf r|$ const $\iff\mathbf r\cdot\mathbf r'=0$; direction const $\iff\mathbf r\times\mathbf r'=0$.</li>
+</ul>
+
+<h2>9. Practice problems</h2>
+<ol>
+<li>Find the angle between $(1,2,2)$ and $(3,4,0)$.
+<details><summary>Answer</summary>$\cos\theta=\dfrac{11}{15}$.</details></li>
+<li>Area of the triangle $A(1,2,3),B(2,3,5),C(4,3,3)$.
+<details><summary>Answer</summary>$\sqrt{11}$.</details></li>
+<li>Find a unit vector perpendicular to both $(1,2,-1)$ and $(3,0,2)$.
+<details><summary>Answer</summary>Cross product $(4,-5,-6)$, magnitude $\sqrt{77}$; $\pm\dfrac1{\sqrt{77}}(4,-5,-6)$.</details></li>
+<li>Volume of the parallelepiped with edges $(1,2,3),(0,1,4),(5,6,0)$.
+<details><summary>Answer</summary>$1$.</details></li>
+<li>Are $(2,-1,1),(1,2,-3),(3,-4,5)$ coplanar?
+<details><summary>Answer</summary>Yes, determinant $0$.</details></li>
+<li>Compute $\mathbf a\times(\mathbf b\times\mathbf c)$ for $\mathbf a=(1,2,3),\mathbf b=(1,1,0),\mathbf c=(0,1,1)$.
+<details><summary>Answer</summary>$(5,2,-3)$.</details></li>
+<li>Prove $|\mathbf a\times\mathbf b|^2=a^2b^2-(\mathbf a\cdot\mathbf b)^2$.
+<details><summary>Answer</summary>$a^2b^2\sin^2\theta=a^2b^2(1-\cos^2\theta)$; or Lagrange with $\mathbf c=\mathbf a,\mathbf d=\mathbf b$.</details></li>
+<li>Prove Jacobi's identity.
+<details><summary>Answer</summary>Theorem 3(1).</details></li>
+<li>Reciprocal system of $\mathbf i,\mathbf j,\mathbf k$; of $(1,0,0),(1,1,0),(1,1,1)$.
+<details><summary>Answer</summary>$\mathbf i,\mathbf j,\mathbf k$ themselves; $(1,-1,0),(0,1,-1),(0,0,1)$.</details></li>
+<li>Solve $\mathbf a\times\mathbf x=\mathbf b$ for $\mathbf a=(1,0,0),\mathbf b=(0,0,2)$.
+<details><summary>Answer</summary>$\mathbf x=(\lambda,2,0)$.</details></li>
+<li>Shortest distance between $\mathbf r=(1,2,3)+t(2,3,4)$ and $\mathbf r=(2,4,5)+s(3,4,5)$.
+<details><summary>Answer</summary>$1/\sqrt6$.</details></li>
+<li>Differentiate: $\mathbf r=(t^3,t^2,t)$: find $\mathbf r'\times\mathbf r''$.
+<details><summary>Answer</summary>$(-2,6t,-6t^2)$.</details></li>
+<li>If $|\mathbf r|$ is constant, show $\mathbf r\perp\mathbf r'$; give an example.
+<details><summary>Answer</summary>$(\mathbf r\cdot\mathbf r)'=0\Rightarrow\mathbf r\cdot\mathbf r'=0$. Example $\mathbf r=(\cos t,\sin t,0)$.</details></li>
+<li>For $\mathbf r=a(\cos\omega t,\sin\omega t,0)$ find speed and acceleration magnitude.
+<details><summary>Answer</summary>Speed $a\omega$; $|\mathbf a|=a\omega^2$ directed to the centre.</details></li>
+</ol>
+
+<h2>10. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>Prove that $[\mathbf a\times\mathbf b,\ \mathbf b\times\mathbf c,\ \mathbf c\times\mathbf a]=[\mathbf a\ \mathbf b\ \mathbf c]^2$.
+<details><summary>Solution</summary>Theorem 3(4): $(\mathbf b\times\mathbf c)\times(\mathbf c\times\mathbf a)=[\mathbf b\,\mathbf c\,\mathbf a]\mathbf c=[\mathbf a\mathbf b\mathbf c]\mathbf c$; then $(\mathbf a\times\mathbf b)\cdot\mathbf c=[\mathbf a\mathbf b\mathbf c]$ gives the square.</details></li>
+<li>Show that the points with position vectors $(4,5,1),(0,-1,-1),(3,9,4),(-4,4,4)$ are coplanar.
+<details><summary>Solution</summary>Example 4.</details></li>
+<li>Prove $(\mathbf a\times\mathbf b)\times(\mathbf a\times\mathbf c)=[\mathbf a\mathbf b\mathbf c]\mathbf a$.
+<details><summary>Solution</summary>Theorem 3(3) with $(\mathbf a,\mathbf b,\mathbf c,\mathbf d)\to(\mathbf a,\mathbf b,\mathbf a,\mathbf c)$: $[\mathbf a\mathbf b\mathbf c]\mathbf a-[\mathbf a\mathbf b\mathbf a]\mathbf c=[\mathbf a\mathbf b\mathbf c]\mathbf a$.</details></li>
+<li>If $\mathbf a',\mathbf b',\mathbf c'$ is the reciprocal system of $\mathbf a,\mathbf b,\mathbf c$ show $[\mathbf a'\,\mathbf b'\,\mathbf c']=1/[\mathbf a\,\mathbf b\,\mathbf c]$ and $\mathbf a\times\mathbf a'+\mathbf b\times\mathbf b'+\mathbf c\times\mathbf c'=\mathbf 0$.
+<details><summary>Solution</summary>First: Theorem 4(ii). Second: $\mathbf a\times\mathbf a'=\dfrac{\mathbf a\times(\mathbf b\times\mathbf c)}{[\,]}=\dfrac{\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf c(\mathbf a\cdot\mathbf b)}{[\,]}$; cyclic sum $\dfrac{1}{[\,]}\big[\mathbf b(\mathbf a\cdot\mathbf c)-\mathbf c(\mathbf a\cdot\mathbf b)+\mathbf c(\mathbf b\cdot\mathbf a)-\mathbf a(\mathbf b\cdot\mathbf c)+\mathbf a(\mathbf c\cdot\mathbf b)-\mathbf b(\mathbf c\cdot\mathbf a)\big]=\mathbf0$.</details></li>
+<li>Solve $\mathbf a\cdot\mathbf x=\alpha$, $\mathbf a\times\mathbf x=\mathbf b$ for $\mathbf x$, stating the condition on $\mathbf a,\mathbf b$.
+<details><summary>Solution</summary>$\mathbf a\cdot\mathbf b=0$ and $\mathbf x=\dfrac{\alpha\mathbf a+\mathbf b\times\mathbf a}{a^2}$ (§5).</details></li>
+<li>Find the shortest distance between the lines $\mathbf r=(1,2,3)+t(2,3,4)$ and $\mathbf r=(2,4,5)+s(3,4,5)$.
+<details><summary>Solution</summary>Example 6: $\dfrac1{\sqrt6}$.</details></li>
+<li>If $\mathbf r=\mathbf a e^{\omega t}+\mathbf b e^{-\omega t}$ ($\mathbf a,\mathbf b$ constant) show $\ddot{\mathbf r}=\omega^2\mathbf r$ and find $\mathbf r\times\dot{\mathbf r}$.
+<details><summary>Solution</summary>$\dot{\mathbf r}=\omega(\mathbf ae^{\omega t}-\mathbf be^{-\omega t})$, $\ddot{\mathbf r}=\omega^2\mathbf r$. $\mathbf r\times\dot{\mathbf r}=\omega[-\mathbf a\times\mathbf b+\mathbf b\times\mathbf a]=-2\omega\,\mathbf a\times\mathbf b$ (constant).</details></li>
+<li>A particle moves with $\mathbf r(t)$ such that $\ddot{\mathbf r}=-k\mathbf r/r^3$. Show that $\mathbf r\times\dot{\mathbf r}$ is constant and $\dot{\mathbf r}\times\mathbf h-k\hat{\mathbf r}$ (with $\mathbf h=\mathbf r\times\dot{\mathbf r}$) is constant.
+<details><summary>Solution</summary>$\dfrac d{dt}(\mathbf r\times\dot{\mathbf r})=\mathbf r\times\ddot{\mathbf r}=\mathbf 0$. Then $\dfrac d{dt}(\dot{\mathbf r}\times\mathbf h)=\ddot{\mathbf r}\times\mathbf h=-\dfrac k{r^3}\mathbf r\times(\mathbf r\times\dot{\mathbf r})=-\dfrac k{r^3}[\mathbf r(\mathbf r\cdot\dot{\mathbf r})-\dot{\mathbf r}r^2]=k\Big[\dfrac{\dot{\mathbf r}}r-\dfrac{\mathbf r\dot r}{r^2}\Big]=k\dfrac d{dt}\hat{\mathbf r}$ (using $\mathbf r\cdot\dot{\mathbf r}=r\dot r$). Thus $\dot{\mathbf r}\times\mathbf h-k\hat{\mathbf r}$ is constant (the Laplace–Runge–Lenz vector).</details></li>
+</ol>
+
+<div class='nav'><a href='25-statics-equilibrium.html'>← Equilibrium, friction, catenary, virtual work, stability, 3-D forces</a><a href='27-gradient-divergence-curl.html'>Gradient, divergence, curl, curvilinear coordinates, identities →</a></div></body></html>

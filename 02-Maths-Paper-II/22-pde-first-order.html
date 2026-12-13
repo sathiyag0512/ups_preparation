@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>22. First-Order Partial Differential Equations</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>22. First-Order Partial Differential Equations: Formation, Lagrange, Pfaffian, Charpit, Cauchy Problem</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Formation of first-order PDEs by eliminating arbitrary constants and arbitrary functions; complete, general, singular and special integrals; Lagrange's linear equation \(Pp+Qq=R\) and the method of multipliers; integral surface through a given curve; Pfaffian differential equations and their integrability condition; compatible equations; Charpit's method; standard types (\(f(p,q)=0\), Clairaut, \(f(z,p,q)=0\), \(f_1(x,p)=f_2(y,q)\)); the Cauchy problem and method of characteristics.</p>
+<p><b>Prerequisites:</b> Ordinary differential equations (Paper I, Chapters on ODE), partial derivatives and Jacobians (Paper I, Chapter 11), envelopes (Paper I, Chapter 10).</p>
+<p><b>UPSC question style:</b> Each year one or two questions: "Form the PDE by eliminating \(f\)", "Solve \(\ldots\) by Lagrange's method", "Find the complete integral by Charpit's method", "Show that the Pfaffian equation is integrable and solve it", "Find the integral surface through the given curve", "find the complete integral and the singular integral". Typically 10-20 marks each. Notation: \(p=\partial z/\partial x=z_x\), \(q=\partial z/\partial y=z_y\).</p>
+</div>
+
+<h2>1. Motivation and Basic Notions</h2>
+<p>A first-order PDE for an unknown \(z(x,y)\) is a relation \(F(x,y,z,p,q)=0\). It arises when the shape of a surface is constrained by a condition on its tangent planes: for instance "every normal plane to the surface contains the \(z\)-axis" (surfaces of revolution) or "the surface has the property that \(x z_x+yz_y=z\)" (cones). In physics: conservation laws \(u_t+c\,u_x=0\), eikonal equation \(|\nabla\phi|^2=n^2\), Hamilton-Jacobi equations. The classical theory (Lagrange, Monge, Charpit) reduces them to systems of ODEs, the <i>characteristic equations</i>.</p>
+<div class="def">
+<p>The equation \(F(x,y,z,p,q)=0\) is <b>linear</b> if it is linear in \(z,p,q\) with coefficients depending on \(x,y\) alone: \(Pp+Qq=Rz+S\); <b>semilinear</b> if \(P(x,y)p+Q(x,y)q=R(x,y,z)\); <b>quasi-linear</b> if \(P(x,y,z)p+Q(x,y,z)q=R(x,y,z)\) (Lagrange's equation); otherwise <b>nonlinear</b>. A <b>solution</b> is a surface \(z=\phi(x,y)\) (an <i>integral surface</i>).</p></div>
+
+<h2>2. Formation of PDEs</h2>
+<h3>2.1 By eliminating arbitrary constants</h3>
+<p>If \(\phi(x,y,z,a,b)=0\) is a two-parameter family of surfaces, differentiate with respect to \(x\) and \(y\) to get \(\phi_x+\phi_zp=0\), \(\phi_y+\phi_zq=0\), and eliminate \(a,b\) from these three equations. This gives a first-order PDE (generally non-linear) whose <i>complete integral</i> is the given family. If there are more than two constants, higher-order PDEs arise.</p>
+<div class="ex"><p><b>Example 1.</b> Eliminate \(a,b\) from (i) \(z=(x+a)(y+b)\), (ii) \(z=ax+by+ab\), (iii) \(z=ax+a^2y^2+b\).</p>
+<details><summary>Solution</summary><p>(i) \(p=y+b,\ q=x+a\), so \(z=pq\). (ii) \(p=a,q=b\), so \(z=px+qy+pq\) (a Clairaut equation, Section 7). (iii) \(p=a\), \(q=2a^2y=2p^2y\), so \(q=2p^2y\). (In each case, the number of constants equals 2, and two differentiations suffice.)</p></details></div>
+<div class="ex"><p><b>Example 2.</b> Find the PDE of all spheres of unit radius with centre in the \(xy\)-plane.</p>
+<details><summary>Solution</summary><p>\((x-a)^2+(y-b)^2+z^2=1\). Then \((x-a)+zp=0\), \((y-b)+zq=0\), so \(x-a=-zp\), \(y-b=-zq\): \(z^2p^2+z^2q^2+z^2=1\), i.e. \(z^2(p^2+q^2+1)=1\).</p></details></div>
+
+<h3>2.2 By eliminating arbitrary functions</h3>
+<p>If \(\phi(u,v)=0\) with \(u,v\) known functions of \(x,y,z\) and \(\phi\) arbitrary, differentiate with respect to \(x\) and \(y\):
+\[\phi_u(u_x+u_zp)+\phi_v(v_x+v_zp)=0,\qquad\phi_u(u_y+u_zq)+\phi_v(v_y+v_zq)=0.\]
+For a non-trivial \(\phi\) the determinant vanishes, which gives the <b>Lagrange equation</b> \(Pp+Qq=R\) with
+\[P=\frac{\partial(u,v)}{\partial(y,z)},\quad Q=\frac{\partial(u,v)}{\partial(z,x)},\quad R=\frac{\partial(u,v)}{\partial(x,y)}.\]
+(Proof in Section 4.) For \(z=f(u)\) with one function: \(p=f'u_x\), \(q=f'u_y\), and eliminating \(f'\): \(pu_y=qu_x\) (if \(u\) depends on \(x,y\) only).</p>
+<div class="ex"><p><b>Example 3.</b> Form the PDE: (a) \(z=f(x^2-y^2)\); (b) \(z=xy+f(x^2+y^2)\); (c) \(F(x+y+z,\ x^2+y^2+z^2)=0\).</p>
+<details><summary>Solution</summary><p>(a) \(p=2xf'\), \(q=-2yf'\). So \(yp+xq=2xyf'-2xyf'=0\), i.e. \(\boxed{yp+xq=0}\).</p>
+<p>(b) \(p=y+2xf'\), \(q=x+2yf'\). Then \(\frac{p-y}{x}=\frac{q-x}{y}=2f'\); \(y(p-y)=x(q-x)\), i.e. \(\boxed{yp-xq=y^2-x^2}\).</p>
+<p>(c) With \(u=x+y+z\), \(v=x^2+y^2+z^2\): \(F_u(1+p)+F_v(2x+2zp)=0\) and \(F_u(1+q)+F_v(2y+2zq)=0\). The determinant: \((1+p)(2y+2zq)-(1+q)(2x+2zp)=0\). Expand: \((y-x)+yp-xq+zq-zp=0\), so \(\boxed{(y-z)p+(z-x)q=x-y}\).</p></details></div>
+<div class="ex"><p><b>Example 4.</b> Find the PDE of all surfaces of revolution about the \(z\)-axis. And of all planes at unit distance from the origin.</p>
+<details><summary>Solution</summary><p>\(z=f(x^2+y^2)\): \(p=2xf',q=2yf'\), so \(\boxed{yp-xq=0}\). A plane \(ax+by-z+c=0\), i.e. \(z=ax+by+c\), has distance \(|c|/\sqrt{a^2+b^2+1}\) from the origin; this equals \(1\) iff \(c^2=a^2+b^2+1\). So the family is \(z=ax+by+c\) with \(c^2=1+a^2+b^2\) (two independent constants \(a,b\)). Then \(p=a,q=b\) and \(\boxed{(z-px-qy)^2=1+p^2+q^2}\), a Clairaut-type equation (Section 7).</p></details></div>
+
+<h2>3. Kinds of Integrals</h2>
+<div class="def">
+<p>Let \(F(x,y,z,p,q)=0\). A <b>complete integral</b> is a solution \(\phi(x,y,z,a,b)=0\) containing two independent arbitrary constants. The <b>general integral</b> is obtained by choosing \(b=\psi(a)\) (arbitrary \(\psi\)) and taking the envelope of the resulting one-parameter family: eliminate \(a\) between \(\phi(x,y,z,a,\psi(a))=0\) and \(\frac{d}{da}\phi(x,y,z,a,\psi(a))=0\). A <b>singular integral</b> is the envelope of the two-parameter family: eliminate \(a,b\) from \(\phi=0,\ \phi_a=0,\ \phi_b=0\). A <b>special integral</b> is any other solution not in the complete integral (possibly the singular integral itself).</p></div>
+<div class="ex"><p><b>Example 5.</b> For \(z=px+qy+pq\) with complete integral \(z=ax+by+ab\), find the singular integral and a particular member of the general integral.</p>
+<details><summary>Solution</summary><p>\(\phi=ax+by+ab-z\). \(\phi_a=x+b=0,\ \phi_b=y+a=0\Rightarrow a=-y,\ b=-x\); substituting: \(z=-xy-xy+xy=-xy\). <b>Singular integral:</b> \(z=-xy\). (Check: \(p=-y,q=-x\): \(px+qy+pq=-xy-xy+xy=-xy\) \(\checkmark\).) General integral with \(b=a\): \(z=a(x+y)+a^2\), \(0=x+y+2a\Rightarrow a=-\frac{x+y}2\): \(z=-\frac{(x+y)^2}4\). Check: \(p=q=-\frac{x+y}2\): \(px+qy+pq=-\frac{(x+y)^2}2+\frac{(x+y)^2}4=-\frac{(x+y)^2}{4}\) \(\checkmark\).</p></details></div>
+
+<h2>4. Lagrange's Linear Equation \(Pp+Qq=R\)</h2>
+<div class="thm"><p><b>Theorem 1 (Lagrange).</b> Let \(P,Q,R\) be functions of \(x,y,z\), not all zero. If \(u(x,y,z)=c_1\) and \(v(x,y,z)=c_2\) are two independent solutions (first integrals) of the <b>auxiliary (characteristic) equations</b>
+\[\frac{dx}P=\frac{dy}Q=\frac{dz}R,\]
+then \(F(u,v)=0\), with \(F\) arbitrary, is a general solution of \(Pp+Qq=R\).</p></div>
+<p><b>Proof.</b> Since \(u\) is constant along the curves with direction \((P,Q,R)\), \(du=u_xdx+u_ydy+u_zdz=0\) for \((dx,dy,dz)\propto(P,Q,R)\); hence \(Pu_x+Qu_y+Ru_z=0\); likewise \(Pv_x+Qv_y+Rv_z=0\). That is, \((P,Q,R)\) is orthogonal to \(\nabla u\) and \(\nabla v\), so it is parallel to \(\nabla u\times\nabla v\), i.e. \((P,Q,R)=\lambda\left(\frac{\partial(u,v)}{\partial(y,z)},\frac{\partial(u,v)}{\partial(z,x)},\frac{\partial(u,v)}{\partial(x,y)}\right)\) for some \(\lambda\ne0\) (independence of \(u,v\) means \(\nabla u\times\nabla v\ne0\)). Now let \(F(u,v)=0\) define \(z=z(x,y)\) implicitly. Differentiating gives (Section 2.2) the two equations whose vanishing determinant is
+\[\frac{\partial(u,v)}{\partial(y,z)}\,p+\frac{\partial(u,v)}{\partial(z,x)}\,q=\frac{\partial(u,v)}{\partial(x,y)}.\]
+(Expanding \((u_x+u_zp)(v_y+v_zq)-(u_y+u_zq)(v_x+v_zp)=0\), the \(pq\) terms cancel and one gets \(p(u_zv_y-u_yv_z)+q(u_xv_z-u_zv_x)=u_yv_x-u_xv_y\), i.e. \(-\frac{\partial(u,v)}{\partial(y,z)}p-\frac{\partial(u,v)}{\partial(z,x)}q=-\frac{\partial(u,v)}{\partial(x,y)}\).) Multiplying by \(\lambda\) we obtain \(Pp+Qq=R\). \(\blacksquare\)</p>
+<p><b>Geometric meaning.</b> The normal to \(z=z(x,y)\) is \((p,q,-1)\) and the equation says it is perpendicular to \((P,Q,R)\): the vector field \((P,Q,R)\) is tangent to every integral surface. Hence integral surfaces are unions of characteristic curves (the integral curves of the vector field), and \(F(u,v)=0\) selects a one-parameter family of those curves.</p>
+<p><b>Methods for the auxiliary equations.</b> (i) Take two of the three ratios that separate (e.g. \(\frac{dx}{P}=\frac{dy}{Q}\) if \(P,Q\) do not involve \(z\)). (ii) Use the same constant of one integral to simplify the next. (iii) <b>Multipliers:</b> if \(l,m,n\) (functions of \(x,y,z\)) satisfy \(lP+mQ+nR=0\) then \(l\,dx+m\,dy+n\,dz=0\); if this is exact, integrate. Equivalent: each ratio equals \(\dfrac{l\,dx+m\,dy+n\,dz}{lP+mQ+nR}\). (iv) <b>Pure ratio sums:</b> if \(\sum\)denominators \(=0\) (or the multipliers give a zero denominator) the numerator is exact.</p>
+
+<div class="ex"><p><b>Example 6.</b> Solve \(xp+yq=z\).</p>
+<details><summary>Solution</summary><p>\(\frac{dx}x=\frac{dy}y=\frac{dz}z\). From the first pair: \(\ln x=\ln y+\text{const}\Rightarrow\frac yx=c_1\); from the second pair \(\frac zx=c_2\) (or \(\frac zy\)). General solution: \(F\left(\frac yx,\frac zx\right)=0\), i.e. \(z=x\,\varphi\left(\frac yx\right)\) (homogeneous of degree 1).</p></details></div>
+<div class="ex"><p><b>Example 7.</b> Solve \(yzp-xzq=xy\).</p>
+<details><summary>Solution</summary><p>\(\frac{dx}{yz}=\frac{dy}{-xz}=\frac{dz}{xy}\). The first two give \(x\,dx+y\,dy=0\), so \(x^2+y^2=c_1\). The first and third give \(x\,dx=z\,dz\), so \(x^2-z^2=c_2\). General solution: \(F(x^2+y^2,\ x^2-z^2)=0\). <i>Check:</i> write \(x^2-z^2=f(x^2+y^2)\); \(\partial_x\): \(x-zp=xf'\); \(\partial_y\): \(-zq=yf'\), so \(f'=-\frac{zq}y\) and \(x-zp=-\frac{xzq}y\), giving \(yzp-xzq=xy\) \(\checkmark\).</p></details></div>
+<div class="ex"><p><b>Example 8 (multipliers).</b> Solve \(x(y^2-z)p+y(z-x^2)q=z(x^2-y^2)\).</p>
+<details><summary>Solution</summary><p>\(\frac{dx}{x(y^2-z)}=\frac{dy}{y(z-x^2)}=\frac{dz}{z(x^2-y^2)}\). <i>Multipliers</i> \(\frac1x,\frac1y,\frac1z\): numerator \(\frac{dx}x+\frac{dy}y+\frac{dz}z\), denominator \((y^2-z)+(z-x^2)+(x^2-y^2)=0\). So \(\frac{dx}x+\frac{dy}y+\frac{dz}z=0\Rightarrow xyz=c_1\). <i>Multipliers</i> \(x,y,1\): denominator \(x^2(y^2-z)+y^2(z-x^2)+z(x^2-y^2)=x^2y^2-x^2z+y^2z-x^2y^2+x^2z-y^2z=0\). So \(x\,dx+y\,dy+dz=0\Rightarrow x^2+y^2+2z=c_2\). General solution: \(F(xyz,\ x^2+y^2+2z)=0\).</p></details></div>
+<div class="ex"><p><b>Example 9.</b> Solve \((y+z)p+(z+x)q=x+y\).</p>
+<details><summary>Solution</summary><p>\(\frac{dx}{y+z}=\frac{dy}{z+x}=\frac{dz}{x+y}\). Subtract the first two: \(\frac{dx-dy}{(y+z)-(z+x)}=\frac{d(x-y)}{-(x-y)}\); subtract the last two: \(\frac{dy-dz}{(z+x)-(x+y)}=\frac{d(y-z)}{-(y-z)}\). Equate: \(\frac{d(x-y)}{x-y}=\frac{d(y-z)}{y-z}\Rightarrow\frac{x-y}{y-z}=c_1\). Add all numerators and denominators: \(\frac{dx+dy+dz}{2(x+y+z)}=\frac{d(x-y)}{-(x-y)}\Rightarrow\frac12\ln(x+y+z)=-\ln(x-y)+c\Rightarrow(x-y)^2(x+y+z)=c_2\). General solution: \(F\left(\frac{x-y}{y-z},\ (x-y)^2(x+y+z)\right)=0\).</p></details></div>
+<div class="ex"><p><b>Example 10.</b> Solve \(y^2p-xyq=x(z-2y)\).</p>
+<details><summary>Solution</summary><p>\(\frac{dx}{y^2}=\frac{dy}{-xy}=\frac{dz}{x(z-2y)}\). First two: \(x\,dx+y\,dy=0\Rightarrow x^2+y^2=c_1\). Second and third: \(\frac{dy}{-y}=\frac{dz}{z-2y}\Rightarrow(z-2y)\,dy=-y\,dz\Rightarrow y\,dz+z\,dy=2y\,dy\Rightarrow d(yz)=d(y^2)\Rightarrow yz-y^2=c_2\). General solution: \(F(x^2+y^2,\ yz-y^2)=0\).</p></details></div>
+<div class="ex"><p><b>Example 11.</b> Solve \(x^2p+y^2q=(x+y)z\).</p>
+<details><summary>Solution</summary><p>\(\frac{dx}{x^2}=\frac{dy}{y^2}\Rightarrow-\frac1x+\frac1y=c\Rightarrow\frac1x-\frac1y=c_1\). Also \(\frac{dx-dy}{x^2-y^2}=\frac{dz}{(x+y)z}\Rightarrow\frac{d(x-y)}{(x-y)(x+y)}=\frac{dz}{(x+y)z}\Rightarrow\frac{d(x-y)}{x-y}=\frac{dz}z\Rightarrow\frac{x-y}z=c_2\). General solution: \(F\left(\frac1x-\frac1y,\ \frac{x-y}z\right)=0\).</p></details></div>
+<div class="ex"><p><b>Example 12.</b> Solve \(p\tan x+q\tan y=\tan z\).</p>
+<details><summary>Solution</summary><p>\(\frac{dx}{\tan x}=\frac{dy}{\tan y}=\frac{dz}{\tan z}\Rightarrow\cot x\,dx=\cot y\,dy=\cot z\,dz\). So \(\ln\sin x=\ln\sin y+c\): \(\frac{\sin x}{\sin y}=c_1\), \(\frac{\sin y}{\sin z}=c_2\). General solution \(F\left(\frac{\sin x}{\sin y},\frac{\sin y}{\sin z}\right)=0\).</p></details></div>
+
+<h3>4.1 Integral surface through a given curve</h3>
+<p>To find the surface that contains a prescribed curve \(\Gamma\): find \(u=c_1,v=c_2\); on \(\Gamma\) both \(u\) and \(v\) become functions of one parameter; eliminate the parameter to get a relation \(\Phi(c_1,c_2)=0\); the required surface is \(\Phi(u,v)=0\).</p>
+<div class="ex"><p><b>Example 13.</b> Find the integral surface of \(xp+yq=z\) passing through the circle \(x^2+y^2=1,\ z=1\).</p>
+<details><summary>Solution</summary><p>Characteristics \(u=\frac yx=c_1\), \(v=\frac zx=c_2\) (Example 6). On the curve, \(z=1\) so \(c_2=\frac1x\), \(c_1=\frac yx\); \(x^2+y^2=1\Rightarrow\frac1{c_2^2}+\frac{c_1^2}{c_2^2}=1\Rightarrow c_2^2=1+c_1^2\). So \(\frac{z^2}{x^2}=1+\frac{y^2}{x^2}\), i.e. \(\boxed{z^2=x^2+y^2}\), a cone. Check: \(p=\frac xz,q=\frac yz\), \(xp+yq=\frac{x^2+y^2}z=z\) \(\checkmark\); and at \(z=1\) it contains the circle.</p></details></div>
+<div class="ex"><p><b>Example 14.</b> Solve \(z_y+zz_x=0\) with \(z(x,0)=x\) (a quasi-linear Cauchy problem, Burgers type).</p>
+<details><summary>Solution</summary><p>Write as \(z\,p+q=0\): \(\frac{dx}z=\frac{dy}1=\frac{dz}0\). So \(z=c_1\), \(x-zy=c_2\). Data: at \(y=0\): \(z=x\), so \(c_1=x\), \(c_2=x\); hence \(c_2=c_1\): \(x-zy=z\Rightarrow\boxed{z=\frac x{1+y}}\). Check: \(z_x=\frac1{1+y}\), \(z_y=-\frac x{(1+y)^2}\), \(z_y+zz_x=0\) \(\checkmark\). (Note the solution exists only for \(1+y>0\): characteristics cross at \(y=-1\).)</p></details></div>
+
+<h2>5. Pfaffian Differential Equations</h2>
+<div class="def"><p>A <b>Pfaffian differential equation</b> in three variables is \(\mathbf X\cdot d\mathbf r=P\,dx+Q\,dy+R\,dz=0\), with \(\mathbf X=(P,Q,R)\). It is <b>integrable</b> if there is a family of surfaces \(\varphi(x,y,z)=c\) whose tangent plane at each point is the plane \(\mathbf X\cdot d\mathbf r=0\) (equivalently, \(\mu\,\mathbf X=\nabla\varphi\) for some integrating factor \(\mu\)). If \(\mu=1\) the equation is <b>exact</b>.</p></div>
+<div class="thm"><p><b>Theorem 2 (integrability condition).</b> The equation \(P\,dx+Q\,dy+R\,dz=0\) is integrable if and only if
+\[\mathbf X\cdot\operatorname{curl}\mathbf X=P\left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\right)+Q\left(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\right)+R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)=0.\]</p></div>
+<p><b>Proof.</b> <i>Necessity.</i> If \(\mu\mathbf X=\nabla\varphi\) then \(\operatorname{curl}(\mu\mathbf X)=\mathbf0\). Using \(\operatorname{curl}(\mu\mathbf X)=\mu\operatorname{curl}\mathbf X+\nabla\mu\times\mathbf X\) and dotting with \(\mathbf X\): \(\mu\,\mathbf X\cdot\operatorname{curl}\mathbf X+\mathbf X\cdot(\nabla\mu\times\mathbf X)=0\); the second term is zero (a triple product with a repeated vector), so \(\mu\,\mathbf X\cdot\operatorname{curl}\mathbf X=0\), i.e. \(\mathbf X\cdot\operatorname{curl}\mathbf X=0\).
+<i>Sufficiency.</i> Suppose \(\mathbf X\cdot\operatorname{curl}\mathbf X=0\) and \(P\ne0\) (otherwise permute the variables). Treat \(z\) as a constant: the ODE \(P\,dx+Q\,dy=0\) has an integrating factor \(\mu(x,y,z)\) and an integral \(\varphi(x,y,z)\) with \(\varphi_x=\mu P\), \(\varphi_y=\mu Q\). Then
+\[\omega:=\mu(P\,dx+Q\,dy+R\,dz)=d\varphi+S\,dz,\qquad S=\mu R-\varphi_z.\]
+In differential-form language \(\omega\wedge d\omega=\mu^2(\mathbf X\cdot\operatorname{curl}\mathbf X)\,dx\wedge dy\wedge dz=0\). But \(d\omega=dS\wedge dz\), so \(\omega\wedge d\omega=d\varphi\wedge dS\wedge dz\), and its vanishing means \(\varphi_xS_y-\varphi_yS_x=0\): \(S\) is a function of \(\varphi\) and \(z\) alone, \(S=S(\varphi,z)\). Hence \(\omega=d\varphi+S(\varphi,z)\,dz\) is a two-variable ODE, \(\frac{d\varphi}{dz}=-S(\varphi,z)\), which has a solution \(\psi(\varphi,z)=c\). So the original equation has the integral surfaces \(\psi(\varphi(x,y,z),z)=c\). (This is Frobenius' theorem in \(\mathbb R^3\).) \(\blacksquare\)</p>
+<div class="note"><p><b>Methods to solve an integrable Pfaffian equation.</b> (1) <i>Inspection</i> (recognise exact differentials, group terms). (2) <i>One variable constant:</i> put \(z=\)const (so \(dz=0\)), solve \(P\,dx+Q\,dy=0\) to get \(\varphi(x,y,z)=c(z)\); differentiate completely and compare with the given equation to find \(c(z)\). (3) <i>Homogeneous \(P,Q,R\):</i> use \(x=zu,\ y=zv\). (4) The integrating factor \(\mu=1/(Px+Qy+Rz)\) works for homogeneous \(P,Q,R\) when \(Px+Qy+Rz\ne0\).</p></div>
+<div class="ex"><p><b>Example 15.</b> Show that \((y+z)\,dx+dy+dz=0\) is integrable and solve it.</p>
+<details><summary>Solution</summary><p>\(\mathbf X=(y+z,1,1)\). \(\operatorname{curl}\mathbf X=\left(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y\right)=(0,\ 1,\ -1)\). \(\mathbf X\cdot\operatorname{curl}\mathbf X=0+1-1=0\): integrable. Solve: \((y+z)dx+d(y+z)=0\Rightarrow dx+\frac{d(y+z)}{y+z}=0\Rightarrow x+\ln(y+z)=c\), i.e. \((y+z)e^x=C\).</p></details></div>
+<div class="ex"><p><b>Example 16.</b> Show that \(yz\,dx+2xz\,dy-3xy\,dz=0\) is integrable and solve it.</p>
+<details><summary>Solution</summary><p>\(P=yz,Q=2xz,R=-3xy\). \(R_y-Q_z=-3x-2x=-5x\); \(P_z-R_x=y+3y=4y\); \(Q_x-P_y=2z-z=z\). \(\mathbf X\cdot\operatorname{curl}=yz(-5x)+2xz(4y)+(-3xy)(z)=-5xyz+8xyz-3xyz=0\). Integrable. Divide by \(xyz\): \(\frac{dx}x+\frac{2\,dy}y-\frac{3\,dz}z=0\Rightarrow\ln x+2\ln y-3\ln z=\ln c\), i.e. \(\boxed{xy^2=cz^3}\).</p></details></div>
+<div class="ex"><p><b>Example 17.</b> Show that \(y\,dx-dz=0\) (that is, \(dz=y\,dx\)) is <i>not</i> integrable.</p>
+<details><summary>Solution</summary><p>\(\mathbf X=(y,0,-1)\): \(R_y-Q_z=0\), \(P_z-R_x=0\), \(Q_x-P_y=-1\). \(\mathbf X\cdot\operatorname{curl}\mathbf X=(-1)(-1)=1\ne0\). Not integrable: there is no surface \(z=\phi(x,y)\) with \(z_x=y\) and \(z_y=0\) simultaneously (the mixed derivatives would give \(1=0\)). One can still find curves lying on a family: for instance on \(y=\) const \(z=yx+c\).</p></details></div>
+<div class="ex"><p><b>Example 18 (\(z\) constant method).</b> Solve \(2xz\,dx+2yz\,dy+(z^2-x^2-y^2)dz=0\).</p>
+<details><summary>Solution</summary><p>\(P=2xz,Q=2yz,R=z^2-x^2-y^2\). \(R_y-Q_z=-2y-2y=-4y\); \(P_z-R_x=2x+2x=4x\); \(Q_x-P_y=0\). \(\mathbf X\cdot\operatorname{curl}=2xz(-4y)+2yz(4x)+0=0\): integrable. Put \(w=x^2+y^2\): \(z\,dw+(z^2-w)dz=0\Rightarrow\frac{dw}{dz}-\frac wz=-z\Rightarrow\frac d{dz}\left(\frac wz\right)=-1\Rightarrow\frac wz=-z+c\). So \(\boxed{x^2+y^2+z^2=cz}\).</p></details></div>
+
+<h2>6. Compatible Equations</h2>
+<div class="def"><p>Two first-order PDEs \(f(x,y,z,p,q)=0\) and \(g(x,y,z,p,q)=0\) are <b>compatible</b> if they have a common solution. If \(\frac{\partial(f,g)}{\partial(p,q)}\ne0\) one can solve \(p=P(x,y,z),q=Q(x,y,z)\), and a common solution exists iff \(dz=P\,dx+Q\,dy\) is integrable.</p></div>
+<div class="thm"><p><b>Theorem 3.</b> Under the above hypothesis, \(f=0\), \(g=0\) are compatible iff
+\[\frac{\partial(f,g)}{\partial(x,p)}+p\frac{\partial(f,g)}{\partial(z,p)}+\frac{\partial(f,g)}{\partial(y,q)}+q\frac{\partial(f,g)}{\partial(z,q)}=0.\]</p></div>
+<p><b>Proof.</b> Write \(p=P(x,y,z)\), \(q=Q(x,y,z)\) from \(f=0\) and \(g=0\), assuming \(\frac{\partial(f,g)}{\partial(p,q)}\ne0\). Differentiating \(f\) and \(g\) totally with respect to \(x\) (holding \(y,z\) fixed but \(p,q\) dependent):
+\[f_x+f_pp_x+f_qp_x=0,\qquad g_x+g_pp_x+g_qp_x=0,\]
+and similarly with \(y\) in place of \(x\). Cramer's rule gives
+\[p_x=-\dfrac{\dfrac{\partial(f,g)}{\partial(x,p)}}{\dfrac{\partial(f,g)}{\partial(p,q)}},\quad
+p_y=-\dfrac{\dfrac{\partial(f,g)}{\partial(y,p)}}{\dfrac{\partial(f,g)}{\partial(p,q)}},\quad
+q_x=-\dfrac{\dfrac{\partial(f,g)}{\partial(x,q)}}{\dfrac{\partial(f,g)}{\partial(p,q)}},\quad
+q_y=-\dfrac{\dfrac{\partial(f,g)}{\partial(y,q)}}{\dfrac{\partial(f,g)}{\partial(p,q)}}.\]
+A common solution \(z=\phi(x,y)\) satisfies \(z_x=p\) and \(z_y=q\), so \(p_x+q_y=z_{xy}-z_{yx}=0\) and \(p_y=q_x\). Substituting the four expressions above and clearing the nonzero denominator \(\frac{\partial(f,g)}{\partial(p,q)}\) yields, after elementary algebra, the compatibility identity in Theorem 3 (the left side is the sum of four \(2\times2\) Jacobian terms that collapse to zero exactly when \(p_x+q_y=0\) and \(p_y=q_x\)). <i>Converse:</i> if the Jacobian condition holds, the Pfaffian \(dz-P\,dx-Q\,dy=0\) satisfies the integrability test of Theorem 2, so a two-parameter family of integral surfaces exists; lifting one gives a common solution of \(f=0\) and \(g=0\). \(\blacksquare\)</p>
+<div class="ex"><p><b>Example 19.</b> Show that \(xp=yq\) and \(z(xp+yq)=2xy\) are compatible.</p>
+<details><summary>Solution</summary><p>Take \(f=xp-yq\), \(g=z(xp+yq)-2xy\). Partial derivatives: \(f_x=p,f_y=-q,f_z=0,f_p=x,f_q=-y\); \(g_x=zp-2y,g_y=zq-2x,g_z=xp+yq,g_p=zx,g_q=zy\). Compute: \(\frac{\partial(f,g)}{\partial(x,p)}=f_xg_p-f_pg_x=pzx-x(zp-2y)=2xy\); \(\frac{\partial(f,g)}{\partial(z,p)}=f_zg_p-f_pg_z=-x(xp+yq)\), times \(p\): \(-xp(xp+yq)\); \(\frac{\partial(f,g)}{\partial(y,q)}=f_yg_q-f_qg_y=-qzy+y(zq-2x)=-2xy\); \(\frac{\partial(f,g)}{\partial(z,q)}=f_zg_q-f_qg_z=y(xp+yq)\), times \(q\): \(yq(xp+yq)\). Sum \(=2xy-xp(xp+yq)-2xy+yq(xp+yq)=(xp+yq)(yq-xp)\). Using \(f=0\) (\(xp=yq\)) this is \(0\). Compatible. (Indeed \(xp=yq\) gives \(z\cdot2xp=2xy\), \(zp=y\), \(zq=x\), \(z^2=2xy+c\).)</p></details></div>
+
+<h2>7. Charpit's Method</h2>
+<p>For a general \(F(x,y,z,p,q)=0\) we look for a second relation \(g(x,y,z,p,q)=a\) compatible with \(F=0\). By Theorem 3 (with \(f=F\)), the compatibility condition is a linear first-order PDE for \(g\):
+\[F_p\,g_x+F_q\,g_y+(pF_p+qF_q)\,g_z-(F_x+pF_z)\,g_p-(F_y+qF_z)\,g_q=0.\]
+Its characteristic system is <b>Charpit's equations</b>
+\[\boxed{\frac{dx}{F_p}=\frac{dy}{F_q}=\frac{dz}{pF_p+qF_q}=\frac{dp}{-(F_x+pF_z)}=\frac{dq}{-(F_y+qF_z)}.}\]
+Any integral \(g(x,y,z,p,q)=a\) of these (involving \(p\) or \(q\), as simple as possible) serves. <b>Procedure.</b> (1) Write Charpit's equations. (2) Find one (or two) integrals involving \(p\) or \(q\). (3) Solve \(F=0,\ g=a\) for \(p\) and \(q\). (4) Integrate \(dz=p\,dx+q\,dy\) (it is exact by compatibility) to get the complete integral \(z=\phi(x,y,a,b)\).</p>
+<div class="ex"><p><b>Example 20 (Charpit).</b> Find a complete integral of \((p^2+q^2)y=qz\).</p>
+<details><summary>Solution</summary><p>\(F=(p^2+q^2)y-qz\). \(F_x=0\), \(F_y=p^2+q^2\), \(F_z=-q\), \(F_p=2py\), \(F_q=2qy-z\). Charpit: \(\frac{dp}{-(0+p(-q))}=\frac{dp}{pq}\) and \(\frac{dq}{-(p^2+q^2-q^2)}=\frac{dq}{-p^2}\). Then \(\frac{dp}{pq}=\frac{dq}{-p^2}\Rightarrow p\,dp=-q\,dq\Rightarrow p^2+q^2=a^2\). Substituting in \(F=0\): \(a^2y=qz\Rightarrow q=\frac{a^2y}z\). Then \(p^2=a^2-\frac{a^4y^2}{z^2}\), \(p=\frac az\sqrt{z^2-a^2y^2}\). Now \(dz=p\,dx+q\,dy\): \(z\,dz-a^2y\,dy=a\sqrt{z^2-a^2y^2}\,dx\). With \(w=z^2-a^2y^2\): \(\frac12dw=a\sqrt w\,dx\Rightarrow\frac{dw}{2\sqrt w}=a\,dx\Rightarrow\sqrt w=ax+b\). Complete integral: \(\boxed{z^2=a^2y^2+(ax+b)^2}\). <i>Check:</i> \(zp=a(ax+b)\), \(zq=a^2y\), so \(p^2+q^2=\frac{a^2[(ax+b)^2+a^2y^2]}{z^2}=a^2\) and \((p^2+q^2)y=a^2y=zq\) \(\checkmark\).</p></details></div>
+
+<h3>7.1 Standard types (no Charpit needed)</h3>
+<ul>
+<li><b>Type I: \(f(p,q)=0\).</b> Try \(z=ax+by+c\) with \(f(a,b)=0\); solve \(b=\varphi(a)\): complete integral \(z=ax+\varphi(a)y+c\).</li>
+<li><b>Type II (Clairaut): \(z=px+qy+f(p,q)\).</b> Complete integral \(z=ax+by+f(a,b)\). Singular integral by eliminating \(a,b\) from \(x+f_a=0,\ y+f_b=0\).</li>
+<li><b>Type III: \(f(z,p,q)=0\).</b> Put \(\xi=x+ay\), \(z=Z(\xi)\): \(p=Z'\), \(q=aZ'\); solve the ODE \(f(Z,Z',aZ')=0\).</li>
+<li><b>Type IV (separable): \(f_1(x,p)=f_2(y,q)\).</b> Set both equal to \(a\), solve \(p=p(x,a)\), \(q=q(y,a)\), then \(z=\int p\,dx+\int q\,dy+b\).</li>
+</ul>
+<div class="ex"><p><b>Example 21.</b> Complete integrals: (a) \(pq=1\); (b) \(p^2+q^2=1\); (c) \(p^2+q^2=x+y\); (d) \(p(1+q)=qz\); (e) \(z=px+qy+\sqrt{1+p^2+q^2}\).</p>
+<details><summary>Solution</summary><p>(a) Type I: \(z=ax+by+c\) with \(ab=1\): \(z=ax+\frac ya+c\). (b) \(z=ax+\sqrt{1-a^2}\,y+c\). (c) Type IV: \(p^2-x=y-q^2=a\); \(p=\sqrt{x+a}\), \(q=\sqrt{y-a}\); \(z=\frac23(x+a)^{3/2}+\frac23(y-a)^{3/2}+b\). (d) Type III: \(\xi=x+ay\), \(Z'(1+aZ')=aZ'Z\Rightarrow1+aZ'=aZ\) (\(Z'\ne0\)) \(\Rightarrow\frac{a\,dZ}{aZ-1}=d\xi\Rightarrow\ln(aZ-1)=\xi+c\Rightarrow\boxed{az=1+be^{x+ay}}\). Check: \(p=\frac{b}ae^{\xi}\), \(q=be^\xi\); \(p(1+q)=\frac ba e^\xi(1+be^\xi)\) and \(qz=be^\xi\cdot\frac{1+be^\xi}a\) \(\checkmark\). (e) Clairaut: \(z=ax+by+\sqrt{1+a^2+b^2}\). Singular integral: \(x=-\frac a s,\ y=-\frac bs\) with \(s=\sqrt{1+a^2+b^2}\); then \(z=\frac{s^2-a^2-b^2}{s}=\frac1s\), \(x^2+y^2=\frac{a^2+b^2}{s^2}=1-z^2\): the sphere \(x^2+y^2+z^2=1\).</p></details></div>
+
+<h2>8. The Cauchy Problem and Method of Characteristics</h2>
+<p><b>Cauchy problem.</b> Find the integral surface \(z=\phi(x,y)\) of \(F(x,y,z,p,q)=0\) that contains a given curve \(\Gamma:\ x=x_0(s),y=y_0(s),z=z_0(s)\).</p>
+<p><b>Characteristic strips.</b> Along a curve in \((x,y,z)\) with associated \((p,q)\):
+\[\frac{dx}{dt}=F_p,\ \frac{dy}{dt}=F_q,\ \frac{dz}{dt}=pF_p+qF_q,\ \frac{dp}{dt}=-(F_x+pF_z),\ \frac{dq}{dt}=-(F_y+qF_z),\]
+and \(F\) is constant along them (indeed \(\frac{dF}{dt}=F_x F_p+F_yF_q+F_z(pF_p+qF_q)-F_p(F_x+pF_z)-F_q(F_y+qF_z)=0\)). <b>Procedure.</b> (1) At \(t=0\), take the point \((x_0(s),y_0(s),z_0(s))\) of \(\Gamma\) and find the initial slopes \(p_0(s),q_0(s)\) from \(F(x_0,y_0,z_0,p_0,q_0)=0\) and the <b>strip condition</b> \(z_0'(s)=p_0x_0'(s)+q_0y_0'(s)\). (2) Solve the characteristic ODE system with these initial values: \(x=x(s,t)\), \(y=y(s,t)\), \(z=z(s,t)\). (3) Eliminate \(s,t\) to obtain \(z=\phi(x,y)\). A solution exists locally provided the <b>transversality condition</b> \(x_0'(s)F_q-y_0'(s)F_p\ne0\) holds; the solution is unique.</p>
+<div class="ex"><p><b>Example 22.</b> Solve \(pq=1\) with \(z=x\) on \(y=0\).</p>
+<details><summary>Solution</summary><p>\(F=pq-1\): \(F_p=q,F_q=p\), \(F_x=F_y=F_z=0\). Characteristics: \(\dot x=q,\ \dot y=p,\ \dot z=2pq=2,\ \dot p=\dot q=0\). Initial curve \(x_0=s,y_0=0,z_0=s\). Strip condition: \(1=p_0\cdot1+q_0\cdot0\Rightarrow p_0=1\); \(F=0\Rightarrow q_0=1\). Transversality: \(x_0'F_q-y_0'F_p=1\cdot1-0=1\ne0\). Solution: \(x=s+t,\ y=t,\ z=s+2t\Rightarrow s=x-y,\ t=y\): \(\boxed{z=x+y}\). Check: \(p=q=1\), \(pq=1\), \(z(x,0)=x\) \(\checkmark\).</p></details></div>
+<div class="ex"><p><b>Example 23.</b> Solve \(p^2+q^2=1\) with \(z=0\) on the line \(y=0\) (the surface through the \(x\)-axis).</p>
+<details><summary>Solution</summary><p>\(F=p^2+q^2-1\): \(\dot x=2p,\ \dot y=2q,\ \dot z=2(p^2+q^2)=2,\ \dot p=\dot q=0\). Initial curve \(x_0=s,y_0=0,z_0=0\). Strip condition: \(0=p_0\cdot1\Rightarrow p_0=0\); then \(q_0=\pm1\). Take \(q_0=1\): \(x=s,\ y=2t,\ z=2t\Rightarrow z=y\) (a plane). With \(q_0=-1\): \(z=-y\). These are the two solutions through the line (distance function from the line, \(z=\pm y\)). Transversality: \(x_0'F_q-y_0'F_p=1\cdot2q_0=\pm2\ne0\) \(\checkmark\).</p></details></div>
+
+<h2>8A. More Worked Examples</h2>
+<div class="ex"><p><b>Example 24 (two sets of multipliers).</b> Solve \((x^2-yz)p+(y^2-zx)q=z^2-xy\).</p>
+<details><summary>Solution</summary><p>\(\frac{dx}{x^2-yz}=\frac{dy}{y^2-zx}=\frac{dz}{z^2-xy}\). <i>Multipliers \(1,-1,0\):</i> denominators \(P-Q=x^2-yz-y^2+zx=(x-y)(x+y+z)\). Multipliers \(0,1,-1\): \(Q-R=(y-z)(x+y+z)\). Hence \(\frac{d(x-y)}{(x-y)(x+y+z)}=\frac{d(y-z)}{(y-z)(x+y+z)}\Rightarrow\frac{x-y}{y-z}=c_1\). <i>Multipliers \(1,1,1\) and \(x,y,z\):</i> \(\frac{dx+dy+dz}{x^2+y^2+z^2-xy-yz-zx}=\frac{x\,dx+y\,dy+z\,dz}{x^3+y^3+z^3-3xyz}\). Since \(x^3+y^3+z^3-3xyz=(x+y+z)(x^2+y^2+z^2-xy-yz-zx)\): \(x\,dx+y\,dy+z\,dz=(x+y+z)(dx+dy+dz)\), i.e. \(d\left(\tfrac{x^2+y^2+z^2}2\right)=d\left(\tfrac{(x+y+z)^2}2\right)\), so \(x^2+y^2+z^2-(x+y+z)^2=-2(xy+yz+zx)=\) const. General solution: \(F\left(\frac{x-y}{y-z},\ xy+yz+zx\right)=0\).</p></details></div>
+
+<div class="ex"><p><b>Example 25 (transport equation).</b> Solve \(u_t+cu_x=0\), \(u(x,0)=g(x)\), and the damped version \(u_t+cu_x=-\lambda u\).</p>
+<details><summary>Solution</summary><p>Lagrange form with \(x,t\) in place of \(x,y\): \(\frac{dt}1=\frac{dx}c=\frac{du}0\). So \(u=c_1\) and \(x-ct=c_2\): \(u=\varphi(x-ct)\); the initial condition gives \(\varphi=g\): \(u(x,t)=g(x-ct)\), a wave travelling to the right with speed \(c\) without change of shape. For the damped equation: \(\frac{dt}1=\frac{dx}c=\frac{du}{-\lambda u}\Rightarrow x-ct=c_1\), \(\ln u=-\lambda t+\text{const}\Rightarrow ue^{\lambda t}=c_2\). So \(u=e^{-\lambda t}\varphi(x-ct)\) and \(u(x,t)=e^{-\lambda t}g(x-ct)\). Check: \(u_t=-\lambda u-ce^{-\lambda t}g'\), \(cu_x=ce^{-\lambda t}g'\), sum \(=-\lambda u\) \(\checkmark\).</p></details></div>
+
+<div class="ex"><p><b>Example 26 (Type IV).</b> Find a complete integral of \(pq=xy\).</p>
+<details><summary>Solution</summary><p>\(\frac px=\frac yq=a\Rightarrow p=ax,\ q=\frac ya\). \(dz=ax\,dx+\frac ya\,dy\Rightarrow z=\frac{ax^2}2+\frac{y^2}{2a}+b\). Check: \(pq=ax\cdot\frac ya=xy\) \(\checkmark\).</p></details></div>
+
+<div class="ex"><p><b>Example 27 (Charpit, second example).</b> Solve \(px+qy=pq\).</p>
+<details><summary>Solution</summary><p>\(F=px+qy-pq\): \(F_x=p,F_y=q,F_z=0,F_p=x-q,F_q=y-p\). Charpit: \(\frac{dp}{-p}=\frac{dq}{-q}\Rightarrow\frac{dp}p=\frac{dq}q\Rightarrow p=aq\). Substituting in \(F=0\): \(aqx+qy=aq^2\Rightarrow q=\frac{ax+y}a\), \(p=ax+y\). Then \(dz=(ax+y)dx+\frac{ax+y}a\,dy=\frac{ax+y}a\,d(ax+y)\), so \(z=\frac{(ax+y)^2}{2a}+b\). Check: \(px+qy=(ax+y)\left(x+\frac ya\right)=\frac{(ax+y)^2}a=pq\) \(\checkmark\). There is no singular integral (\(\partial z/\partial b=1\ne0\)); the general integral comes from \(b=\psi(a)\).</p></details></div>
+
+<div class="ex"><p><b>Example 28 (eikonal equation).</b> Find a complete integral of \(z_x^2+z_y^2=1\) and describe the envelope.</p>
+<details><summary>Solution</summary><p>Type I: \(z=x\cos\alpha+y\sin\alpha+\beta\) (a plane with unit slope in the direction \(\alpha\)), since \(a^2+b^2=1\). The envelope over \(\alpha\) with \(\beta=\beta(\alpha)\): differentiating, \(-x\sin\alpha+y\cos\alpha+\beta'(\alpha)=0\); for \(\beta=0\) the envelope is \(z=\pm\sqrt{x^2+y^2}\): the cone, which is the distance function from the origin (wave front picture: light rays are the characteristics, the normals to the wave fronts).</p></details></div>
+
+<h2>9. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Notation:</b> always define \(p=z_x\), \(q=z_y\). In Lagrange's equation the coefficient of \(p\) is \(P\) (the denominator of \(dx\)).</li>
+<li><b>Two independent integrals:</b> check that \(u\) and \(v\) are independent; a combination such as \(u+v\) is not a new integral. Do not forget to express the answer as \(F(u,v)=0\) or \(u=\varphi(v)\).</li>
+<li><b>Using one integral in the next:</b> when you find \(u=c_1\), use it to eliminate a variable in the remaining ratio; but at the end restore \(c_1\) as \(u\).</li>
+<li><b>Multipliers:</b> they must satisfy \(lP+mQ+nR=0\) (zero denominator) <i>and</i> \(l\,dx+m\,dy+n\,dz\) must be exact. Always verify both.</li>
+<li><b>Complete vs general:</b> a complete integral has <i>two</i> arbitrary constants; the general integral involves an arbitrary function. Singular integrals come from \(\phi_a=\phi_b=0\) and must be checked in the PDE.</li>
+<li><b>Charpit:</b> choose the simplest integral (often \(p=a\), or \(p^2+q^2=a^2\), or \(p=aq\)); and verify the final complete integral by differentiating.</li>
+<li><b>Clairaut vs type III:</b> \(z=px+qy+f(p,q)\) is exactly Clairaut; the constants are simply \(p=a\), \(q=b\).</li>
+<li><b>Pfaffian:</b> test integrability first; do not try to solve a non-integrable equation as a single surface family.</li>
+<li><b>Cauchy problem:</b> verify the strip condition and the transversality condition; otherwise the solution may fail to exist or fail to be unique.</li>
+</ul>
+
+<h2>10. Formula and Summary Sheet</h2>
+<div class="box">
+<ul>
+<li>\(p=z_x,q=z_y\). Elimination of constants \(a,b\): differentiate twice \(\Rightarrow F(x,y,z,p,q)=0\); of an arbitrary function \(\phi(u,v)=0\): \(Pp+Qq=R\) with \(P=\frac{\partial(u,v)}{\partial(y,z)}\) etc.</li>
+<li>Lagrange \(Pp+Qq=R\): \(\frac{dx}P=\frac{dy}Q=\frac{dz}R\Rightarrow u=c_1,v=c_2\); general solution \(F(u,v)=0\). Multipliers \(l,m,n\): \(\frac{l\,dx+m\,dy+n\,dz}{lP+mQ+nR}\).</li>
+<li>Pfaffian \(P\,dx+Q\,dy+R\,dz=0\) integrable \(\Leftrightarrow\mathbf X\cdot\operatorname{curl}\mathbf X=0\).</li>
+<li>Charpit: \(\frac{dx}{F_p}=\frac{dy}{F_q}=\frac{dz}{pF_p+qF_q}=\frac{dp}{-(F_x+pF_z)}=\frac{dq}{-(F_y+qF_z)}\).</li>
+<li>Standard: \(f(p,q)=0\): \(z=ax+by+c\); Clairaut: \(z=ax+by+f(a,b)\); \(f(z,p,q)=0\): \(\xi=x+ay\); \(f_1(x,p)=f_2(y,q)=a\).</li>
+<li>Singular integral: eliminate \(a,b\) from \(\phi=\phi_a=\phi_b=0\). General integral: \(b=\psi(a)\), envelope in \(a\).</li>
+<li>Cauchy problem: characteristic ODEs with \(F_p,F_q,pF_p+qF_q,-(F_x+pF_z),-(F_y+qF_z)\); initial strip \(z_0'=p_0x_0'+q_0y_0'\), \(F=0\).</li>
+</ul></div>
+
+<h2>11. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Form the PDE by eliminating \(a,b\) from \(z=ax+by+a^2+b^2\).</p><details><summary>Answer</summary><p>\(p=a,q=b\): \(z=px+qy+p^2+q^2\) (Clairaut).</p></details></div>
+<div class="ex"><p><b>P2.</b> Eliminate \(a,b\) from \(z=ax^2+by^2\).</p><details><summary>Answer</summary><p>\(p=2ax,q=2by\Rightarrow2z=xp+yq\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Form the PDE of \(z=f\left(\frac xy\right)\) and of \(z=(x^2+a)(y^2+b)\).</p><details><summary>Answer</summary><p>\(xp+yq=0\); \(pq=4xyz\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Solve \(x^2p+y^2q=z^2\).</p><details><summary>Answer</summary><p>\(F\left(\frac1x-\frac1y,\ \frac1y-\frac1z\right)=0\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Solve \(p+q=z\).</p><details><summary>Answer</summary><p>\(dx=dy=\frac{dz}z\Rightarrow x-y=c_1,\ ze^{-x}=c_2\); \(z=e^x\varphi(x-y)\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Solve \((y-z)p+(z-x)q=x-y\).</p><details><summary>Answer</summary><p>Multipliers \(1,1,1\) and \(x,y,z\): \(F(x+y+z,\ x^2+y^2+z^2)=0\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Find the integral surface of \(xp+yq=z\) through the curve \(y=1,\ z=x^2\).</p><details><summary>Answer</summary><p>\(c_1=\frac yx,c_2=\frac zx\). On the curve: \(c_1=\frac1x\), \(c_2=x\), so \(c_1c_2=1\): \(\frac{yz}{x^2}=1\), i.e. \(z=\frac{x^2}y\). Check: \(p=\frac{2x}y\), \(q=-\frac{x^2}{y^2}\); \(xp+yq=\frac{2x^2}y-\frac{x^2}y=z\) \(\checkmark\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Solve \((y+z)dx+(z+x)dy+(x+y)dz=0\).</p><details><summary>Answer</summary><p>Exact: \(d(xy+yz+zx)=0\), so \(xy+yz+zx=c\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Test the integrability of \(z\,dx+x\,dy+y\,dz=0\).</p><details><summary>Answer</summary><p>\(\mathbf X=(z,x,y)\), \(\operatorname{curl}\mathbf X=(R_y-Q_z,P_z-R_x,Q_x-P_y)=(1,1,1)\). \(\mathbf X\cdot\operatorname{curl}\mathbf X=x+y+z\ne0\): not integrable.</p></details></div>
+<div class="ex"><p><b>P10.</b> Find a complete integral of \(p^2+q^2=npq\) (\(n>2\)).</p><details><summary>Answer</summary><p>Type I: \(z=ax+by+c\) with \(a^2+b^2=nab\), \(b=\frac a2\left(n\pm\sqrt{n^2-4}\right)\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Solve \(z=px+qy+pq\) and find the singular integral.</p><details><summary>Answer</summary><p>\(z=ax+by+ab\); singular integral \(z=-xy\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Solve \(z^2(p^2+q^2)=1\).</p><details><summary>Answer</summary><p>Type III with \(\xi=x+ay\): \(Z^2(1+a^2)Z'^2=1\Rightarrow ZZ'=\pm\frac1{\sqrt{1+a^2}}\Rightarrow z^2=\pm\frac{2(x+ay)}{\sqrt{1+a^2}}+b\). Check (upper sign): \(zp=\frac1{\sqrt{1+a^2}}\), \(zq=\frac a{\sqrt{1+a^2}}\), so \(z^2(p^2+q^2)=1\).</p></details></div>
+<div class="ex"><p><b>P13.</b> Solve \(p=3q^2\) and \(p-q=x+y\).</p><details><summary>Answer</summary><p>\(p=3q^2\): \(z=3b^2x+by+c\) (\(q=b\)). \(p-q=x+y\Rightarrow p-x=q+y=a\Rightarrow p=a+x,\ q=a-y\): \(z=ax+\frac{x^2}2+ay-\frac{y^2}2+b\).</p></details></div>
+<div class="ex"><p><b>P14.</b> Solve \(z_y+z\,z_x=0\) with \(z(x,0)=2x\).</p><details><summary>Answer</summary><p>\(z=c_1\), \(x-zy=c_2\); on \(y=0\): \(c_1=2x=2c_2\), so \(z=2(x-zy)\Rightarrow z=\frac{2x}{1+2y}\).</p></details></div>
+
+<h2>12. UPSC-Style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> Form the PDE of all surfaces of revolution with the \(z\)-axis as axis, and of all spheres with centre on the \(z\)-axis. (10 marks)</p>
+<details><summary>Solution</summary><p>Both families: \(z=f(x^2+y^2)\) (resp. \(x^2+y^2+(z-c)^2=r^2\)). First: Example 4: \(yp-xq=0\). Second: \(x+(z-c)p=0\) and \(y+(z-c)q=0\) give \(\frac xp=\frac yq\), \(yp-xq=0\). (The two constants \(c,r\) are eliminated in two differentiations; the PDE is the same since spheres with centre on the axis are surfaces of revolution.)</p></details></div>
+<div class="ex"><p><b>Q2.</b> Solve \(x(y^2-z)p+y(z-x^2)q=z(x^2-y^2)\). (15 marks)</p>
+<details><summary>Solution</summary><p>Example 8: \(F(xyz,\ x^2+y^2+2z)=0\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Find a complete integral of \((p^2+q^2)y=qz\) by Charpit's method. (15 marks)</p>
+<details><summary>Solution</summary><p>Example 20: \(z^2=a^2y^2+(ax+b)^2\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Prove that \(P\,dx+Q\,dy+R\,dz=0\) is integrable iff \(\mathbf X\cdot\operatorname{curl}\mathbf X=0\), and solve \(yz\,dx+2xz\,dy-3xy\,dz=0\). (20 marks)</p>
+<details><summary>Solution</summary><p>Theorem 2; Example 16: \(xy^2=cz^3\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Find the integral surface of \(xp+yq=z\) passing through the circle \(x^2+y^2=1,\ z=1\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 13: \(z^2=x^2+y^2\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Find a complete integral of \(p^2+q^2=x+y\) and of \(z=px+qy+pq\); find the singular integral of the latter. (15 marks)</p>
+<details><summary>Solution</summary><p>Example 21(c): \(z=\frac23(x+a)^{3/2}+\frac23(y-a)^{3/2}+b\). Clairaut: \(z=ax+by+ab\), singular integral \(z=-xy\) (Example 5).</p></details></div>
+<div class="ex"><p><b>Q7.</b> Prove Lagrange's theorem: if \(u=c_1\), \(v=c_2\) are two independent integrals of \(\frac{dx}P=\frac{dy}Q=\frac{dz}R\), then \(F(u,v)=0\) is a solution of \(Pp+Qq=R\). (10 marks)</p>
+<details><summary>Solution</summary><p>Theorem 1.</p></details></div>
+<div class="ex"><p><b>Q8.</b> Solve the Cauchy problem \(pq=1\), \(z=x\) on \(y=0\), by the method of characteristics. (10 marks)</p>
+<details><summary>Solution</summary><p>Example 22: \(z=x+y\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="21-transportation-assignment-tsp.html">&larr; Previous: 21. Transportation, assignment, TSP</a> | <a href="index.html">Index</a> | <a href="23-pde-second-order-classification.html">Next: 23. Second-order PDE: classification &rarr;</a></p>
+</body></html>

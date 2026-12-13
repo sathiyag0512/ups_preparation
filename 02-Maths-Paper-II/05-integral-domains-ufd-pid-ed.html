@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. Integral Domains, UFD, PID, Euclidean Domains, Polynomial Rings</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>5. Integral Domains, UFD, PID, Euclidean Domains and Polynomial Rings</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Divisibility, associates, irreducible and prime elements; Euclidean domains (ED), principal ideal domains (PID), unique factorisation domains (UFD) and the chain ED \(\Rightarrow\) PID \(\Rightarrow\) UFD; examples \(\mathbb Z\), \(\mathbb Z[i]\), \(F[x]\); failures (\(\mathbb Z[\sqrt{-5}]\), \(\mathbb Z[x]\)); gcd; polynomial rings, division algorithm; Gauss's lemma; Eisenstein's criterion; irreducibility tests.</p>
+<p><b>Prerequisites:</b> Chapter 4 (rings, ideals, prime/maximal ideals, quotient rings).</p>
+<p><b>UPSC question style:</b> "Prove that every ED is a PID"; "Prove that \(F[x]\) is an ED/PID"; "Show \(\mathbb Z[i]\) is an ED and find gcd of two Gaussian integers"; "Show \(\mathbb Z[\sqrt{-5}]\) is not a UFD"; "Is \(\mathbb Z[x]\) a PID? a UFD?"; "Apply Eisenstein to show irreducibility"; "Prove that in a PID, irreducible elements are prime"; "Factorise \(x^4+1\) over various fields".</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>The Fundamental Theorem of Arithmetic (unique factorisation into primes) is the structure underlying \(\mathbb Z\). In other rings it may fail: in \(\mathbb Z[\sqrt{-5}]\), \(6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})\) gives two genuinely different factorisations. The hierarchy
+
+\[\text{fields}\subset\text{ED}\subset\text{PID}\subset\text{UFD}\subset\text{integral domains}\]
+
+classifies how well divisibility behaves. The Euclidean algorithm (ED) gives a principal ideal property (PID) which gives unique factorisation (UFD). The polynomial rings \(F[x]\) are the main source of examples and are the basis of field theory (Chapter 6).</p>
+
+<h2>2. Definitions</h2>
+<div class="def">
+<p>Let \(D\) be an integral domain. For \(a,b\in D\): \(a\mid b\) (\(a\) <b>divides</b> \(b\)) if \(b=ac\) for some \(c\in D\), i.e. \((b)\subseteq(a)\). \(a,b\) are <b>associates</b> if \(a=ub\) for a unit \(u\) (equivalently \((a)=(b)\); equivalently \(a\mid b\) and \(b\mid a\)).</p>
+<p>A non-zero non-unit \(p\) is <b>irreducible</b> if \(p=ab\Rightarrow a\) or \(b\) is a unit. A non-zero non-unit \(p\) is <b>prime</b> if \(p\mid ab\Rightarrow p\mid a\) or \(p\mid b\) (equivalently \((p)\) is a non-zero prime ideal).</p>
+<p>A <b>gcd</b> of \(a,b\) is a common divisor \(d\) such that every common divisor divides \(d\) (unique up to associates when it exists).</p>
+<p>\(D\) is a <b>UFD</b> if every non-zero non-unit is a product of irreducibles, uniquely up to order and associates.</p>
+<p>\(D\) is a <b>PID</b> if every ideal is principal.</p>
+<p>\(D\) is a <b>Euclidean domain (ED)</b> if there is \(d:D\setminus\{0\}\to\{0,1,2,\dots\}\) such that for all \(a\), \(b\ne0\) there exist \(q,r\) with \(a=qb+r\) and either \(r=0\) or \(d(r)<d(b)\).</p>
+</div>
+
+<h3>Examples of Euclidean functions</h3>
+<ul>
+<li>\(\mathbb Z\): \(d(n)=|n|\).</li>
+<li>\(F[x]\), \(F\) a field: \(d(f)=\deg f\).</li>
+<li>\(\mathbb Z[i]\): \(d(a+bi)=a^2+b^2\) (norm).</li>
+<li>Any field: \(d\equiv1\) (trivially).</li>
+<li>\(\mathbb Z[\sqrt{-2}]\), \(\mathbb Z[\omega]\) (\(\omega=e^{2\pi i/3}\)): norm.</li>
+</ul>
+
+<h2>3. Theorems on Factorisation</h2>
+<div class="thm"><p><b>Theorem 1.</b> In an integral domain: (i) every prime element is irreducible; (ii) \(p\) is prime iff \((p)\) is a non-zero prime ideal; (iii) the units of \(D\) are the elements \(u\) with \((u)=D\).</p></div>
+<details open><summary>Proof</summary>
+<p>(i) Let \(p\) be prime, \(p=ab\). Then \(p\mid ab\) so \(p\mid a\) or \(p\mid b\); say \(a=pc\). Then \(p=pcb\), cancel (domain): \(cb=1\), so \(b\) is a unit. (ii),(iii) by definition. \(\square\)</p></details>
+<div class="note"><p>Irreducible does not imply prime in general: in \(\mathbb Z[\sqrt{-5}]\), 2 is irreducible but not prime (Example 6). In a UFD or PID they coincide.</p></div>
+
+<div class="thm"><p><b>Theorem 2 (ED \(\Rightarrow\) PID).</b> Every Euclidean domain is a PID. Moreover, if \(I=(a)\) then \(a\) is a non-zero element of \(I\) of minimal \(d\)-value.</p></div>
+<details open><summary>Proof</summary>
+<p>Let \(I\) be an ideal. If \(I=0\), \(I=(0)\). Otherwise choose \(a\in I\), \(a\ne0\), with \(d(a)\) minimal. For \(b\in I\), write \(b=qa+r\) with \(r=0\) or \(d(r)<d(a)\). Since \(r=b-qa\in I\), minimality excludes \(d(r)<d(a)\) so \(r=0\) and \(b\in(a)\). Hence \(I=(a)\). \(\square\)</p></details>
+<div class="thm"><p><b>Theorem 3 (gcd in a PID; Bézout).</b> In a PID, any \(a,b\) have a gcd \(d\), and \(d=ra+sb\) for some \(r,s\). In an ED, \(d\) is found by the Euclidean algorithm: repeat \(a=q_1b+r_1\), \(b=q_2r_1+r_2,\dots\); the last non-zero remainder is a gcd.</p></div>
+<details><summary>Proof</summary><p>\((a,b)=(d)\) as the ideal is principal. \(d\in(a,b)\) gives \(d=ra+sb\); \(a,b\in(d)\) gives \(d\mid a,b\). If \(c\mid a,b\) then \(c\mid ra+sb=d\). Euclid: \(\gcd(a,b)=\gcd(b,r)\) since \(a=qb+r\) implies \((a,b)=(b,r)\); the \(d\)-values of remainders strictly decrease so the process stops. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 4.</b> In a PID: (i) every irreducible element is prime; (ii) a non-zero ideal \((p)\) is maximal iff \(p\) is irreducible iff \(p\) is prime; so every non-zero prime ideal is maximal; (iii) there is no infinite strictly ascending chain of ideals \(I_1\subsetneq I_2\subsetneq\cdots\).</p></div>
+<details open><summary>Proof</summary>
+<p>(i),(ii): let \(p\) be irreducible and \((p)\subseteq(c)\). Then \(p=cx\); irreducibility gives \(c\) a unit (\((c)=D\)) or \(x\) a unit (\((c)=(p)\)). So \((p)\) is maximal, hence prime. Conversely if \((p)\) is maximal then \((p)\) is prime so \(p\) is prime so irreducible (Thm 1). Non-zero prime ideals are \((p)\) with \(p\) prime, hence irreducible, hence maximal.</p>
+<p>(iii) Given a chain \(I_1\subseteq I_2\subseteq\cdots\), the union \(I=\bigcup I_n\) is an ideal, \(I=(a)\), \(a\in I_N\) for some \(N\), then \(I\subseteq I_N\subseteq I_n\subseteq I\) for \(n\ge N\): the chain stabilises. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 5 (PID \(\Rightarrow\) UFD).</b> Every PID is a UFD. Consequently every ED is a UFD, in particular \(\mathbb Z\), \(\mathbb Z[i]\), \(F[x]\).</p></div>
+<details open><summary>Proof</summary>
+<p><i>Existence.</i> Suppose a non-zero non-unit \(a_0\) is not a product of irreducibles. Then \(a_0\) is not irreducible, so \(a_0=bc\) with \(b,c\) non-units; at least one of them, say \(a_1=b\), is not a product of irreducibles. Since \(c\) is not a unit, \((a_0)\subsetneq(a_1)\). Repeating, we get a strictly ascending chain \((a_0)\subsetneq(a_1)\subsetneq(a_2)\cdots\), contradicting Theorem 4(iii).</p>
+<p><i>Uniqueness.</i> Suppose \(p_1\cdots p_r=q_1\cdots q_s\) with all irreducible; induct on \(r\). \(p_1\) is prime (Thm 4) and divides \(q_1\cdots q_s\), so divides some \(q_j\), say \(q_1\); since \(q_1\) is irreducible, \(q_1=up_1\) with \(u\) a unit. Cancel \(p_1\): \(p_2\cdots p_r=(uq_2)q_3\cdots q_s\), and induct (if \(r=1\), the right side must be a unit so \(s=1\)). \(\square\)</p></details>
+<div class="thm"><p><b>Theorem 6 (UFD properties).</b> In a UFD: irreducible \(\iff\) prime; every pair has a gcd (use the factorisations).</p></div>
+<details><summary>Proof</summary><p>If \(p\) is irreducible and \(p\mid ab\), factor \(ab=pc\); factorise \(a,b,c\) into irreducibles; by uniqueness \(p\) is associate to an irreducible factor of \(a\) or \(b\). gcd: take, for each irreducible, the minimum exponent. \(\square\)</p></details>
+
+<h2>4. Polynomial Rings</h2>
+<div class="thm"><p><b>Theorem 7.</b> Let \(D\) be an integral domain. (i) \(D[x]\) is an integral domain and \(\deg(fg)=\deg f+\deg g\); \(D[x]^\times=D^\times\). (ii) (Division algorithm) If \(g\in D[x]\) has leading coefficient a unit (e.g. monic) then for each \(f\in D[x]\) there are unique \(q,r\) with \(f=qg+r\), \(r=0\) or \(\deg r<\deg g\). (iii) If \(F\) is a field, \(F[x]\) is an ED with \(d=\deg\), hence a PID and UFD. (iv) (Remainder/Factor theorem) \(f(a)\) is the remainder of \(f\) on division by \(x-a\); \(x-a\mid f\iff f(a)=0\). (v) A non-zero \(f\in D[x]\) of degree \(n\) has at most \(n\) roots in \(D\).</p></div>
+<details open><summary>Proof</summary>
+<p>(i) Leading coefficients multiply: \(a_nb_m\ne0\). If \(fg=1\), degrees add to 0, so \(f,g\in D\) and are units in \(D\).</p>
+<p>(ii) Existence by induction on \(\deg f\): if \(\deg f<\deg g\) take \(q=0\). Else with \(f\) of degree \(n\ge m=\deg g\), leading coefficient \(a\) and \(g\) with leading unit \(b\): \(f_1=f-ab^{-1}x^{n-m}g\) has degree \(<n\); apply induction to \(f_1\). Uniqueness: \(qg+r=q'g+r'\Rightarrow(q-q')g=r'-r\); if \(q\ne q'\) the left has degree \(\ge\deg g\), the right \(<\deg g\); contradiction.</p>
+<p>(iii) From (ii): every non-zero element of a field is a unit. Then Theorems 2, 5.</p>
+<p>(iv) Divide by \(x-a\): \(f=q(x-a)+r\), \(r\) constant; evaluate at \(a\): \(r=f(a)\).</p>
+<p>(v) Induction on \(n\): if \(f(a)=0\), \(f=(x-a)h\), \(\deg h=n-1\); any other root \(b\ne a\) satisfies \((b-a)h(b)=0\) so \(h(b)=0\) (domain). \(\square\)</p></details>
+<div class="note"><p>(v) fails over rings with zero divisors: \(x^2-1\) has four roots \(1,3,5,7\) in \(\mathbb Z_8\).</p></div>
+
+<div class="thm"><p><b>Theorem 8.</b> For a field \(F\) and non-zero \(f\in F[x]\): (i) \(F[x]/(f)\) is a field \(\iff f\) is irreducible; (ii) a polynomial of degree 2 or 3 is irreducible over \(F\) iff it has no root in \(F\); (iii) if \(f\) is irreducible and \(f\mid gh\) then \(f\mid g\) or \(f\mid h\); (iv) \(\gcd(f,g)\) exists, is unique up to scalar, and equals \(rf+sg\).</p></div>
+<details><summary>Proof</summary><p>(i) By Chapter 4 Thm 8, \(F[x]/(f)\) is a field iff \((f)\) is maximal; in a PID, iff \(f\) irreducible (Thm 4). (ii) A reducible polynomial of degree 2 or 3 has a factor of degree 1, hence a root; conversely a root \(a\) gives the factor \(x-a\). (iii), (iv) from Thms 4 and 3. \(\square\)</p></details>
+
+<h2>5. Gauss's Lemma and Eisenstein's Criterion</h2>
+<div class="def"><p>For \(f=a_nx^n+\cdots+a_0\in\mathbb Z[x]\), the <b>content</b> \(c(f)=\gcd(a_0,\dots,a_n)\); \(f\) is <b>primitive</b> if \(c(f)=1\).</p></div>
+<div class="thm"><p><b>Theorem 9 (Gauss's Lemma).</b> (i) The product of two primitive polynomials in \(\mathbb Z[x]\) is primitive. (ii) If a primitive \(f\in\mathbb Z[x]\) is reducible in \(\mathbb Q[x]\), it is reducible in \(\mathbb Z[x]\) (with factors of the same degrees). Hence a primitive polynomial is irreducible in \(\mathbb Z[x]\) iff it is irreducible in \(\mathbb Q[x]\).</p></div>
+<details open><summary>Proof</summary>
+<p>(i) Suppose a prime \(p\) divides all coefficients of \(fg\). Reducing mod \(p\): \(\bar f\bar g=0\) in \(\mathbb Z_p[x]\), which is an integral domain, so \(\bar f=0\) or \(\bar g=0\): \(p\) divides all coefficients of \(f\) or of \(g\), contradicting primitivity.</p>
+<p>(ii) Let \(f=GH\) in \(\mathbb Q[x]\) with \(\deg G,\deg H\ge1\). Clear denominators and content: \(G=\frac ab G_0\), \(H=\frac cd H_0\) with \(G_0,H_0\in\mathbb Z[x]\) primitive. Then \(f=\frac{ac}{bd}G_0H_0\). \(G_0H_0\) is primitive by (i), and \(f\) is primitive; comparing contents, \(\frac{ac}{bd}=\pm1\). So \(f=\pm G_0H_0\) in \(\mathbb Z[x]\). \(\square\)</p></details>
+<div class="thm"><p><b>Theorem 10 (Eisenstein's criterion).</b> Let \(f=a_nx^n+\cdots+a_0\in\mathbb Z[x]\), \(n\ge1\), and \(p\) a prime with \(p\nmid a_n\), \(p\mid a_i\) for \(0\le i<n\), and \(p^2\nmid a_0\). Then \(f\) is irreducible over \(\mathbb Q\) (if also primitive, irreducible over \(\mathbb Z\)).</p></div>
+<details open><summary>Proof</summary>
+<p>If \(f\) is reducible over \(\mathbb Q\), by Gauss's lemma \(f=gh\) in \(\mathbb Z[x]\) with \(g=\sum b_ix^i\) of degree \(r\ge1\), \(h=\sum c_ix^i\) of degree \(s\ge1\), \(r+s=n\) (dividing out any content first). Reduce mod \(p\): \(\bar f=\bar a_nx^n=\bar g\bar h\). Since \(p\nmid a_n=b_rc_s\), the leading coefficients of \(\bar g,\bar h\) are non-zero, so \(\deg\bar g=r\), \(\deg\bar h=s\). By unique factorisation in \(\mathbb Z_p[x]\), \(\bar g=\beta x^r\), \(\bar h=\gamma x^s\). As \(r,s\ge1\), the constant terms of \(\bar g,\bar h\) vanish: \(p\mid b_0\), \(p\mid c_0\). So \(p^2\mid b_0c_0=a_0\), contradiction. \(\square\)</p></details>
+<ul>
+<li><b>Shift trick:</b> \(f(x)\) is irreducible iff \(f(x+a)\) is. Used for \(x^4+1\) and cyclotomic \(\Phi_p(x)=x^{p-1}+\cdots+1\): \(\Phi_p(x+1)=\frac{(x+1)^p-1}{x}=\sum_{k=1}^{p}\binom pkx^{k-1}\) is Eisenstein at \(p\).</li>
+<li><b>Reduction mod \(p\):</b> if \(p\nmid a_n\) and \(\bar f\) is irreducible over \(\mathbb Z_p\), then \(f\) is irreducible over \(\mathbb Q\).</li>
+<li><b>Rational root test:</b> a rational root \(\frac uv\) (lowest terms) of \(f\in\mathbb Z[x]\) has \(u\mid a_0\), \(v\mid a_n\).</li>
+</ul>
+
+<h2>6. The Gaussian Integers</h2>
+<div class="thm"><p><b>Theorem 11.</b> \(\mathbb Z[i]\) is an ED with \(N(a+bi)=a^2+b^2\). Its units are \(\pm1,\pm i\). Hence it is a PID and a UFD. Gaussian primes: (i) \(1+i\) (and \(2=-i(1+i)^2\)); (ii) \(p\equiv3\pmod4\) rational primes remain prime; (iii) a rational prime \(p\equiv1\pmod4\) splits as \(p=\pi\bar\pi\) with \(\pi,\bar\pi\) non-associate Gaussian primes, so \(p=a^2+b^2\); (iv) \(a+bi\) with \(N(a+bi)\) a rational prime is a Gaussian prime.</p></div>
+<details open><summary>Proof</summary>
+<p><i>Norm is multiplicative</i>: \(N(\alpha\beta)=\alpha\beta\bar\alpha\bar\beta=N(\alpha)N(\beta)\). Units: \(uv=1\Rightarrow N(u)N(v)=1\Rightarrow N(u)=1\Rightarrow u\in\{\pm1,\pm i\}\).</p>
+<p><i>Euclidean:</i> given \(\alpha\) and \(\beta\ne0\) in \(\mathbb Z[i]\), write \(\alpha/\beta=x+yi\in\mathbb Q(i)\). Choose integers \(m,n\) with \(|x-m|\le\frac12\), \(|y-n|\le\frac12\) and put \(q=m+ni\), \(r=\alpha-q\beta\in\mathbb Z[i]\). Then \(N(r)=N(\beta)N\big((x-m)+(y-n)i\big)\le N(\beta)(\tfrac14+\tfrac14)=\tfrac12N(\beta)<N(\beta)\).</p>
+<p>(iv) If \(\pi=\alpha\beta\), \(N(\alpha)N(\beta)=\) prime, so one norm is 1: a unit.</p>
+<p>(ii) If \(p\equiv3\pmod4\) were reducible, \(p=\alpha\beta\) with norms \(p\), so \(p=a^2+b^2\); but squares mod 4 are 0,1 so \(a^2+b^2\not\equiv3\pmod4\).</p>
+<p>(iii) \(p\equiv1\pmod4\): \(-1\) is a square mod \(p\) (Wilson, or \(\mathbb Z_p^\times\) cyclic of order divisible by 4), say \(m^2\equiv-1\), \(p\mid m^2+1=(m+i)(m-i)\). But \(p\nmid m\pm i\) (as \(\frac{m}{p}\pm\frac ip\notin\mathbb Z[i]\)). So \(p\) is not prime in the UFD \(\mathbb Z[i]\), hence not irreducible, \(p=\alpha\beta\) with \(N(\alpha)=N(\beta)=p\): \(p=a^2+b^2\) where \(\alpha=a+bi\). \(\square\)</p></details>
+
+<h2>7. Where the Hierarchy Fails</h2>
+<div class="thm"><p><b>Theorem 12.</b> (i) \(\mathbb Z[x]\) is a UFD but not a PID. (ii) \(F[x,y]\) is a UFD but not a PID. (iii) \(\mathbb Z[\sqrt{-5}]\) is an integral domain but not a UFD. (iv) \(\mathbb Z[\tfrac{1+\sqrt{-19}}2]\) is a PID that is not an ED (no proof expected).</p></div>
+<details open><summary>Proof of (i), (iii)</summary>
+<p>(i) \(\mathbb Z[x]\) is a UFD: it factors uniquely by factoring the content in \(\mathbb Z\) and the primitive part in \(\mathbb Q[x]\) (Gauss). It is not a PID: \(I=(2,x)\) is not principal. If \(I=(f)\), then \(f\mid2\) forces \(f\) constant, \(f\in\{\pm1,\pm2\}\); \(f\mid x\) excludes \(\pm2\). So \(f=\pm1\), \(I=\mathbb Z[x]\), but \(1\notin I\) (every element of \(I\) has even constant term).</p>
+<p>(iii) Norm \(N(a+b\sqrt{-5})=a^2+5b^2\). Units: \(N=1\) \(\Rightarrow\pm1\). No element has norm 2 or 3 (\(a^2+5b^2=2,3\) has no solution). Hence 2 (norm 4), 3 (norm 9), \(1\pm\sqrt{-5}\) (norm 6) are irreducible: a proper factorisation would need factors of norm 2 or 3. They are pairwise non-associate (the only units are \(\pm1\)). Then \(6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})\) are two different factorisations into irreducibles. Moreover \(2\mid(1+\sqrt{-5})(1-\sqrt{-5})\) but \(2\nmid1\pm\sqrt{-5}\) (since \(\frac{1\pm\sqrt{-5}}2\notin\mathbb Z[\sqrt{-5}]\)), so 2 is irreducible but not prime. Also \((2,1+\sqrt{-5})\) is a non-principal ideal. \(\square\)</p></details>
+
+<h2>8. Solved Examples</h2>
+
+<div class="ex"><p><b>Example 1 (easy).</b> Divide \(f=2x^4-x^3+3x-5\) by \(g=x^2+x-1\) over \(\mathbb Q\).</p><details><summary>Solution</summary><p>\(2x^4/x^2=2x^2\): subtract \(2x^2g=2x^4+2x^3-2x^2\): remainder \(-3x^3+2x^2+3x-5\). \(-3x^3/x^2=-3x\): subtract \(-3xg=-3x^3-3x^2+3x\): remainder \(5x^2+0x-5\). \(5x^2/x^2=5\): subtract \(5g=5x^2+5x-5\): remainder \(-5x\). So \(f=(2x^2-3x+5)g-5x\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Find \(\gcd(x^4+x^3+2x^2+x+1,\ x^3-1)\) over \(\mathbb Q\) and write it as a combination.</p><details><summary>Solution</summary><p>Let \(f=x^4+x^3+2x^2+x+1\), \(g=x^3-1\). Divide: \(f=(x+1)g+(2x^2+2x+2)\) (check \((x+1)(x^3-1)=x^4+x^3-x-1\); \(f-\) that \(=2x^2+2x+2\)). Next \(g=(x-1)(x^2+x+1)+0\), so the last non-zero remainder is \(2(x^2+x+1)\), and \(\gcd=x^2+x+1\). Bézout: \(x^2+x+1=\tfrac12f-\tfrac12(x+1)g\). Indeed \(f=(x^2+x+1)(x^2+1)\), \(g=(x-1)(x^2+x+1)\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Find a gcd of \(11+3i\) and \(1+8i\) in \(\mathbb Z[i]\), and write it as a combination.</p><details><summary>Solution</summary><p>\(\frac{11+3i}{1+8i}=\frac{(11+3i)(1-8i)}{65}=\frac{35-85i}{65}\approx0.54-1.31i\); take \(q_1=1-i\). \(r_1=(11+3i)-(1-i)(1+8i)=(11+3i)-(9+7i)=2-4i\), \(N=20<65\).</p><p>\(\frac{1+8i}{2-4i}=\frac{(1+8i)(2+4i)}{20}=\frac{-30+20i}{20}=-1.5+i\); take \(q_2=-2+i\). \((-2+i)(2-4i)=10i\), \(r_2=1+8i-10i=1-2i\), \(N=5\).</p><p>\(\frac{2-4i}{1-2i}=2\): remainder 0. So \(\gcd=1-2i\) (up to units). Check norms: \(N(11+3i)=130=2\cdot5\cdot13\), \(N(1+8i)=65=5\cdot13\), common factor of norm 5 ✓. Combination: \(1-2i=3i(1+8i)+(2-i)(11+3i)\) (verify: \(3i(1+8i)=-24+3i\), \((2-i)(11+3i)=25-5i\), sum \(1-2i\)). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Factor \(5,\ 13,\ 10,\ 1+8i\) into Gaussian primes. Is \(3\) prime? Is \(2+3i\)?</p><details><summary>Solution</summary><p>\(5=(2+i)(2-i)\), \(13=(3+2i)(3-2i)\), \(2=-i(1+i)^2\), so \(10=-i(1+i)^2(2+i)(2-i)\). \(N(1+8i)=65=5\cdot13\): \(1+8i=i(8-i)=i(2+i)(3-2i)\) (check \((2+i)(3-2i)=6-4i+3i+2=8-i\), then \(i(8-i)=8i+1\)). \(3\equiv3\pmod4\): prime (no \(a^2+b^2=3\)). \(N(2+3i)=13\) prime: Gaussian prime. Also \(\mathbb Z[i]/(3)\) is a field of 9 elements. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Show that \(\mathbb Z[\sqrt{-2}]\) is a Euclidean domain.</p><details><summary>Solution</summary><p>\(N(a+b\sqrt{-2})=a^2+2b^2\), multiplicative. Given \(\alpha,\beta\ne0\), \(\alpha/\beta=x+y\sqrt{-2}\) with \(x,y\in\mathbb Q\). Choose integers \(m,n\) with \(|x-m|\le\frac12\), \(|y-n|\le\frac12\); \(q=m+n\sqrt{-2}\), \(r=\alpha-q\beta\). \(N(r)=N(\beta)\big((x-m)^2+2(y-n)^2\big)\le N(\beta)(\frac14+\frac24)=\frac34N(\beta)<N(\beta)\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Show \(\mathbb Z[\sqrt{-3}]\) is not a UFD.</p><details><summary>Solution</summary><p>\(N(a+b\sqrt{-3})=a^2+3b^2\); units \(\pm1\). \(4=2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3})\). No element of norm 2 (\(a^2+3b^2=2\) impossible) so 2 (norm 4) and \(1\pm\sqrt{-3}\) (norm 4) cannot be factored into two non-units (factors would have norm 2). So all are irreducible, and \(2\not\sim1\pm\sqrt{-3}\) (units are \(\pm1\) only). Two distinct factorisations. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Test irreducibility over \(\mathbb Q\): (a) \(x^4+1\); (b) \(x^4+x^3+x^2+x+1\); (c) \(3x^5+15x^4-20x^3+10x+20\); (d) \(x^3-3x+1\); (e) \(x^3+2x^2+3x+5\); (f) \(x^4+4\).</p><details><summary>Solution</summary><p>(a) \(f(x+1)=x^4+4x^3+6x^2+4x+2\): Eisenstein at \(p=2\) (coefficients 4,6,4,2 even; \(2^2\nmid2\)). Irreducible.</p><p>(b) \(f(x+1)=x^4+5x^3+10x^2+10x+5\): Eisenstein at 5. Irreducible.</p><p>(c) \(p=5\): \(5\nmid3\); \(5\mid15,-20,0,10,20\); \(25\nmid20\). Irreducible.</p><p>(d) Possible rational roots \(\pm1\): \(f(1)=-1\), \(f(-1)=3\). No root and degree 3: irreducible.</p><p>(e) Mod 2: \(x^3+x+1\), no root in \(\mathbb Z_2\) (values 1, 1), irreducible of degree 3; \(f\) monic, so irreducible over \(\mathbb Q\).</p><p>(f) Reducible: \(x^4+4=(x^2+2)^2-(2x)^2=(x^2+2x+2)(x^2-2x+2)\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Factor \(x^4-1\) over \(\mathbb Q\), \(\mathbb R\), \(\mathbb C\), \(\mathbb Z_5\), \(\mathbb Z_3\); and \(x^4+1\) over \(\mathbb R\), \(\mathbb Z_3\).</p><details><summary>Solution</summary><p>\(\mathbb Q,\mathbb R\): \((x-1)(x+1)(x^2+1)\). \(\mathbb C\): \((x-1)(x+1)(x-i)(x+i)\). \(\mathbb Z_5\): \(2^2=4=-1\), so \(x^2+1=(x-2)(x-3)\) and \(x^4-1=(x-1)(x-2)(x-3)(x-4)\). \(\mathbb Z_3\): \(x^2+1\) has no root (\(0\to1\), \(1\to2\), \(2\to2\)) so is irreducible: \((x-1)(x+1)(x^2+1)\). \(x^4+1\): over \(\mathbb R\), \((x^2+\sqrt2x+1)(x^2-\sqrt2x+1)\); over \(\mathbb Z_3\), \((x^2+x+2)(x^2+2x+2)\) (expand: \(x^4+3x^3+6x^2+6x+4\equiv x^4+1\)). It is irreducible over \(\mathbb Q\) but reducible modulo every prime. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Show that \(\mathbb Z_2[x]/(x^2+x+1)\) is a field with 4 elements and write its multiplication table.</p><details><summary>Solution</summary><p>\(x^2+x+1\) has no root in \(\mathbb Z_2\) (value 1 at 0 and 1), degree 2, so irreducible; the quotient is a field (Thm 8). Elements \(0,1,\alpha,\alpha+1\) with \(\alpha^2=\alpha+1\). \(\alpha\cdot\alpha=\alpha+1\); \(\alpha(\alpha+1)=\alpha^2+\alpha=1\); \((\alpha+1)^2=\alpha^2+1=\alpha\). So \(\alpha^{-1}=\alpha+1\), \(\alpha^3=1\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Show that \(\mathbb Q[x]/(x^3-2)\) is a field and find the inverse of \(\alpha+1\) where \(\alpha=\bar x\).</p><details><summary>Solution</summary><p>\(x^3-2\) is Eisenstein at 2, so irreducible; the quotient is a field with basis \(1,\alpha,\alpha^2\). \((\alpha+1)(\alpha^2-\alpha+1)=\alpha^3+1=3\). Hence \((\alpha+1)^{-1}=\tfrac13(\alpha^2-\alpha+1)\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Prove that in a PID, if \(a\mid bc\) and \(\gcd(a,b)=1\), then \(a\mid c\); and use it to prove irreducible \(\Rightarrow\) prime in a PID (alternate proof).</p><details><summary>Solution</summary><p>\(\gcd=1\Rightarrow ra+sb=1\) for some \(r,s\). Multiply by \(c\): \(c=rac+sbc\). Both terms divisible by \(a\). Now let \(p\) be irreducible with \(p\mid bc\), \(p\nmid b\). The divisors of \(p\) are units and associates of \(p\); \(\gcd(p,b)\) is a divisor of \(p\) which is not an associate of \(p\) (else \(p\mid b\)), so it is a unit, i.e. \(\gcd=1\); hence \(p\mid c\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Show that \((3+i,\,1+3i)\) in \(\mathbb Z[i]\) is principal and find a generator.</p><details><summary>Solution</summary><p>Euclid: \(3+i=(1-i)(1+3i)+(-1-i)\) (since \((1-i)(1+3i)=1+3i-i+3=4+2i\), and \(3+i-(4+2i)=-1-i\)). Then \(1+3i=(-2-i)(-1-i)\) (since \((-2-i)(-1-i)=2+2i+i+i^2=1+3i\)). So the gcd is \(1+i\) and \((3+i,1+3i)=(1+i)\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Why does the unit group of \(D[x]\) equal \(D^\times\) for a domain but not for \(\mathbb Z_4[x]\)?</p><details><summary>Solution</summary><p>For a domain, \(\deg(fg)=\deg f+\deg g\), so \(fg=1\) forces both degree 0. In \(\mathbb Z_4[x]\), \(2\cdot2=0\) and \((1+2x)^2=1+4x+4x^2=1\), so \(1+2x\) is a unit of degree 1. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 14 (UPSC level).</b> Prove that the ideal \((x,y)\) in \(\mathbb Q[x,y]\) is not principal, though \(\mathbb Q[x,y]\) is a UFD; and that \(\mathbb Q[x,y]/(x,y)\cong\mathbb Q\).</p><details><summary>Solution</summary><p>If \((x,y)=(h)\) then \(h\mid x\) and \(h\mid y\). Degree considerations: \(h\mid x\Rightarrow h\) is constant or associate to \(x\) (up to scalar \(c x\)); \(h\mid y\) excludes \(cx\). So \(h\) is a non-zero constant, a unit, and the ideal is the whole ring; but every element of \((x,y)\) vanishes at \((0,0)\), so \(1\notin(x,y)\). Evaluation \(f\mapsto f(0,0)\) is onto \(\mathbb Q\) with kernel \((x,y)\): the quotient is a field so \((x,y)\) is maximal. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Show that if \(p\equiv1\pmod4\) is prime, then \(p\) is a sum of two squares; express 13, 29, 37.</p><details><summary>Solution</summary><p>Theorem 11(iii). \(13=9+4\), \(29=25+4\), \(37=36+1\). (E.g. \(13=N(3+2i)\).) \(\square\)</p></details></div>
+
+<h2>9. Common Mistakes and Tricks</h2>
+<ul>
+<li>Prime \(\Rightarrow\) irreducible always; irreducible \(\Rightarrow\) prime only in a UFD/PID. The classical counter-example is 2 in \(\mathbb Z[\sqrt{-5}]\).</li>
+<li>"Irreducible" depends on the ring: \(x^2+1\) is irreducible over \(\mathbb R\), reducible over \(\mathbb C\); \(2\) is irreducible in \(\mathbb Z\) but not in \(\mathbb Z[i]\) (\(2=-i(1+i)^2\)) and is a unit in \(\mathbb Q\).</li>
+<li>The "no root \(\Rightarrow\) irreducible" shortcut works only for degrees 2 and 3 (and over a field). \(x^4+4\) has no rational root but is reducible.</li>
+<li>Eisenstein: check all of: \(p\nmid a_n\), \(p\mid a_i\) for ALL lower \(i\), \(p^2\nmid a_0\). If it fails directly, try \(x\mapsto x+a\) or \(x\mapsto1/x\) (reverse polynomial).</li>
+<li>Reduction mod \(p\) requires \(p\nmid\) leading coefficient and gives irreducibility over \(\mathbb Q\) only when \(\bar f\) is irreducible; the converse is false (\(x^4+1\)).</li>
+<li>\(\mathbb Z[x]\) and \(F[x,y]\) are UFDs but not PIDs; "UFD" does not imply "PID".</li>
+<li>Euclidean algorithm for Gaussian integers: choose the nearest Gaussian integer quotient; remainder norm will drop. The quotient may not be unique.</li>
+<li>A polynomial over a non-domain can have more roots than its degree (\(x^2-1\) in \(\mathbb Z_8\)).</li>
+<li>To show something is not a PID, exhibit a non-principal ideal (e.g. \((2,x)\) in \(\mathbb Z[x]\), \((2,1+\sqrt{-5})\) in \(\mathbb Z[\sqrt{-5}]\)).</li>
+<li>Associates differ by units; in \(\mathbb Z[i]\) there are 4 associates of each non-zero element.</li>
+</ul>
+
+<h2>10. Formula and Summary Sheet</h2>
+<div class="box"><ul>
+<li>Fields \(\subset\) ED \(\subset\) PID \(\subset\) UFD \(\subset\) integral domain (all inclusions strict).</li>
+<li>Examples: ED: \(\mathbb Z,\ F[x],\ \mathbb Z[i],\ \mathbb Z[\sqrt{-2}],\ \mathbb Z[\omega]\). PID not ED: \(\mathbb Z[\frac{1+\sqrt{-19}}2]\). UFD not PID: \(\mathbb Z[x],\ F[x,y]\). Domain not UFD: \(\mathbb Z[\sqrt{-5}],\ \mathbb Z[\sqrt{-3}]\).</li>
+<li>PID: irreducible \(\iff\) prime \(\iff(p)\) maximal; Bézout \(\gcd=ra+sb\); ACC on ideals.</li>
+<li>\(F[x]\): division algorithm, \(f(a)\) = remainder mod \(x-a\), \(\le\deg f\) roots; \(F[x]/(f)\) field \(\iff f\) irreducible.</li>
+<li>Degree 2,3: irreducible \(\iff\) no root. Gauss: irreducible over \(\mathbb Z\) (primitive) \(\iff\) over \(\mathbb Q\).</li>
+<li>Eisenstein (prime \(p\)): \(p\nmid a_n,\ p\mid a_{n-1},\dots,a_0,\ p^2\nmid a_0\Rightarrow\) irreducible. \(\Phi_p(x+1)\) is Eisenstein.</li>
+<li>\(\mathbb Z[i]\): \(N=a^2+b^2\), units \(\pm1,\pm i\); \(p\equiv3\ (4)\) inert, \(p\equiv1\ (4)\) splits, \(2=-i(1+i)^2\).</li>
+<li>Norm multiplicative; \(u\) is a unit iff \(N(u)=\pm1\) (in \(\mathbb Z[\sqrt d]\)); if \(N(\alpha)\) is a rational prime, \(\alpha\) is irreducible.</li>
+</ul></div>
+
+<h2>11. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Find \(\gcd(5,\,3+i)\) in \(\mathbb Z[i]\).</p><details><summary>Answer</summary><p>\(5=(2+i)(2-i)\), \(3+i=(1+i)(2-i)\). So \(\gcd=2-i\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Divide \(x^5-x^3+2\) by \(x^2+1\) over \(\mathbb Q\).</p><details><summary>Answer</summary><p>Quotient \(x^3-2x\), remainder \(2x+2\): \((x^2+1)(x^3-2x)=x^5-x^3-2x\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Is \(x^4+x^3+x^2+x+1\) irreducible over \(\mathbb Z_{11}\)? Over \(\mathbb Z_{5}\)?</p><details><summary>Answer</summary><p>Over \(\mathbb Z_{11}\) its roots are 3,4,5,9 (primitive 5th roots of unity exist since \(5\mid10\)); so it splits completely: \((x-3)(x-4)(x-5)(x-9)\). Over \(\mathbb Z_5\): \(x^4+\dots+1=(x-1)^4\) (since \((x^5-1)=(x-1)^5\)). Reducible. Over \(\mathbb Q\) irreducible (Eisenstein shift).</p></details></div>
+<div class="ex"><p><b>P4.</b> Show \(x^5+6x^2+9x+3\) is irreducible over \(\mathbb Q\).</p><details><summary>Answer</summary><p>Eisenstein at \(p=3\): coefficients \(0,0,6,9,3\) divisible by 3; \(9\nmid3\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Is \((x^2+1)\) maximal in \(\mathbb Q[x]\)? in \(\mathbb C[x]\)? in \(\mathbb Z_5[x]\)?</p><details><summary>Answer</summary><p>\(\mathbb Q[x]\): yes (irreducible). \(\mathbb C[x]\): no (\((x-i)\supsetneq\)). \(\mathbb Z_5[x]\): no, \(x^2+1=(x-2)(x-3)\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Show that \(\mathbb Z[x]/(x^2+1)\cong\mathbb Z[i]\) is a domain but not a field; is \((x^2+1)\) maximal in \(\mathbb Z[x]\)?</p><details><summary>Answer</summary><p>\(\mathbb Z[i]\) is a domain, not a field (2 has no inverse). So \((x^2+1)\) is prime, not maximal.</p></details></div>
+<div class="ex"><p><b>P7.</b> Factor 29 and 65 in \(\mathbb Z[i]\).</p><details><summary>Answer</summary><p>\(29=(5+2i)(5-2i)\). \(65=5\cdot13=(2+i)(2-i)(3+2i)(3-2i)=(1+8i)(1-8i)=(4+7i)(4-7i)\) (two different pairings).</p></details></div>
+<div class="ex"><p><b>P8.</b> Prove \(\mathbb Z_2[x]/(x^3+x+1)\) is a field with 8 elements.</p><details><summary>Answer</summary><p>\(x^3+x+1\) has no root in \(\mathbb Z_2\), cubic, so irreducible; the quotient has basis \(1,\alpha,\alpha^2\), \(2^3=8\) elements, field by Thm 8.</p></details></div>
+<div class="ex"><p><b>P9.</b> Prove that \(x^4+x+1\) is irreducible over \(\mathbb Q\).</p><details><summary>Answer</summary><p>Mod 2: no roots (values 1,1); the only irreducible quadratic over \(\mathbb Z_2\) is \(x^2+x+1\) whose square is \(x^4+x^2+1\ne x^4+x+1\). So irreducible mod 2, monic, hence irreducible over \(\mathbb Q\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Show the units of \(\mathbb Z[\sqrt{-5}]\) are \(\pm1\), and that \((2,1+\sqrt{-5})\) is not principal.</p><details><summary>Answer</summary><p>\(a^2+5b^2=1\Rightarrow b=0,a=\pm1\). If \((2,1+\sqrt{-5})=(h)\) then \(h\mid2,\ h\mid1+\sqrt{-5}\), so \(N(h)\mid4\) and \(N(h)\mid6\), \(N(h)\mid2\), so \(N(h)=1\) (no element of norm 2) and the ideal would be the whole ring; but the quotient \(\mathbb Z[\sqrt{-5}]/I\cong\mathbb Z_2\) (map \(a+b\sqrt{-5}\mapsto a+b\bmod2\)), so \(I\) is proper. Contradiction.</p></details></div>
+<div class="ex"><p><b>P11.</b> Prove that in an ED, \(a\) is a unit iff \(d(a)=d(1)\), if \(d(ab)\ge d(a)\) for all non-zero \(a,b\). </p><details><summary>Answer</summary><p>If \(u\) is a unit, \(d(u)\le d(uu^{-1})=d(1)\) and \(d(1)\le d(1\cdot u)=d(u)\). Conversely if \(d(a)=d(1)\), divide \(1=qa+r\); \(r=0\) (else \(d(r)<d(a)=d(1)\le d(r)\), impossible), so \(qa=1\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Prove: in a PID, an ideal \((a)\) with \(a=p_1^{e_1}\cdots p_k^{e_k}\) satisfies \(D/(a)\cong\prod D/(p_i^{e_i})\).</p><details><summary>Answer</summary><p>The ideals \((p_i^{e_i})\) are pairwise comaximal (gcd 1 gives \(ra+sb=1\)); apply CRT (Ch.4 Thm 7) repeatedly; the intersection \(\bigcap(p_i^{e_i})=(a)\).</p></details></div>
+<div class="ex"><p><b>P13.</b> Does \(\mathbb Z[\sqrt{-5}]\) have an element of norm 6? Is it irreducible?</p><details><summary>Answer</summary><p>\(1+\sqrt{-5}\); irreducible as no element has norm 2 or 3.</p></details></div>
+<div class="ex"><p><b>P14.</b> Prove that every non-zero prime ideal of \(\mathbb Z[i]\) is maximal, and describe \(\mathbb Z[i]/(2+i)\).</p><details><summary>Answer</summary><p>\(\mathbb Z[i]\) is a PID (Theorem 4(ii)). \(N(2+i)=5\) prime so \((2+i)\) is maximal with quotient of order \(N=5\), i.e. \(\mathbb Z_5\) (map \(a+bi\mapsto a-2b\bmod5\), as \(i\equiv-2\)).</p></details></div>
+
+<h2>12. UPSC-style Questions</h2>
+<div class="ex"><p><b>Q1.</b> Prove that every Euclidean domain is a PID. Show \(\mathbb Z[i]\) is a Euclidean domain. (12 marks)</p><details><summary>Solution</summary><p>Theorem 2 and Theorem 11.</p></details></div>
+<div class="ex"><p><b>Q2.</b> Show that \(\mathbb Z[\sqrt{-5}]\) is not a UFD. Is it a PID? (10 marks)</p><details><summary>Solution</summary><p>Theorem 12(iii): \(6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})\). Not a UFD \(\Rightarrow\) not a PID (every PID is a UFD); \((2,1+\sqrt{-5})\) is a non-principal ideal (P10).</p></details></div>
+<div class="ex"><p><b>Q3.</b> State and prove Eisenstein's irreducibility criterion; hence prove \(\Phi_p(x)=1+x+\cdots+x^{p-1}\) is irreducible over \(\mathbb Q\) for prime \(p\). (12 marks)</p><details><summary>Solution</summary><p>Theorem 10. \(\Phi_p(x)=\frac{x^p-1}{x-1}\), \(\Phi_p(x+1)=\frac{(x+1)^p-1}x=x^{p-1}+\binom p{p-1}x^{p-2}+\dots+\binom p2x+p\); all non-leading coefficients \(\binom pk\) (\(1\le k\le p-1\)) are divisible by \(p\); constant term \(p\), not divisible by \(p^2\). Irreducible, so \(\Phi_p\) is.</p></details></div>
+<div class="ex"><p><b>Q4.</b> Prove that every PID is a UFD. (12 marks)</p><details><summary>Solution</summary><p>Theorem 5 (with Theorem 4).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Show that \(\mathbb Z[x]\) is not a PID and that \(F[x]\) is a PID for a field \(F\). Find a generator of the ideal \((x^3-1,\,x^2-1)\) in \(\mathbb Q[x]\). (10 marks)</p><details><summary>Solution</summary><p>Theorem 12(i), Theorem 7(iii). \(x^3-1=x(x^2-1)+(x-1)\), \(x^2-1=(x+1)(x-1)\), so \(\gcd=x-1\), and the ideal is \((x-1)\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> In \(\mathbb Z[i]\) find a gcd of \(11+3i\) and \(1+8i\) and express it as a combination of the two. (8 marks)</p><details><summary>Solution</summary><p>Example 3: \(\gcd=1-2i\), \(1-2i=3i(1+8i)+(2-i)(11+3i)\).</p></details></div>
+<div class="ex"><p><b>Q7.</b> Let \(F\) be a field and \(f\in F[x]\) irreducible of degree \(n\). Prove \(F[x]/(f)\) is a field containing \(F\) and having \(|F|^n\) elements when \(F\) is finite. Construct a field of 9 elements. (10 marks)</p><details><summary>Solution</summary><p>Theorem 8(i). Each class has a unique representative of degree \(<n\) (division algorithm), \(|F|^n\) of them. \(x^2+1\) has no roots in \(\mathbb Z_3\) (\(0,1,2\mapsto1,2,2\)); so \(\mathbb Z_3[x]/(x^2+1)=\{a+b\alpha:\alpha^2=-1\}\) has 9 elements and is a field.</p></details></div>
+
+<hr>
+<p class="nav"><a href="04-rings-ideals.html">&larr; Previous: 4. Rings, ideals</a> | <a href="index.html">Index</a> | <a href="06-fields-extensions.html">Next: 6. Fields, extensions &rarr;</a></p>
+</body></html>

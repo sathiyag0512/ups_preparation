@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Rings, Ideals, Quotient Rings, Homomorphisms</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>4. Rings, Ideals, Quotient Rings and Ring Homomorphisms</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Rings and subrings; commutative rings, rings with unity; zero divisors, units, nilpotents, idempotents; integral domains and fields; characteristic; ideals (left, right, two-sided), principal ideals; operations on ideals; quotient rings; ring homomorphisms and the isomorphism theorems; prime and maximal ideals; Chinese remainder theorem.</p>
+<p><b>Prerequisites:</b> Chapters 1-2 (groups, normal subgroups, quotient groups, group homomorphism theorems), divisibility in \(\mathbb Z\).</p>
+<p><b>UPSC question style:</b> "Prove that a finite integral domain is a field"; "Show \(I\) is an ideal and describe \(R/I\)"; "Prove that \(M\) is maximal iff \(R/M\) is a field"; "Find all ideals of \(\mathbb Z_{12}\); which are prime/maximal?"; "Show that \(x^2=x\ \forall x\) implies commutative"; "State and prove the fundamental theorem of ring homomorphism"; "Characteristic of an integral domain is 0 or prime"; "Is \((x)\) prime/maximal in \(\mathbb Z[x]\)?".</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>A ring abstracts the arithmetic of \(\mathbb Z\): one can add, subtract and multiply, but division is not assumed. Polynomials, matrices, functions and residues all form rings. As normal subgroups let us form quotient groups, <i>ideals</i> let us form quotient rings; \(\mathbb Z_n=\mathbb Z/n\mathbb Z\) is the model. Prime and maximal ideals encode "prime numbers" in a general ring, and quotienting by a maximal ideal is the way to manufacture fields.</p>
+
+<h2>2. Definitions</h2>
+<div class="def">
+<p><b>Ring.</b> A set \(R\) with two operations \(+,\cdot\) such that (i) \((R,+)\) is an abelian group (identity \(0\)); (ii) multiplication is associative; (iii) distributive laws \(a(b+c)=ab+ac\), \((a+b)c=ac+bc\).</p>
+<p>\(R\) is <b>commutative</b> if \(ab=ba\); has <b>unity</b> if \(\exists1\ne0\) with \(1a=a1=a\) (we assume \(1\neq0\) unless stated, i.e. \(R\ne\{0\}\)).</p>
+<p>A <b>unit</b> is \(u\) with \(uv=vu=1\) for some \(v\); \(R^\times\) is the group of units. A <b>zero divisor</b> is \(a\ne0\) with \(ab=0\) for some \(b\ne0\) (or \(ba=0\)). An <b>integral domain</b> is a commutative ring with \(1\ne0\) and no zero divisors. A <b>division ring</b> has \(1\ne0\) and every non-zero element a unit; a <b>field</b> is a commutative division ring. \(a\) is <b>nilpotent</b> if \(a^n=0\) for some \(n\), <b>idempotent</b> if \(a^2=a\).</p>
+<p><b>Subring:</b> \(S\subseteq R\) that is a ring under the same operations; test: \(S\ne\emptyset\), \(a-b\in S\), \(ab\in S\) for \(a,b\in S\).</p>
+<p><b>Characteristic</b> of a ring \(R\) with 1: the least \(n\ge1\) with \(n\cdot1=0\), or 0 if none.</p>
+</div>
+
+<h3>Examples</h3>
+<ul>
+<li>\(\mathbb Z,\mathbb Q,\mathbb R,\mathbb C\) (the last three are fields); \(\mathbb Z_n\) commutative with 1.</li>
+<li>\(2\mathbb Z\): commutative ring without unity.</li>
+<li>\(M_n(R)\), \(n\ge2\): non-commutative, has zero divisors.</li>
+<li>\(R[x]\) polynomials; \(C[0,1]\) continuous functions with pointwise operations (zero divisors exist: functions supported on disjoint intervals).</li>
+<li>Gaussian integers \(\mathbb Z[i]=\{a+bi:a,b\in\mathbb Z\}\); \(\mathbb Z[\sqrt d]\), \(d\) squarefree.</li>
+<li>Hamilton's quaternions \(\mathbb H\): a division ring that is not a field.</li>
+<li>Boolean ring \(\mathcal P(X)\) with symmetric difference as \(+\) and \(\cap\) as product.</li>
+<li>Direct product \(R\times S\), componentwise; always has zero divisors \((1,0)(0,1)=0\).</li>
+</ul>
+
+<h2>3. Basic Properties</h2>
+<div class="thm"><p><b>Theorem 1.</b> In any ring: (i) \(0a=a0=0\); (ii) \((-a)b=a(-b)=-(ab)\); (iii) \((-a)(-b)=ab\); (iv) \((na)b=a(nb)=n(ab)\) for \(n\in\mathbb Z\). If \(R\) has \(1\): (v) \((-1)a=-a\); (vi) \(R\) has a unique unity; (vii) \(R^\times\) is a group under multiplication; (viii) in a commutative ring, \((a+b)^n=\sum\binom nk a^kb^{n-k}\).</p></div>
+<details open><summary>Proof</summary>
+<p>(i) \(0a=(0+0)a=0a+0a\); cancel in the additive group. (ii) \(ab+(-a)b=(a+(-a))b=0b=0\), so \((-a)b=-(ab)\). (iii) \((-a)(-b)=-(a(-b))=-(-(ab))=ab\). (iv) from distributivity by induction. (v) \(a+(-1)a=(1+(-1))a=0\). (vi) \(1=1\cdot1'=1'\). (vii) closed: \((uv)^{-1}=v^{-1}u^{-1}\); inverses unique. (viii) Induction on \(n\) as for real numbers, using commutativity. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 2.</b> (i) In a commutative ring with 1, \(a\) is a unit \(\Rightarrow\) \(a\) is not a zero divisor. (ii) Cancellation: in an integral domain, \(ab=ac\), \(a\ne0\Rightarrow b=c\). (iii) Every field is an integral domain. (iv) A <b>finite</b> integral domain is a field. (v) \(\mathbb Z_n\) is a field \(\iff\) integral domain \(\iff n\) is prime. In \(\mathbb Z_n\), each non-zero element is either a unit (\(\gcd(a,n)=1\)) or a zero divisor (\(\gcd>1\)). (vi) The characteristic of an integral domain is 0 or a prime.</p></div>
+<details open><summary>Proof</summary>
+<p>(i) If \(uv=1\) and \(ab=0\) with \(a=u\): \(b=1\cdot b=v(ub)=v\cdot0=0\). (ii) \(a(b-c)=0\), no zero divisors, \(a\ne0\Rightarrow b-c=0\). (iii) If \(ab=0\), \(a\neq0\): \(b=a^{-1}ab=0\).</p>
+<p>(iv) Let \(D\) be finite, \(a\ne0\). The map \(x\mapsto ax\) is injective by cancellation, hence surjective since \(D\) is finite. So \(ax=1\) for some \(x\); \(a\) is a unit. Commutative, so a field.</p>
+<p>(v) If \(n=p\) prime, every \(a\not\equiv0\) has \(\gcd(a,p)=1\), so \(ua+vp=1\) and \(a\) has inverse \(u\). If \(n=rs\) with \(1<r,s<n\), then \(\bar r\bar s=0\) with both non-zero, so \(\mathbb Z_n\) is not a domain. For general \(n\): if \(\gcd(a,n)=1\), unit as above; if \(d=\gcd(a,n)>1\), \(a\cdot(n/d)=n\cdot(a/d)\equiv0\) and \(n/d\not\equiv0\), so zero divisor.</p>
+<p>(vi) If char \(=n=rs\) with \(1<r,s<n\), then \((r1)(s1)=n1=0\) with \(r1\ne0\ne s1\) (minimality of \(n\)), contradicting no zero divisors. Also \(n=1\) would give \(1=0\). \(\square\)</p></details>
+<div class="note"><p>For a ring with 1 and characteristic \(n>0\): \(na=0\) for all \(a\). In a commutative ring of prime characteristic \(p\): \((a+b)^p=a^p+b^p\) (Frobenius) because \(p\mid\binom pk\) for \(0<k<p\).</p></div>
+
+<h2>4. Ideals</h2>
+<div class="def">
+<p>A subset \(I\subseteq R\) is a <b>(two-sided) ideal</b> if \((I,+)\le(R,+)\) and \(ra\in I\), \(ar\in I\) for all \(r\in R\), \(a\in I\). (Left ideal: only \(ra\in I\); right ideal: only \(ar\).) In a commutative ring all three coincide. \(\{0\}\) and \(R\) are the <b>trivial</b> ideals.</p>
+<p>The ideal generated by \(a\) in a commutative ring with 1 is the <b>principal ideal</b> \((a)=aR=\{ra\}\). More generally \((a_1,\dots,a_k)=\{\sum r_ia_i\}\). For ideals \(I,J\): \(I+J=\{a+b\}\), \(I\cap J\), and \(IJ=\{\text{finite sums }\sum a_ib_i\}\); \(IJ\subseteq I\cap J\). Ideals \(I,J\) are <b>comaximal</b> if \(I+J=R\).</p>
+</div>
+<div class="thm"><p><b>Theorem 3.</b> (i) An ideal \(I\) of a ring with 1 equals \(R\) iff it contains a unit (iff it contains 1). (ii) A commutative ring \(R\) with 1 is a field iff its only ideals are \(\{0\}\) and \(R\). (iii) Every ideal of \(\mathbb Z\) is \((n)=n\mathbb Z\) for a unique \(n\ge0\); \((m)\subseteq(n)\iff n\mid m\); \((m)+(n)=(\gcd)\); \((m)\cap(n)=(\operatorname{lcm})\); \((m)(n)=(mn)\). (iv) \(M_n(F)\) (\(F\) a field) has no ideals except \(0\) and itself (a <b>simple ring</b>). (v) Sum and intersection of ideals are ideals.</p></div>
+<details open><summary>Proof</summary>
+<p>(i) If \(u\in I\) is a unit, \(1=u^{-1}u\in I\), then \(r=r1\in I\) for all \(r\).</p>
+<p>(ii) \((\Rightarrow)\): a non-zero ideal contains a non-zero element, a unit, so equals \(R\). \((\Leftarrow)\): for \(a\ne0\), \((a)\ne0\) so \((a)=R\ni1\): \(ra=1\).</p>
+<p>(iii) \(I\) is a subgroup of \((\mathbb Z,+)\), hence \(n\mathbb Z\) (Chapter 1, Thm 8), and \(n\mathbb Z\) is an ideal. \(m\in(n)\iff n\mid m\). \((m)+(n)\) is the subgroup generated by \(m,n\), i.e. \(d\mathbb Z\) with \(d=\gcd\) (Bézout). \((m)\cap(n)\) consists of common multiples, i.e. multiples of lcm. \((m)(n)\) is generated by \(mn\).</p>
+<p>(iv) Let \(I\ne0\) contain \(A=(a_{ij})\) with \(a_{ij}\neq0\). With matrix units \(E_{kl}\): \(E_{ki}AE_{jl}=a_{ij}E_{kl}\in I\). Multiplying by \(a_{ij}^{-1}\in F\) (scalar matrices times elements of \(I\)): \(E_{kl}\in I\) for all \(k,l\). The \(E_{kl}\) generate \(M_n(F)\) additively, so \(I=M_n(F)\).</p>
+<p>(v) Routine. \(\square\)</p></details>
+
+<h2>5. Quotient Rings and Homomorphisms</h2>
+<div class="thm"><p><b>Theorem 4 (Quotient ring).</b> If \(I\) is an ideal of \(R\), the cosets \(R/I=\{a+I\}\) form a ring under \((a+I)+(b+I)=(a+b)+I\), \((a+I)(b+I)=ab+I\). The map \(\pi:R\to R/I\) is a surjective ring homomorphism with kernel \(I\). If \(R\) is commutative (has 1), so is \(R/I\) (with unity \(1+I\)).</p></div>
+<details><summary>Proof</summary><p>\((R/I,+)\) is the quotient of an abelian group by a subgroup. Multiplication well-defined: if \(a'=a+x\), \(b'=b+y\) with \(x,y\in I\), \(a'b'=ab+ay+xb+xy\in ab+I\) since \(ay,xb,xy\in I\) (ideal property, both sides). Axioms (associativity, distributivity) are inherited from \(R\). \(\square\)</p></details>
+<div class="def"><p>A <b>ring homomorphism</b> \(\varphi:R\to S\) satisfies \(\varphi(a+b)=\varphi(a)+\varphi(b)\), \(\varphi(ab)=\varphi(a)\varphi(b)\). Kernel \(\ker\varphi=\{a:\varphi(a)=0\}\). (We usually also require \(\varphi(1)=1\) for rings with 1: a <i>unital</i> homomorphism.) Isomorphism = bijective homomorphism.</p></div>
+<div class="thm"><p><b>Theorem 5.</b> Let \(\varphi:R\to S\) be a ring homomorphism. (i) \(\varphi(0)=0\), \(\varphi(-a)=-\varphi(a)\). (ii) \(\ker\varphi\) is an ideal of \(R\); \(\varphi(R)\) is a subring of \(S\). (iii) \(\varphi\) injective iff \(\ker\varphi=0\). (iv) If \(\varphi\) is onto and \(R\) has 1 then \(\varphi(1)\) is the unity of \(S\). (v) Every ideal is the kernel of some homomorphism (namely \(\pi\)).</p></div>
+<details><summary>Proof</summary><p>(i), (iii) from the additive group homomorphism. (ii) If \(a\in\ker\varphi\), \(r\in R\): \(\varphi(ra)=\varphi(r)0=0\) and likewise \(\varphi(ar)=0\). Image closed under \(-\) and products. (iv) \(\varphi(1)\varphi(a)=\varphi(a)\). (v) Theorem 4. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 6 (Fundamental theorem of ring homomorphism / First isomorphism theorem).</b> If \(\varphi:R\to S\) is a ring homomorphism with kernel \(K\), then \(R/K\cong\varphi(R)\) via \(a+K\mapsto\varphi(a)\).</p>
+<p><b>Second:</b> if \(A\le R\) is a subring and \(I\) an ideal, then \(A+I\) is a subring, \(A\cap I\) is an ideal of \(A\), and \((A+I)/I\cong A/(A\cap I)\).</p>
+<p><b>Third:</b> if \(I\subseteq J\) are ideals of \(R\), then \(J/I\) is an ideal of \(R/I\) and \((R/I)/(J/I)\cong R/J\).</p>
+<p><b>Correspondence:</b> ideals of \(R/I\) correspond bijectively to ideals of \(R\) containing \(I\) via \(J\mapsto J/I\), preserving inclusion, sums, intersections.</p></div>
+<details open><summary>Proof</summary><p>First: the additive group theorem (Chapter 2, Thm 4) gives a well-defined bijective additive map \(\bar\varphi\). It is multiplicative: \(\bar\varphi((a+K)(b+K))=\bar\varphi(ab+K)=\varphi(ab)=\varphi(a)\varphi(b)\). Second: apply the first theorem to \(A\to(A+I)/I\), \(a\mapsto a+I\): onto since \((a+x)+I=a+I\); kernel \(A\cap I\). Third: apply the first theorem to \(R/I\to R/J\), \(a+I\mapsto a+J\) (well-defined as \(I\subseteq J\)), onto, kernel \(J/I\). Correspondence: as for groups; ideal property is preserved by \(\pi\) (surjective) and by preimage. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 7 (Chinese Remainder Theorem).</b> If \(I,J\) are comaximal ideals of a commutative ring \(R\) with 1, then \(IJ=I\cap J\) and \(R/(I\cap J)\cong R/I\times R/J\). In \(\mathbb Z\): if \(\gcd(m,n)=1\), \(\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n\) as rings, so the system \(x\equiv a\ (m),\ x\equiv b\ (n)\) has a unique solution mod \(mn\).</p></div>
+<details><summary>Proof</summary><p>Write \(1=i+j\), \(i\in I,j\in J\). If \(x\in I\cap J\), \(x=xi+xj\in IJ\) (\(xi\in JI\), \(xj\in IJ\)). So \(I\cap J\subseteq IJ\subseteq I\cap J\). Map \(\varphi:R\to R/I\times R/J\), \(r\mapsto(r+I,r+J)\); kernel \(I\cap J\). Onto: given \((a+I,b+J)\), take \(r=aj+bi\). Then \(r-a=a(j-1)+bi=-ai+bi\in I\) and \(r-b=aj+b(i-1)=aj-bj\in J\). First isomorphism theorem. \(\square\)</p></details>
+
+<h2>6. Prime and Maximal Ideals</h2>
+<div class="def"><p>Let \(R\) be commutative with 1. A proper ideal \(P\ne R\) is <b>prime</b> if \(ab\in P\Rightarrow a\in P\) or \(b\in P\). A proper ideal \(M\) is <b>maximal</b> if there is no ideal \(J\) with \(M\subsetneq J\subsetneq R\).</p></div>
+<div class="thm"><p><b>Theorem 8.</b> Let \(R\) be commutative with 1 and \(I\) a proper ideal. (i) \(I\) is prime \(\iff R/I\) is an integral domain. (ii) \(I\) is maximal \(\iff R/I\) is a field. (iii) Every maximal ideal is prime. (iv) Every proper ideal is contained in a maximal ideal (Zorn's lemma). (v) In \(\mathbb Z\): \((n)\) is prime iff \(n=0\) or \(n\) is prime; maximal iff \(n\) is prime. (vi) In \(\mathbb Z_n\): the maximal ideals are \((p)\), \(p\mid n\) prime; all prime ideals are maximal.</p></div>
+<details open><summary>Proof</summary>
+<p>(i) \(R/I\) is commutative with \(1+I\ne0+I\) (as \(I\ne R\)). \((a+I)(b+I)=0\iff ab\in I\). No zero divisors \(\iff\) \((ab\in I\Rightarrow a\in I\text{ or }b\in I)\).</p>
+<p>(ii) By the correspondence theorem the ideals of \(R/I\) correspond to ideals between \(I\) and \(R\). \(I\) maximal \(\iff\) \(R/I\) has only the ideals \(0\) and itself \(\iff\) \(R/I\) is a field (Theorem 3(ii)).</p>
+<p>(iii) A field is an integral domain. (iv) The union of a chain of proper ideals is a proper ideal (does not contain 1); Zorn's lemma applied to the set of proper ideals containing \(I\) gives a maximal element. (For Noetherian rings, no Zorn is needed.)</p>
+<p>(v) \(\mathbb Z/(n)=\mathbb Z_n\) is a domain iff \(n\) is prime (or \(n=0\), \(\mathbb Z\) itself a domain), and a field iff \(n\) prime. Note \((0)\) is prime but not maximal in \(\mathbb Z\). (vi) Ideals of \(\mathbb Z_n\) correspond to ideals \((d)\supseteq(n)\) i.e. \(d\mid n\); maximal: \(d\) prime. Prime ideals: \(\mathbb Z_n/(d)\cong\mathbb Z_d\) is a domain iff \(d\) prime. \(\square\)</p></details>
+<div class="note"><p>Prime but not maximal: \((0)\) in \(\mathbb Z\); \((x)\) in \(\mathbb Z[x]\) (quotient \(\mathbb Z\) is a domain, not a field). (In a PID every non-zero prime ideal is maximal; Chapter 5.) Maximal: \((2,x)\) in \(\mathbb Z[x]\) with quotient \(\mathbb Z_2\); in \(C[0,1]\), \(M_c=\{f:f(c)=0\}\) with quotient \(\mathbb R\).</p></div>
+
+<h2>7. Solved Examples</h2>
+
+<div class="ex"><p><b>Example 1 (easy).</b> In \(\mathbb Z_{12}\) find units, zero divisors, nilpotents, idempotents.</p><details><summary>Solution</summary><p>Units: \(\gcd(a,12)=1\): \(\{1,5,7,11\}\) (\(\varphi(12)=4\)). Zero divisors: \(\gcd>1\), \(a\ne0\): \(\{2,3,4,6,8,9,10\}\). Nilpotent: \(a^k\equiv0\pmod{12}\) needs \(2\mid a\) and \(3\mid a\), i.e. \(6\mid a\): \(\{0,6\}\) (\(6^2=36\equiv0\)). Idempotents: \(a^2\equiv a\), i.e. \(12\mid a(a-1)\): \(\{0,1,4,9\}\) (\(4\cdot3=12\), \(9\cdot8=72\)). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Prove that if \(x^2=x\) for all \(x\) in a ring \(R\) then \(R\) is commutative and \(2x=0\).</p><details><summary>Solution</summary><p>\((x+x)^2=x+x\Rightarrow4x^2=2x\Rightarrow 4x=2x\Rightarrow2x=0\). Then \(-x=x\). \((x+y)^2=x+y\Rightarrow x^2+xy+yx+y^2=x+y\Rightarrow xy+yx=0\Rightarrow xy=-yx=yx\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Show that \(\mathbb Z[\sqrt2]=\{a+b\sqrt2:a,b\in\mathbb Z\}\) is a subring of \(\mathbb R\) and an integral domain; find its units \(1+\sqrt2\) etc.</p><details><summary>Solution</summary><p>Closed under subtraction and \((a+b\sqrt2)(c+d\sqrt2)=(ac+2bd)+(ad+bc)\sqrt2\); contains 1. Subring of the field \(\mathbb R\) so no zero divisors. Define the norm \(N(a+b\sqrt2)=a^2-2b^2\), multiplicative. If \(uv=1\), \(N(u)N(v)=1\), so \(N(u)=\pm1\); conversely \(N(u)=\pm1\Rightarrow u^{-1}=\pm(a-b\sqrt2)\in\mathbb Z[\sqrt2]\). \(1+\sqrt2\) has \(N=1-2=-1\): a unit, \((1+\sqrt2)^{-1}=-(1-\sqrt2)=\sqrt2-1\). Its powers are infinitely many units. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Find all ideals of \(\mathbb Z_{12}\); which are prime, which maximal? Describe the quotient by each.</p><details><summary>Solution</summary><p>Ideals correspond to divisors \(d\) of 12: \((d)\subseteq\mathbb Z_{12}\), \(d=1,2,3,4,6,12\): \((1)=\mathbb Z_{12}\); \((2)=\{0,2,\dots,10\}\); \((3)=\{0,3,6,9\}\); \((4)=\{0,4,8\}\); \((6)=\{0,6\}\); \((12)=(0)\). Quotients \(\mathbb Z_{12}/(d)\cong\mathbb Z_d\). Maximal = prime: \((2)\) (\(\mathbb Z_2\)) and \((3)\) (\(\mathbb Z_3\)). \((0)\) is not prime (\(3\cdot4=0\)), \((4)\) not prime (\(2\cdot2=4\in(4)\), but \(2\notin(4)\)) and \((6)\) not prime (\(2\cdot3\in(6)\)). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Let \(I=(4)\), \(J=(6)\) in \(\mathbb Z\). Find \(I+J\), \(I\cap J\), \(IJ\).</p><details><summary>Solution</summary><p>\(I+J=(\gcd(4,6))=(2)\); \(I\cap J=(\operatorname{lcm})=(12)\); \(IJ=(24)\subsetneq I\cap J\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Show that \(\mathbb Z[x]/(x^2+1)\cong\mathbb Z[i]\) and \(\mathbb R[x]/(x^2+1)\cong\mathbb C\).</p><details><summary>Solution</summary><p>Evaluation \(\varphi:\mathbb R[x]\to\mathbb C\), \(f\mapsto f(i)\), is a ring homomorphism, onto (\(a+bx\mapsto a+bi\)). Kernel: \(f(i)=0\Rightarrow f(-i)=\overline{f(i)}=0\) (real coefficients) \(\Rightarrow\) \((x-i)(x+i)=x^2+1\) divides \(f\) in \(\mathbb C[x]\), and since \(x^2+1\) is monic with real coefficients, the division algorithm in \(\mathbb R[x]\) gives \(f=q(x^2+1)+r\), \(\deg r\le1\), \(r(i)=0\Rightarrow r=0\). So \(\ker=(x^2+1)\). First isomorphism theorem. Same proof for \(\mathbb Z[x]\to\mathbb Z[i]\) (division by a monic polynomial works over \(\mathbb Z\)). Moreover \(\mathbb R[x]/(x^2+1)\) is a field so \((x^2+1)\) is maximal in \(\mathbb R[x]\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> In \(\mathbb Z[x]\) show that \((x)\) is prime but not maximal, and \((2,x)\) is maximal.</p><details><summary>Solution</summary><p>\(\varphi:\mathbb Z[x]\to\mathbb Z\), \(f\mapsto f(0)\), onto with kernel \((x)\) (constant term zero \(\iff x\mid f\)). So \(\mathbb Z[x]/(x)\cong\mathbb Z\), a domain not a field: prime, not maximal. Indeed \((x)\subsetneq(2,x)\subsetneq\mathbb Z[x]\). \(\psi:\mathbb Z[x]\to\mathbb Z_2\), \(f\mapsto f(0)\bmod2\), onto; kernel = polynomials with even constant term \(=(2,x)\). \(\mathbb Z_2\) is a field so \((2,x)\) is maximal. Also \((2,x)\) is not principal. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Prove \(\mathbb Z[i]/(1+i)\cong\mathbb Z_2\); deduce \((1+i)\) is maximal.</p><details><summary>Solution</summary><p>Define \(\varphi(a+bi)=\overline{a+b}\in\mathbb Z_2\). Additive. Multiplicative: \((a+bi)(c+di)=(ac-bd)+(ad+bc)i\mapsto ac-bd+ad+bc\equiv ac+bd+ad+bc=(a+b)(c+d)\pmod2\). Onto. Kernel: \(a+b\) even. Then \(a+bi=(1+i)(x+yi)=(x-y)+(x+y)i\) with \(x=\frac{a+b}2,\ y=\frac{b-a}2\in\mathbb Z\). Conversely \((1+i)(x+yi)\) has \(a+b=2x\) even. So \(\ker=(1+i)\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Show that \(2\mathbb Z\) and \(3\mathbb Z\) are not isomorphic as rings, though isomorphic as groups.</p><details><summary>Solution</summary><p>As additive groups both are infinite cyclic. Suppose \(\varphi:2\mathbb Z\to3\mathbb Z\) is a ring isomorphism. Then \(\varphi(4)=\varphi(2)^2\) and also \(\varphi(4)=\varphi(2+2)=2\varphi(2)\). So \(t=\varphi(2)\) satisfies \(t^2=2t\), \(t=0\) or \(2\). \(2\notin3\mathbb Z\) so \(t=0\), then \(\varphi\) is zero on the generator, not injective. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Find all ring homomorphisms \(\mathbb Z\to\mathbb Z\), and all unital ones \(\mathbb Z_{12}\to\mathbb Z_m\) for \(m=4,5\).</p><details><summary>Solution</summary><p>\(\varphi(1)=e\) with \(e^2=e\Rightarrow e\in\{0,1\}\) (domain). \(e=0\): zero map; \(e=1\): identity. For unital \(\mathbb Z_{12}\to\mathbb Z_m\): \(\varphi(k)=k\cdot1\), well-defined iff \(12\cdot1=0\) in \(\mathbb Z_m\), i.e. \(m\mid12\). \(m=4\): exists, \(k\mapsto k\bmod4\). \(m=5\): none. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Prove that the set \(N\) of nilpotent elements of a commutative ring is an ideal. Find \(N\) in \(\mathbb Z_{36}\), and show \(1+a\) is a unit if \(a\) is nilpotent.</p><details><summary>Solution</summary><p>If \(a^m=0=b^n\): \((a+b)^{m+n-1}=\sum\binom{m+n-1}{k}a^kb^{m+n-1-k}\), each term has \(k\ge m\) or \(m+n-1-k\ge n\), so is 0. \((ra)^m=r^ma^m=0\). \(0\in N\), \(-a\in N\). So \(N\) is an ideal. In \(\mathbb Z_{36}=\mathbb Z_{4\cdot9}\): \(a\) nilpotent iff \(6\mid a\) (needs \(2\mid a,3\mid a\)): \(N=\{0,6,12,18,24,30\}=(6)\). If \(a^n=0\): \((1+a)(1-a+a^2-\cdots+(-1)^{n-1}a^{n-1})=1+(-1)^{n-1}a^n=1\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Show that \(M_c=\{f\in C[0,1]:f(c)=0\}\) is a maximal ideal of \(C[0,1]\), and that \(C[0,1]\) is not an integral domain.</p><details><summary>Solution</summary><p>Evaluation \(\mathrm{ev}_c:C[0,1]\to\mathbb R\) is onto (constants), kernel \(M_c\). \(\mathbb R\) is a field so \(M_c\) is maximal. Not a domain: \(f=\max(0,\tfrac12-x)\) and \(g=\max(0,x-\tfrac12)\) are non-zero continuous functions with \(fg=0\). Hence \((0)\) is not prime. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Using CRT solve \(x\equiv2\pmod5,\ x\equiv3\pmod7\); and show \(\mathbb Z_{35}\cong\mathbb Z_5\times\mathbb Z_7\).</p><details><summary>Solution</summary><p>Take \(I=(5)\), \(J=(7)\), and \(1=i+j\) with \(i=15\in I\), \(j=-14\in J\). By the proof of Theorem 7, \(r=aj+bi=2(-14)+3(15)=17\). Check: \(17\equiv2\pmod5\), \(17\equiv3\pmod7\). So \(x\equiv17\pmod{35}\), unique mod 35. The map \(\mathbb Z_{35}\to\mathbb Z_5\times\mathbb Z_7\) is the ring isomorphism of Theorem 7.</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Show that \(\mathbb Q[x]/(x^2-2)\cong\mathbb Q(\sqrt2)=\{a+b\sqrt2:a,b\in\mathbb Q\}\), a field.</p><details><summary>Solution</summary><p>\(\varphi:f\mapsto f(\sqrt2)\) is a ring homomorphism onto \(\mathbb Q[\sqrt2]=\{a+b\sqrt2\}\) (powers \(\sqrt2^2=2\) reduce). Kernel: if \(f(\sqrt2)=0\), divide \(f=q(x^2-2)+r\), \(r=a+bx\), \(a+b\sqrt2=0\Rightarrow a=b=0\) (irrationality of \(\sqrt2\)), so \(f\in(x^2-2)\). The image is a field (Chapter 1 Ex.2 shows inverses exist), so \((x^2-2)\) is maximal in \(\mathbb Q[x]\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 15 (UPSC level).</b> Let \(R\) be a commutative ring with 1 in which every proper ideal is prime. Prove \(R\) is a field.</p><details><summary>Solution</summary><p>First \((0)\) is prime so \(R\) is a domain. Let \(a\ne0\); we show \(a\) is a unit. The ideal \((a^2)\) is prime (if proper): \(a\cdot a\in(a^2)\Rightarrow a\in(a^2)\), so \(a=ba^2\), \(a(1-ba)=0\Rightarrow ba=1\) (domain, \(a\ne0\)). If \((a^2)=R\), then \(1=ca^2=a(ca)\), also a unit. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 16.</b> Let \(R=\{\begin{pmatrix}a&b\\0&c\end{pmatrix}:a,b,c\in\mathbb R\}\). Show \(I=\{\begin{pmatrix}0&b\\0&0\end{pmatrix}\}\) is an ideal and \(R/I\cong\mathbb R\times\mathbb R\).</p><details><summary>Solution</summary><p>\(\varphi:R\to\mathbb R\times\mathbb R\), \(\begin{pmatrix}a&b\\0&c\end{pmatrix}\mapsto(a,c)\). Multiplicative: \(\begin{pmatrix}a&b\\0&c\end{pmatrix}\begin{pmatrix}a'&b'\\0&c'\end{pmatrix}=\begin{pmatrix}aa'&ab'+bc'\\0&cc'\end{pmatrix}\mapsto(aa',cc')\). Onto, kernel \(I\) (so \(I\) is an ideal). First isomorphism theorem. \(R\) is non-commutative, \(R/I\) commutative. \(\square\)</p></details></div>
+
+<h2>8. Common Mistakes and Tricks</h2>
+<ul>
+<li>A subring need not be an ideal (\(\mathbb Z\subset\mathbb Q\)); an ideal need not contain 1 (and if it does it is \(R\)).</li>
+<li>Prime ideal \(\ne\) prime element, though in \(\mathbb Z\) they agree for \((p)\). The zero ideal is prime exactly in integral domains.</li>
+<li>Check "proper" in the definitions of prime and maximal. \(R\) itself is neither.</li>
+<li>Maximal \(\Rightarrow\) prime (commutative with 1), not conversely: \((x)\subset\mathbb Z[x]\), \((0)\subset\mathbb Z\).</li>
+<li>Commutativity and unity are required for "\(M\) maximal \(\iff R/M\) field". Without 1 or commutativity the statement fails.</li>
+<li>Zero divisors/units in \(\mathbb Z_n\): decided by \(\gcd(a,n)\). Dichotomy holds only in finite rings.</li>
+<li>\(\mathbb Z_m\times\mathbb Z_n\) has zero divisors; \(\mathbb Z_{p}\times\mathbb Z_p\) is not a field. Direct product of fields is not a field.</li>
+<li>To identify \(R/I\): construct an onto homomorphism with kernel exactly \(I\); the hard part is proving \(\ker\subseteq I\) (division algorithm).</li>
+<li>\((a)\) for \(a\) a unit is \(R\). In \(\mathbb Z_n\) every ideal is principal \((d)\), \(d\mid n\).</li>
+</ul>
+
+<h2>9. Formula and Summary Sheet</h2>
+<div class="box"><ul>
+<li>Ideal \(=\) additive subgroup closed under multiplication by \(R\); kernel of a homomorphism; quotient ring \(R/I\).</li>
+<li>First iso: \(R/\ker\varphi\cong\varphi(R)\). Second: \((A+I)/I\cong A/(A\cap I)\). Third: \((R/I)/(J/I)\cong R/J\).</li>
+<li>\(P\) prime \(\iff R/P\) domain. \(M\) maximal \(\iff R/M\) field. Maximal \(\Rightarrow\) prime.</li>
+<li>\((m)+(n)=(\gcd)\), \((m)\cap(n)=(\operatorname{lcm})\), \((m)(n)=(mn)\); \((m)\subseteq(n)\iff n\mid m\).</li>
+<li>Finite domain \(\Rightarrow\) field. Field \(\iff\) only trivial ideals (commutative, 1). Domain char \(=0\) or prime.</li>
+<li>\(\mathbb Z_n\): unit iff \(\gcd=1\); else zero divisor. Ideals \(\leftrightarrow\) divisors; maximal ideals \((p)\), \(p\mid n\).</li>
+<li>CRT: \(I+J=R\Rightarrow R/(I\cap J)\cong R/I\times R/J\); \(\mathbb Z_{mn}\cong\mathbb Z_m\times\mathbb Z_n\) iff \(\gcd=1\).</li>
+<li>\(\mathbb R[x]/(x^2+1)\cong\mathbb C\); \(\mathbb Z[x]/(x)\cong\mathbb Z\); \(\mathbb Z[x]/(n,x)\cong\mathbb Z_n\); \(\mathbb Z[i]/(1+i)\cong\mathbb Z_2\).</li>
+<li>Characteristic \(p\): \((a+b)^p=a^p+b^p\).</li>
+</ul></div>
+
+<h2>10. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Is \(\{a+b\sqrt3:a,b\in\mathbb Q\}\) a field? Is \(\mathbb Z[\sqrt3]\)?</p><details><summary>Answer</summary><p>First: yes (inverse \(\frac{a-b\sqrt3}{a^2-3b^2}\), denominator non-zero as \(\sqrt3\) irrational). \(\mathbb Z[\sqrt3]\): not a field (2 has no inverse).</p></details></div>
+<div class="ex"><p><b>P2.</b> Find all units of \(\mathbb Z[i]\).</p><details><summary>Answer</summary><p>Norm \(N(a+bi)=a^2+b^2\) multiplicative; unit \(\iff N=1\): \(\pm1,\pm i\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Prove the intersection of any family of ideals is an ideal, and a union of two ideals is an ideal iff one contains the other.</p><details><summary>Answer</summary><p>Same as subgroup case (Ch.1 Thm 7(a),(b)) plus the absorption property.</p></details></div>
+<div class="ex"><p><b>P4.</b> Find all prime and maximal ideals of \(\mathbb Z_{30}\) and the idempotents of \(\mathbb Z_{30}\).</p><details><summary>Answer</summary><p>\((2),(3),(5)\), all prime and maximal. Idempotents: \(\{0,1,6,10,15,16,21,25\}\) (\(2^3=8\), as \(\mathbb Z_{30}\cong\mathbb Z_2\times\mathbb Z_3\times\mathbb Z_5\)).</p></details></div>
+<div class="ex"><p><b>P5.</b> Show \(\mathbb Z[x]/(x-3)\cong\mathbb Z\) and \(\mathbb Z[x]/(x^2)\) is not a domain.</p><details><summary>Answer</summary><p>Evaluation at 3 is onto \(\mathbb Z\) with kernel \((x-3)\). In the second, \(\bar x\ne0\) but \(\bar x^2=0\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Prove: characteristic of a finite field is a prime \(p\) and the field has \(p^n\) elements.</p><details><summary>Answer</summary><p>Characteristic prime by Thm 2(vi) (finite so non-zero). \(\mathbb Z_p\) is the prime subfield; \(F\) is a vector space over \(\mathbb Z_p\) of dimension \(n\) so \(|F|=p^n\) (see Chapter 6).</p></details></div>
+<div class="ex"><p><b>P7.</b> If \(R\) is a finite commutative ring with 1, show that every prime ideal is maximal.</p><details><summary>Answer</summary><p>\(R/P\) is a finite integral domain, hence a field (Thm 2(iv)).</p></details></div>
+<div class="ex"><p><b>P8.</b> Is \(\mathbb Z\times\mathbb Z\) a field/domain? Find a prime ideal that is not maximal in it.</p><details><summary>Answer</summary><p>Not a domain (\((1,0)(0,1)=0\)). The ideal \(\mathbb Z\times0\) is the kernel of the projection onto the second factor; the quotient is \(\mathbb Z\), a domain, so it is prime, and not maximal since \(\mathbb Z\times0\subsetneq\mathbb Z\times2\mathbb Z\subsetneq\mathbb Z\times\mathbb Z\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Show \(I=\{f\in\mathbb Z[x]:f(0)\text{ is even}\}\) is \((2,x)\).</p><details><summary>Answer</summary><p>\(f=f(0)+x g(x)\); \(f(0)=2k\) gives \(f=2k+xg\in(2,x)\). Conversely generators lie in \(I\) and \(I\) is an ideal.</p></details></div>
+<div class="ex"><p><b>P10.</b> If \(x^3=x\) for all \(x\) in a ring \(R\), show \(6x=0\) for all \(x\).</p><details><summary>Answer</summary><p>\((2x)^3=2x\Rightarrow8x^3=2x\Rightarrow8x=2x\Rightarrow6x=0\) (using \(x^3=x\)).</p></details></div>
+<div class="ex"><p><b>P11.</b> Show that the ring \(\mathbb Z_2[x]/(x^2+x+1)\) is a field of 4 elements.</p><details><summary>Answer</summary><p>\(x^2+x+1\) has no root in \(\mathbb Z_2\) (value 1 at 0 and 1), so is irreducible; elements \(a+bx\), 4 of them; \((x^2+x+1)\) maximal in the PID \(\mathbb Z_2[x]\) (Chapter 5). Direct: \(x(x+1)=x^2+x=-1=1\), so \(x\) is a unit and \(x,x+1\) are inverses; every non-zero element is a unit.</p></details></div>
+<div class="ex"><p><b>P12.</b> Let \(\varphi:R\to S\) be an onto homomorphism of commutative rings with 1 and \(M\) a maximal ideal of \(S\). Show \(\varphi^{-1}(M)\) is maximal in \(R\).</p><details><summary>Answer</summary><p>\(R\to S\to S/M\) is onto with kernel \(\varphi^{-1}(M)\); so \(R/\varphi^{-1}(M)\cong S/M\), a field.</p></details></div>
+<div class="ex"><p><b>P13.</b> Prove: in a commutative ring with 1, if \(a\) is a unit and \(b\) is nilpotent then \(a+b\) is a unit.</p><details><summary>Answer</summary><p>\(a+b=a(1+a^{-1}b)\), \(a^{-1}b\) nilpotent; \(1+\)nilpotent is a unit (Example 11).</p></details></div>
+
+<h2>11. UPSC-style Questions</h2>
+<div class="ex"><p><b>Q1.</b> Prove that a finite integral domain is a field. Is \(\mathbb Z_n\) an integral domain for composite \(n\)? (8 marks)</p><details><summary>Solution</summary><p>Theorem 2(iv), (v).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Let \(R\) be a commutative ring with unity, \(M\) an ideal. Prove \(M\) is maximal iff \(R/M\) is a field. Deduce every maximal ideal is prime. (10 marks)</p><details><summary>Solution</summary><p>Theorem 8(i)-(iii).</p></details></div>
+<div class="ex"><p><b>Q3.</b> State and prove the fundamental theorem of homomorphism for rings. Hence show \(\mathbb R[x]/(x^2+1)\cong\mathbb C\). (12 marks)</p><details><summary>Solution</summary><p>Theorem 6 and Example 6.</p></details></div>
+<div class="ex"><p><b>Q4.</b> Determine all ideals of \(\mathbb Z_{24}\); which are maximal? Is \(\mathbb Z_{24}/(6)\) a field? (10 marks)</p><details><summary>Solution</summary><p>Ideals \((d)\), \(d\mid24\): \(d=1,2,3,4,6,8,12,24\) (eight ideals). Maximal: \((2),(3)\). \(\mathbb Z_{24}/(6)\cong\mathbb Z_6\), not a field (\(6\) composite); \((6)\) is contained in \((2)\) and \((3)\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Show that the characteristic of an integral domain is either 0 or a prime. Give an example of an infinite integral domain of prime characteristic. (8 marks)</p><details><summary>Solution</summary><p>Theorem 2(vi). Example: \(\mathbb Z_p[x]\) (infinitely many polynomials, characteristic \(p\), a domain).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Show that \(M_2(\mathbb R)\) has no non-trivial two-sided ideals. Is it true for the ring of upper triangular matrices? (10 marks)</p><details><summary>Solution</summary><p>Theorem 3(iv). For upper triangular \(2\times2\) matrices, the strictly upper triangular matrices (Example 16) form a non-trivial ideal.</p></details></div>
+<div class="ex"><p><b>Q7.</b> Let \(R\) be a commutative ring with 1. Prove that \(R\) is a field iff \(\{0\}\) is a maximal ideal. Give a ring with a prime ideal that is not maximal. (8 marks)</p><details><summary>Solution</summary><p>\(\{0\}\) maximal \(\iff R/\{0\}\cong R\) is a field (Theorem 8(ii)). Example: \((0)\subset\mathbb Z\), or \((x)\subset\mathbb Z[x]\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="03-permutation-groups-sylow.html">&larr; Previous: 3. Permutation groups, Sylow</a> | <a href="index.html">Index</a> | <a href="05-integral-domains-ufd-pid-ed.html">Next: 5. Integral domains, UFD, PID, ED &rarr;</a></p>
+</body></html>

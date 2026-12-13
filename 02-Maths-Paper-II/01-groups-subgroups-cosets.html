@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. Groups, Subgroups, Cyclic Groups, Cosets, Lagrange</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>1. Groups, Subgroups, Cyclic Groups, Cosets and Lagrange's Theorem</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Group axioms and examples; elementary properties; subgroups and subgroup tests; centre and centraliser; cyclic groups and their subgroups; order of an element; cosets; index; Lagrange's theorem and its corollaries (Fermat, Euler); product formula \(|HK|\); groups of small order.</p>
+<p><b>Prerequisites:</b> Sets, functions, equivalence relations, division algorithm, gcd, congruences modulo \(n\), matrices (for \(GL_n\)).</p>
+<p><b>UPSC question style:</b> Almost every year Paper II Section A opens with a group-theory question (8-15 marks). Typical: "Prove that a group of prime order is cyclic"; "Show that a subgroup of a cyclic group is cyclic"; "State and prove Lagrange's theorem"; "If \(H,K\) are subgroups, show \(HK\) is a subgroup iff \(HK=KH\)"; "Find the number of generators / elements of order \(d\) in \(\mathbb Z_n\)"; true/false on the converse of Lagrange; "A group in which \(a^2=e\) for all \(a\) is abelian".</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>A group captures the idea of <i>symmetry</i>: rotations of a square, permutations of roots of a polynomial, invertible linear maps, residues modulo \(n\). Rather than study each example separately, we extract the three properties all of them share (associativity, identity, inverses) and deduce everything from them. Lagrange's theorem is the first great consequence: the size of a subgroup always divides the size of the group, which already forces, for instance, that every group of prime order is cyclic and that \(a^{p-1}\equiv1\pmod p\).</p>
+
+<h2>2. Definitions</h2>
+<div class="def">
+<p><b>Group.</b> A non-empty set \(G\) with a binary operation \(\ast\) (so \(a\ast b\in G\) for \(a,b\in G\): <i>closure</i>) is a <b>group</b> if</p>
+<ol>
+<li>(Associativity) \((a\ast b)\ast c=a\ast(b\ast c)\) for all \(a,b,c\);</li>
+<li>(Identity) there is \(e\in G\) with \(e\ast a=a\ast e=a\) for all \(a\);</li>
+<li>(Inverse) for each \(a\) there is \(a^{-1}\in G\) with \(a\ast a^{-1}=a^{-1}\ast a=e\).</li>
+</ol>
+<p>\(G\) is <b>abelian</b> if also \(a\ast b=b\ast a\). The <b>order</b> \(|G|\) is the number of elements (possibly infinite). We usually write \(ab\) for \(a\ast b\).</p>
+<p><b>Order of an element.</b> \(o(a)\) is the least positive integer \(n\) with \(a^n=e\); if none exists, \(o(a)=\infty\).</p>
+<p><b>Subgroup.</b> A non-empty subset \(H\subseteq G\) that is itself a group under the same operation; written \(H\le G\).</p>
+<p><b>Cyclic group.</b> \(G=\langle a\rangle=\{a^n:n\in\mathbb Z\}\) for some \(a\) (a <i>generator</i>).</p>
+<p><b>Coset.</b> For \(H\le G\), \(g\in G\): left coset \(gH=\{gh:h\in H\}\), right coset \(Hg=\{hg:h\in H\}\). The <b>index</b> \([G:H]\) is the number of distinct left cosets.</p>
+<p><b>Centre and centraliser.</b> \(Z(G)=\{z:zg=gz\ \forall g\}\); \(C_G(a)=\{g:ga=ag\}\).</p>
+</div>
+
+<h3>Standard examples</h3>
+<table>
+<tr><th>Group</th><th>Operation</th><th>Order</th><th>Abelian?</th></tr>
+<tr><td>\((\mathbb Z,+),(\mathbb Q,+),(\mathbb R,+)\)</td><td>addition</td><td>\(\infty\)</td><td>yes</td></tr>
+<tr><td>\(\mathbb Q^\times,\mathbb R^\times,\mathbb C^\times\)</td><td>multiplication</td><td>\(\infty\)</td><td>yes</td></tr>
+<tr><td>\(\mathbb Z_n\)</td><td>addition mod \(n\)</td><td>\(n\)</td><td>yes (cyclic)</td></tr>
+<tr><td>\(U(n)=\{k:\gcd(k,n)=1\}\)</td><td>multiplication mod \(n\)</td><td>\(\varphi(n)\)</td><td>yes</td></tr>
+<tr><td>\(S_n\)</td><td>composition</td><td>\(n!\)</td><td>no for \(n\ge3\)</td></tr>
+<tr><td>\(GL_n(\mathbb R)\)</td><td>matrix product</td><td>\(\infty\)</td><td>no for \(n\ge2\)</td></tr>
+<tr><td>\(D_n\) (symmetries of regular \(n\)-gon)</td><td>composition</td><td>\(2n\)</td><td>no for \(n\ge3\)</td></tr>
+<tr><td>Klein 4-group \(V=\{e,a,b,ab\}\), \(a^2=b^2=e\)</td><td></td><td>4</td><td>yes (not cyclic)</td></tr>
+<tr><td>Quaternion \(Q_8=\{\pm1,\pm i,\pm j,\pm k\}\)</td><td></td><td>8</td><td>no</td></tr>
+</table>
+<div class="note"><p>Non-examples: \((\mathbb Z,-)\) (not associative), \((\mathbb N,+)\) (no inverses), \((\mathbb Z,\cdot)\) (no inverses), \(\mathbb Z_n\) under multiplication (0 has no inverse; and \(U(n)\) must be restricted to units).</p></div>
+
+<h2>3. Elementary Properties</h2>
+<div class="thm"><p><b>Theorem 1.</b> In a group \(G\): (i) the identity is unique; (ii) each element has a unique inverse; (iii) \((a^{-1})^{-1}=a\); (iv) \((ab)^{-1}=b^{-1}a^{-1}\); (v) cancellation: \(ab=ac\Rightarrow b=c\) and \(ba=ca\Rightarrow b=c\); (vi) \(ax=b\) and \(ya=b\) have unique solutions \(x=a^{-1}b,\ y=ba^{-1}\).</p></div>
+<details open><summary>Proof</summary>
+<p>(i) If \(e,e'\) are both identities, \(e=ee'=e'\) (first as \(e'\) is identity, then as \(e\) is).</p>
+<p>(ii) If \(b,c\) are both inverses of \(a\): \(b=be=b(ac)=(ba)c=ec=c\).</p>
+<p>(iii) \(a^{-1}a=aa^{-1}=e\) shows \(a\) is an inverse of \(a^{-1}\); by uniqueness it is <i>the</i> inverse.</p>
+<p>(iv) \((ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=aa^{-1}=e\), and similarly on the other side; uniqueness gives the claim.</p>
+<p>(v) Multiply \(ab=ac\) on the left by \(a^{-1}\): \(b=c\). Similarly on the right.</p>
+<p>(vi) \(x=a^{-1}b\) works: \(a(a^{-1}b)=b\). If \(ax=b\) then \(x=a^{-1}b\) by multiplying by \(a^{-1}\). \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 2 (Weaker axioms suffice for finite groups).</b> A finite non-empty set \(G\) with an associative closed operation satisfying both cancellation laws is a group.</p></div>
+<details><summary>Proof</summary>
+<p>Fix \(a\in G\). The map \(x\mapsto ax\) is injective (left cancellation) on the finite set \(G\), hence bijective. So \(ax=a\) has a solution \(e_a\). For any \(b\): \(a(e_ab)=(ae_a)b=ab\Rightarrow e_ab=b\) by cancellation; and \(b e_a\)? Choose \(y\) with \(ya=b\) (right translation is bijective too); then \(be_a=y a e_a=ya=b\). So \(e_a\) is a two-sided identity \(e\). Surjectivity of \(x\mapsto ax\) gives \(x\) with \(ax=e\), and similarly \(ya=e\); then \(x=(ya)x=y(ax)=y\), an inverse. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 3 (Exponent laws).</b> For \(a\in G\) and \(m,n\in\mathbb Z\): \(a^ma^n=a^{m+n}\), \((a^m)^n=a^{mn}\). If \(ab=ba\), then \((ab)^n=a^nb^n\). In general \((ab)^n\ne a^nb^n\).</p></div>
+<p>(Proved by induction on \(n\geq 0\) and extended to negatives via \(a^{-n}=(a^{-1})^n\); we omit the routine details.)</p>
+
+<h2>4. Subgroup Tests</h2>
+<div class="thm"><p><b>Theorem 4 (Two-step test).</b> \(H\subseteq G\) non-empty is a subgroup iff \(a,b\in H\Rightarrow ab\in H\) and \(a\in H\Rightarrow a^{-1}\in H\).</p>
+<p><b>Theorem 5 (One-step test).</b> \(H\ne\emptyset\) is a subgroup iff \(a,b\in H\Rightarrow ab^{-1}\in H\).</p>
+<p><b>Theorem 6 (Finite test).</b> A non-empty <i>finite</i> subset \(H\) closed under the operation is a subgroup.</p></div>
+<details open><summary>Proof</summary>
+<p><b>Thm 5.</b> (\(\Rightarrow\)) clear. (\(\Leftarrow\)) \(H\ne\emptyset\): pick \(h\in H\); then \(e=hh^{-1}\in H\). For \(b\in H\): \(b^{-1}=eb^{-1}\in H\). For \(a,b\in H\): \(b^{-1}\in H\) so \(ab=a(b^{-1})^{-1}\in H\). Associativity is inherited. Thm 4 follows the same way.</p>
+<p><b>Thm 6.</b> Take \(a\in H\). The powers \(a,a^2,a^3,\dots\) lie in \(H\) (closure) and cannot all be distinct, so \(a^i=a^j\), \(i<j\), giving \(a^{j-i}=e\in H\). If \(j-i=1\) then \(a=e=a^{-1}\in H\); else \(a^{-1}=a^{j-i-1}\in H\). Apply Thm 4. \(\square\)</p></details>
+<div class="note"><p>Finite test fails for infinite sets: \(\mathbb N\subset\mathbb Z\) is closed under \(+\) but not a subgroup.</p></div>
+
+<div class="thm"><p><b>Theorem 7.</b> (a) The intersection of any family of subgroups is a subgroup. (b) \(H\cup K\) is a subgroup iff \(H\subseteq K\) or \(K\subseteq H\). (c) \(Z(G)\) and \(C_G(a)\) are subgroups. (d) For \(H,K\le G\): \(HK\) is a subgroup iff \(HK=KH\).</p></div>
+<details><summary>Proof</summary>
+<p>(a) Identity lies in each; if \(a,b\) lie in all, so does \(ab^{-1}\); apply Thm 5.</p>
+<p>(b) If \(H\subseteq K\) then \(H\cup K=K\), a subgroup. Conversely suppose \(H\cup K\le G\) with \(H\not\subseteq K\) and \(K\not\subseteq H\). Take \(h\in H\setminus K\), \(k\in K\setminus H\). Then \(hk\in H\cup K\). If \(hk\in H\) then \(k=h^{-1}(hk)\in H\), contradiction; if \(hk\in K\) then \(h=(hk)k^{-1}\in K\), contradiction.</p>
+<p>(c) \(e\in Z(G)\). If \(z,w\in Z(G)\) then \((zw^{-1})g=zg w^{-1}\) because \(w^{-1}\) also commutes with \(g\) (from \(wg=gw\Rightarrow gw^{-1}=w^{-1}g\)); so \(zw^{-1}g=g zw^{-1}\). Similar for \(C_G(a)\).</p>
+<p>(d) (\(\Rightarrow\)) Suppose \(HK\le G\). For \(h\in H,k\in K\), \(h^{-1}k^{-1}\in HK\), so its inverse \(kh\in HK\); thus \(KH\subseteq HK\). If \(x\in HK\) then \(x^{-1}\in HK\), say \(x^{-1}=hk\), so \(x=k^{-1}h^{-1}\in KH\); thus \(HK\subseteq KH\). (\(\Leftarrow\)) If \(HK=KH\): for \(h_1k_1,h_2k_2\in HK\), \(k_1h_2\in KH=HK\), say \(k_1h_2=h_3k_3\). Then \(h_1k_1h_2k_2=h_1h_3k_3k_2\in HK\). Inverse: \((hk)^{-1}=k^{-1}h^{-1}\in KH=HK\). \(\square\)</p></details>
+<div class="note"><p>In particular if \(H\) or \(K\) is normal (or the group is abelian), \(HK\) is a subgroup.</p></div>
+
+<h2>5. Cyclic Groups</h2>
+<div class="thm"><p><b>Theorem 8.</b> Every subgroup of a cyclic group is cyclic.</p></div>
+<details open><summary>Proof</summary>
+<p>Let \(G=\langle a\rangle\), \(H\le G\). If \(H=\{e\}\), it is cyclic. Otherwise \(H\) contains some \(a^m\) with \(m\neq0\), and then also \(a^{-m}\), so \(H\) contains a positive power of \(a\). Let \(d\) be the least positive integer with \(a^d\in H\). Claim \(H=\langle a^d\rangle\). Clearly \(\langle a^d\rangle\subseteq H\). Conversely if \(a^n\in H\), write \(n=qd+r\), \(0\le r<d\). Then \(a^r=a^n(a^d)^{-q}\in H\); minimality of \(d\) forces \(r=0\), so \(a^n=(a^d)^q\in\langle a^d\rangle\). \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 9 (Order of powers).</b> Let \(o(a)=n\). Then (i) \(a^k=e\iff n\mid k\); (ii) \(a^i=a^j\iff i\equiv j\pmod n\), so \(|\langle a\rangle|=o(a)\); (iii) \(o(a^k)=\dfrac{n}{\gcd(n,k)}\); (iv) \(\langle a^k\rangle=\langle a^{\gcd(n,k)}\rangle\), so \(a^k\) generates \(\langle a\rangle\) iff \(\gcd(k,n)=1\).</p></div>
+<details><summary>Proof</summary>
+<p>(i) Write \(k=qn+r\), \(0\le r<n\): \(a^k=a^r\), which is \(e\) iff \(r=0\) by minimality of \(n\). (ii) follows from (i) applied to \(a^{i-j}\). The elements \(e,a,\dots,a^{n-1}\) are distinct and exhaust the powers, so \(|\langle a\rangle|=n\).</p>
+<p>(iii) Let \(g=\gcd(n,k)\). \((a^k)^m=e\iff n\mid km\iff \frac ng\mid\frac kg m\iff\frac ng\mid m\) (as \(\gcd(\frac ng,\frac kg)=1\)). So the least such \(m\) is \(n/g\).</p>
+<p>(iv) \(a^g\in\langle a^k\rangle\) since \(g=un+vk\) for integers \(u,v\), so \(a^g=(a^n)^u(a^k)^v=(a^k)^v\). Conversely \(g\mid k\) gives \(a^k\in\langle a^g\rangle\). If \(\gcd=1\), \(\langle a^k\rangle=\langle a\rangle\); if \(g>1\), the order \(n/g<n\) so it is not all of \(\langle a\rangle\). \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 10 (Structure of cyclic groups).</b> (a) An infinite cyclic group is isomorphic to \((\mathbb Z,+)\); it has exactly two generators. (b) A cyclic group of order \(n\) is isomorphic to \((\mathbb Z_n,+)\); it has exactly \(\varphi(n)\) generators. (c) For each positive divisor \(d\) of \(n\), a cyclic group \(G\) of order \(n\) has exactly one subgroup of order \(d\) (namely \(\langle a^{n/d}\rangle\)), and it has exactly \(\varphi(d)\) elements of order \(d\). Consequently \(\sum_{d\mid n}\varphi(d)=n\).</p></div>
+<details><summary>Proof</summary>
+<p>(a),(b): \(k\mapsto a^k\) is a homomorphism \(\mathbb Z\to G\) onto \(G\); by Theorem 9(ii) it is injective for infinite order, and induces a bijection \(\mathbb Z_n\to G\) when \(o(a)=n\). Generators in (b) are \(a^k\) with \(\gcd(k,n)=1\), \(1\le k\le n\), by Thm 9(iv): there are \(\varphi(n)\).</p>
+<p>(c) The subgroup \(\langle a^{n/d}\rangle\) has order \(n/\gcd(n,n/d)=d\). If \(H\) is any subgroup of order \(d\), by Theorem 8 \(H=\langle a^m\rangle\) with \(m\mid n\) (take \(m\) minimal, then \(m\mid n\) as \(a^n=e\in H\) and the division argument), and \(|H|=n/m=d\) gives \(m=n/d\). Elements of order \(d\) generate a subgroup of order \(d\), which is unique and cyclic of order \(d\) with \(\varphi(d)\) generators. Every element has some order \(d\mid n\), so \(n=\sum_{d\mid n}\varphi(d)\). \(\square\)</p></details>
+
+<h2>6. Cosets and Lagrange's Theorem</h2>
+<div class="thm"><p><b>Lemma 11.</b> Let \(H\le G\). (i) \(a\in aH\). (ii) \(aH=bH\iff a^{-1}b\in H\iff b\in aH\). (iii) Two left cosets are equal or disjoint, so the left cosets partition \(G\). (iv) \(|aH|=|H|\) for every \(a\). (v) The map \(aH\mapsto Ha^{-1}\) is a bijection from left to right cosets, so the number of each is the same.</p></div>
+<details open><summary>Proof</summary>
+<p>(i) \(a=ae\). (ii) If \(aH=bH\) then \(b\in bH=aH\), so \(b=ah\), \(a^{-1}b=h\in H\). If \(a^{-1}b=h\in H\) then \(bH=ahH=aH\) (as \(hH=H\)). (iii) Suppose \(x\in aH\cap bH\); \(x=ah_1=bh_2\) so \(a^{-1}b=h_1h_2^{-1}\in H\) and \(aH=bH\) by (ii). (iv) \(h\mapsto ah\) is a bijection \(H\to aH\) by cancellation. (v) \(aH=bH\iff a^{-1}b\in H\iff (a^{-1}b)^{-1}=b^{-1}a\in H\iff Ha^{-1}=Hb^{-1}\); well-defined, injective, and clearly onto. \(\square\)</p></details>
+
+<div class="thm"><p><b>Lagrange's Theorem.</b> If \(G\) is finite and \(H\le G\), then \(|H|\) divides \(|G|\); indeed \(|G|=[G:H]\,|H|\).</p></div>
+<details open><summary>Proof</summary>
+<p>By Lemma 11, \(G\) is the disjoint union of its distinct left cosets \(a_1H,\dots,a_mH\), \(m=[G:H]\), each of size \(|H|\). Counting, \(|G|=m|H|\). \(\square\)</p></details>
+
+<div class="thm"><p><b>Corollaries.</b> Let \(G\) be finite, \(|G|=n\).</p>
+<ol>
+<li>\(o(a)\mid n\) for every \(a\in G\); hence \(a^n=e\).</li>
+<li>If \(|G|=p\) is prime, \(G\) is cyclic (and every non-identity element generates it); its only subgroups are \(\{e\}\) and \(G\).</li>
+<li>(Fermat) If \(p\) is prime and \(p\nmid a\), then \(a^{p-1}\equiv1\pmod p\); so \(a^p\equiv a\) for all \(a\).</li>
+<li>(Euler) If \(\gcd(a,n)=1\) then \(a^{\varphi(n)}\equiv1\pmod n\).</li>
+<li>If \(K\le H\le G\) then \([G:K]=[G:H][H:K]\).</li>
+<li>If \(|H|,|K|\) are coprime subgroups then \(H\cap K=\{e\}\).</li>
+</ol></div>
+<details><summary>Proofs</summary>
+<p>1. \(|\langle a\rangle|=o(a)\) divides \(n\); then \(a^n=(a^{o(a)})^{n/o(a)}=e\).</p>
+<p>2. Pick \(a\ne e\). \(o(a)>1\) divides \(p\), so \(o(a)=p\) and \(\langle a\rangle=G\).</p>
+<p>3. Apply 1 to \(U(p)=\mathbb Z_p^\times\), of order \(p-1\) (nonzero residues form a group under multiplication since \(p\) is prime).</p>
+<p>4. Apply 1 to \(U(n)\) of order \(\varphi(n)\).</p>
+<p>5. \(|G|=[G:K]|K|\), \(|G|=[G:H]|H|\), \(|H|=[H:K]|K|\); eliminate.</p>
+<p>6. \(|H\cap K|\) divides both \(|H|\) and \(|K|\), hence divides their gcd 1. \(\square\)</p></details>
+
+<div class="thm"><p><b>Product formula.</b> For finite subgroups \(H,K\) of \(G\): \(|HK|=\dfrac{|H||K|}{|H\cap K|}\).</p></div>
+<details><summary>Proof</summary>
+<p>The map \(H\times K\to HK\), \((h,k)\mapsto hk\) is onto. Fibres: \(hk=h'k'\iff h'^{-1}h=k'k^{-1}\in H\cap K\), so \((h',k')=(hx^{-1},xk)\) with \(x\in H\cap K\); each fibre has exactly \(|H\cap K|\) elements. Hence \(|HK|\cdot|H\cap K|=|H||K|\). \(\square\)</p></details>
+
+<div class="note"><p><b>Converse of Lagrange is false.</b> \(A_4\) (order 12) has no subgroup of order 6. Proof: a subgroup \(H\) of index 2 is normal, and \(G/H\) of order 2 gives \(g^2\in H\) for all \(g\). \(A_4\) has eight 3-cycles; each 3-cycle \(c\) is a square, \(c=(c^{2})^2\) (as \(c^3=e\)), so all eight 3-cycles lie in \(H\), forcing \(|H|\ge8>6\). Contradiction. (The converse does hold for cyclic groups, Thm 10(c), and for abelian groups by Cauchy's theorem and induction.)</p></div>
+
+<h2>7. Groups of Small Order</h2>
+<ul>
+<li>Order 1: trivial. Orders 2, 3, 5, 7: \(\mathbb Z_p\) only (prime order).</li>
+<li>Order 4: \(\mathbb Z_4\) or Klein \(V\). Proof: if some element has order 4, cyclic. Else all non-identity elements have order 2 (Lagrange), and \(G\) is abelian (see Example 7), \(G=\{e,a,b,ab\}\cong V\).</li>
+<li>Order 6: \(\mathbb Z_6\) or \(S_3\) (proved in chapter 3 via Cauchy/Sylow).</li>
+<li>Order 8: \(\mathbb Z_8,\ \mathbb Z_4\times\mathbb Z_2,\ \mathbb Z_2^3,\ D_4,\ Q_8\).</li>
+</ul>
+
+<h2>8. Solved Examples</h2>
+
+<div class="ex"><p><b>Example 1 (easy).</b> Is \(G=\{1,2,3,4\}\) a group under multiplication mod 5? Find the order of each element.</p>
+<details><summary>Solution</summary><p>Table: \(2\cdot3=6\equiv1\), \(4\cdot4=16\equiv1\), \(2\cdot2=4\), \(2\cdot4=8\equiv3\), \(3\cdot3=9\equiv4\), \(3\cdot4=12\equiv2\). Closed; \(1\) is identity; inverses: \(1^{-1}=1,2^{-1}=3,3^{-1}=2,4^{-1}=4\). Associativity inherited from integers. So \(G=U(5)\) is a group. Orders: \(o(1)=1\); \(2,4,3,8\to\) powers of 2: \(2,4,3,1\), so \(o(2)=4\); \(o(3)=4\) (\(3,4,2,1\)); \(o(4)=2\). Cyclic, generated by 2, with \(\varphi(4)=2\) generators (2 and 3). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Show that \(H=\{a+b\sqrt2:a,b\in\mathbb Q,\ (a,b)\ne(0,0)\}\) is a subgroup of \(\mathbb R^\times\).</p>
+<details><summary>Solution</summary><p>Non-empty (\(1\in H\)). Use the one-step test. Let \(x=a+b\sqrt2\), \(y=c+d\sqrt2\in H\). Since \(\sqrt2\) is irrational, \(c+d\sqrt2\ne0\) and \(y^{-1}=\dfrac{c-d\sqrt2}{c^2-2d^2}\), where \(c^2-2d^2\ne0\) (else \(\sqrt2=\pm c/d\) rational, or \(c=d=0\)). So \(y^{-1}=\frac{c}{c^2-2d^2}-\frac{d}{c^2-2d^2}\sqrt2\) has rational coefficients. Then \(xy^{-1}=(a+b\sqrt2)(c'+d'\sqrt2)=(ac'+2bd')+(ad'+bc')\sqrt2\), rational coefficients, and non-zero as a product of non-zero reals. So \(xy^{-1}\in H\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Find all subgroups of \(\mathbb Z_{12}\) and the number of elements of each order.</p>
+<details><summary>Solution</summary><p>By Theorem 10 there is exactly one subgroup per divisor \(d\) of 12: \(d=1,2,3,4,6,12\), namely \(\langle12/d\rangle\):</p>
+<p>\(d=1:\{0\}\); \(d=2:\langle6\rangle=\{0,6\}\); \(d=3:\langle4\rangle=\{0,4,8\}\); \(d=4:\langle3\rangle=\{0,3,6,9\}\); \(d=6:\langle2\rangle=\{0,2,4,6,8,10\}\); \(d=12:\mathbb Z_{12}\).</p>
+<p>Elements of order \(d\): \(\varphi(1)=1,\varphi(2)=1,\varphi(3)=2,\varphi(4)=2,\varphi(6)=2,\varphi(12)=4\); total \(12\). Check: generators of \(\mathbb Z_{12}\): \(1,5,7,11\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Find the order of \(a^{18}\) if \(o(a)=48\); and of \(\overline{15}\in\mathbb Z_{36}\).</p>
+<details><summary>Solution</summary><p>\(o(a^{18})=48/\gcd(48,18)=48/6=8\). In \(\mathbb Z_{36}\) (additive), \(o(15)=36/\gcd(36,15)=36/3=12\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> If \(a^2=e\) for every \(a\) in \(G\), prove \(G\) is abelian.</p>
+<details><summary>Solution</summary><p>Each element is its own inverse. For \(a,b\in G\): \(ab=(ab)^{-1}=b^{-1}a^{-1}=ba\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Let \((ab)^2=a^2b^2\) for all \(a,b\) in \(G\). Show \(G\) is abelian. Does \((ab)^3=a^3b^3\) for all \(a,b\) force this?</p>
+<details><summary>Solution</summary><p>\(abab=aabb\Rightarrow ba=ab\) (cancel \(a\) on the left and \(b\) on the right). For cubes: it does <b>not</b> force commutativity; there are non-abelian groups of order 27 (exponent 3 Heisenberg group over \(\mathbb F_3\)) where \(x^3=e\) for all \(x\), so \((ab)^3=e=a^3b^3\). (If the identity holds for three consecutive integers \(i\), then \(G\) is abelian.) \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Prove every group of order 4 is abelian, and that one with no element of order 4 has the form \(\{e,a,b,ab\}\).</p>
+<details><summary>Solution</summary><p>Let \(|G|=4\). Orders of elements divide 4. If some element has order 4, \(G\) is cyclic hence abelian. Otherwise every non-identity element has order 2, so \(a^2=e\) for all \(a\) and Example 5 shows \(G\) is abelian. Taking \(a\ne e\), \(b\notin\{e,a\}\): the element \(ab\notin\{e,a,b\}\) (since \(ab=e\Rightarrow b=a^{-1}=a\), \(ab=a\Rightarrow b=e\), \(ab=b\Rightarrow a=e\)), so \(G=\{e,a,b,ab\}\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Let \(G\) be a group of even order. Prove \(G\) has an element of order 2.</p>
+<details><summary>Solution</summary><p>Pair each \(g\) with \(g^{-1}\). Elements with \(g\ne g^{-1}\) come in pairs, so their count is even. Then the number of elements with \(g=g^{-1}\) is even too (since \(|G|\) is even). The identity is one such element, so there is at least one more, \(g\ne e\) with \(g^2=e\): order 2. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> If \(H,K\) are subgroups of a finite group with \(|H|=12\), \(|K|=20\) (both in a group of order 60). Find the possible \(|H\cap K|\) and \(|HK|\).</p>
+<details><summary>Solution</summary><p>\(|H\cap K|\) divides \(\gcd(12,20)=4\), so it is 1, 2 or 4. \(|HK|=240/|H\cap K|\in\{240,120,60\}\). But \(HK\subseteq G\) as a set of size at most 60 so \(|HK|\le60\), forcing \(|H\cap K|=4\) and \(|HK|=60\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Compute \(7^{222}\bmod 11\) and \(3^{100}\bmod 35\) by Fermat/Euler.</p>
+<details><summary>Solution</summary><p>\(7^{10}\equiv1\pmod{11}\). \(222=22\cdot10+2\), so \(7^{222}\equiv7^2=49\equiv5\pmod{11}\).</p>
+<p>\(\varphi(35)=\varphi(5)\varphi(7)=24\), \(\gcd(3,35)=1\). \(100=4\cdot24+4\), so \(3^{100}\equiv3^4=81\equiv81-70=11\pmod{35}\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Show that a group \(G\) is not the union of two proper subgroups; give an example of a group that is the union of three proper subgroups.</p>
+<details><summary>Solution</summary><p>If \(G=H\cup K\) with both proper, Theorem 7(b) says \(H\cup K\) a subgroup forces \(H\subseteq K\) or \(K\subseteq H\), so \(G=K\) or \(G=H\), contradiction. Klein 4-group \(V=\{e,a,b,ab\}=\langle a\rangle\cup\langle b\rangle\cup\langle ab\rangle\) is the union of three proper subgroups. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 12 (UPSC level).</b> Let \(G\) be a finite group, \(H\le G\) with \([G:H]=2\). Prove that \(gH=Hg\) for all \(g\), i.e. \(H\) is normal; and that \(g^2\in H\) for all \(g\in G\).</p>
+<details><summary>Solution</summary><p>Left cosets: \(H\) and \(G\setminus H\) (two cosets partitioning \(G\)). Right cosets likewise: \(H\) and \(G\setminus H\). For \(g\in H\), \(gH=H=Hg\). For \(g\notin H\), \(gH\ne H\) so \(gH=G\setminus H=Hg\). Hence \(gH=Hg\). For \(g^2\): if \(g\in H\), clear. If \(g\notin H\) and \(g^2\notin H\), then \(g^2\in G\setminus H=gH\), so \(g=g^{-1}g^2\in H\), contradiction. Hence \(g^2\in H\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Let \(G\) be cyclic of order \(pq\) (\(p,q\) distinct primes). List its subgroups and count generators.</p>
+<details><summary>Solution</summary><p>Divisors of \(pq\): \(1,p,q,pq\), so exactly four subgroups, of those orders, by Theorem 10(c). Generators: \(\varphi(pq)=(p-1)(q-1)\). E.g. \(pq=15\): subgroups of orders 1,3,5,15 and 8 generators. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Show that the centre of \(D_4=\langle r,s:r^4=s^2=e,\ srs=r^{-1}\rangle\) is \(\{e,r^2\}\).</p>
+<details><summary>Solution</summary><p>\(D_4=\{e,r,r^2,r^3,s,sr,sr^2,sr^3\}\). \(r^2\) commutes with \(s\): \(sr^2s=(srs)(srs)=r^{-1}r^{-1}=r^{-2}=r^2\); with \(r\) trivially. So \(r^2\in Z\). \(r\) does not commute with \(s\) since \(srs=r^{-1}\ne r\) (as \(r^2\ne e\)); likewise \(r^3\). Elements \(sr^i\): \(r(sr^i)=sr^{-1}r^i\) vs \((sr^i)r=sr^{i+1}\); equal iff \(r^{-1}=r\), false. So \(Z(D_4)=\{e,r^2\}\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Let \(H=\{\sigma\in S_4:\sigma(4)=4\}\). Show \(H\le S_4\) and list its left cosets in \(S_4\).</p>
+<details><summary>Solution</summary><p>\(H\) is the stabiliser of 4, closed under composition and inverses; \(H\cong S_3\), \(|H|=6\). By Lagrange \([S_4:H]=24/6=4\). Left coset \(\sigma H=\{\tau:\tau(4)=\sigma(4)\}\) (since \(\sigma h(4)=\sigma(4)\), and conversely \(\sigma^{-1}\tau\in H\) if \(\tau(4)=\sigma(4)\)). So the four cosets are \(H_j=\{\tau:\tau(4)=j\}\), \(j=1,2,3,4\), each of size 6. \(\square\)</p></details></div>
+
+<h2>9. Common Mistakes and Tricks</h2>
+<ul>
+<li>Do not claim the converse of Lagrange. A group of order 12 need not have a subgroup of order 6 (\(A_4\)).</li>
+<li>Always verify <b>closure</b> and <b>non-emptiness</b> in subgroup tests; for finite sets closure alone is enough, for infinite sets you also need inverses.</li>
+<li>\((ab)^{-1}=b^{-1}a^{-1}\), not \(a^{-1}b^{-1}\) (equal only if \(ab=ba\)).</li>
+<li>\(o(ab)\) is generally not related to \(o(a),o(b)\) unless \(ab=ba\) and \(\gcd(o(a),o(b))=1\), in which case \(o(ab)=o(a)o(b)\).</li>
+<li>Union of subgroups is almost never a subgroup; \(HK\) is a subgroup iff \(HK=KH\).</li>
+<li>Counting elements of order \(d\) in cyclic group: \(\varphi(d)\). In \(\mathbb Z_n\), element \(k\) has order \(n/\gcd(n,k)\).</li>
+<li>"Prime order \(\Rightarrow\) cyclic" extends: order \(p^2\) is abelian, but prime-squared need not be cyclic (\(V\)).</li>
+<li>Trick for "show abelian" problems: try \(a^2=e\), \(G/Z\) cyclic \(\Rightarrow G\) abelian, or \((ab)^2=a^2b^2\).</li>
+<li>Index-2 subgroups are always normal.</li>
+</ul>
+
+<h2>10. Formula and Summary Sheet</h2>
+<div class="box">
+<ul>
+<li>Subgroup test: \(H\neq\emptyset\), \(a,b\in H\Rightarrow ab^{-1}\in H\).</li>
+<li>\(o(a^k)=\dfrac{o(a)}{\gcd(o(a),k)}\); \(a^k=e\iff o(a)\mid k\).</li>
+<li>Cyclic of order \(n\): one subgroup per divisor \(d\); \(\varphi(d)\) elements of order \(d\); \(\varphi(n)\) generators; \(\sum_{d|n}\varphi(d)=n\).</li>
+<li>Lagrange: \(|G|=[G:H]|H|\); \(o(a)\mid|G|\); \(a^{|G|}=e\).</li>
+<li>\(|HK|=|H||K|/|H\cap K|\); \([G:K]=[G:H][H:K]\).</li>
+<li>Prime order \(\Rightarrow\) cyclic; order 4: \(\mathbb Z_4\) or \(V\).</li>
+<li>Fermat: \(a^{p-1}\equiv1\pmod p\); Euler: \(a^{\varphi(n)}\equiv1\pmod n\); \(\varphi(n)=n\prod_{p|n}(1-1/p)\).</li>
+<li>Even order \(\Rightarrow\) element of order 2.</li>
+</ul></div>
+
+<h2>11. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Show \(\{z\in\mathbb C:|z|=1\}\) is a subgroup of \(\mathbb C^\times\).</p><details><summary>Answer</summary><p>\(1\) is in it. If \(|z|=|w|=1\), \(|zw^{-1}|=|z|/|w|=1\). One-step test. \(\square\)</p></details></div>
+<div class="ex"><p><b>P2.</b> Find the number of generators of \(\mathbb Z_{30}\) and list the subgroup of order 10.</p><details><summary>Answer</summary><p>\(\varphi(30)=\varphi(2)\varphi(3)\varphi(5)=8\). Subgroup of order 10: \(\langle3\rangle=\{0,3,6,\dots,27\}\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Order of \(\overline{12}\) in \(\mathbb Z_{42}\), and of the permutation \((1\,2\,3)(4\,5)\) in \(S_5\).</p><details><summary>Answer</summary><p>\(42/\gcd(42,12)=42/6=7\). The cycle type gives lcm\((3,2)=6\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Prove that a group \(G\) in which every element has order \(\le2\) is abelian (restate), then show \((\mathbb Z_2)^n\) is such a group of order \(2^n\).</p><details><summary>Answer</summary><p>Example 5. Componentwise addition mod 2: each \(x+x=0\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Prove: if \(H,K\) are subgroups with \(\gcd(|H|,|K|)=1\) (finite), then \(H\cap K=\{e\}\). Deduce \(|HK|=|H||K|\).</p><details><summary>Answer</summary><p>Corollary 6 and the product formula.</p></details></div>
+<div class="ex"><p><b>P6.</b> Compute \(2^{100}\bmod 101\) and \(5^{200}\bmod 21\).</p><details><summary>Answer</summary><p>101 prime: \(2^{100}\equiv1\). \(\varphi(21)=12\), \(200=16\cdot12+8\); \(5^8=390625\); \(5^2=25\equiv4\), \(5^4\equiv16\), \(5^8\equiv256=256-252=4\). So \(5^{200}\equiv4\pmod{21}\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Let \(G\) be a group of order 10. Prove that \(G\) has an element of order 2 and, if it has an element of order 5, the subgroup it generates has index 2.</p><details><summary>Answer</summary><p>Order is even so Example 8 gives an element of order 2. \(\langle a\rangle\) with \(o(a)=5\) has order 5 and index \(10/5=2\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Show that \(\mathbb Q\) under addition is not cyclic.</p><details><summary>Answer</summary><p>If \(\mathbb Q=\langle q\rangle\), \(q\ne0\) (as \(\mathbb Q\neq0\)), then \(q/2\in\mathbb Q\) would be an integer multiple \(nq\), so \(1/2=n\), impossible.</p></details></div>
+<div class="ex"><p><b>P9.</b> If \(G\) is cyclic of order 24, how many elements of order 8, order 6, order 5?</p><details><summary>Answer</summary><p>\(\varphi(8)=4\); \(\varphi(6)=2\); order 5: \(5\nmid24\), so 0.</p></details></div>
+<div class="ex"><p><b>P10.</b> Show that \(U(8)=\{1,3,5,7\}\) is not cyclic and is isomorphic to the Klein 4-group.</p><details><summary>Answer</summary><p>\(3^2=9\equiv1,5^2=25\equiv1,7^2=49\equiv1\): every non-identity element has order 2, so no element of order 4. \(3\cdot5=15\equiv7\), so \(\{1,3,5,3\cdot5\}\) has the Klein form.</p></details></div>
+<div class="ex"><p><b>P11.</b> Prove that if \(H\le G\) and \(a,b\in G\), then \(aH=bH\) iff \(Ha^{-1}=Hb^{-1}\).</p><details><summary>Answer</summary><p>Lemma 11(v).</p></details></div>
+<div class="ex"><p><b>P12.</b> Let \(G\) be abelian, and \(H=\{g\in G:g^2=e\}\). Show \(H\le G\). Is this true for \(S_3\)?</p><details><summary>Answer</summary><p>\(e\in H\); \((ab^{-1})^2=a^2b^{-2}=e\) using commutativity. In \(S_3\), \((12)\) and \((13)\) have square \(e\) but \((12)(13)\) is a 3-cycle with square \(\ne e\): the set is not closed, so not a subgroup.</p></details></div>
+<div class="ex"><p><b>P13.</b> If \(|G|=pq\) and \(G\) has a unique subgroup of order \(p\) and one of order \(q\), prove \(G\) is cyclic.</p><details><summary>Answer</summary><p>Let \(P,Q\) be these subgroups; \(P\cap Q=\{e\}\), \(|PQ|=pq\) so \(G=PQ\). Elements outside \(P\cup Q\) exist since \(|P\cup Q|=p+q-1<pq\) (the difference is \((p-1)(q-1)\ge2\)). Such an element has order not \(1,p,q\) (otherwise it would generate a subgroup of order \(p\) or \(q\), which must be \(P\) or \(Q\)), so its order is \(pq\) and \(G\) is cyclic.</p></details></div>
+
+<h2>12. UPSC-style Questions</h2>
+<div class="ex"><p><b>Q1.</b> State and prove Lagrange's theorem. Hence prove that a group of prime order is cyclic. (10 marks)</p><details><summary>Solution</summary><p>See Section 6: partition into left cosets, each of size \(|H|\), \(|G|=[G:H]|H|\). If \(|G|=p\), choose \(a\ne e\); \(o(a)\mid p\) and \(o(a)\ne1\) so \(o(a)=p\), \(\langle a\rangle=G\). \(\square\)</p></details></div>
+<div class="ex"><p><b>Q2.</b> Prove that every subgroup of a cyclic group is cyclic. Find all subgroups of \(\mathbb Z_{18}\) and say which are generated by \(\bar 4\). (10 marks)</p><details><summary>Solution</summary><p>Theorem 8. Divisors of 18: 1,2,3,6,9,18; subgroups \(\langle18\rangle=0,\ \langle9\rangle,\langle6\rangle,\langle3\rangle,\langle2\rangle,\langle1\rangle\) of orders 1,2,3,6,9,18. \(\gcd(18,4)=2\), so \(\langle\bar4\rangle=\langle\bar2\rangle=\{0,2,\dots,16\}\), order 9.</p></details></div>
+<div class="ex"><p><b>Q3.</b> Let \(H,K\) be subgroups of a group \(G\). Prove \(HK\) is a subgroup iff \(HK=KH\). If \(H,K\) are finite, prove \(|HK|=|H||K|/|H\cap K|\). (12 marks)</p><details><summary>Solution</summary><p>Theorem 7(d) and the product formula; both proved above.</p></details></div>
+<div class="ex"><p><b>Q4.</b> Prove that a group of even order has an odd number of elements of order 2. (8 marks)</p><details><summary>Solution</summary><p>Non-identity elements with \(g\neq g^{-1}\) pair up as \(\{g,g^{-1}\}\), so their number is even. Total \(|G|\) even, so the number of elements with \(g=g^{-1}\) is even; removing \(e\), the number of elements of order 2 is odd (in particular \(\ge1\)). \(\square\)</p></details></div>
+<div class="ex"><p><b>Q5.</b> If \(G/Z(G)\) is cyclic, prove that \(G\) is abelian. (10 marks)</p><details><summary>Solution</summary><p>(Uses quotients, see chapter 2; the proof is elementary.) Let \(Z=Z(G)\) and \(G/Z=\langle gZ\rangle\). Every \(x\in G\) has form \(x=g^iz\), \(z\in Z\). For \(x=g^iz,\ y=g^jz'\): \(xy=g^izg^jz'=g^{i+j}zz'\) and \(yx=g^jz'g^iz=g^{i+j}z'z\) (as \(z,z'\) central). Since \(zz'=z'z\), \(xy=yx\). \(\square\) Corollary: a group of order \(p^2\) is abelian: \(|Z|\ge p\) (class equation), so \(|G/Z|\in\{1,p\}\) is cyclic.</p></details></div>
+<div class="ex"><p><b>Q6.</b> Let \(G\) be a finite group and \(a\in G\) with \(o(a)=n\). If \(\gcd(m,n)=1\), prove \(a\mapsto a^m\) is a bijection of \(\langle a\rangle\) and find \(a^{-1}\) as a power of \(a^m\). Test with \(a\in\mathbb Z_{15}\), \(m=2\). (8 marks)</p><details><summary>Solution</summary><p>By Theorem 9(iv) \(a^m\) generates \(\langle a\rangle\), so \(a^k\mapsto a^{km}\) is onto a finite set, hence bijective. Choose \(u,v\) with \(um+vn=1\); then \(a=(a^m)^u\). In \(\mathbb Z_{15}\), \(m=2\), \(2\cdot8=16\equiv1\), so \(\bar 1=8\cdot\bar2\), and the map \(x\mapsto2x\) has inverse \(x\mapsto8x\). \(\square\)</p></details></div>
+<div class="ex"><p><b>Q7.</b> Show \(A_4\) has no subgroup of order 6. (8 marks)</p><details><summary>Solution</summary><p>See the note in Section 6 (index-2 subgroups contain all squares; the eight 3-cycles are squares of 3-cycles).</p></details></div>
+
+<hr>
+<p class="nav"><a href="index.html">Index</a> | <a href="02-normal-subgroups-homomorphisms.html">Next: 2. Normal subgroups, homomorphisms &rarr;</a></p>
+</body></html>

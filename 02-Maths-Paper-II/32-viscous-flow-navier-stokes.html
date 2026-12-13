@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32. Viscous Flow, Navier-Stokes Equations and Boundary Layer Basics</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>32. Viscous Flow, Navier-Stokes Equations and Boundary Layer Basics</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Viscosity and Newton's law; stress tensor, Stokes' hypotheses; Navier-Stokes equations (derivation, incompressible and compressible forms); no-slip condition; Reynolds number and dynamical similarity; dissipation of energy; exact solutions: plane Couette, plane Poiseuille, Hagen-Poiseuille pipe flow, flow between rotating cylinders, film down an inclined plane, Stokes' first problem; Prandtl's boundary layer: equations, Blasius solution, displacement and momentum thicknesses, momentum integral equation, separation.</p>
+<p><b>Prerequisites:</b> Chapter 30 (material derivative, continuity, Euler's equation), divergence theorem, second-order linear ODEs (Cauchy-Euler type), the error function.</p>
+<p><b>UPSC question style:</b> (i) "Derive the Navier-Stokes equations"; (ii) "Obtain the velocity profile for steady laminar flow between parallel plates / in a circular pipe, and find the discharge, mean velocity, wall shear stress"; (iii) flow between concentric rotating cylinders; (iv) "Derive Prandtl's boundary layer equations"; (v) similarity (Reynolds number) arguments; (vi) Stokes' problems or a viscous film.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>An ideal fluid slips freely past walls and offers no drag. Real fluids such as water and air stick to solid walls (no-slip) and transmit tangential forces between layers moving at different speeds: viscosity. The ideal theory (Chapters 30-31) predicts zero drag (d'Alembert's paradox), whereas real bodies experience drag. The Navier-Stokes equations add viscous stresses to Euler's equation; they cannot be solved in general, but exact solutions exist for simple geometries, and Prandtl showed that for large Reynolds number viscosity matters only in a thin layer next to the wall, the boundary layer.</p>
+
+<h2>2. Viscosity and the Stress Tensor</h2>
+<div class="def"><p><b>Newton's law of viscosity.</b> In a parallel shear flow \(u=u(y)\), the tangential force per unit area exerted across a plane \(y=\) const by the fluid above on the fluid below is \(\tau=\mu\dfrac{du}{dy}\), where \(\mu\) (Pa s) is the <b>dynamic viscosity</b>. The <b>kinematic viscosity</b> is \(\nu=\mu/\rho\) (m\(^2\)/s). Water at \(20^\circ\)C: \(\mu\approx10^{-3}\) Pa s, \(\nu\approx10^{-6}\); air: \(\mu\approx1.8\times10^{-5}\), \(\nu\approx1.5\times10^{-5}\) m\(^2\)/s.</p></div>
+<p><b>Stress tensor.</b> The force per unit area on a surface element with unit normal \(\mathbf n\) (exerted by the fluid on the side \(\mathbf n\) points to) is \(\mathbf t=\sigma\mathbf n\), \(t_i=\sigma_{ij}n_j\) (sum over repeated indices). \(\sigma_{ij}\) is symmetric: the angular-momentum balance of a small element (with no body couples) requires \(\sigma_{ij}=\sigma_{ji}\). Write \(\sigma_{ij}=-p\,\delta_{ij}+\tau_{ij}\), where \(\tau_{ij}\) is the <b>viscous stress</b> and \(p\) is the pressure (for a fluid at rest \(\tau=0\)).</p>
+<div class="def"><p><b>Stokes' hypotheses.</b> (1) \(\tau_{ij}\) depends linearly on the velocity gradients and vanishes for rigid motions (uniform translation or rotation), hence depends only on the strain-rate tensor \(e_{ij}=\tfrac12(\partial_ju_i+\partial_iu_j)\). (2) The fluid is isotropic. The most general isotropic linear symmetric function of \(e_{ij}\) is \(\tau_{ij}=\lambda(\nabla\cdot\mathbf q)\delta_{ij}+2\mu\,e_{ij}\). (3) The mean normal stress equals the thermodynamic pressure: \(\tfrac13\sigma_{ii}=-p\), i.e. \(3\lambda+2\mu=0\) (Stokes' relation). Thus
+\[\sigma_{ij}=-p\,\delta_{ij}+2\mu\Big(e_{ij}-\tfrac13(\nabla\cdot\mathbf q)\delta_{ij}\Big).\]
+For incompressible flow \(\nabla\cdot\mathbf q=0\): \(\sigma_{ij}=-p\delta_{ij}+2\mu e_{ij}\).</p></div>
+<p>In components (incompressible): \(\sigma_{xx}=-p+2\mu u_x\), \(\sigma_{yy}=-p+2\mu v_y\), \(\sigma_{zz}=-p+2\mu w_z\), \(\sigma_{xy}=\mu(u_y+v_x)\), \(\sigma_{yz}=\mu(v_z+w_y)\), \(\sigma_{zx}=\mu(w_x+u_z)\). For the shear flow \(u(y)\), \(\sigma_{xy}=\mu u'\), recovering Newton's law.</p>
+
+<h2>3. The Navier-Stokes Equations</h2>
+<div class="thm"><p><b>Theorem (Cauchy's equation of motion).</b> \(\rho\dfrac{Dq_i}{Dt}=\rho F_i+\dfrac{\partial\sigma_{ij}}{\partial x_j}\).</p>
+<p><b>Proof.</b> Newton's law for a material volume \(V\) with surface \(S\): \(\dfrac d{dt}\iiint_V\rho q_i\,dV=\iiint_V\rho F_i\,dV+\iint_S\sigma_{ij}n_j\,dS\). Using the divergence theorem on the last term and \(\dfrac d{dt}\iiint\rho q_i\,dV=\iiint\rho\dfrac{Dq_i}{Dt}dV\) (mass of a material element is conserved), the integrand identity holds for arbitrary \(V\). &#9632;</p></div>
+
+<div class="thm"><p><b>Theorem (Navier-Stokes equations).</b> For a Newtonian fluid with constant \(\mu\),
+\[\rho\frac{D\mathbf q}{Dt}=\rho\mathbf F-\nabla p+\mu\nabla^2\mathbf q+\frac\mu3\nabla(\nabla\cdot\mathbf q).\]
+For incompressible flow (with \(\nabla\cdot\mathbf q=0\), constant \(\rho\)):
+\[\frac{\partial\mathbf q}{\partial t}+(\mathbf q\cdot\nabla)\mathbf q=\mathbf F-\frac1\rho\nabla p+\nu\nabla^2\mathbf q,\qquad\nabla\cdot\mathbf q=0.\]
+</p><p><b>Proof (incompressible).</b> \(\partial_j\sigma_{xj}=\partial_x(-p+2\mu u_x)+\partial_y\big(\mu(u_y+v_x)\big)+\partial_z\big(\mu(u_z+w_x)\big)=-p_x+\mu\big[2u_{xx}+u_{yy}+v_{xy}+u_{zz}+w_{xz}\big]\) \(=-p_x+\mu\big[(u_{xx}+u_{yy}+u_{zz})+\partial_x(u_x+v_y+w_z)\big]=-p_x+\mu\nabla^2u\), because \(\nabla\cdot\mathbf q=0\). Similarly for \(y,z\). Insert in Cauchy's equation and divide by \(\rho\). For the compressible case with \(\lambda=-\tfrac23\mu\), \(\partial_j\tau_{ij}=\mu\nabla^2q_i+(\mu+\lambda)\partial_i(\nabla\cdot\mathbf q)=\mu\nabla^2q_i+\tfrac\mu3\partial_i(\nabla\cdot\mathbf q)\). &#9632;</p></div>
+
+<p><b>Cartesian components</b> (incompressible, body force \(\mathbf F=(X,Y,Z)\)):
+\[\frac{Du}{Dt}=X-\frac1\rho\frac{\partial p}{\partial x}+\nu\nabla^2u,\quad\frac{Dv}{Dt}=Y-\frac1\rho\frac{\partial p}{\partial y}+\nu\nabla^2v,\quad\frac{Dw}{Dt}=Z-\frac1\rho\frac{\partial p}{\partial z}+\nu\nabla^2w.\]
+</p><p><b>Cylindrical coordinates</b> (axisymmetric, \(\partial_\theta=0\), \(q_z=0\) swirl case): \(q_\theta\)-equation: \(\dfrac{\partial q_\theta}{\partial t}+q_r\dfrac{\partial q_\theta}{\partial r}+\dfrac{q_rq_\theta}r=\nu\Big(\dfrac{\partial^2q_\theta}{\partial r^2}+\dfrac1r\dfrac{\partial q_\theta}{\partial r}-\dfrac{q_\theta}{r^2}\Big)\); \(r\)-equation: \(\dfrac{Dq_r}{Dt}-\dfrac{q_\theta^2}r=-\dfrac1\rho\dfrac{\partial p}{\partial r}+\nu\Big(\nabla^2q_r-\dfrac{q_r}{r^2}\Big)\).</p>
+
+<div class="note"><p><b>Boundary conditions.</b> At a solid wall: <b>no-slip</b> (\(\mathbf q=\mathbf U_{\rm wall}\), both normal and tangential components), unlike the ideal case where only the normal component is prescribed. At an interface between two fluids: velocity continuous and tangential stress continuous. At a free surface: \(p\) = atmospheric pressure, shear stress \(=0\). At infinity: the given stream.</p></div>
+
+<h3>Dynamical similarity and Reynolds number</h3>
+<p>Take characteristic length \(L\), speed \(U\), time \(L/U\), pressure \(\rho U^2\). In dimensionless variables the incompressible NS equation becomes (no body force)
+\[\frac{\partial\mathbf q^*}{\partial t^*}+(\mathbf q^*\cdot\nabla^*)\mathbf q^*=-\nabla^*p^*+\frac1{Re}\nabla^{*2}\mathbf q^*,\qquad Re=\frac{UL}\nu=\frac{\rho UL}\mu.\]
+Hence two geometrically similar flows with the same \(Re\) (and similar boundary conditions) are dynamically similar: the dimensionless solutions coincide. \(Re\) measures inertial to viscous forces: \(Re\ll1\): creeping (Stokes) flow, viscous terms dominate; \(Re\gg1\): viscous effects confined to thin boundary layers. With gravity add the Froude number \(U/\sqrt{gL}\).</p>
+
+<div class="ex"><p><b>Example 1.</b> A 1:10 scale model of a submarine is tested in water at speed \(U_m\). The prototype moves at 5 m/s in sea water of the same \(\nu\). For dynamic similarity find \(U_m\), and the ratio of drag forces.</p>
+<details><summary>Solution</summary>
+<p>\(Re_m=Re_p\): \(U_mL_m=U_pL_p\Rightarrow U_m=5\times10=50\) m/s. Force scales as \(\rho U^2L^2\): \(F_p/F_m=(U_p/U_m)^2(L_p/L_m)^2=\tfrac1{100}\times100=1\) (same \(\rho\)): the drag forces are equal.</p></details></div>
+
+<h3>Energy dissipation</h3>
+<p>For incompressible flow the mechanical energy lost to heat per unit volume per unit time is \(\Phi=2\mu e_{ij}e_{ij}=\mu\Big[2(u_x^2+v_y^2+w_z^2)+(u_y+v_x)^2+(v_z+w_y)^2+(w_x+u_z)^2\Big]\ge0\). (Derivation: the work done by viscous stresses on a material element, \(\partial_j(\tau_{ij}q_i)=q_i\partial_j\tau_{ij}+\tau_{ij}\partial_jq_i\); the second term equals \(2\mu e_{ij}e_{ij}\) as \(\tau_{ij}\) is symmetric.) For simple shear \(u(y)\): \(\Phi=\mu(u')^2\).</p>
+
+<h2>4. Exact Solutions of the Navier-Stokes Equations</h2>
+<p>General strategy: assume the flow geometry (unidirectional, axisymmetric), which makes the non-linear term vanish identically, leaving a linear ODE/PDE.</p>
+
+<h3>4.1 Plane Couette flow and Couette-Poiseuille flow</h3>
+<div class="thm"><p>Steady flow between the plate \(y=0\) at rest and the plate \(y=h\) moving with speed \(U\) in the \(x\)-direction, with pressure gradient \(dp/dx=-G\) (\(G\) constant), is
+\[u=\frac{Uy}h+\frac G{2\mu}y(h-y).\]
+</p><p><b>Derivation.</b> Assume \(\mathbf q=(u(y),0,0)\) (infinitely long plates): continuity holds (\(u_x=0\)); \((\mathbf q\cdot\nabla)\mathbf q=u u_x=0\); the \(y\)-equation gives \(p_y=0\) (no body force) so \(p=p(x)\); the \(x\)-equation: \(0=-\dfrac1\rho p_x+\nu u''\Rightarrow\mu u''=-G\). Integrate twice: \(u=-\dfrac G{2\mu}y^2+Ay+B\), with \(u(0)=0\Rightarrow B=0\), \(u(h)=U\Rightarrow A=\dfrac Uh+\dfrac{Gh}{2\mu}\). &#9632;</p></div>
+<p>For \(G=0\): plane Couette flow \(u=Uy/h\), shear stress \(\tau=\mu U/h\) uniform, and dissipation \(\Phi=\mu U^2/h^2\); power per unit area of the moving plate \(\tau U=\mu U^2/h\) equals \(\int_0^h\Phi\,dy\). &#10003;</p>
+
+<h3>4.2 Plane Poiseuille flow</h3>
+<div class="thm"><p>Steady flow between fixed plates \(y=\pm h\) driven by \(-dp/dx=G\): 
+\[u=\frac G{2\mu}(h^2-y^2),\quad u_{\max}=\frac{Gh^2}{2\mu},\quad\bar u=\tfrac23u_{\max}=\frac{Gh^2}{3\mu},\quad Q=2h\bar u=\frac{2Gh^3}{3\mu}\ (\text{per unit width}),\quad\tau_w=Gh.\]
+</p><p><b>Proof.</b> From \(\mu u''=-G\) with \(u(\pm h)=0\): \(u=\dfrac G{2\mu}(h^2-y^2)\). \(\bar u=\dfrac1{2h}\int_{-h}^hu\,dy=\dfrac G{4\mu h}\Big[2h^3-\tfrac23h^3\Big]=\dfrac{Gh^2}{3\mu}\). Wall shear: \(\tau_w=\mu|u'(h)|=Gh\) (also by force balance: pressure force \(2hG\) per unit length on the fluid balances shear on two walls, \(2\tau_w\)). &#9632;</p></div>
+
+<h3>4.3 Hagen-Poiseuille flow in a circular pipe</h3>
+<div class="thm"><p>Steady axial flow in a pipe of radius \(a\) driven by \(-dp/dz=G\):
+\[w=\frac G{4\mu}(a^2-r^2),\quad Q=\frac{\pi Ga^4}{8\mu},\quad\bar w=\frac{Ga^2}{8\mu}=\tfrac12w_{\max},\quad\tau_w=\frac{Ga}2.\]
+</p><p><b>Proof.</b> Assume \(\mathbf q=(0,0,w(r))\). The axial equation: \(0=-p_z/\rho+\nu\Big(w''+\dfrac{w'}r\Big)\), i.e. \(\dfrac\mu r\dfrac d{dr}\Big(r\dfrac{dw}{dr}\Big)=-G\). Integrate: \(r\,w'=-\dfrac{Gr^2}{2\mu}+C_1\); regularity at \(r=0\) forces \(C_1=0\); \(w=-\dfrac{Gr^2}{4\mu}+C_2\); \(w(a)=0\Rightarrow C_2=\dfrac{Ga^2}{4\mu}\). \(Q=\int_0^a2\pi rw\,dr=\dfrac{\pi G}{2\mu}\Big(\dfrac{a^4}2-\dfrac{a^4}4\Big)=\dfrac{\pi Ga^4}{8\mu}\). Mean \(\bar w=Q/\pi a^2\). \(\tau_w=-\mu w'(a)=\dfrac{Ga}2\). &#9632;</p></div>
+<p><b>Friction factor.</b> Pressure drop over length \(\ell\): \(\Delta p=G\ell=\dfrac{8\mu\bar w\ell}{a^2}=\dfrac{32\mu\bar w\ell}{D^2}\). Darcy friction factor \(f=\dfrac{\Delta p\,D/\ell}{\tfrac12\rho\bar w^2}=\dfrac{64\mu}{\rho\bar wD}=\dfrac{64}{Re}\). Laminar flow is stable for \(Re=\bar wD/\nu\lesssim2000\).</p>
+
+<h3>4.4 Flow between rotating concentric cylinders</h3>
+<div class="thm"><p>Fluid between cylinders \(r=R_1\) (angular velocity \(\Omega_1\)) and \(r=R_2\) (angular velocity \(\Omega_2\)), \(R_1<R_2\). The steady circular flow \(q_\theta=v(r)\) is
+\[v=Ar+\frac Br,\quad A=\frac{\Omega_2R_2^2-\Omega_1R_1^2}{R_2^2-R_1^2},\quad B=\frac{(\Omega_1-\Omega_2)R_1^2R_2^2}{R_2^2-R_1^2}.\]
+The pressure satisfies \(dp/dr=\rho v^2/r\). The torque per unit length on the inner cylinder is \(4\pi\mu B\) (resisting its rotation if \(\Omega_1>\Omega_2\)).</p>
+<p><b>Proof.</b> With \(q_r=0\), \(q_\theta=v(r)\): the \(\theta\)-equation reduces to \(v''+\dfrac{v'}r-\dfrac v{r^2}=0\), i.e. \(\dfrac d{dr}\Big[\dfrac1r\dfrac d{dr}(rv)\Big]=0\), so \(\dfrac1r(rv)'=2A\) for a constant \(2A\), \((rv)'=2Ar\), \(rv=Ar^2+B\), giving \(v=Ar+B/r\). Conditions \(v(R_1)=\Omega_1R_1\), \(v(R_2)=\Omega_2R_2\) give \(AR_1^2+B=\Omega_1R_1^2\) and \(AR_2^2+B=\Omega_2R_2^2\): subtract to find \(A\), then \(B\). The \(r\)-equation gives \(-v^2/r=-p_r/\rho\). Shear stress \(\sigma_{r\theta}=\mu r\dfrac d{dr}\Big(\dfrac vr\Big)=\mu r\dfrac d{dr}\Big(A+\dfrac B{r^2}\Big)=-\dfrac{2\mu B}{r^2}\). Torque per unit length on the inner cylinder (stress \(\times\) area \(2\pi R_1\) \(\times\) lever arm \(R_1\)): \(|\sigma_{r\theta}|2\pi R_1^2=4\pi\mu B\). &#9632;</p></div>
+
+<h3>4.5 Film flow down an inclined plane</h3>
+<div class="thm"><p>A liquid film of uniform thickness \(h\) flows steadily down a plane inclined at \(\alpha\) to the horizontal under gravity, the free surface being at atmospheric pressure. With \(y\) measured normal to the plane from the plane,
+\[u=\frac{g\sin\alpha}\nu\Big(hy-\frac{y^2}2\Big),\quad u_{\rm surf}=\frac{gh^2\sin\alpha}{2\nu},\quad\bar u=\frac{gh^2\sin\alpha}{3\nu},\quad Q=\frac{gh^3\sin\alpha}{3\nu}.\]
+</p><p><b>Proof.</b> Take \(x\) down the plane. \(\mathbf q=(u(y),0,0)\). Body force \(\mathbf F=(g\sin\alpha,\,-g\cos\alpha,0)\). \(x\): \(0=g\sin\alpha-\dfrac{p_x}\rho+\nu u''\); \(y\): \(0=-g\cos\alpha-\dfrac{p_y}\rho\Rightarrow p=p_a+\rho g\cos\alpha(h-y)\), so \(p_x=0\). Hence \(\nu u''=-g\sin\alpha\). Conditions: \(u(0)=0\) (no slip) and \(\sigma_{xy}=\mu u'(h)=0\) (free surface, no shear). \(u'=\dfrac{g\sin\alpha}\nu(h-y)\) gives the profile. Averages by integration. &#9632;</p></div>
+
+<h3>4.6 Stokes' first problem (impulsively started plate)</h3>
+<div class="thm"><p>The fluid occupying \(y>0\) is at rest; at \(t=0\) the plate \(y=0\) suddenly moves with constant speed \(U\) in its own plane. Then
+\[u(y,t)=U\,\mathrm{erfc}\Big(\frac y{2\sqrt{\nu t}}\Big),\qquad\mathrm{erfc}(\eta)=\frac2{\sqrt\pi}\int_\eta^\infty e^{-s^2}ds.\]
+</p><p><b>Proof.</b> \(u=u(y,t)\), \(p\) uniform: NS reduces to the diffusion equation \(u_t=\nu u_{yy}\), \(u(0,t)=U\), \(u(\infty,t)=0\), \(u(y,0)=0\). The problem has no length scale, so look for \(u=Uf(\eta)\), \(\eta=\dfrac y{2\sqrt{\nu t}}\). Then \(u_t=Uf'\cdot\Big(-\dfrac\eta{2t}\Big)\), \(u_{yy}=\dfrac{Uf''}{4\nu t}\). The equation becomes \(f''+2\eta f'=0\Rightarrow f'=Ce^{-\eta^2}\). Integrating from \(\eta\) to \(\infty\) with \(f(\infty)=0\): \(f(\eta)=-C\int_\eta^\infty e^{-s^2}ds\). The condition \(f(0)=1\) gives \(-C\cdot\tfrac{\sqrt\pi}2=1\), so \(f=\dfrac2{\sqrt\pi}\int_\eta^\infty e^{-s^2}ds=\mathrm{erfc}(\eta)\). &#9632;</p></div>
+<p>The diffusion thickness is \(\delta_{99}\approx3.64\sqrt{\nu t}\) (the point where \(u=0.01U\), \(\mathrm{erfc}(1.82)\approx0.01\)): vorticity diffuses as \(\sqrt{\nu t}\). Wall shear stress \(\tau_w=\mu\Big|\dfrac{\partial u}{\partial y}\Big|_0=\dfrac{\mu U}{\sqrt{\pi\nu t}}\), decreasing in time. This scaling \(\delta\sim\sqrt{\nu t}\) reappears in the boundary layer with \(t\sim x/U\): \(\delta\sim\sqrt{\nu x/U}\).</p>
+
+<div class="ex"><p><b>Example 2 (rigid rotation is a Navier-Stokes solution).</b> Show that \(\mathbf q=\Omega r\hat{\boldsymbol\theta}\) satisfies the NS equations and find \(p\).</p>
+<details><summary>Solution</summary>
+<p>\(v=\Omega r\): \(v''+v'/r-v/r^2=0+\Omega/r-\Omega/r=0\), so the viscous force vanishes (a rigid motion has \(e_{ij}=0\)). Radial: \(\dfrac{dp}{dr}=\rho\Omega^2r\Rightarrow p=p_0+\tfrac12\rho\Omega^2r^2\) (as for the rotating bucket).</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Couette-Poiseuille: for which \(G\) does the wall shear stress at the fixed plate \(y=0\) vanish? Interpret.</p>
+<details><summary>Solution</summary>
+<p>\(u'(0)=\dfrac Uh+\dfrac{Gh}{2\mu}=0\Rightarrow G=-\dfrac{2\mu U}{h^2}\), i.e. \(dp/dx=+\dfrac{2\mu U}{h^2}\) (an adverse pressure gradient). For a more adverse gradient, \(u<0\) near the fixed wall: reverse flow, the analogue of boundary-layer separation.</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Oil of viscosity \(0.1\) Pa s fills a 2 mm gap between a fixed plate and a plate moving at \(0.5\) m/s. Find the shear stress and the power per square metre needed.</p>
+<details><summary>Solution</summary>
+<p>\(\tau=\mu U/h=0.1\times0.5/0.002=25\) Pa. Power per unit area \(=\tau U=12.5\) W/m\(^2\) (check: \(\mu U^2/h=0.1\times0.25/0.002=12.5\)).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Water (\(\mu=10^{-3}\) Pa s) flows laminarly in a pipe of radius 1 cm with \(-dp/dz=5\) Pa/m. Find \(Q\), \(\bar w\), \(w_{\max}\), \(\tau_w\) and check that the flow is laminar.</p>
+<details><summary>Solution</summary>
+<p>\(Q=\dfrac{\pi Ga^4}{8\mu}=\dfrac{\pi\cdot5\cdot10^{-8}}{8\times10^{-3}}=\pi\times6.25\times10^{-6}\approx1.96\times10^{-5}\) m\(^3\)/s. \(\bar w=\dfrac{Ga^2}{8\mu}=\dfrac{5\cdot10^{-4}}{8\cdot10^{-3}}=0.0625\) m/s, \(w_{\max}=0.125\) m/s, \(\tau_w=\dfrac{Ga}2=0.025\) Pa. \(Re=\dfrac{\bar wD}\nu=\dfrac{0.0625\times0.02}{10^{-6}}=1250<2000\): laminar. (Check: \(Q=\bar w\pi a^2=0.0625\times3.1416\times10^{-4}=1.96\times10^{-5}\) &#10003;)</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Oil (\(\nu=10^{-4}\) m\(^2\)/s) flows as a film of thickness 1 mm down a \(30^\circ\) incline. Find the surface speed and the discharge per unit width.</p>
+<details><summary>Solution</summary>
+<p>\(u_s=\dfrac{gh^2\sin\alpha}{2\nu}=\dfrac{9.8\times10^{-6}\times0.5}{2\times10^{-4}}=0.0245\) m/s. \(Q=\dfrac{gh^3\sin\alpha}{3\nu}=\dfrac{9.8\times10^{-9}\times0.5}{3\times10^{-4}}\approx1.63\times10^{-5}\) m\(^2\)/s.</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Fluid between cylinders: \(R_1=1\), \(R_2=2\), inner rotates at \(\Omega_1\), outer fixed. Find \(v(r)\) and the torque per unit length.</p>
+<details><summary>Solution</summary>
+<p>\(A=\dfrac{-\Omega_1R_1^2}{R_2^2-R_1^2}=-\dfrac{\Omega_1}3\), \(B=\dfrac{\Omega_1R_1^2R_2^2}{R_2^2-R_1^2}=\dfrac{4\Omega_1}3\). \(v=\dfrac{\Omega_1}3\Big(\dfrac4r-r\Big)\). Checks: \(v(1)=\Omega_1\), \(v(2)=\tfrac{\Omega_1}{3}(2-2)=0\). Torque \(=4\pi\mu B=\dfrac{16\pi\mu\Omega_1}3\).</p></details></div>
+
+<h2>5. Boundary Layer Theory (Basics)</h2>
+<p>For large \(Re\) viscous effects are confined to a thin layer of thickness \(\delta\ll L\) adjacent to the body, within which velocity rises from 0 (no-slip) to the outer, nearly inviscid, value \(U_e(x)\). Outside, Euler/potential flow applies (Chapter 31).</p>
+
+<div class="thm"><p><b>Theorem (Prandtl's boundary layer equations).</b> For steady, laminar, incompressible 2D flow over a plane wall \(y=0\) (or a gently curved one), for \(\delta/L\ll1\) the NS equations reduce to
+\[u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=-\frac1\rho\frac{dp}{dx}+\nu\frac{\partial^2u}{\partial y^2},\qquad\frac{\partial p}{\partial y}=0,\qquad\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0,\]
+with \(u=v=0\) on \(y=0\), \(u\to U_e(x)\) as \(y/\delta\to\infty\), and \(-\dfrac1\rho\dfrac{dp}{dx}=U_e\dfrac{dU_e}{dx}\) from Bernoulli in the outer flow.</p>
+<p><b>Derivation (order of magnitude).</b> Let \(x\sim L,\ u\sim U,\ y\sim\delta\). Continuity: \(u_x\sim U/L\), so \(v_y\sim U/L\) and \(v\sim U\delta/L\). NS \(x\)-equation: inertia \(uu_x\sim U^2/L\); viscous: \(\nu u_{xx}\sim\nu U/L^2\) (negligible) and \(\nu u_{yy}\sim\nu U/\delta^2\). For viscous and inertial terms to balance in the layer, \(\dfrac{U^2}L\sim\dfrac{\nu U}{\delta^2}\Rightarrow\dfrac\delta L\sim\dfrac1{\sqrt{Re}}\), \(Re=UL/\nu\). \(y\)-equation: all terms are \(O(\delta/L)\) times those of the \(x\)-equation, so the pressure variation across the layer is \(\Delta p\sim\rho U^2(\delta/L)^2\ll\rho U^2\); to leading order \(p_y=0\) and \(p\) is impressed by the outer flow: \(p=p_e(x)\), \(-p_e'/\rho=U_edU_e/dx\) (at the edge, \(u=U_e\), \(u_y=0\), steady Euler). &#9632;</p></div>
+
+<div class="def"><p>\(\delta\): boundary-layer thickness (e.g. where \(u=0.99U_e\)). <b>Displacement thickness</b> \(\delta^*=\displaystyle\int_0^\infty\Big(1-\frac u{U_e}\Big)dy\) (streamlines of the outer flow are displaced outwards by \(\delta^*\)). <b>Momentum thickness</b> \(\theta=\displaystyle\int_0^\infty\frac u{U_e}\Big(1-\frac u{U_e}\Big)dy\) (momentum deficit). <b>Shape factor</b> \(H=\delta^*/\theta\). <b>Skin friction</b> \(\tau_w=\mu\,u_y|_{y=0}\), \(C_f=\dfrac{\tau_w}{\tfrac12\rho U_e^2}\), local Reynolds number \(Re_x=\dfrac{U_ex}\nu\).</p></div>
+
+<h3>5.1 Blasius solution (flat plate, \(U_e=U\) constant, \(p_x=0\))</h3>
+<div class="thm"><p>Introduce the stream function \(\psi=\sqrt{\nu Ux}\,f(\eta)\) with \(\eta=y\sqrt{\dfrac U{\nu x}}\). Then \(u=Uf'(\eta)\), \(v=\tfrac12\sqrt{\dfrac{\nu U}x}(\eta f'-f)\), and the boundary layer equation reduces to the ODE
+\[f'''+\tfrac12ff''=0,\qquad f(0)=f'(0)=0,\quad f'(\infty)=1.\]
+Numerically \(f''(0)=0.3321\). Consequently
+\[\delta_{99}\approx\frac{5.0\,x}{\sqrt{Re_x}},\quad\delta^*=\frac{1.721x}{\sqrt{Re_x}},\quad\theta=\frac{0.664x}{\sqrt{Re_x}},\quad\tau_w=\frac{0.332\rho U^2}{\sqrt{Re_x}},\quad C_f=\frac{0.664}{\sqrt{Re_x}}.\]
+The drag on one side of a plate of length \(L\) and unit width is \(D=0.664\rho U^2L/\sqrt{Re_L}\), \(C_D=1.328/\sqrt{Re_L}\).</p>
+<p><b>Derivation of the ODE.</b> \(u=\psi_y=Uf'\) (since \(\partial\eta/\partial y=\sqrt{U/\nu x}\)); \(v=-\psi_x=-\Big[\dfrac12\sqrt{\dfrac{\nu U}x}f+\sqrt{\nu Ux}f'\cdot\Big(-\dfrac\eta{2x}\Big)\Big]=\tfrac12\sqrt{\dfrac{\nu U}x}(\eta f'-f)\). Then \(u_x=-\dfrac{U\eta}{2x}f''\), \(u_y=U\sqrt{\dfrac U{\nu x}}f''\), \(u_{yy}=\dfrac{U^2}{\nu x}f'''\). So \(uu_x+vu_y=-\dfrac{U^2\eta}{2x}f'f''+\dfrac{U^2}{2x}(\eta f'-f)f''=-\dfrac{U^2}{2x}ff''\). The equation \(uu_x+vu_y=\nu u_{yy}\) gives \(-\dfrac{U^2}{2x}ff''=\dfrac{U^2}xf'''\), i.e. \(f'''+\tfrac12ff''=0\). &#9632; <br>Wall shear: \(\tau_w=\mu u_y(0)=\mu U\sqrt{\dfrac U{\nu x}}f''(0)=0.332\rho U^2/\sqrt{Re_x}\). Drag: \(D=\int_0^L\tau_wdx=0.332\rho U^2\sqrt{\nu/U}\cdot2\sqrt L=0.664\rho U^2L/\sqrt{Re_L}\).</p></div>
+
+<h3>5.2 Momentum integral (von Karman) equation</h3>
+<div class="thm"><p>Integrating the boundary layer equation across the layer gives
+\[\frac{\tau_w}\rho=\frac d{dx}(U_e^2\theta)+\delta^*U_e\frac{dU_e}{dx}.\]
+For the flat plate (\(U_e=U\)): \(\tau_w=\rho U^2\dfrac{d\theta}{dx}\).</p>
+<p><b>Proof (flat plate).</b> Integrate \(uu_x+vu_y=\nu u_{yy}\) from 0 to \(h\) (\(h>\delta\)). Since \(v=-\int_0^yu_xdy\), \(\int_0^hvu_y\,dy=[vu]_0^h-\int_0^hu\,v_y\,dy=Uv(h)+\int_0^hu\,u_x\,dy\), and \(v(h)=-\int_0^hu_xdy\). Thus \(\int_0^h(2uu_x-Uu_x)dy=\nu u_y|_0^h=-\tau_w/\rho\). I.e. \(\dfrac d{dx}\int_0^hu(u-U)dy=-\dfrac{\tau_w}\rho\) (since \(\partial_x\int u^2=\int2uu_x\), \(\partial_x\int Uu=\int Uu_x\)). Hence \(\tau_w=\rho U^2\dfrac{d}{dx}\int_0^\infty\dfrac uU\Big(1-\dfrac uU\Big)dy=\rho U^2\dfrac{d\theta}{dx}\). &#9632;</p></div>
+
+<div class="ex"><p><b>Example 8 (Pohlhausen-type approximation).</b> Using \(u/U=2\eta-\eta^2\), \(\eta=y/\delta\), find \(\delta(x)\), \(\tau_w\) and \(C_f\) for the flat plate.</p>
+<details><summary>Solution</summary>
+<p>\(\theta=\delta\int_0^1(2\eta-\eta^2)(1-2\eta+\eta^2)d\eta=\delta\int_0^1(2\eta-5\eta^2+4\eta^3-\eta^4)d\eta=\delta\Big(1-\tfrac53+1-\tfrac15\Big)=\dfrac{2\delta}{15}\). \(\tau_w=\mu u_y(0)=\dfrac{2\mu U}\delta\). Momentum integral: \(\dfrac{2\mu U}\delta=\rho U^2\cdot\dfrac2{15}\dfrac{d\delta}{dx}\Rightarrow\delta\,d\delta=\dfrac{15\nu}U dx\Rightarrow\delta^2=\dfrac{30\nu x}U\), \(\delta=\dfrac{5.48x}{\sqrt{Re_x}}\). \(C_f=\dfrac{2\tau_w}{\rho U^2}=\dfrac{4\nu}{U\delta}=\dfrac{0.730}{\sqrt{Re_x}}\) (exact Blasius: 0.664). With the cubic profile \(u/U=\tfrac32\eta-\tfrac12\eta^3\): \(\theta=\tfrac{39}{280}\delta\), \(\delta=\dfrac{4.64x}{\sqrt{Re_x}}\), \(C_f=\dfrac{0.646}{\sqrt{Re_x}}\).</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Air (\(\nu=1.5\times10^{-5}\) m\(^2\)/s, \(\rho=1.2\)) flows at 10 m/s over a flat plate. At \(x=0.5\) m find \(Re_x\), \(\delta\), \(\tau_w\), and the drag on one side of a 1 m long, 1 m wide plate.</p>
+<details><summary>Solution</summary>
+<p>\(Re_x=\dfrac{10\times0.5}{1.5\times10^{-5}}=3.33\times10^5\) (laminar; transition near \(5\times10^5\)). \(\sqrt{Re_x}=577.4\). \(\delta=5\times0.5/577.4=4.33\) mm. \(\tau_w=0.332\times1.2\times100/577.4=0.069\) Pa. \(Re_L=6.67\times10^5\) (beyond the transition value, so the laminar formula is an idealisation): \(D=0.664\times1.2\times100/\sqrt{6.67\times10^5}=79.7/816.5=0.098\) N.</p></details></div>
+
+<h3>5.3 Separation</h3>
+<p>If the outer flow decelerates (\(dU_e/dx<0\), adverse \(dp/dx>0\)) the fluid near the wall, with little momentum, may be brought to rest and reversed. At the wall the boundary layer equation gives \(\mu\,u_{yy}|_0=dp/dx\); for \(dp/dx>0\), \(u_{yy}(0)>0\), so the profile has an inflection point and can develop \(u_y(0)=0\). <b>Separation point:</b> \(\left.\dfrac{\partial u}{\partial y}\right|_{y=0}=0\) (zero wall shear); downstream the layer detaches, forming a wake with low pressure and large drag (<i>form drag</i>). This explains the drag of bluff bodies (the cylinder in Chapter 31, where ideal theory gives zero) and stall of wings. Favourable gradients (\(dp/dx<0\)) stabilise the layer.</p>
+
+<h2>6. Vorticity Transport and a Useful Fact</h2>
+<div class="thm"><p><b>Theorem.</b> (a) Every incompressible irrotational flow \(\mathbf q=\nabla\phi\) that satisfies Euler's equation also satisfies the Navier-Stokes equations (with the same pressure from Bernoulli), but cannot satisfy the no-slip condition at fixed walls. (b) In 2D incompressible flow with conservative body force the vorticity \(\zeta=v_x-u_y\) obeys \(\dfrac{D\zeta}{Dt}=\nu\nabla^2\zeta\).</p>
+<p><b>Proof.</b> (a) \(\nabla^2\mathbf q=\nabla(\nabla\cdot\mathbf q)-\nabla\times(\nabla\times\mathbf q)=0\), so the viscous term vanishes identically. (b) Take \(\partial_x\) of the \(y\)-equation minus \(\partial_y\) of the \(x\)-equation (the pressure and conservative-force terms cancel by equality of mixed partials): the convective terms combine to \(\zeta_t+u\zeta_x+v\zeta_y+(u_x+v_y)\zeta\) and the last term is zero by continuity, while the viscous terms give \(\nu\nabla^2(v_x-u_y)=\nu\nabla^2\zeta\). Hence \(\zeta_t+u\zeta_x+v\zeta_y=\nu\nabla^2\zeta\). &#9632;</p></div>
+<p>Vorticity is thus <i>generated at walls</i> (by the no-slip condition), <i>diffuses</i> into the flow with diffusivity \(\nu\), and is convected with the fluid. This is the physical reason the boundary layer has thickness \(\sqrt{\nu t}\sim\sqrt{\nu x/U}\) and why ideal theory does not capture drag.</p>
+
+<div class="ex"><p><b>Example 10.</b> Show that the stagnation-point flow \(u=ax,\ v=-ay\) satisfies the NS equations (no body force) and find \(p\).</p>
+<details><summary>Solution</summary>
+<p>Irrotational, incompressible: \(\nabla^2\mathbf q=0\). NS reduces to Euler: \(uu_x=a^2x=-p_x/\rho\), \(vv_y=a^2y=-p_y/\rho\). \(p=p_0-\tfrac12\rho a^2(x^2+y^2)\).</p></details></div>
+
+<h2>7. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Forgetting the no-slip condition</b> (or imposing slip). Both components of velocity vanish at a fixed wall.</li>
+<li><b>Using \(\nu\) vs \(\mu\):</b> NS in the form \(D\mathbf q/Dt=\ldots+\nu\nabla^2\mathbf q\) uses \(\nu\); the force form \(\rho D\mathbf q/Dt=\ldots+\mu\nabla^2\mathbf q\) uses \(\mu\).</li>
+<li><b>Sign of \(G\).</b> Define \(G=-dp/dx>0\) for flow in \(+x\); then \(\mu u''=-G\).</li>
+<li><b>Axisymmetric equations:</b> the Laplacian in a pipe is \(w''+w'/r\), not \(w''\); the regularity condition at \(r=0\) kills the \(\ln r\) solution.</li>
+<li><b>Mean vs maximum velocity:</b> plane Poiseuille \(\bar u=\tfrac23u_{\max}\); pipe \(\bar w=\tfrac12w_{\max}\).</li>
+<li><b>\(a^4\) dependence:</b> \(Q\propto a^4\) (double the radius, sixteen times the discharge).</li>
+<li><b>Reynolds number</b> uses the right length: diameter for pipes (\(Re=\bar wD/\nu\)), distance \(x\) from the leading edge for \(Re_x\).</li>
+<li><b>Boundary layer is not valid</b> near the leading edge, near separation, or when turbulent (\(Re_x\gtrsim5\times10^5\) on a flat plate).</li>
+<li><b>Blasius numbers:</b> \(\delta=5x/\sqrt{Re_x}\), \(C_f=0.664/\sqrt{Re_x}\) (local); \(C_D=1.328/\sqrt{Re_L}\) (average, one side). Don't mix the local and average coefficients.</li>
+<li><b>Trick:</b> For unidirectional flows, always check that the convective term vanishes and the pressure gradient is constant; then the problem is an ODE with two boundary conditions.</li>
+<li><b>Trick:</b> Check solutions via flux/force balance: \(2hG=2\tau_w\) for plates, \(\pi a^2G=2\pi a\tau_w\) for a pipe.</li>
+</ul>
+
+<h2>8. Formula Sheet</h2>
+<table>
+<tr><th>Item</th><th>Formula</th></tr>
+<tr><td>Newton's law</td><td>\(\tau=\mu\,du/dy\); \(\nu=\mu/\rho\)</td></tr>
+<tr><td>Stress tensor</td><td>\(\sigma_{ij}=-p\delta_{ij}+2\mu(e_{ij}-\tfrac13\Delta\delta_{ij})\), \(\Delta=\nabla\cdot\mathbf q\)</td></tr>
+<tr><td>Navier-Stokes (incompr.)</td><td>\(D\mathbf q/Dt=\mathbf F-\nabla p/\rho+\nu\nabla^2\mathbf q\), \(\nabla\cdot\mathbf q=0\)</td></tr>
+<tr><td>Reynolds number</td><td>\(Re=UL/\nu\)</td></tr>
+<tr><td>Dissipation</td><td>\(\Phi=2\mu e_{ij}e_{ij}\); shear flow \(\mu(u')^2\)</td></tr>
+<tr><td>Couette</td><td>\(u=Uy/h\), \(\tau=\mu U/h\)</td></tr>
+<tr><td>Couette-Poiseuille</td><td>\(u=\frac{Uy}h+\frac G{2\mu}y(h-y)\); \(Q=\frac{Uh}2+\frac{Gh^3}{12\mu}\)</td></tr>
+<tr><td>Plane Poiseuille (\(\pm h\))</td><td>\(u=\frac G{2\mu}(h^2-y^2)\); \(\bar u=\frac{Gh^2}{3\mu}\); \(Q=\frac{2Gh^3}{3\mu}\)</td></tr>
+<tr><td>Hagen-Poiseuille</td><td>\(w=\frac G{4\mu}(a^2-r^2)\); \(Q=\frac{\pi Ga^4}{8\mu}\); \(f=64/Re\)</td></tr>
+<tr><td>Rotating cylinders</td><td>\(v=Ar+B/r\); torque \(4\pi\mu B\)</td></tr>
+<tr><td>Film on incline</td><td>\(\bar u=\frac{gh^2\sin\alpha}{3\nu}\); \(u_s=\frac{gh^2\sin\alpha}{2\nu}\)</td></tr>
+<tr><td>Stokes' first problem</td><td>\(u=U\,\mathrm{erfc}\,\frac y{2\sqrt{\nu t}}\); \(\delta\approx3.64\sqrt{\nu t}\)</td></tr>
+<tr><td>BL equations</td><td>\(uu_x+vu_y=U_eU_e'+\nu u_{yy}\), \(p_y=0\)</td></tr>
+<tr><td>Blasius</td><td>\(f'''+\tfrac12ff''=0\), \(f''(0)=0.332\); \(\delta=5x/\sqrt{Re_x}\)</td></tr>
+<tr><td>Thicknesses</td><td>\(\delta^*=1.721x/\sqrt{Re_x}\), \(\theta=0.664x/\sqrt{Re_x}\), \(H=2.59\)</td></tr>
+<tr><td>Momentum integral</td><td>\(\tau_w/\rho=\frac d{dx}(U_e^2\theta)+\delta^*U_eU_e'\)</td></tr>
+<tr><td>Separation</td><td>\(u_y|_{y=0}=0\)</td></tr>
+</table>
+
+<h2>9. Practice Problems</h2>
+
+<div class="ex"><p><b>P1.</b> Water (\(\mu=10^{-3}\) Pa s) fills a 1 mm gap; the upper plate moves at 1 m/s. Find the shear stress and the dissipation per unit volume.</p>
+<details><summary>Answer</summary><p>\(\tau=\mu U/h=1\) Pa. \(\Phi=\mu(U/h)^2=10^{-3}\times10^6=1000\) W/m\(^3\) (check: \(\Phi h=1\) W/m\(^2=\tau U\)).</p></details></div>
+
+<div class="ex"><p><b>P2.</b> Plane Poiseuille flow, \(h=2\) mm (plates at \(y=\pm2\) mm), \(G=500\) Pa/m, \(\mu=10^{-3}\) Pa s. Find \(u_{\max}\), \(\bar u\), \(Q\) per unit width and \(\tau_w\).</p>
+<details><summary>Answer</summary><p>\(u_{\max}=\dfrac{Gh^2}{2\mu}=\dfrac{500\times4\times10^{-6}}{2\times10^{-3}}=1.0\) m/s; \(\bar u=\tfrac23\) m/s; \(Q=2h\bar u=2.67\times10^{-3}\) m\(^2\)/s; \(\tau_w=Gh=1.0\) Pa.</p></details></div>
+
+<div class="ex"><p><b>P3.</b> In laminar pipe flow, by what factor does \(Q\) change if the radius is halved at the same pressure gradient? If the viscosity is doubled?</p>
+<details><summary>Answer</summary><p>\(Q\propto a^4/\mu\): halving radius gives \(1/16\); doubling \(\mu\) gives \(1/2\).</p></details></div>
+
+<div class="ex"><p><b>P4.</b> Oil (\(\mu=0.08\) Pa s, \(\rho=900\)) flows at \(Q=10^{-3}\) m\(^3\)/s through a pipe of diameter 5 cm, length 100 m. Find \(\Delta p\) and check laminarity.</p>
+<details><summary>Answer</summary><p>\(G=\dfrac{8\mu Q}{\pi a^4}=\dfrac{8(0.08)(10^{-3})}{\pi(0.025)^4}=521.5\) Pa/m; \(\Delta p=52.2\) kPa. \(\bar w=Q/\pi a^2=0.509\) m/s; \(Re=\dfrac{900\times0.509\times0.05}{0.08}=286\): laminar.</p></details></div>
+
+<div class="ex"><p><b>P5.</b> A water film (\(\nu=10^{-6}\)) of thickness 0.5 mm runs down a vertical wall. Find the surface speed and discharge per unit width, ignoring waves.</p>
+<details><summary>Answer</summary><p>\(\alpha=90^\circ\): \(u_s=\dfrac{gh^2}{2\nu}=\dfrac{9.8\times2.5\times10^{-7}}{2\times10^{-6}}=1.225\) m/s; \(Q=\dfrac{gh^3}{3\nu}=4.08\times10^{-4}\) m\(^2\)/s.</p></details></div>
+
+<div class="ex"><p><b>P6.</b> Coaxial cylinders \(R_1=1,R_2=2\), inner fixed, outer rotating at \(\Omega_2\). Find \(v(r)\) and the torque per unit length on the inner cylinder.</p>
+<details><summary>Answer</summary><p>\(A=\dfrac{\Omega_2R_2^2}{R_2^2-R_1^2}=\dfrac43\Omega_2\), \(B=-\dfrac{\Omega_2R_1^2R_2^2}{R_2^2-R_1^2}=-\dfrac43\Omega_2\). \(v=\dfrac43\Omega_2\Big(r-\dfrac1r\Big)\); \(v(2)=2\Omega_2\) &#10003;. Torque magnitude \(4\pi\mu|B|=\dfrac{16\pi\mu\Omega_2}3\), in the direction of rotation of the outer cylinder.</p></details></div>
+
+<div class="ex"><p><b>P7.</b> Water (\(\nu=10^{-6}\), \(\mu=10^{-3}\)) is set in motion by a plate suddenly moving at 1 m/s. At \(t=100\) s find the thickness of the affected layer and the wall shear stress.</p>
+<details><summary>Answer</summary><p>\(\sqrt{\nu t}=0.01\) m, \(\delta_{99}=3.64\times0.01=3.6\) cm. \(\tau_w=\dfrac{\mu U}{\sqrt{\pi\nu t}}=\dfrac{10^{-3}}{0.01772}=0.0564\) Pa.</p></details></div>
+
+<div class="ex"><p><b>P8.</b> Water at \(U=0.5\) m/s flows over a flat plate. At \(x=0.1\) m find \(Re_x\), \(\delta\), \(\tau_w\).</p>
+<details><summary>Answer</summary><p>\(Re_x=5\times10^4\), \(\sqrt{Re_x}=223.6\). \(\delta=5(0.1)/223.6=2.24\) mm. \(\tau_w=0.332\times1000\times0.25/223.6=0.371\) Pa.</p></details></div>
+
+<div class="ex"><p><b>P9.</b> For the profile \(u/U=2\eta-\eta^2\) find \(\delta^*,\theta\) and \(H\).</p>
+<details><summary>Answer</summary><p>\(\delta^*=\delta\int_0^1(1-2\eta+\eta^2)d\eta=\delta/3\). \(\theta=2\delta/15\). \(H=\dfrac{1/3}{2/15}=2.5\) (Blasius: 2.59).</p></details></div>
+
+<div class="ex"><p><b>P10.</b> A \(1/20\)-scale wing model is tested in a tunnel; the full-size wing flies at 100 m/s in air. What speed is needed in the same air for similarity? What tunnel kinematic viscosity would allow 100 m/s?</p>
+<details><summary>Answer</summary><p>\(U_m=U_p(L_p/L_m)(\nu_m/\nu_p)\); same air: \(U_m=2000\) m/s (impractical, and compressible). For \(U_m=100\) m/s need \(\nu_m=\nu_p/20\), e.g. a pressurised tunnel (density \(\times20\), \(\mu\) nearly unchanged).</p></details></div>
+
+<div class="ex"><p><b>P11.</b> For Hagen-Poiseuille flow verify that the total viscous dissipation per unit length equals \(Q\,G\).</p>
+<details><summary>Answer</summary><p>\(\Phi=\mu w'^2=\mu\Big(\dfrac{Gr}{2\mu}\Big)^2=\dfrac{G^2r^2}{4\mu}\). \(\int_0^a\Phi\,2\pi r\,dr=\dfrac{\pi G^2}{2\mu}\cdot\dfrac{a^4}4=\dfrac{\pi G^2a^4}{8\mu}=QG\). &#10003; (pressure work equals heat produced.)</p></details></div>
+
+<div class="ex"><p><b>P12.</b> Show that the Navier-Stokes solution for \(q_\theta=\Gamma/(2\pi r)\) (line vortex) has zero viscous force even though the shear stress \(\sigma_{r\theta}\ne0\).</p>
+<details><summary>Answer</summary><p>\(v=k/r\): \(v''+v'/r-v/r^2=\dfrac{2k}{r^3}-\dfrac k{r^3}-\dfrac k{r^3}=0\). The stress \(\sigma_{r\theta}=\mu r\,\dfrac d{dr}(v/r)=-\dfrac{2\mu k}{r^2}\ne0\), but its divergence (net force on an element) vanishes: stress is present but not its gradient. Torque on a cylinder of radius \(r\): \(2\pi r^2\cdot2\mu k/r^2=4\pi\mu k\), independent of \(r\), consistent with no net torque on the fluid annulus.</p></details></div>
+
+<h2>10. UPSC-style Questions with Full Solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> Derive the Navier-Stokes equations for a viscous incompressible fluid, stating clearly the assumptions on the stress tensor. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>Cauchy's equation \(\rho Dq_i/Dt=\rho F_i+\partial_j\sigma_{ij}\) (momentum balance and divergence theorem, Section 3). Stokes' assumptions: \(\sigma_{ij}=-p\delta_{ij}+\tau_{ij}\), \(\tau\) linear in \(e_{ij}\), isotropic, zero at rest: \(\tau_{ij}=\lambda\Delta\delta_{ij}+2\mu e_{ij}\); incompressible: \(\Delta=0\), \(\sigma_{ij}=-p\delta_{ij}+2\mu e_{ij}\). Then \(\partial_j\sigma_{xj}=-p_x+\mu[2u_{xx}+u_{yy}+u_{zz}+v_{xy}+w_{xz}]=-p_x+\mu\nabla^2u\) using \(u_x+v_y+w_z=0\). The \(y,z\) components are analogous. Hence \(\rho\dfrac{D\mathbf q}{Dt}=\rho\mathbf F-\nabla p+\mu\nabla^2\mathbf q\), together with \(\nabla\cdot\mathbf q=0\). Boundary condition: no slip.</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> A viscous incompressible fluid flows steadily between two parallel plates \(y=0\) (fixed) and \(y=h\) (moving with speed \(U\) in \(+x\)) under a constant pressure gradient. Find the velocity, the discharge, and the condition that there is no reverse flow. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>Section 4.1: \(u=\dfrac{Uy}h+\dfrac G{2\mu}y(h-y)\), \(G=-dp/dx\). Discharge per unit width: \(Q=\int_0^hu\,dy=\dfrac{Uh}2+\dfrac{Gh^3}{12\mu}\). No reverse flow requires \(u\ge0\) near the fixed wall: \(u'(0)=\dfrac Uh+\dfrac{Gh}{2\mu}\ge0\), i.e. \(G\ge-\dfrac{2\mu U}{h^2}\) (i.e. \(dp/dx\le2\mu U/h^2\)). (If \(G\ge0\) it holds automatically.) Since \(u=y\big[\tfrac Uh+\tfrac{G(h-y)}{2\mu}\big]\) and for \(G<0\) the bracket is smallest at \(y=0\), this single condition ensures \(u\ge0\) throughout.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Derive the Hagen-Poiseuille law for laminar flow in a circular pipe, find the shear stress at the wall, and verify the energy balance. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>Section 4.3 gives \(w=\dfrac G{4\mu}(a^2-r^2)\), \(Q=\dfrac{\pi Ga^4}{8\mu}\), \(\tau_w=\dfrac{Ga}2\). Force balance check: \(\pi a^2G=2\pi a\tau_w\) &#10003;. Energy: pressure power per unit length \(=QG\); viscous dissipation per unit length \(=\int\mu w'^2\,2\pi r\,dr=\dfrac{\pi G^2a^4}{8\mu}=QG\) &#10003; (Problem P11). Pressure drop over length \(\ell\): \(\Delta p=\dfrac{8\mu Q\ell}{\pi a^4}\).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Find the steady velocity of a viscous liquid between two infinitely long concentric circular cylinders rotating with angular velocities \(\Omega_1,\Omega_2\), and the torque on the inner cylinder. Show that for a narrow gap the result reduces to plane Couette flow. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>Section 4.4: \(v=Ar+B/r\); torque per unit length \(=4\pi\mu B\). Narrow gap, \(R_2=R_1+d\), \(d\ll R_1\), outer fixed (\(\Omega_2=0\)): \(B=\dfrac{\Omega_1R_1^2R_2^2}{R_2^2-R_1^2}\approx\dfrac{\Omega_1R_1^4}{2R_1d}=\dfrac{\Omega_1R_1^3}{2d}\). Torque \(\approx2\pi\mu\Omega_1R_1^3/d=(\mu\Omega_1R_1/d)\cdot2\pi R_1\cdot R_1\): the plane Couette stress \(\mu U/d\) with \(U=\Omega_1R_1\), times area \(2\pi R_1\) times lever arm \(R_1\). Profile: \(v\approx\Omega_1R_1\Big(1-\dfrac{r-R_1}d\Big)\), linear. &#10003;</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> Starting from the Navier-Stokes equations, derive Prandtl's boundary layer equations for steady 2D flow past a flat plate. Reduce them for zero pressure gradient to Blasius' ODE and state the skin-friction coefficient. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>Scaling argument and equations: Section 5 (\(\delta/L\sim Re^{-1/2}\); drop \(\nu u_{xx}\); \(p_y=0\)). Zero pressure gradient and similarity \(\psi=\sqrt{\nu Ux}f(\eta)\), \(\eta=y\sqrt{U/\nu x}\): \(f'''+\tfrac12ff''=0\), \(f(0)=f'(0)=0\), \(f'(\infty)=1\) (derivation in Section 5.1). \(f''(0)=0.332\Rightarrow\tau_w=0.332\rho U^2/\sqrt{Re_x}\), \(C_f=\dfrac{2\tau_w}{\rho U^2}=\dfrac{0.664}{\sqrt{Re_x}}\); \(\delta\approx5x/\sqrt{Re_x}\); drag coefficient (one side) \(1.328/\sqrt{Re_L}\).</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> A semi-infinite viscous fluid is at rest above a plate \(y=0\) which at \(t=0\) is suddenly set in motion in its own plane with constant velocity \(U\). Find the velocity at subsequent times and the skin friction. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>NS reduces to \(u_t=\nu u_{yy}\), \(u(0,t)=U\), \(u(\infty,t)=0\), \(u(y,0)=0\) (no pressure gradient, \(\mathbf q=(u(y,t),0,0)\) satisfies continuity). Similarity variable \(\eta=\dfrac y{2\sqrt{\nu t}}\), \(u=Uf(\eta)\): \(f''+2\eta f'=0\) with \(f(0)=1,f(\infty)=0\). \(f'=-\dfrac2{\sqrt\pi}e^{-\eta^2}\) (constant fixed by \(f(\infty)-f(0)=-1\) and \(\int_0^\infty e^{-s^2}ds=\tfrac{\sqrt\pi}2\)), so \(u=U\,\mathrm{erfc}\Big(\dfrac y{2\sqrt{\nu t}}\Big)\). Skin friction: \(\tau_w=\mu\Big|\dfrac{\partial u}{\partial y}\Big|_0=\mu U\cdot\dfrac2{\sqrt\pi}\cdot\dfrac1{2\sqrt{\nu t}}=\dfrac{\mu U}{\sqrt{\pi\nu t}}\). The layer thickness is \(\sim3.6\sqrt{\nu t}\), growing as \(\sqrt t\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="31-potential-flow-vortex.html">&larr; Previous: 31. Potential flow, vortex motion</a> | <a href="index.html">Index</a></p>
+</body></html>

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21. Transportation, Assignment and Travelling Salesman Problems</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>21. Transportation, Assignment and Travelling Salesman Problems</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> The transportation problem: formulation, balanced and unbalanced, existence of a feasible solution, basic feasible solutions (\(m+n-1\) cells), initial solution by North-West Corner, Least Cost and Vogel's approximation methods, optimality test and improvement by the MODI (u-v) method, degeneracy, prohibited routes, maximisation. The assignment problem: formulation, Hungarian method, unbalanced, restricted and maximisation versions. The travelling salesman problem: formulation as an assignment problem, subtours, branch and bound, heuristics.</p>
+<p><b>Prerequisites:</b> Chapters 19-20 (simplex, duality, complementary slackness); basic graph/cycle ideas; linear independence.</p>
+<p><b>UPSC question style:</b> Almost always numerical: "Find an initial BFS by VAM and then the optimal solution", "Solve the assignment problem", "Solve the travelling salesman problem with the given cost matrix". Occasionally a short proof (a transportation BFS has at most \(m+n-1\) basic cells; subtracting a constant from a row of an assignment matrix does not change the optimum). Typically 10-20 marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Many logistics problems are linear programs with a very special structure: goods available at several sources must be shipped to several destinations at least cost (transportation); \(n\) jobs must be given to \(n\) workers, one each, at least cost (assignment); a salesman must visit every city exactly once and return home at least cost (travelling salesman). The special structure (every column of the constraint matrix has exactly two non-zero entries, both 1) makes it possible to replace the full simplex tableau by compact tables whose arithmetic is additions and subtractions only, and guarantees integer optimal solutions for integer data.</p>
+
+<h2>2. The Transportation Problem</h2>
+<div class="def">
+<p>There are \(m\) sources (origins) with supplies \(a_1,\dots,a_m\) and \(n\) destinations with demands \(b_1,\dots,b_n\); the unit cost of shipping from \(i\) to \(j\) is \(c_{ij}\). Let \(x_{ij}\ge0\) be the quantity shipped.
+\[\min Z=\sum_{i=1}^m\sum_{j=1}^nc_{ij}x_{ij}\quad\text{s.t.}\quad\sum_jx_{ij}=a_i\ (i=1..m),\ \ \sum_ix_{ij}=b_j\ (j=1..n),\ \ x_{ij}\ge0.\]
+The problem is <b>balanced</b> if \(\sum a_i=\sum b_j\).</p></div>
+<div class="thm"><p><b>Theorem 1 (existence).</b> A balanced transportation problem always has a feasible solution, and an optimal solution (the feasible set is a non-empty bounded polyhedron, \(0\le x_{ij}\le\min(a_i,b_j)\)).</p></div>
+<p><b>Proof.</b> Let \(T=\sum a_i=\sum b_j\) (assume \(T>0\)). Then \(x_{ij}=a_ib_j/T\) is non-negative and \(\sum_jx_{ij}=a_i\sum_jb_j/T=a_i\), \(\sum_ix_{ij}=b_j\). Feasible region closed, bounded, so the continuous linear function \(Z\) attains its minimum. \(\blacksquare\)</p>
+<div class="thm"><p><b>Theorem 2 (structure of basic solutions).</b> The \(m+n\) constraint equations of a balanced problem have rank \(m+n-1\); a basic feasible solution has at most \(m+n-1\) positive cells (exactly \(m+n-1\) basic cells counting zero ones in the degenerate case), and the basic cells never contain a closed loop (cycle) of horizontal and vertical segments.</p></div>
+<p><b>Proof.</b> Adding all row equations and subtracting all column equations gives \(0=\sum a_i-\sum b_j=0\), so the equations are dependent and the rank is at most \(m+n-1\). <i>No loops:</i> suppose basic cells include a closed loop \(\gamma\) with cells alternately marked \(+,-\) (a loop has an even number of cells, alternately along a row and a column). Adding \(\varepsilon\) to the \(+\) cells and subtracting \(\varepsilon\) from the \(-\) cells preserves all row and column sums. For small \(\varepsilon\) (positive cells stay positive), the solutions \(x\pm\varepsilon\chi_\gamma\) are feasible and \(x\) is their average, so \(x\) is not an extreme point. Hence at an extreme point the positive cells form a graph on the \(m+n\) row/column nodes without a cycle, i.e. a forest, which has at most \(m+n-1\) edges. (A spanning tree has exactly \(m+n-1\) edges; zero-valued cells are added to complete the tree in degenerate cases, and the columns of a tree are independent: peel off a leaf, which fixes one cell, so the rank is \(m+n-1\).) \(\blacksquare\)</p>
+<div class="thm"><p><b>Theorem 3 (integrality).</b> If all \(a_i,b_j\) are integers, every basic feasible solution is integral; hence there is an integral optimal solution.</p></div>
+<p><b>Proof.</b> The basic cells form a tree. A leaf (a row or column with a single basic cell) has its cell value equal to the integer supply or demand. Delete that node and subtract the value from its neighbour's supply/demand; the new residual quantity is again an integer; repeat. \(\blacksquare\)</p>
+
+<h3>2.1 Unbalanced problems, prohibited routes, maximisation</h3>
+<ul>
+<li><b>\(\sum a_i>\sum b_j\):</b> add a dummy destination with demand \(\sum a_i-\sum b_j\) and zero costs. <b>\(\sum a_i<\sum b_j\):</b> add a dummy source with the excess supply and zero costs (or, if shortage has a penalty, use that cost).</li>
+<li><b>Prohibited route:</b> assign cost \(M\) (very large), so the cell never enters the basis.</li>
+<li><b>Maximisation (profits \(p_{ij}\)):</b> minimise with \(c_{ij}=p_{\max}-p_{ij}\) (or \(-p_{ij}\)); the profit is \(\sum p_{ij}x_{ij}=p_{\max}\sum x_{ij}-Z\).</li>
+</ul>
+
+<h3>2.2 Initial basic feasible solutions</h3>
+<p><b>(a) North-West Corner Rule (NWCR).</b> Start at the top-left cell, allocate \(\min(\text{supply},\text{demand})\), cross out the exhausted row or column, move right or down. Fast but ignores costs.</p>
+<p><b>(b) Least Cost Method (LCM, matrix minimum).</b> Allocate as much as possible to the cheapest cell, cross out the exhausted row/column, repeat with the cheapest remaining cell.</p>
+<p><b>(c) Vogel's Approximation Method (VAM).</b> For each row and column compute the <i>penalty</i> = (second smallest cost \(-\) smallest cost). Choose the row/column with the largest penalty and allocate maximally to its cheapest cell; cross out; recompute penalties. VAM usually gives a start very close to the optimum.</p>
+<div class="note"><p>All three methods give \(m+n-1\) basic cells if you handle ties properly. When an allocation exhausts <i>both</i> a row and a column, cross out only one of them and keep a zero allocation in the other line: this keeps the count at \(m+n-1\) (a <b>degenerate</b> BFS).</p></div>
+
+<div class="ex"><p><b>Example 1.</b> Three factories \(O_1,O_2,O_3\) supply 7, 9, 18 units; four warehouses \(D_1,\dots,D_4\) need 5, 8, 7, 14 units. Unit costs:</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th></tr>
+<tr><th>O1</th><td><small>19</small></td><td><small>30</small></td><td><small>50</small></td><td><small>10</small></td><td>7</td></tr>
+<tr><th>O2</th><td><small>70</small></td><td><small>30</small></td><td><small>40</small></td><td><small>60</small></td><td>9</td></tr>
+<tr><th>O3</th><td><small>40</small></td><td><small>8</small></td><td><small>70</small></td><td><small>20</small></td><td>18</td></tr>
+<tr><th>Demand</th><td>5</td><td>8</td><td>7</td><td>14</td><td></td></tr>
+</table>
+
+<p>Find an initial solution by NWCR, LCM and VAM, then the optimal solution.</p>
+<details open><summary>Solution</summary>
+<p>\(\sum a=34=\sum b\): balanced; \(m+n-1=6\) basic cells.</p>
+<p><b>NWCR.</b> \(x_{11}=5\) (\(D_1\) done), \(x_{12}=2\) (\(O_1\) done), \(x_{22}=6\) (\(D_2\) done), \(x_{23}=3\) (\(O_2\) done), \(x_{33}=4\), \(x_{34}=14\):</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th></tr>
+<tr><th>O1</th><td><small>19</small> <b>[5]</b></td><td><small>30</small> <b>[2]</b></td><td><small>50</small></td><td><small>10</small></td><td>7</td></tr>
+<tr><th>O2</th><td><small>70</small></td><td><small>30</small> <b>[6]</b></td><td><small>40</small> <b>[3]</b></td><td><small>60</small></td><td>9</td></tr>
+<tr><th>O3</th><td><small>40</small></td><td><small>8</small></td><td><small>70</small> <b>[4]</b></td><td><small>20</small> <b>[14]</b></td><td>18</td></tr>
+<tr><th>Demand</th><td>5</td><td>8</td><td>7</td><td>14</td><td></td></tr>
+</table>
+
+<p>Cost \(=5\cdot19+2\cdot30+6\cdot30+3\cdot40+4\cdot70+14\cdot20=95+60+180+120+280+280=1015\).</p>
+<p><b>LCM.</b> Cheapest cell \(c_{32}=8\): \(x_{32}=8\) (\(D_2\) done, \(O_3\) has 10 left). Next \(c_{14}=10\): \(x_{14}=7\) (\(O_1\) done, \(D_4\) needs 7 more). Next \(c_{34}=20\): \(x_{34}=\min(10,7)=7\) (\(D_4\) done, \(O_3\) has 3 left). The remaining cells \(c_{23}=c_{31}=40\) tie; take \(x_{23}=7\) (\(D_3\) done, \(O_2\) has 2 left), \(x_{31}=3\) (\(O_3\) done), and finally \(x_{21}=2\).</p>\n<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th></tr>
+<tr><th>O1</th><td><small>19</small></td><td><small>30</small></td><td><small>50</small></td><td><small>10</small> <b>[7]</b></td><td>7</td></tr>
+<tr><th>O2</th><td><small>70</small> <b>[2]</b></td><td><small>30</small></td><td><small>40</small> <b>[7]</b></td><td><small>60</small></td><td>9</td></tr>
+<tr><th>O3</th><td><small>40</small> <b>[3]</b></td><td><small>8</small> <b>[8]</b></td><td><small>70</small></td><td><small>20</small> <b>[7]</b></td><td>18</td></tr>
+<tr><th>Demand</th><td>5</td><td>8</td><td>7</td><td>14</td><td></td></tr>
+</table>
+
+<p>Cost \(=8\cdot8+7\cdot10+7\cdot20+7\cdot40+3\cdot40+2\cdot70=64+70+140+280+120+140=814\).</p>
+<p><b>VAM.</b> Penalties (row, then column): rows \(9,10,12\); columns \(21,22,10,10\). Largest \(22\) (column \(D_2\)): cheapest cell \(c_{32}=8\), \(x_{32}=8\), delete \(D_2\). New penalties: rows \(9,20,20\); columns \(21,10,10\): largest \(21\) (\(D_1\)): cheapest \(c_{11}=19\), \(x_{11}=5\), delete \(D_1\) (\(O_1\) has 2 left). Penalties: rows \(40,20,50\); columns \(10,10\): largest \(50\) (row \(O_3\)): cheapest \(c_{34}=20\), \(x_{34}=10\) (\(O_3\) done). Penalties: rows \(40,20\); columns \(10,50\): largest \(50\) (column \(D_4\)): cheapest \(c_{14}=10\): \(x_{14}=2\) (\(O_1\) done). Remaining \(O_2\): \(x_{23}=7\), \(x_{24}=2\).</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th></tr>
+<tr><th>O1</th><td><small>19</small> <b>[5]</b></td><td><small>30</small></td><td><small>50</small></td><td><small>10</small> <b>[2]</b></td><td>7</td></tr>
+<tr><th>O2</th><td><small>70</small></td><td><small>30</small></td><td><small>40</small> <b>[7]</b></td><td><small>60</small> <b>[2]</b></td><td>9</td></tr>
+<tr><th>O3</th><td><small>40</small></td><td><small>8</small> <b>[8]</b></td><td><small>70</small></td><td><small>20</small> <b>[10]</b></td><td>18</td></tr>
+<tr><th>Demand</th><td>5</td><td>8</td><td>7</td><td>14</td><td></td></tr>
+</table>
+
+<p>VAM cost \(=8\cdot8+5\cdot19+10\cdot20+2\cdot10+7\cdot40+2\cdot60=64+95+200+20+280+120=779\).</p>
+<p><b>MODI optimality test</b> from the VAM solution. Put \(u_1=0\) and solve \(u_i+v_j=c_{ij}\) on the basic cells; then compute the <i>opportunity costs</i> \(\delta_{ij}=c_{ij}-u_i-v_j\) for the empty cells (shown in brackets in italics).</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th><th>u<sub>i</sub></th></tr>
+<tr><th>O1</th><td><small>19</small> <b>[5]</b></td><td><small>30</small> <i>(32)</i></td><td><small>50</small> <i>(60)</i></td><td><small>10</small> <b>[2]</b></td><td>7</td><td>0</td></tr>
+<tr><th>O2</th><td><small>70</small> <i>(1)</i></td><td><small>30</small> <i>(-18)</i></td><td><small>40</small> <b>[7]</b></td><td><small>60</small> <b>[2]</b></td><td>9</td><td>50</td></tr>
+<tr><th>O3</th><td><small>40</small> <i>(11)</i></td><td><small>8</small> <b>[8]</b></td><td><small>70</small> <i>(70)</i></td><td><small>20</small> <b>[10]</b></td><td>18</td><td>10</td></tr>
+<tr><th>Demand</th><td>5</td><td>8</td><td>7</td><td>14</td><td></td><td></td></tr>
+<tr><th>v<sub>j</sub></th><td>19</td><td>-2</td><td>-10</td><td>10</td><td></td><td></td></tr>
+</table>
+
+<p>The cell \((2,2)\) has \(\delta=-18<0\): shipping through it lowers the cost by 18 per unit. <b>Loop:</b> \((2,2)^+\to(2,4)^-\to(3,4)^+\to(3,2)^-\to(2,2)\). The smallest quantity on a minus cell is \(\min(x_{24},x_{32})=\min(2,8)=2\). Shift 2 units: \(x_{22}=2,\ x_{24}=0,\ x_{34}=12,\ x_{32}=6\). The cost falls by \(18\cdot2=36\): \(779-36=743\).</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th><th>u<sub>i</sub></th></tr>
+<tr><th>O1</th><td><small>19</small> <b>[5]</b></td><td><small>30</small> <i>(32)</i></td><td><small>50</small> <i>(42)</i></td><td><small>10</small> <b>[2]</b></td><td>7</td><td>0</td></tr>
+<tr><th>O2</th><td><small>70</small> <i>(19)</i></td><td><small>30</small> <b>[2]</b></td><td><small>40</small> <b>[7]</b></td><td><small>60</small> <i>(18)</i></td><td>9</td><td>32</td></tr>
+<tr><th>O3</th><td><small>40</small> <i>(11)</i></td><td><small>8</small> <b>[6]</b></td><td><small>70</small> <i>(52)</i></td><td><small>20</small> <b>[12]</b></td><td>18</td><td>10</td></tr>
+<tr><th>Demand</th><td>5</td><td>8</td><td>7</td><td>14</td><td></td><td></td></tr>
+<tr><th>v<sub>j</sub></th><td>19</td><td>-2</td><td>8</td><td>10</td><td></td><td></td></tr>
+</table>
+
+<p>All \(\delta_{ij}\ge0\): the solution is optimal. <b>Minimum cost 743.</b> Shipments: \(O_1\to D_1\): 5, \(O_1\to D_4\): 2; \(O_2\to D_2\): 2, \(O_2\to D_3\): 7; \(O_3\to D_2\): 6, \(O_3\to D_4\): 12. Check: \(95+20+60+280+48+240=743\). All \(\delta>0\) so the optimum is unique.</p></details></div>
+
+<h2>3. Optimality Test and Improvement: the MODI (u-v) Method</h2>
+<div class="thm"><p><b>Theorem 4 (MODI).</b> Let \(x\) be a BFS with basic cells \(\mathcal B\) (\(m+n-1\) of them, forming a tree). The system \(u_i+v_j=c_{ij}\) \((i,j)\in\mathcal B\) has a solution, unique once one of \(u_i,v_j\) is fixed (say \(u_1=0\)). Put \(\delta_{ij}=c_{ij}-u_i-v_j\) for the non-basic cells.
+(a) If all \(\delta_{ij}\ge0\), \(x\) is optimal.
+(b) If \(\delta_{pq}<0\), put \(x_{pq}=\theta>0\) and adjust the cells of the unique loop through \((p,q)\) and basic cells alternately by \(+\theta,-\theta\); the cost changes by \(\theta\,\delta_{pq}\). The largest feasible \(\theta\) is the minimum \(x_{ij}\) over the cells marked \(-\); the cell where the minimum occurs leaves the basis.</p></div>
+<p><b>Proof.</b> Solvability: the tree has a unique path between any two nodes; starting with \(u_1=0\) each equation fixes one new potential. (a) For every feasible \(x'\), using \(c_{ij}=\delta_{ij}+u_i+v_j\):
+\[\sum c_{ij}x'_{ij}=\sum\delta_{ij}x'_{ij}+\sum_iu_i a_i+\sum_jv_jb_j\ \ge\ \sum_iu_ia_i+\sum_jv_jb_j,\]
+since \(\delta\ge0\) on non-basic cells and \(\delta=0\) on basic ones. For \(x\) itself (positive only on basic cells, where \(\delta=0\)) equality holds. So \(x\) minimises \(Z\). (This is exactly complementary slackness: \(u_i,v_j\) are dual variables and \(u_i+v_j\le c_{ij}\) is dual feasibility.) (b) Along the loop the cells alternate between \(+\) and \(-\). The loop consists of the entering cell \((p,q)\) and basic cells with \(c_{ij}=u_i+v_j\). The change in cost is \(\theta\left[c_{pq}-\sum_{-}c+\sum_{+\ \text{basic}}c\right]\) and the alternating sum of \(u_i+v_j\) around a closed loop cancels (each row index and each column index appears once with \(+\) and once with \(-\)), so the change equals \(\theta[c_{pq}-u_p-v_q]=\theta\delta_{pq}\). \(\blacksquare\)</p>
+<p><b>Procedure.</b> (1) Initial BFS with \(m+n-1\) cells. (2) Compute \(u,v\). (3) Compute \(\delta\) for empty cells; if all \(\ge0\) stop. (4) Choose the most negative \(\delta\); draw the loop; shift \(\theta\). (5) Repeat. If some \(\delta_{ij}=0\) for an empty cell at the optimum, there are alternative optimal solutions.</p>
+
+<h3>3.1 Degeneracy</h3>
+<p>If fewer than \(m+n-1\) cells are positive, put a tiny \(\varepsilon\) (or simply \(0\)) in an empty cell that does not close a loop with the existing cells, treat it as basic, and proceed. The \(\theta\) may be \(0\): the cost does not change, but the basis does.</p>
+<div class="ex"><p><b>Example 2 (degenerate start).</b> Supplies \(20,30\); demands \(20,15,15\); costs \(\begin{pmatrix}4&6&8\\5&3&7\end{pmatrix}\). Solve.</p>
+<details><summary>Solution</summary><p>NWCR: \(x_{11}=\min(20,20)=20\) exhausts both \(O_1\) and \(D_1\). We have \(m+n-1=4\) cells needed, so cross out only the row and keep \(x_{12}=0\) as a basic cell, then \(x_{22}=15\), \(x_{23}=15\). Cost \(80+0+45+105=230\).</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>Supply</th><th>u<sub>i</sub></th></tr>
+<tr><th>O1</th><td><small>4</small> <b>[20]</b></td><td><small>6</small> <b>[0]</b></td><td><small>8</small> <i>(-2)</i></td><td>20</td><td>0</td></tr>
+<tr><th>O2</th><td><small>5</small> <i>(4)</i></td><td><small>3</small> <b>[15]</b></td><td><small>7</small> <b>[15]</b></td><td>30</td><td>-3</td></tr>
+<tr><th>Demand</th><td>20</td><td>15</td><td>15</td><td></td><td></td></tr>
+<tr><th>v<sub>j</sub></th><td>4</td><td>6</td><td>10</td><td></td><td></td></tr>
+</table>
+
+<p>\(\delta_{13}=-2\). Loop: \((1,3)^+\to(2,3)^-\to(2,2)^+\to(1,2)^-\). The minus cells have \(15\) and \(0\), so \(\theta=0\): the cell \((1,2)\) leaves, \((1,3)\) enters with value \(0\); cost is still \(230\).</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>Supply</th><th>u<sub>i</sub></th></tr>
+<tr><th>O1</th><td><small>4</small> <b>[20]</b></td><td><small>6</small> <i>(2)</i></td><td><small>8</small> <b>[0]</b></td><td>20</td><td>0</td></tr>
+<tr><th>O2</th><td><small>5</small> <i>(2)</i></td><td><small>3</small> <b>[15]</b></td><td><small>7</small> <b>[15]</b></td><td>30</td><td>-1</td></tr>
+<tr><th>Demand</th><td>20</td><td>15</td><td>15</td><td></td><td></td></tr>
+<tr><th>v<sub>j</sub></th><td>4</td><td>4</td><td>8</td><td></td><td></td></tr>
+</table>
+
+<p>All \(\delta\ge0\): optimal cost \(230\) (\(x_{11}=20,x_{22}=15,x_{23}=15\)). The first iteration changed the basis without changing the plan: the signature of degeneracy.</p></details></div>
+
+<div class="ex"><p><b>Example 3 (unbalanced).</b> Factories \(F_1,F_2,F_3\) have capacities 30, 40, 20; markets \(M_1,\dots,M_4\) need 25, 35, 20, 20. Costs \(\begin{pmatrix}5&8&6&7\\4&7&9&6\\6&5&7&8\end{pmatrix}\). Minimise cost.</p>
+<details><summary>Solution</summary><p>Total supply \(90<100=\) total demand. Add a dummy factory \(F_4\) with supply \(10\) and zero costs (the 10 units it "ships" are the unmet demand). \(m+n-1=7\).</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th></tr>
+<tr><th>O1</th><td><small>5</small></td><td><small>8</small></td><td><small>6</small></td><td><small>7</small></td><td>30</td></tr>
+<tr><th>O2</th><td><small>4</small></td><td><small>7</small></td><td><small>9</small></td><td><small>6</small></td><td>40</td></tr>
+<tr><th>O3</th><td><small>6</small></td><td><small>5</small></td><td><small>7</small></td><td><small>8</small></td><td>20</td></tr>
+<tr><th>O4</th><td><small>0</small></td><td><small>0</small></td><td><small>0</small></td><td><small>0</small></td><td>10</td></tr>
+<tr><th>Demand</th><td>25</td><td>35</td><td>20</td><td>20</td><td></td></tr>
+</table>
+
+<p>VAM gives the BFS below with cost \(505\) (\(10\) units assigned from the dummy to \(M_3\)). MODI: \(\delta_{42}=-2\).</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th><th>u<sub>i</sub></th></tr>
+<tr><th>O1</th><td><small>5</small> <i>(0)</i></td><td><small>8</small> <b>[15]</b></td><td><small>6</small> <b>[10]</b></td><td><small>7</small> <b>[5]</b></td><td>30</td><td>0</td></tr>
+<tr><th>O2</th><td><small>4</small> <b>[25]</b></td><td><small>7</small> <i>(0)</i></td><td><small>9</small> <i>(4)</i></td><td><small>6</small> <b>[15]</b></td><td>40</td><td>-1</td></tr>
+<tr><th>O3</th><td><small>6</small> <i>(4)</i></td><td><small>5</small> <b>[20]</b></td><td><small>7</small> <i>(4)</i></td><td><small>8</small> <i>(4)</i></td><td>20</td><td>-3</td></tr>
+<tr><th>O4</th><td><small>0</small> <i>(1)</i></td><td><small>0</small> <i>(-2)</i></td><td><small>0</small> <b>[10]</b></td><td><small>0</small> <i>(-1)</i></td><td>10</td><td>-6</td></tr>
+<tr><th>Demand</th><td>25</td><td>35</td><td>20</td><td>20</td><td></td><td></td></tr>
+<tr><th>v<sub>j</sub></th><td>5</td><td>8</td><td>6</td><td>7</td><td></td><td></td></tr>
+</table>
+
+<p>Loop \((4,2)^+\to(4,3)^-\to(1,3)^+\to(1,2)^-\): \(\theta=\min(10,15)=10\). New cost \(505-2\cdot10=485\).</p>
+<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>Supply</th><th>u<sub>i</sub></th></tr>
+<tr><th>O1</th><td><small>5</small> <i>(0)</i></td><td><small>8</small> <b>[5]</b></td><td><small>6</small> <b>[20]</b></td><td><small>7</small> <b>[5]</b></td><td>30</td><td>0</td></tr>
+<tr><th>O2</th><td><small>4</small> <b>[25]</b></td><td><small>7</small> <i>(0)</i></td><td><small>9</small> <i>(4)</i></td><td><small>6</small> <b>[15]</b></td><td>40</td><td>-1</td></tr>
+<tr><th>O3</th><td><small>6</small> <i>(4)</i></td><td><small>5</small> <b>[20]</b></td><td><small>7</small> <i>(4)</i></td><td><small>8</small> <i>(4)</i></td><td>20</td><td>-3</td></tr>
+<tr><th>O4</th><td><small>0</small> <i>(3)</i></td><td><small>0</small> <b>[10]</b></td><td><small>0</small> <i>(2)</i></td><td><small>0</small> <i>(1)</i></td><td>10</td><td>-8</td></tr>
+<tr><th>Demand</th><td>25</td><td>35</td><td>20</td><td>20</td><td></td><td></td></tr>
+<tr><th>v<sub>j</sub></th><td>5</td><td>8</td><td>6</td><td>7</td><td></td><td></td></tr>
+</table>
+
+<p>All \(\delta\ge0\). <b>Minimum cost 485.</b> Plan: \(F_1\to M_2\) 5, \(F_1\to M_3\) 20, \(F_1\to M_4\) 5; \(F_2\to M_1\) 25, \(F_2\to M_4\) 15; \(F_3\to M_2\) 20; the shortage (10 units) falls on \(M_2\).</p></details></div>
+
+<div class="ex"><p><b>Example 4 (maximisation).</b> Profit per unit from three plants to four markets is \(\begin{pmatrix}16&16&13&22\\14&14&13&19\\19&19&20&23\end{pmatrix}\); supplies \(50,60,50\); demands \(30,20,70,40\). Maximise profit.</p>
+<details><summary>Solution</summary><p>Balanced (\(160\) each). Replace \(p_{ij}\) by \(c_{ij}=23-p_{ij}\): \(\begin{pmatrix}7&7&10&1\\9&9&10&4\\4&4&3&0\end{pmatrix}\). VAM and MODI give the minimum cost \(820\) with \(x_{11}=10,x_{14}=40,x_{21}=20,x_{22}=20,x_{23}=20,x_{33}=50\). Profit \(=23\cdot160-820=2860\); direct check \(10\cdot16+40\cdot22+20\cdot14+20\cdot14+20\cdot13+50\cdot20=160+880+280+280+260+1000=2860\). (One empty cell has \(\delta=0\): an alternative optimum exists.)</p></details></div>
+
+<div class="ex"><p><b>Example 5 (prohibited route).</b> Supplies \(10,20,15\); demands \(12,18,15\); costs \(\begin{pmatrix}3&5&M\\4&3&6\\8&6&5\end{pmatrix}\) (the route \(O_1\to D_3\) is closed).</p>
+<details><summary>Solution</summary><p>Give the closed route cost \(M\) (huge). Solving by VAM and MODI, \(\delta_{13}\) stays huge and never enters. Optimum: \(x_{11}=10,x_{21}=2,x_{22}=18,x_{33}=15\) (plus a zero basic cell \(x_{32}=0\)), cost \(30+8+54+75=167\). Check optimality: \(u=(0,1,4)\), \(v=(3,2,1)\); \(\delta_{12}=3,\ \delta_{23}=4,\ \delta_{31}=1\), all non-negative.</p></details></div>
+
+<h2>4. The Assignment Problem</h2>
+<div class="def"><p>\(n\) jobs are to be assigned to \(n\) persons, one each; \(c_{ij}\) = cost of person \(i\) doing job \(j\). With \(x_{ij}\in\{0,1\}\):
+\[\min Z=\sum_{i,j}c_{ij}x_{ij},\qquad\sum_jx_{ij}=1\ \forall i,\qquad\sum_ix_{ij}=1\ \forall j.\]
+This is a transportation problem with all supplies and demands \(1\); by Theorem 3 the LP relaxation has integral vertices (0 or 1), so no integer constraints are needed. It is highly degenerate (\(n\) positive cells out of \(2n-1\)), which is why the Hungarian method is preferred to MODI.</p></div>
+<div class="thm"><p><b>Theorem 5.</b> If a constant \(k\) is subtracted from every element of a row (or a column) of the cost matrix, the set of optimal assignments is unchanged (the optimal cost decreases by \(k\)).</p></div>
+<p><b>Proof.</b> Every assignment (permutation \(\sigma\)) uses exactly one cell from row \(i\), so its cost changes by exactly \(-k\), whatever the permutation. Hence the ordering of the costs of all permutations is unchanged. Same for a column. \(\blacksquare\)</p>
+<div class="thm"><p><b>Theorem 6 (K&ouml;nig-Egerv&aacute;ry).</b> In a matrix of \(0\)s and non-zero entries, the maximum number of zeros no two of which are in the same row or column equals the minimum number of horizontal and vertical lines needed to cover all the zeros.</p></div>
+<p>(Stated without proof; it is a standard theorem in graph theory.) <b>Consequence.</b> If the reduced matrix has \(n\) independent zeros (equivalently needs \(n\) covering lines), those zeros give an assignment of reduced cost \(0\). Since reduced entries are \(\ge0\), this assignment is optimal, by Theorem 5.</p>
+<h3>4.1 Hungarian method</h3>
+<ol>
+<li><b>Row reduction:</b> subtract the row minimum from each row. <b>Column reduction:</b> subtract the column minimum from each column.</li>
+<li>Cover all zeros with the minimum number \(k\) of lines (a systematic way: choose a maximum set of independent zeros; mark rows with no assigned zero; mark columns having a zero in a marked row; mark rows having an assigned zero in a marked column; repeat; draw lines through <i>unmarked rows and marked columns</i>).</li>
+<li>If \(k=n\): go to step 5. Otherwise let \(\theta\) = the smallest uncovered element. Subtract \(\theta\) from every uncovered element, add \(\theta\) to every element covered twice (at intersections of lines); leave singly covered elements. Go to step 2.</li>
+<li>(This step keeps all entries \(\ge0\) and creates at least one new zero. The total reduction \(\sum\)rows/cols is a lower bound that increases, so the algorithm terminates.)</li>
+<li>Make the assignment: start with a row or column having a single zero, assign it, strike out its row and column; repeat. In case of ties (several zeros) there are alternative optima.</li>
+</ol>
+<div class="ex"><p><b>Example 6.</b> Persons \(A,B,C,D\) and jobs \(1,2,3,4\) with costs \(\begin{pmatrix}11&7&10&17\\13&21&7&11\\13&13&15&13\\18&10&13&16\end{pmatrix}\). Find the minimum cost assignment.</p>
+<details open><summary>Solution</summary>
+<p><b>Step 1.</b> Row minima \(7,7,13,10\). After row reduction (every column already contains a \(0\), so column reduction does nothing):</p>
+<table><tr><td style="">4</td><td style="">0</td><td style="">3</td><td style="">10</td></tr><tr><td style="">6</td><td style="">14</td><td style="">0</td><td style="">4</td></tr><tr><td style="">0</td><td style="">0</td><td style="">2</td><td style="">0</td></tr><tr><td style="">8</td><td style="">0</td><td style="">3</td><td style="">6</td></tr></table>
+
+<p><b>Step 2.</b> Cover the zeros: rows \(B\), \(C\) and column \(2\) cover all zeros (3 lines, \(<4\)). The smallest uncovered element is \(\theta=3\) (uncovered: rows \(A,D\), columns \(1,3,4\)). Subtract 3 from uncovered, add 3 at the intersections (row \(B\), col 2 and row \(C\), col 2):</p>
+<table><tr><td style="">1</td><td style="">0</td><td style="">0</td><td style="">7</td></tr><tr><td style="">6</td><td style="">17</td><td style="">0</td><td style="">4</td></tr><tr><td style="">0</td><td style="">3</td><td style="">2</td><td style="">0</td></tr><tr><td style="">5</td><td style="">0</td><td style="">0</td><td style="">3</td></tr></table>
+
+<p><b>Step 3.</b> Zeros are now covered by row \(C\) and columns \(2,3\): 3 lines again. The smallest uncovered element is \(\theta=1\) (rows \(A,B,D\), columns \(1,4\)). Subtract 1 from uncovered, add 1 at the intersections (row \(C\) with columns 2, 3):</p>
+<table><tr><td style="">0</td><td style="">0</td><td style="">0</td><td style="">6</td></tr><tr><td style="">5</td><td style="">17</td><td style="">0</td><td style="">3</td></tr><tr><td style="">0</td><td style="">4</td><td style="">3</td><td style="">0</td></tr><tr><td style="">4</td><td style="">0</td><td style="">0</td><td style="">2</td></tr></table>
+
+<p><b>Step 4.</b> Now 4 lines are needed (independent zeros exist). Assign: \(B\) has a single zero in column 3 \(\Rightarrow B\to3\); then column 3 and row \(B\) go; \(D\) has zeros in columns 2 (column 3 gone) \(\Rightarrow D\to2\); \(A\) then has zeros in column 1 (columns 2, 3 gone) \(\Rightarrow A\to1\); \(C\to4\). Cost: \(11+7+13+10=41\). <b>Minimum cost 41</b>; the assignment is unique.</p></details></div>
+
+<div class="ex"><p><b>Example 7 (alternative optima).</b> Costs \(\begin{pmatrix}12&30&21&15\\18&33&9&31\\44&25&24&21\\14&21&35&39\end{pmatrix}\).</p>
+<details><summary>Solution</summary><p>Row minima \(12,9,21,14\): \(\begin{pmatrix}0&18&9&3\\9&24&0&22\\23&4&3&0\\0&7&21&25\end{pmatrix}\). Column minima \(0,4,0,0\) (only column 2 has a positive minimum): \(\begin{pmatrix}0&14&9&3\\9&20&0&22\\23&0&3&0\\0&3&21&25\end{pmatrix}\). Lines: rows 2, 3 and column 1: three lines. Smallest uncovered \(=3\): subtract from uncovered, add at intersections (rows 2,3 with column 1): \(\begin{pmatrix}0&11&6&0\\12&20&0&22\\26&0&3&0\\0&0&18&22\end{pmatrix}\). Now 4 lines are needed. Zeros: \(1\to\{1,4\}\), \(2\to\{3\}\), \(3\to\{2,4\}\), \(4\to\{1,2\}\). Two complete assignments: \(1\to1,2\to3,3\to4,4\to2\) (cost \(12+9+21+21=63\)) and \(1\to4,2\to3,3\to2,4\to1\) (cost \(15+9+25+14=63\)). Minimum cost \(63\), two optimal assignments.</p></details></div>
+
+<h3>4.2 Variants</h3>
+<ul>
+<li><b>Maximisation:</b> subtract every element from the largest element (or minimise \(-p_{ij}\)); optimal profit \(=n\cdot p_{\max}-\)min cost.</li>
+<li><b>Unbalanced</b> (\(m\) persons, \(n>m\) jobs): add \(n-m\) dummy persons with zero cost. A job assigned to a dummy is left undone.</li>
+<li><b>Prohibited assignment:</b> cost \(M\).</li>
+</ul>
+<div class="ex"><p><b>Example 8.</b> Three persons and four jobs: costs \(\begin{pmatrix}12&10&9&15\\14&13&11&12\\16&15&8&10\end{pmatrix}\). Assign to minimise cost, one job per person; one job is left undone.</p>
+<details><summary>Solution</summary><p>Add a dummy person (row of zeros) to get a \(4\times4\) matrix. Row minima \(9,11,8,0\): \(\begin{pmatrix}3&1&0&6\\3&2&0&1\\8&7&0&2\\0&0&0&0\end{pmatrix}\). Column minima \(0,0,0,0\)... the column minima are all \(0\) (due to the dummy row), so no change. Lines: column 3 and row 4, 2 lines. Smallest uncovered \(=1\): subtract 1 from uncovered cells (rows 1-3, columns 1,2,4), add at intersection (row 4, column 3): \(\begin{pmatrix}2&0&0&5\\2&1&0&0\\7&6&0&1\\0&0&1&0\end{pmatrix}\). Zeros: \(1\to\{2,3\}\), \(2\to\{3,4\}\), \(3\to\{3\}\), dummy \(\to\{1,2,4\}\). Assignment: person 3 \(\to\) job 3 (forced), person 1 \(\to\) job 2, person 2 \(\to\) job 4, dummy \(\to\) job 1 (left undone). Cost \(10+12+8=30\).</p></details></div>
+
+<h2>5. The Travelling Salesman Problem (TSP)</h2>
+<div class="def"><p>A salesman starts at city 1, visits each of the other \(n-1\) cities exactly once and returns to city 1; \(c_{ij}\) is the cost (distance, time) from \(i\) to \(j\) (\(c_{ii}=\infty\)). Find the cheapest tour. Number of possible tours: \((n-1)!\) (asymmetric), \(\frac{(n-1)!}2\) (symmetric).</p></div>
+<p><b>Formulation.</b> It is the assignment problem \(\min\sum c_{ij}x_{ij}\), \(\sum_jx_{ij}=1,\sum_ix_{ij}=1\), \(x_{ij}\in\{0,1\}\), plus the requirement that the chosen arcs form a <i>single cycle</i> through all cities. Without the extra requirement the optimum may split into <b>subtours</b>, e.g. \(1\to5\to1\) and \(2\to3\to4\to2\). A standard (Miller-Tucker-Zemlin) way to forbid subtours: \(u_i-u_j+nx_{ij}\le n-1\) for \(i\ne j\ge2\), with auxiliary \(u_i\).</p>
+<div class="thm"><p><b>Theorem 7.</b> The optimal value of the assignment problem on \((c_{ij})\) (with \(c_{ii}=\infty\)) is a lower bound for the optimal tour length. If the optimal assignment is a single cycle, it is an optimal tour.</p></div>
+<p><b>Proof.</b> Every tour is a feasible assignment (a cyclic permutation), so the minimum over all assignments is at most the minimum over tours; if the minimising assignment is itself a tour it attains the lower bound. \(\blacksquare\)</p>
+<p><b>Methods.</b> (1) Enumerate (only for \(n\le5\)). (2) <i>Assignment + branch and bound</i> (as below): solve the assignment problem; if it gives subtours, branch by forbidding an arc of a subtour and re-solve; bound by the best known tour. (3) <i>Patching</i> subtours (gives a good tour, an upper bound). (4) <i>Nearest-neighbour</i> heuristic (upper bound only).</p>
+<div class="ex"><p><b>Example 9 (symmetric, by enumeration).</b> Four cities with distances \(d_{12}=10,d_{13}=15,d_{14}=20,d_{23}=35,d_{24}=25,d_{34}=30\). Find the shortest tour starting and ending at city 1.</p>
+<details><summary>Solution</summary><p>\((4-1)!/2=3\) tours up to reversal:
+\(1\to2\to3\to4\to1\): \(10+35+30+20=95\); \(1\to2\to4\to3\to1\): \(10+25+30+15=80\); \(1\to3\to2\to4\to1\): \(15+35+25+20=95\). The shortest is \(1\to2\to4\to3\to1\) (or its reverse), length \(80\).</p></details></div>
+
+<div class="ex"><p><b>Example 10 (assignment + branch and bound).</b> Five cities; \(c_{ij}\) is the cost of going from \(i\) to \(j\):
+<br>\(\begin{pmatrix}\infty&10&25&25&10\\1&\infty&10&15&2\\8&9&\infty&20&10\\14&10&24&\infty&15\\10&8&25&27&\infty\end{pmatrix}\). Find the optimal tour.</p>
+<details><summary>Solution</summary><p><b>Root (assignment relaxation).</b> Hungarian method (or inspection) gives the minimum cost assignment \(1\to5,\ 5\to1,\ 2\to3,\ 3\to4,\ 4\to2\): cost \(10+10+10+20+10=60\) with two subtours \((1\,5)\) and \((2\,3\,4)\). So the optimal tour has cost \(\ge60\).</p>
+<p><b>Branch.</b> Every tour must either avoid arc \(1\to5\) or contain it (then it must avoid \(5\to1\), since using both would close a 2-cycle). So branch on \(c_{15}=\infty\) (Node A) and \(c_{51}=\infty\) (Node B).</p>
+<p><b>Node A</b> (\(1\to5\) forbidden): the best assignment has cost \(65\) and happens to be a tour \(1\to2\to3\to4\to5\to1\): \(c_{12}+c_{23}+c_{34}+c_{45}+c_{51}=10+10+20+15+10=65\). Candidate tour, cost 65.</p>
+<p><b>Node B</b> (\(5\to1\) forbidden): the best assignment has cost \(62\), the tour \(1\to5\to2\to3\to4\to1\): \(c_{15}+c_{52}+c_{23}+c_{34}+c_{41}=10+8+10+20+14=62\). A tour with cost 62.</p>
+<p>Every tour either avoids the arc \(1\to5\) (node A, cost \(\ge65\)) or uses it and therefore avoids \(5\to1\) (node B, cost \(\ge62\)). The node-B bound \(62\) is attained, so the <b>optimal tour is \(1\to5\to2\to3\to4\to1\), cost 62</b>.</p>
+<p><i>Patching view:</i> remove \(5\to1\) (10) and \(4\to2\) (10) from the two subtours; add \(5\to2\) (8) and \(4\to1\) (14): cost \(60-20+22=62\). <i>Nearest neighbour</i> from 1: \(1\to2\) (10, ties broken), \(2\to5\) (2), \(5\to3\) (25), \(3\to4\) (20), \(4\to1\) (14): total \(71\), an upper bound only.</p></details></div>
+
+<h2>6. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Count the basic cells:</b> \(m+n-1\). If an allocation exhausts a row and a column simultaneously, cross out only one and keep the other with an explicit \(0\) allocation, or the \(u,v\) system will be underdetermined.</li>
+<li><b>Balance first:</b> add a dummy row/column with \(0\) costs. For unbalanced assignment, add dummy rows/columns of zeros.</li>
+<li><b>MODI sign:</b> \(\delta_{ij}=c_{ij}-u_i-v_j\); improve if \(\delta<0\) (for minimisation). In a maximisation problem, convert first, or improve with the largest positive \(\delta\) using profits.</li>
+<li><b>Loop:</b> only horizontal and vertical moves, turning only at basic cells; \(\theta\) is the minimum over the \(-\) cells only.</li>
+<li><b>VAM ties and penalties:</b> recompute penalties after each allocation. A row/column with a single remaining cell has penalty equal to that cost (or treat as largest).</li>
+<li><b>Hungarian:</b> subtract the minimum from <i>both</i> rows and columns; use the <i>minimum</i> number of lines; add \(\theta\) only at double-covered cells.</li>
+<li><b>Maximisation assignment:</b> subtract from the maximum element, then the usual Hungarian; report the original profit.</li>
+<li><b>TSP:</b> \(c_{ii}=\infty\); an assignment solution with subtours is <i>not</i> a tour. Also the tour must start and end at the same city and visit every city once.</li>
+<li><b>Check the answer:</b> the total shipped equals total supply/demand; the cost recomputed from the final allocation equals the stated optimum.</li>
+</ul>
+
+<h2>7. Formula and Summary Sheet</h2>
+<div class="box">
+<ul>
+<li>Balanced: \(\sum a_i=\sum b_j\). BFS has \(m+n-1\) basic cells forming a tree (no loops). Integral data \(\Rightarrow\) integral optimum.</li>
+<li>NWCR: top-left, no costs. LCM: smallest cost first. VAM: penalty = second smallest \(-\) smallest.</li>
+<li>MODI: \(u_i+v_j=c_{ij}\) on basic cells; \(\delta_{ij}=c_{ij}-u_i-v_j\ge0\) for all empty cells \(\Leftrightarrow\) optimal; loop adjustment changes cost by \(\theta\delta\).</li>
+<li>Unbalanced: dummy with zero cost. Prohibited: \(M\). Max: \(c=p_{\max}-p\).</li>
+<li>Assignment: row/column subtraction invariance; covering lines \(=n\Rightarrow\) optimal; else \(\theta\) = min uncovered, subtract from uncovered, add at intersections.</li>
+<li>TSP: assignment relaxation gives a lower bound; subtours must be broken by branching; \((n-1)!\) tours.</li>
+</ul></div>
+
+<h2>8. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Find the NWCR, LCM and VAM costs for the problem of Example 1.</p><details><summary>Answer</summary><p>1015, 814, 779; optimum 743.</p></details></div>
+<div class="ex"><p><b>P2.</b> Solve the transportation problem: supplies \(20,30,25\); demands \(15,25,35\); costs \(\begin{pmatrix}4&6&8\\5&3&7\\8&5&4\end{pmatrix}\).</p><details><summary>Answer</summary><p>VAM already optimal: \(x_{11}=15,x_{13}=5,x_{22}=25,x_{23}=5,x_{33}=25\); cost \(60+40+75+35+100=310\). Potentials \(u=(0,-1,-4)\), \(v=(4,4,8)\); all \(\delta\ge0\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Solve: supplies \(6,1,10\); demands \(7,5,3,2\); costs \(\begin{pmatrix}2&3&11&7\\1&0&6&1\\5&8&15&9\end{pmatrix}\).</p><details><summary>Answer</summary><p>Minimum cost \(100\) (e.g. \(x_{12}=5,x_{13}=1,x_{23}=1,x_{31}=7,x_{33}=1,x_{34}=2\)); VAM start gives 102, one MODI improvement.</p></details></div>
+<div class="ex"><p><b>P4.</b> Why does a balanced transportation problem always have a feasible solution?</p><details><summary>Answer</summary><p>\(x_{ij}=a_ib_j/T\) (Theorem 1).</p></details></div>
+<div class="ex"><p><b>P5.</b> Give a transportation problem in which the NWCR start is degenerate, and state how to proceed.</p><details><summary>Answer</summary><p>Example 2: supplies \(20,30\), demands \(20,15,15\). Keep a zero allocation to maintain \(m+n-1\) cells.</p></details></div>
+<div class="ex"><p><b>P6.</b> Prove that a transportation BFS cannot contain a closed loop of basic cells.</p><details><summary>Answer</summary><p>Theorem 2: the \(\pm\varepsilon\) perturbation along a loop makes \(x\) a midpoint of two feasible points.</p></details></div>
+<div class="ex"><p><b>P7.</b> Solve Example 3 again with the capacity of \(F_3\) raised to 30 (so that the problem is balanced).</p><details><summary>Answer</summary><p>No dummy needed. Minimum cost \(535\): \(x_{12}=5,x_{13}=20,x_{14}=5,x_{21}=25,x_{24}=15,x_{32}=30\) (check: \(40+120+35+100+90+150=535\)).</p></details></div>
+<div class="ex"><p><b>P8.</b> In Example 4, the profit of route \(O_3\to D_4\) falls from 23 to 15. Does the optimal plan change?</p><details><summary>Answer</summary><p>No: the optimal plan of Example 4 does not use that route, and the other \(\delta\)'s are unaffected. Profit stays \(2860\); the modified cost of that empty cell is \(8\) and its \(\delta\) increases (it is even less attractive).</p></details></div>
+<div class="ex"><p><b>P9.</b> Solve the assignment problem \(\begin{pmatrix}12&30&21&15\\18&33&9&31\\44&25&24&21\\14&21&35&39\end{pmatrix}\).</p><details><summary>Answer</summary><p>Minimum \(63\); optimal assignments \(1\to1,2\to3,3\to4,4\to2\) and \(1\to4,2\to3,3\to2,4\to1\) (Example 7).</p></details></div>
+<div class="ex"><p><b>P10.</b> Maximise: profit matrix \(\begin{pmatrix}16&10&14&11\\14&11&15&15\\15&15&13&12\\13&12&14&15\end{pmatrix}\).</p><details><summary>Answer</summary><p>Subtract from 16: \(\begin{pmatrix}0&6&2&5\\2&5&1&1\\1&1&3&4\\3&4&2&1\end{pmatrix}\). Optimal: \(1\to1,2\to3,3\to2,4\to4\), profit \(16+15+15+15=61\).</p></details></div>
+<div class="ex"><p><b>P11.</b> In the matrix \(\begin{pmatrix}8&7&9&9\\5&2&7&8\\6&1&4&9\\2&3&2&6\end{pmatrix}\) person 2 cannot do job 1. Find the optimal assignment.</p><details><summary>Answer</summary><p>Set the \((2,1)\) entry to \(M\). Minimum cost \(17\): \(1\to4,2\to2,3\to3,4\to1\) (cost \(9+2+4+2\)). (The original problem has two optimal assignments, both of cost 17; this is the one that avoids \((2,1)\).)</p></details></div>
+<div class="ex"><p><b>P12.</b> Show that the assignment problem cannot be solved by a "greedy" row-by-row choice.</p><details><summary>Answer</summary><p>Matrix \(\begin{pmatrix}1&2\\1&100\end{pmatrix}\): greedy row 1 \(\to\)col 1 (cost 1) forces row 2 \(\to\)col 2 (100), total 101; optimal is \(1\to2,2\to1\), cost 3.</p></details></div>
+<div class="ex"><p><b>P13.</b> Find the shortest tour for the 4 cities with \(d_{12}=5,d_{13}=9,d_{14}=4,d_{23}=3,d_{24}=7,d_{34}=8\).</p><details><summary>Answer</summary><p>Tours: \(1\!-\!2\!-\!3\!-\!4\!-\!1\): \(5+3+8+4=20\); \(1\!-\!2\!-\!4\!-\!3\!-\!1\): \(5+7+8+9=29\); \(1\!-\!3\!-\!2\!-\!4\!-\!1\): \(9+3+7+4=23\). Shortest 20: \(1\to2\to3\to4\to1\).</p></details></div>
+<div class="ex"><p><b>P14.</b> Prove that the optimal cost of the assignment relaxation of a TSP is a lower bound, and give an example in which it is strictly smaller than the optimal tour.</p><details><summary>Answer</summary><p>Theorem 7. Example 10: bound 60, optimal tour 62.</p></details></div>
+
+<h2>9. UPSC-Style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> Find an initial basic feasible solution of the problem of Example 1 by Vogel's method and test it for optimality. (15 marks)</p>
+<details><summary>Solution</summary><p>See Example 1: VAM cost \(779\); MODI shows \(\delta_{22}=-18\), improving to the optimum \(743\).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Prove that in a transportation problem with \(m\) sources and \(n\) destinations a basic feasible solution has at most \(m+n-1\) positive allocations. (10 marks)</p>
+<details><summary>Solution</summary><p>Theorem 2.</p></details></div>
+<div class="ex"><p><b>Q3.</b> Solve the assignment problem \(\begin{pmatrix}11&7&10&17\\13&21&7&11\\13&13&15&13\\18&10&13&16\end{pmatrix}\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 6: minimum cost \(41\), \(A\to1,B\to3,C\to4,D\to2\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> A salesman must visit five towns with cost matrix as in Example 10. Find a least cost route. (15 marks)</p>
+<details><summary>Solution</summary><p>Example 10: \(1\to5\to2\to3\to4\to1\), cost 62.</p></details></div>
+<div class="ex"><p><b>Q5.</b> Prove that the optimality condition of the transportation algorithm (\(\delta_{ij}\ge0\)) is sufficient for optimality. (10 marks)</p>
+<details><summary>Solution</summary><p>Theorem 4(a): \(Z(x')=\sum\delta x'+\sum u_ia_i+\sum v_jb_j\ge\sum u_ia_i+\sum v_jb_j=Z(x)\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Show that adding a constant to each element of a row of an assignment matrix does not alter the optimal assignment, and use this to explain the Hungarian method. (10 marks)</p>
+<details><summary>Solution</summary><p>Theorem 5, and Theorem 6 for the covering step.</p></details></div>
+<div class="ex"><p><b>Q7.</b> A company has three plants (capacity 30, 40, 20 units) and four markets (demand 25, 35, 20, 20); unit costs are as in Example 3. Formulate and find the minimum shipping cost, stating the unmet demand. (15 marks)</p>
+<details><summary>Solution</summary><p>Example 3: minimum cost \(485\); \(10\) units of unmet demand at market 2.</p></details></div>
+
+<hr>
+<p class="nav"><a href="20-duality.html">&larr; Previous: 20. Duality, dual simplex, sensitivity</a> | <a href="index.html">Index</a> | <a href="22-pde-first-order.html">Next: 22. First-order PDEs &rarr;</a></p>
+</body></html>

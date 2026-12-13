@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30. Fluid Kinematics, Equation of Continuity, Euler's Equation, Bernoulli's Theorem</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>30. Fluid Kinematics, Equation of Continuity, Euler's Equation and Bernoulli's Theorem</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Eulerian and Lagrangian descriptions; material derivative and acceleration; streamlines, path lines, streak lines; velocity potential, irrotational and rotational flow, vorticity, circulation; equation of continuity (Cartesian, cylindrical, spherical); boundary surface and kinematic condition; stream function; pressure, Euler's equation of motion, Lamb's form; Bernoulli's theorem (steady, unsteady); applications: Torricelli, Venturi meter, Pitot tube, rotating liquid.</p>
+<p><b>Prerequisites:</b> Vector calculus: gradient, divergence, curl, divergence theorem and Stokes' theorem (Paper I Vector Analysis); partial differentiation and the chain rule; first-order ODEs (separable, exact).</p>
+<p><b>UPSC question style:</b> Typically 10-15 marks each: (i) derive the equation of continuity, or Euler's equation, or Bernoulli's equation; (ii) test whether a given velocity field is a possible incompressible motion, find a missing component, find streamlines/pathlines, vorticity, whether irrotational and the potential; (iii) prove the kinematic boundary condition and apply it to a given surface; (iv) application of Bernoulli (Venturi, Pitot, orifice, rotating liquid, U-tube oscillations).</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Particles of a fluid can be tracked one by one (as in mechanics), but the number of particles is huge and we usually care about what happens at a <i>place</i>. Fluid kinematics describes motion by a velocity <i>field</i> \(\mathbf q(\mathbf x,t)\) without regard to forces. The conservation of mass becomes a field equation (continuity); Newton's second law for a fluid element, with pressure as the only surface force, is Euler's equation; and its integral along a streamline is the celebrated Bernoulli equation, relating pressure and speed.</p>
+
+<h2>2. Descriptions of Motion; Material Derivative</h2>
+<div class="def"><p><b>Lagrangian description:</b> follow a particle labelled by its initial position \((a,b,c)\): \(\mathbf x=\mathbf x(a,b,c,t)\). <b>Eulerian description:</b> specify velocity \(\mathbf q=(u,v,w)\) at a fixed point as a function of \((x,y,z,t)\). A flow is <b>steady</b> if \(\partial\mathbf q/\partial t=0\) everywhere.</p></div>
+<div class="thm"><p><b>Theorem (material derivative).</b> For any property \(f(\mathbf x,t)\), its rate of change following a fluid particle is
+\[\frac{Df}{Dt}=\frac{\partial f}{\partial t}+u\frac{\partial f}{\partial x}+v\frac{\partial f}{\partial y}+w\frac{\partial f}{\partial z}=\frac{\partial f}{\partial t}+(\mathbf q\cdot\nabla)f.\]
+In particular the acceleration is \(\mathbf a=\dfrac{D\mathbf q}{Dt}=\dfrac{\partial\mathbf q}{\partial t}+(\mathbf q\cdot\nabla)\mathbf q\).</p>
+<p><b>Proof.</b> A particle follows \(\mathbf x(t)\) with \(\dot{\mathbf x}=\mathbf q\). By the chain rule, \(\dfrac{d}{dt}f(\mathbf x(t),t)=f_t+f_x\dot x+f_y\dot y+f_z\dot z\), and \(\dot x=u\), etc. &#9632;</p></div>
+<p>The term \(\partial\mathbf q/\partial t\) is the <b>local</b> acceleration, \((\mathbf q\cdot\nabla)\mathbf q\) is the <b>convective</b> acceleration (non-zero even in steady flow, for example a fluid speeding up in a nozzle).</p>
+
+<h2>3. Streamlines, Path Lines, Streak Lines</h2>
+<div class="def">
+<ul>
+<li>A <b>streamline</b> is a curve whose tangent at each point is along the velocity at that instant: \(\dfrac{dx}u=\dfrac{dy}v=\dfrac{dz}w\) (integrate holding \(t\) fixed).</li>
+<li>A <b>path line</b> is the trajectory of a particle: \(\dfrac{dx}{dt}=u,\ \dfrac{dy}{dt}=v,\ \dfrac{dz}{dt}=w\).</li>
+<li>A <b>streak line</b> at time \(t\) is the locus of all particles that have passed through a given fixed point at earlier times (the dye line).</li>
+</ul>
+In steady flow all three coincide. A <b>stream tube</b> is the surface formed by streamlines through a closed curve; there is no flow across it.</div>
+
+<div class="ex"><p><b>Example 1.</b> The velocity field is \(u=\dfrac{x}{1+t},\ v=y,\ w=0\). Find the streamline through \((x_0,y_0)\) at time \(t\) and the path line of the particle which is at \((x_0,y_0)\) at \(t=0\); show they differ.</p>
+<details><summary>Solution</summary>
+<p><i>Streamlines</i> (hold \(t\) fixed): \(\dfrac{dx}{x/(1+t)}=\dfrac{dy}{y}\Rightarrow(1+t)\dfrac{dx}x=\dfrac{dy}y\Rightarrow y=Cx^{1+t}\). Through \((x_0,y_0)\): \(y=y_0(x/x_0)^{1+t}\).</p>
+<p><i>Path line:</i> \(\dot x=\dfrac x{1+t}\Rightarrow x=x_0(1+t)\); \(\dot y=y\Rightarrow y=y_0e^t\). Eliminating \(t\): \(y=y_0\exp(x/x_0-1)\). At \(t=0\) the streamline is \(y=y_0x/x_0\), not the same curve (unsteady flow).</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Find the streamlines for \(u=2x,\ v=-2y,\ w=0\) (steady) and the acceleration of a particle.</p>
+<details><summary>Solution</summary>
+<p>\(dx/2x=-dy/2y\Rightarrow\ln x=-\ln y+c\Rightarrow xy=\) const (rectangular hyperbolas; a stagnation-point flow). Acceleration: \(a_x=uu_x+vu_y=2x\cdot2=4x\); \(a_y=uv_x+vv_y=(-2y)(-2)=4y\). So \(\mathbf a=4(x,y)\): outward from the origin, though speeds along the \(y\)-axis decrease.</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> For \(u=xt,\ v=-yt,\ w=0\) find the acceleration at \((1,1)\), \(t=2\).</p>
+<details><summary>Solution</summary>
+<p>\(a_x=u_t+uu_x+vu_y=x+(xt)(t)=x(1+t^2)\). \(a_y=v_t+uv_x+vv_y=-y+(-yt)(-t)=-y(1-t^2)\). At \((1,1),t=2\): \(a_x=5\), \(a_y=-1(1-4)=3\). So \(\mathbf a=(5,3,0)\).</p></details></div>
+
+<h2>4. Vorticity, Circulation, Irrotational Flow</h2>
+<div class="def">
+<p><b>Vorticity</b> \(\boldsymbol\zeta=\nabla\times\mathbf q\) (twice the local angular velocity of the fluid element). The flow is <b>irrotational</b> if \(\boldsymbol\zeta=0\) everywhere; then \(\mathbf q=\nabla\phi\) for a <b>velocity potential</b> \(\phi\) (some texts write \(\mathbf q=-\nabla\phi\); here and in Chapter 31 we use \(+\)). <b>Circulation</b> around a closed curve \(C\): \(\Gamma=\oint_C\mathbf q\cdot d\mathbf r=\iint_S\boldsymbol\zeta\cdot\mathbf n\,dS\) (Stokes). A <b>vortex line</b> is a curve tangent to \(\boldsymbol\zeta\).</p></div>
+<p>If \(\mathbf q=\nabla\phi\), then \(\nabla\times\mathbf q=0\) automatically; conversely, in a simply connected region, \(\nabla\times\mathbf q=0\) implies such a \(\phi\) exists. In a multiply connected region (e.g. around a vortex line) \(\phi\) may be multi-valued: the cyclic constant equals the circulation.</p>
+
+<div class="ex"><p><b>Example 4.</b> Show that \(\mathbf q=(y+z,\ z+x,\ x+y)\) is a possible incompressible irrotational flow and find its potential.</p>
+<details><summary>Solution</summary>
+<p>\(\nabla\cdot\mathbf q=0+0+0=0\). Curl: \((\partial_yw-\partial_zv,\ \partial_zu-\partial_xw,\ \partial_xv-\partial_yu)=(1-1,1-1,1-1)=0\). Potential: \(\phi_x=y+z\Rightarrow\phi=xy+xz+f(y,z)\); \(\phi_y=x+f_y=z+x\Rightarrow f_y=z\Rightarrow f=yz+g(z)\); \(\phi_z=x+y+g'=x+y\Rightarrow g'=0\). So \(\phi=xy+yz+zx\) (+const).</p></details></div>
+
+<div class="ex"><p><b>Example 5 (rigid rotation).</b> For \(\mathbf q=\boldsymbol\Omega\times\mathbf r\), \(\boldsymbol\Omega=\Omega\hat{\mathbf k}\), find the vorticity and circulation round a circle of radius \(R\) about the axis.</p>
+<details><summary>Solution</summary>
+<p>\(\mathbf q=(-\Omega y,\Omega x,0)\), \(\zeta_z=\partial_xv-\partial_yu=\Omega+\Omega=2\Omega\), so \(\boldsymbol\zeta=2\boldsymbol\Omega\). \(\Gamma=\oint q_\theta R\,d\theta=\Omega R\cdot R\cdot2\pi=2\pi\Omega R^2=\zeta\cdot\pi R^2\) (Stokes). &#10003;</p></details></div>
+
+<div class="ex"><p><b>Example 6 (the line vortex).</b> Show that \(u=\dfrac{-ky}{x^2+y^2},\ v=\dfrac{kx}{x^2+y^2}\) is irrotational (away from the origin), incompressible, and has circulation \(2\pi k\) about any circuit enclosing the origin.</p>
+<details><summary>Solution</summary>
+<p>With \(r^2=x^2+y^2\): \(u_x=\dfrac{2kxy}{r^4}\), \(v_y=-\dfrac{2kxy}{r^4}\Rightarrow\nabla\cdot\mathbf q=0\). \(v_x=k\dfrac{r^2-2x^2}{r^4}\), \(u_y=-k\dfrac{r^2-2y^2}{r^4}\), so \(v_x-u_y=k\dfrac{2r^2-2x^2-2y^2}{r^4}=0\). In polar form \(q_\theta=k/r\), \(q_r=0\); on a circle of radius \(r\), \(\Gamma=\frac kr\cdot2\pi r=2\pi k\) independent of \(r\). The potential \(\phi=k\theta\) is multi-valued. Where Stokes fails: the origin is a singularity where the vorticity is a delta function.</p></details></div>
+
+<h2>5. Equation of Continuity</h2>
+<div class="thm"><p><b>Theorem (conservation of mass).</b> For a fluid of density \(\rho(\mathbf x,t)\) and velocity \(\mathbf q\), with no sources or sinks,
+\[\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf q)=0,\quad\text{equivalently}\quad\frac{D\rho}{Dt}+\rho\,\nabla\cdot\mathbf q=0.\]
+For an incompressible fluid (\(D\rho/Dt=0\)), \(\nabla\cdot\mathbf q=0\).</p>
+<p><b>Proof.</b> Fix an arbitrary region \(V\) with boundary \(S\) and outward unit normal \(\mathbf n\). Mass inside is \(\iiint_V\rho\,dV\); its rate of increase equals the mass flowing in through \(S\): \(\dfrac{d}{dt}\iiint_V\rho\,dV=-\iint_S\rho\mathbf q\cdot\mathbf n\,dS\). Since \(V\) is fixed we may differentiate under the integral; apply the divergence theorem to the right side: \(\iiint_V\Big[\dfrac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf q)\Big]dV=0\). As \(V\) is arbitrary and the integrand continuous, the integrand vanishes. The second form is the product rule \(\nabla\cdot(\rho\mathbf q)=\mathbf q\cdot\nabla\rho+\rho\nabla\cdot\mathbf q\) plus \(D\rho/Dt=\rho_t+\mathbf q\cdot\nabla\rho\). &#9632;</p></div>
+
+<div class="note"><p><b>Elementary derivation (cuboid).</b> In time \(\delta t\) the mass entering the face \(x\) of a box \(\delta x\delta y\delta z\) is \(\rho u\,\delta y\delta z\delta t\), leaving through \(x+\delta x\): \([\rho u+\partial_x(\rho u)\delta x]\delta y\delta z\delta t\). Adding the \(y,z\) faces and equating the net inflow to the increase \(\partial_t\rho\,\delta x\delta y\delta z\,\delta t\) gives the same equation.</p></div>
+
+<h3>Forms in other coordinates (incompressible, \(\nabla\cdot\mathbf q=0\))</h3>
+\[\text{Cylindrical }(r,\theta,z):\ \frac1r\frac{\partial(rq_r)}{\partial r}+\frac1r\frac{\partial q_\theta}{\partial\theta}+\frac{\partial q_z}{\partial z}=0.\]
+\[\text{Spherical }(r,\theta,\phi):\ \frac1{r^2}\frac{\partial(r^2q_r)}{\partial r}+\frac1{r\sin\theta}\frac{\partial(\sin\theta\,q_\theta)}{\partial\theta}+\frac1{r\sin\theta}\frac{\partial q_\phi}{\partial\phi}=0.\]
+For compressible flow replace \(\mathbf q\) by \(\rho\mathbf q\) and add \(\partial\rho/\partial t\).
+
+<div class="ex"><p><b>Example 7.</b> Find \(w\) such that \(u=x^2-yz,\ v=y^2-zx\) (and \(w=0\) on \(z=0\)) is a possible incompressible flow.</p>
+<details><summary>Solution</summary>
+<p>\(u_x=2x,\ v_y=2y\), so \(w_z=-2(x+y)\), \(w=-2(x+y)z+f(x,y)\). Condition \(w=0\) at \(z=0\) gives \(f=0\). Therefore \(w=-2(x+y)z\).</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Is the axisymmetric field \(q_r=k/r^2\) (spherical, radial) incompressible? And the 2D field \(q_r=k/r\) (cylindrical)?</p>
+<details><summary>Solution</summary>
+<p>Spherical: \(\frac1{r^2}\partial_r(r^2\cdot k/r^2)=\frac1{r^2}\partial_rk=0\) &#10003; (a point source in 3D; volume flux \(4\pi r^2\cdot k/r^2=4\pi k\)). Cylindrical: \(\frac1r\partial_r(r\cdot k/r)=0\) &#10003; (a 2D line source, flux \(2\pi k\)). Both valid for \(r>0\).</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> A compressible one-dimensional flow has \(u=\dfrac{x}{1+t}\). Find \(\rho(x,t)\) if \(\rho=\rho_0\) at \(t=0\) uniformly.</p>
+<details><summary>Solution</summary>
+<p>\(\rho_t+(\rho u)_x=0\Rightarrow\rho_t+\dfrac{x}{1+t}\rho_x+\dfrac{\rho}{1+t}=0\). Along a particle \(D\rho/Dt=-\rho/(1+t)\) so \(\rho=\rho_0/(1+t)\) (uniform in \(x\)). Check: \(\rho_t=-\rho_0/(1+t)^2\); \((\rho u)_x=\rho_0/(1+t)^2\). Sum \(=0\). &#10003;</p></details></div>
+
+<h2>6. Boundary Surface and the Kinematic Condition</h2>
+<div class="thm"><p><b>Theorem.</b> If \(F(\mathbf x,t)=0\) is a surface composed always of the same fluid particles (a <i>material</i> surface, e.g. a free surface or the boundary of a moving body in contact with the fluid), then \(\dfrac{DF}{Dt}=\dfrac{\partial F}{\partial t}+\mathbf q\cdot\nabla F=0\) on \(F=0\). Equivalently, the normal velocity of the fluid equals the normal velocity of the surface: \(\mathbf q\cdot\mathbf n=\mathbf U_S\cdot\mathbf n\). At a rigid fixed boundary, \(\mathbf q\cdot\mathbf n=0\).</p>
+<p><b>Proof.</b> A particle on the surface stays on it: \(F(\mathbf x(t),t)=0\) for all \(t\); differentiating along the particle path gives \(DF/Dt=0\). Since the surface moves with normal speed \(-F_t/|\nabla F|\) (differentiate \(F(\mathbf x+\mathbf n\,\delta s,t+\delta t)=0\)) and \(\mathbf n=\nabla F/|\nabla F|\), the second form follows. &#9632;</p></div>
+
+<div class="ex"><p><b>Example 10.</b> Show that \(F=x^2+y^2-R^2(1+t)^2=0\) is a possible boundary surface for the flow \(u=\dfrac x{1+t},\ v=\dfrac y{1+t}\).</p>
+<details><summary>Solution</summary>
+<p>\(\dfrac{DF}{Dt}=F_t+uF_x+vF_y=-2R^2(1+t)+\dfrac{x}{1+t}2x+\dfrac y{1+t}2y=\dfrac{2(x^2+y^2)}{1+t}-2R^2(1+t)\). On \(F=0\), \(x^2+y^2=R^2(1+t)^2\), so \(DF/Dt=2R^2(1+t)-2R^2(1+t)=0\). &#10003;</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> For \(\mathbf q=(ax,\ ay,\ -2az)\), show that the surfaces \(G=z(x^2+y^2)=\) const are stream surfaces (and that the flow is incompressible).</p>
+<details><summary>Solution</summary>
+<p>A stream surface satisfies \(\mathbf q\cdot\nabla G=0\). \(\nabla G=(2xz,\ 2yz,\ x^2+y^2)\), so \(\mathbf q\cdot\nabla G=2ax^2z+2ay^2z-2az(x^2+y^2)=0\). &#10003; Also \(\nabla\cdot\mathbf q=a+a-2a=0\). (The streamlines are the curves \(y/x=\) const, \(z(x^2+y^2)=\) const: a flow impinging on the plane \(z=0\) and spreading out.)</p></details></div>
+
+<h2>7. Stream Function (Two-dimensional Incompressible Flow)</h2>
+<div class="thm"><p><b>Theorem.</b> For 2D incompressible flow \(\mathbf q=(u,v)\) there is a function \(\psi(x,y,t)\) with \(u=\dfrac{\partial\psi}{\partial y},\ v=-\dfrac{\partial\psi}{\partial x}\). Then (i) \(\psi=\) const along each streamline; (ii) the volume flux (per unit depth) across any curve joining \(A\) to \(B\) is \(\psi_B-\psi_A\) (the sign depends on the direction of traverse; the magnitude is \(|\psi_B-\psi_A|\)); (iii) the flow is irrotational iff \(\nabla^2\psi=0\). In polar form: \(q_r=\dfrac1r\dfrac{\partial\psi}{\partial\theta}\), \(q_\theta=-\dfrac{\partial\psi}{\partial r}\).</p>
+<p><b>Proof.</b> \(u_x+v_y=0\) is the exactness condition of the 1-form \(u\,dy-v\,dx\), so \(d\psi=u\,dy-v\,dx\) defines \(\psi\) up to a constant. (i) Along a streamline \(dx/u=dy/v\), i.e. \(u\,dy-v\,dx=0\), so \(d\psi=0\). (ii) The flux across \(d\mathbf s=(dx,dy)\) is \(\mathbf q\cdot\mathbf n\,ds\) with \(\mathbf n\,ds=(dy,-dx)\): \(u\,dy-v\,dx=d\psi\); integrate. (iii) \(\zeta=v_x-u_y=-\psi_{xx}-\psi_{yy}=-\nabla^2\psi\). &#9632;</p></div>
+
+<div class="ex"><p><b>Example 12.</b> Find the stream function for \(u=2x,\ v=-2y\) (Example 2). Find the flux between the streamlines through \((1,1)\) and \((2,1)\).</p>
+<details><summary>Solution</summary>
+<p>\(\psi_y=2x\Rightarrow\psi=2xy+f(x)\); \(-\psi_x=-2y-f'=-2y\Rightarrow f'=0\). \(\psi=2xy\). Check \(\nabla^2\psi=0\): irrotational. Values: \(\psi(1,1)=2\), \(\psi(2,1)=4\): flux \(=2\) per unit depth.</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Given \(\psi=Ur\sin\theta\) (polar), find \(\mathbf q\).</p>
+<details><summary>Solution</summary>
+<p>\(q_r=\frac1r\psi_\theta=U\cos\theta\), \(q_\theta=-\psi_r=-U\sin\theta\). In Cartesians, \(\psi=Uy\Rightarrow u=U,v=0\): a uniform stream along \(+x\).</p></details></div>
+
+<h2>8. Pressure and Euler's Equation of Motion</h2>
+<p>An <b>ideal (inviscid) fluid</b> can sustain only normal stress: across any surface element with unit normal \(\mathbf n\) the force per unit area exerted on the side into which \(\mathbf n\) points is \(-p\,\mathbf n\) with \(p\) independent of orientation (Pascal). <b>Hydrostatics:</b> with body force per unit mass \(\mathbf F\) and no motion, \(\nabla p=\rho\mathbf F\); for gravity, \(p=p_0+\rho gh\) at depth \(h\) in a constant-density fluid.</p>
+
+<div class="thm"><p><b>Theorem (Euler's equation).</b> For an inviscid fluid acted on by body force \(\mathbf F\) per unit mass,
+\[\frac{D\mathbf q}{Dt}=\frac{\partial\mathbf q}{\partial t}+(\mathbf q\cdot\nabla)\mathbf q=\mathbf F-\frac1\rho\nabla p.\]
+In components: \(\dfrac{Du}{Dt}=F_x-\dfrac1\rho\dfrac{\partial p}{\partial x}\), etc.</p>
+<p><b>Proof.</b> Take a material volume \(V(t)\) (always the same particles) of mass \(m=\iiint\rho\,dV\). Newton's law: rate of change of momentum \(=\) body force \(+\) pressure force:
+\[\frac{d}{dt}\iiint_V\rho\mathbf q\,dV=\iiint_V\rho\mathbf F\,dV-\iint_Sp\mathbf n\,dS=\iiint_V(\rho\mathbf F-\nabla p)\,dV,\]
+using \(\iint p\mathbf n\,dS=\iiint\nabla p\,dV\) (divergence theorem applied to each component). Since the mass \(\rho\,dV\) of each element is conserved, \(\dfrac d{dt}\iiint\rho\mathbf q\,dV=\iiint\rho\dfrac{D\mathbf q}{Dt}dV\). V arbitrary \(\Rightarrow\rho\dfrac{D\mathbf q}{Dt}=\rho\mathbf F-\nabla p\). &#9632;</p>
+<p><i>(Element form.)</i> On a box \(\delta x\delta y\delta z\) the net \(x\)-force from pressure is \(p\,\delta y\delta z-(p+\tfrac{\partial p}{\partial x}\delta x)\delta y\delta z=-\tfrac{\partial p}{\partial x}\delta V\); equate to \(\rho\delta V\,Du/Dt-\rho F_x\delta V\).</p></div>
+
+<div class="thm"><p><b>Lamb's form.</b> Using \((\mathbf q\cdot\nabla)\mathbf q=\nabla(\tfrac12q^2)-\mathbf q\times(\nabla\times\mathbf q)\) (a vector identity),
+\[\frac{\partial\mathbf q}{\partial t}+\nabla\Big(\frac{q^2}2\Big)+\boldsymbol\zeta\times\mathbf q=\mathbf F-\frac1\rho\nabla p.\]
+</p><p><b>Proof of the identity.</b> The \(x\)-component of \(\mathbf q\times(\nabla\times\mathbf q)\) is \(v(v_x-u_y)-w(u_z-w_x)=vv_x+ww_x-vu_y-wu_z\). Adding \((\mathbf q\cdot\nabla)u=uu_x+vu_y+wu_z\) gives \(uu_x+vv_x+ww_x=\partial_x(\tfrac12q^2)\). &#9632;</p></div>
+
+<h2>9. Bernoulli's Theorem</h2>
+<div class="thm"><p><b>Theorem.</b> Let the body force be conservative, \(\mathbf F=-\nabla\Omega\) (gravity: \(\Omega=gz\), \(z\) upward), and let the fluid be barotropic (\(p=p(\rho)\)); define \(P=\int dp/\rho\), so \(\nabla P=\nabla p/\rho\).
+<br>(a) <b>Steady flow:</b> \(\dfrac{q^2}2+P+\Omega=\) const along each streamline (and along each vortex line).
+<br>(b) <b>Steady irrotational flow:</b> \(\dfrac{q^2}2+P+\Omega=\) the <i>same</i> constant throughout the fluid.
+<br>(c) <b>Unsteady irrotational flow</b> (\(\mathbf q=\nabla\phi\)): \(\dfrac{\partial\phi}{\partial t}+\dfrac{q^2}2+P+\Omega=f(t)\) throughout the fluid.
+<br>For an incompressible fluid with gravity, \(\dfrac p\rho+\dfrac12q^2+gz=\) const.</p>
+<p><b>Proof.</b> Lamb's form becomes \(\dfrac{\partial\mathbf q}{\partial t}+\boldsymbol\zeta\times\mathbf q=-\nabla H\), \(H=\tfrac12q^2+P+\Omega\). (a) Steady: \(\boldsymbol\zeta\times\mathbf q=-\nabla H\). Dot with \(\mathbf q\): \(\mathbf q\cdot(\boldsymbol\zeta\times\mathbf q)=0\), so \(\mathbf q\cdot\nabla H=0\): \(H\) does not change along a streamline (dot with \(\boldsymbol\zeta\) for vortex lines). (b) If also \(\boldsymbol\zeta=0\), \(\nabla H=0\): \(H\) constant everywhere. (c) With \(\boldsymbol\zeta=0\), \(\mathbf q=\nabla\phi\): \(\nabla\big(\phi_t+H\big)=0\), so \(\phi_t+H\) depends on \(t\) only; the function \(f(t)\) can be absorbed into \(\phi\) (replace \(\phi\) by \(\phi-\int f\,dt\), which does not change \(\mathbf q\)). &#9632;</p></div>
+
+<div class="note"><p><b>Energy interpretation.</b> In \(\dfrac p\rho+\dfrac12q^2+gz=C\) each term has dimension of energy per unit mass: pressure energy, kinetic energy, potential energy. Divide by \(g\): \(\dfrac p{\rho g}+\dfrac{q^2}{2g}+z=\) "head" (pressure head, velocity head, elevation).</p></div>
+
+<h2>10. Applications of Bernoulli's Theorem</h2>
+
+<div class="ex"><p><b>Example 14 (Torricelli).</b> A large open tank has a small orifice at depth \(h\) below the free surface. Find the efflux speed and the volume flow rate.</p>
+<details><summary>Solution</summary>
+<p>Streamline from the free surface (speed \(\approx0\), pressure \(p_a\)) to the jet (pressure \(p_a\), speed \(v\)), height difference \(h\): \(\dfrac{p_a}\rho+0+gh=\dfrac{p_a}\rho+\dfrac12v^2\Rightarrow v=\sqrt{2gh}\) (as in free fall). Flow rate \(Q=C_cA\sqrt{2gh}\) where \(C_c\approx0.62\) is the contraction coefficient (vena contracta); for an ideal jet \(Q=A\sqrt{2gh}\).</p></details></div>
+
+<div class="ex"><p><b>Example 15 (Venturi meter).</b> Incompressible flow in a pipe of cross-section \(A_1\) passes a throat of area \(A_2<A_1\); the pressure difference \(p_1-p_2\) is measured. Find the volume flow rate \(Q\).</p>
+<details><summary>Solution</summary>
+<p>Continuity: \(A_1v_1=A_2v_2=Q\). Bernoulli on a horizontal streamline: \(p_1-p_2=\tfrac12\rho(v_2^2-v_1^2)=\tfrac12\rho v_1^2\Big(\dfrac{A_1^2}{A_2^2}-1\Big)\). So
+\[v_1=A_2\sqrt{\frac{2(p_1-p_2)}{\rho(A_1^2-A_2^2)}},\quad Q=A_1A_2\sqrt{\frac{2(p_1-p_2)}{\rho(A_1^2-A_2^2)}}.\]
+If a manometer with liquid of density \(\sigma\) shows a height difference \(h\): \(p_1-p_2=(\sigma-\rho)gh\).</p></details></div>
+
+<div class="ex"><p><b>Example 16 (Pitot tube).</b> A tube facing a steady stream of speed \(U\) measures the stagnation pressure \(p_0\); the static pressure is \(p\). Find \(U\).</p>
+<details><summary>Solution</summary>
+<p>Along the streamline reaching the stagnation point (speed 0): \(p+\tfrac12\rho U^2=p_0\Rightarrow U=\sqrt{2(p_0-p)/\rho}\).</p></details></div>
+
+<div class="ex"><p><b>Example 17 (oscillations in a U-tube).</b> Liquid of total column length \(L\) in a uniform U-tube of small cross-section is slightly displaced. Find the period of oscillation.</p>
+<details><summary>Solution</summary>
+<p>Use unsteady Bernoulli along the tube from surface 1 to surface 2, where pressures are both \(p_a\) and speeds have equal magnitude: \(\int_1^2\dfrac{\partial q}{\partial t}ds+\Big[\dfrac{p}\rho+\dfrac{q^2}2+gz\Big]_1^2=0\). The speed \(q(t)\) is the same along a uniform tube, so \(\int\partial_tq\,ds=L\ddot z\) where \(z\) is the displacement of surface 1 (say it moves down by \(z\)). Let surface 1 be at height \(z\) above and surface 2 at height \(-z\) relative to the equilibrium level, and let \(s\) run from 1 to 2. The flow speed along \(s\) is \(-\dot z\), so \(\int\partial_tq\,ds=-L\ddot z\), and the elevation term is \(g(-z-z)=-2gz\). Hence \(-L\ddot z-2gz=0\), i.e. \(\ddot z+\dfrac{2g}Lz=0\). Period \(2\pi\sqrt{L/2g}\).</p></details></div>
+
+<div class="ex"><p><b>Example 18 (rotating liquid).</b> A cylindrical vessel of liquid rotates steadily about its vertical axis with angular velocity \(\omega\). Find the shape of the free surface.</p>
+<details><summary>Solution</summary>
+<p>Rigid rotation: \(\mathbf q=\omega r\hat{\boldsymbol\theta}\) (in an inertial frame). Euler's equation radial component: \(-\dfrac{q_\theta^2}r=-\dfrac1\rho\dfrac{\partial p}{\partial r}\Rightarrow\dfrac{\partial p}{\partial r}=\rho\omega^2r\); vertical: \(\dfrac{\partial p}{\partial z}=-\rho g\). Hence \(p=p_0+\tfrac12\rho\omega^2r^2-\rho gz\). On the free surface \(p=p_a\): \(z=z_0+\dfrac{\omega^2r^2}{2g}\), a paraboloid of revolution. (Bernoulli does not apply across streamlines here since the flow is rotational.)</p></details></div>
+
+<div class="ex"><p><b>Example 19.</b> Water (\(\rho=1000\ \text{kg/m}^3\)) flows through a horizontal pipe narrowing from diameter 20 cm to 10 cm. If the pressure in the wide section is \(2\times10^5\) Pa and the speed there is 2 m/s, find the pressure and speed in the narrow section.</p>
+<details><summary>Solution</summary>
+<p>\(v_2=v_1(A_1/A_2)=2\cdot(20/10)^2=8\) m/s. Bernoulli: \(p_2=p_1+\tfrac12\rho(v_1^2-v_2^2)=2\times10^5+500(4-64)=2\times10^5-3\times10^4=1.7\times10^5\) Pa.</p></details></div>
+
+<div class="ex"><p><b>Example 20 (siphon).</b> A siphon discharges at a level \(h\) below the free surface of a tank; its highest point is \(H\) above the surface. Find the discharge speed and the pressure at the crest.</p>
+<details><summary>Solution</summary>
+<p>Free surface to outlet: \(v=\sqrt{2gh}\). At the crest (same speed \(v\) in a uniform tube): \(p_a/\rho=p_c/\rho+\tfrac12v^2+gH\Rightarrow p_c=p_a-\rho g(h+H)\). The siphon fails (cavitation) when \(p_c\) falls to the vapour pressure, so \(H+h\le p_a/\rho g\approx10\) m for water.</p></details></div>
+
+<div class="ex"><p><b>Example 21 (Euler's equation, steady unidirectional).</b> Gas flows steadily along a duct with \(\rho u\,A=\) const. Show \(u\,du=-dp/\rho\) and deduce that in a nozzle the speed increases as pressure falls.</p>
+<details><summary>Solution</summary>
+<p>Steady 1D Euler: \(u\dfrac{du}{dx}=-\dfrac1\rho\dfrac{dp}{dx}\Rightarrow u\,du=-\dfrac{dp}\rho\). Since \(\rho>0\), \(du\) and \(dp\) have opposite signs: velocity increases iff pressure decreases.</p></details></div>
+
+<h2>10A. Local Motion of a Fluid Element; Lagrangian Continuity</h2>
+<div class="thm"><p><b>Theorem (Cauchy-Stokes decomposition).</b> Near a point \(\mathbf x\), with \(\delta\mathbf x\) small,
+\[\mathbf q(\mathbf x+\delta\mathbf x)=\mathbf q(\mathbf x)+\tfrac12\boldsymbol\zeta\times\delta\mathbf x+\mathbf e\,\delta\mathbf x,\]
+where \(\mathbf e\) is the symmetric rate-of-strain matrix \(e_{ij}=\tfrac12(\partial_jq_i+\partial_iq_j)\). The motion is thus a translation, a rigid rotation of angular velocity \(\tfrac12\boldsymbol\zeta\), and a pure strain; \(\mathrm{tr}\,\mathbf e=\nabla\cdot\mathbf q\) is the rate of volume expansion per unit volume.</p>
+<p><b>Proof.</b> Taylor: \(\delta q_i=\sum_j(\partial_jq_i)\delta x_j\). Split the gradient matrix \(\partial_jq_i=e_{ij}+\omega_{ij}\), \(\omega_{ij}=\tfrac12(\partial_jq_i-\partial_iq_j)\) antisymmetric. For example \(\omega_{12}=\tfrac12(\partial_2q_1-\partial_1q_2)=-\tfrac12\zeta_3\), \(\omega_{21}=\tfrac12\zeta_3\), etc.; \(\sum_j\omega_{ij}\delta x_j=\tfrac12(\boldsymbol\zeta\times\delta\mathbf x)_i\) (check \(i=1\): \(\omega_{12}\delta x_2+\omega_{13}\delta x_3=-\tfrac12\zeta_3\delta x_2+\tfrac12\zeta_2\delta x_3=\tfrac12(\boldsymbol\zeta\times\delta\mathbf x)_1\)). &#9632;</p></div>
+<div class="ex"><p><b>Example 22.</b> For the flow \(u=x,\ v=-y\) find the strain matrix, and show an initially circular blob of fluid becomes an ellipse of equal area.</p>
+<details><summary>Solution</summary>
+<p>\(\mathbf e=\mathrm{diag}(1,-1)\), \(\zeta=0\), \(\nabla\cdot\mathbf q=0\). Particles: \(x=x_0e^t,\ y=y_0e^{-t}\). The circle \(x_0^2+y_0^2=R^2\) becomes \(x^2e^{-2t}+y^2e^{2t}=R^2\): ellipse with semi-axes \(Re^t,Re^{-t}\); area \(\pi R^2\) unchanged (incompressible).</p></details></div>
+
+<div class="thm"><p><b>Lagrangian continuity.</b> If \((a,b,c)\) label particles by their positions at \(t=0\), where the density is \(\rho_0(a,b,c)\), then \(\rho\,J=\rho_0\) with \(J=\dfrac{\partial(x,y,z)}{\partial(a,b,c)}\). Incompressibility is \(J=1\).</p>
+<p><b>Proof.</b> The element \(da\,db\,dc\) maps to a volume \(J\,da\,db\,dc\); its mass \(\rho_0\,da\,db\,dc\) is conserved, so \(\rho J\,da\,db\,dc=\rho_0\,da\,db\,dc\). &#9632;</p></div>
+<div class="ex"><p><b>Example 23.</b> Is the motion \(x=a e^{t},\ y=be^{-t},\ z=c\) incompressible? And \(x=a(1+t),\ y=b,\ z=c\)?</p>
+<details><summary>Solution</summary>
+<p>First: \(J=\begin{vmatrix}e^t&0&0\\0&e^{-t}&0\\0&0&1\end{vmatrix}=1\): incompressible. Second: \(J=1+t\ne1\): density falls as \(\rho=\rho_0/(1+t)\) (matches Example 9 with \(u=x/(1+t)\)).</p></details></div>
+
+<h2>11. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Dropping the convective terms.</b> \(a_x=u_t+uu_x+vu_y+wu_z\); in steady flow \(a\ne0\) in general.</li>
+<li><b>Streamline vs pathline.</b> For streamlines, integrate \(dx/u=dy/v\) holding \(t\) as a constant; for pathlines solve \(dx/dt=u\) and eliminate \(t\). They coincide only in steady flow.</li>
+<li><b>Incompressible \(\ne\) constant density in the equation of continuity written as \(\nabla\cdot\mathbf q=0\).</b> That form needs \(D\rho/Dt=0\), not \(\partial\rho/\partial t=0\). A stratified fluid in steady motion may have \(\rho\) varying in space and still be incompressible (\(D\rho/Dt=0\)).</li>
+<li><b>Bernoulli's constant:</b> for rotational flow it is constant only along a streamline; the constant changes from streamline to streamline. Do not apply it across the vortex of Example 18.</li>
+<li><b>Unsteady Bernoulli</b> requires irrotational flow and includes \(\partial\phi/\partial t\).</li>
+<li><b>Gauge vs absolute pressure.</b> Write \(p_a\) on both sides at free surfaces; it then cancels.</li>
+<li><b>Kinematic condition:</b> use \(DF/Dt=0\) on the surface, not everywhere.</li>
+<li><b>Cylindrical divergence:</b> remember the factor \(r\) inside the derivative: \(\frac1r\partial_r(rq_r)\), not \(\partial_rq_r\).</li>
+<li><b>Trick:</b> for a 2D incompressible flow, find \(\psi\) first: streamlines are then \(\psi=\) const, and irrotationality is \(\nabla^2\psi=0\).</li>
+<li><b>Trick:</b> to test a surface \(F=0\) as a stream surface use \(\mathbf q\cdot\nabla F=0\); as a boundary of a moving fluid use \(F_t+\mathbf q\cdot\nabla F=0\).</li>
+</ul>
+
+<h2>12. Formula Sheet</h2>
+<table>
+<tr><th>Item</th><th>Formula</th></tr>
+<tr><td>Material derivative</td><td>\(\frac D{Dt}=\partial_t+\mathbf q\cdot\nabla\)</td></tr>
+<tr><td>Acceleration</td><td>\(\partial_t\mathbf q+(\mathbf q\cdot\nabla)\mathbf q=\partial_t\mathbf q+\nabla\frac{q^2}2+\boldsymbol\zeta\times\mathbf q\)</td></tr>
+<tr><td>Streamline / pathline</td><td>\(\frac{dx}u=\frac{dy}v=\frac{dz}w\) / \(\frac{dx}{dt}=u\) etc.</td></tr>
+<tr><td>Vorticity, circulation</td><td>\(\boldsymbol\zeta=\nabla\times\mathbf q\); \(\Gamma=\oint\mathbf q\cdot d\mathbf r=\iint\boldsymbol\zeta\cdot\mathbf n\,dS\)</td></tr>
+<tr><td>Continuity</td><td>\(\rho_t+\nabla\cdot(\rho\mathbf q)=0\); incompressible \(\nabla\cdot\mathbf q=0\)</td></tr>
+<tr><td>Cylindrical / spherical continuity</td><td>\(\frac{(rq_r)_r}r+\frac{(q_\theta)_\theta}r+(q_z)_z=0\); \(\frac{(r^2q_r)_r}{r^2}+\frac{(\sin\theta q_\theta)_\theta}{r\sin\theta}+\frac{(q_\phi)_\phi}{r\sin\theta}=0\)</td></tr>
+<tr><td>Stream function</td><td>\(u=\psi_y,\ v=-\psi_x\); polar \(q_r=\psi_\theta/r\), \(q_\theta=-\psi_r\)</td></tr>
+<tr><td>Kinematic boundary</td><td>\(DF/Dt=0\) on \(F=0\)</td></tr>
+<tr><td>Euler</td><td>\(\frac{D\mathbf q}{Dt}=\mathbf F-\frac1\rho\nabla p\)</td></tr>
+<tr><td>Bernoulli (steady, incompressible, gravity)</td><td>\(\frac p\rho+\frac12q^2+gz=\) const on a streamline</td></tr>
+<tr><td>Bernoulli (unsteady, irrotational)</td><td>\(\phi_t+\frac12q^2+\frac p\rho+\Omega=f(t)\)</td></tr>
+<tr><td>Torricelli</td><td>\(v=\sqrt{2gh}\)</td></tr>
+<tr><td>Venturi</td><td>\(Q=A_1A_2\sqrt{\dfrac{2\Delta p}{\rho(A_1^2-A_2^2)}}\)</td></tr>
+<tr><td>Pitot</td><td>\(p_0=p+\tfrac12\rho U^2\)</td></tr>
+</table>
+
+<h2>13. Practice Problems</h2>
+
+<div class="ex"><p><b>P1.</b> Find the acceleration of the field \(u=x+t,\ v=y-t,\ w=0\).</p>
+<details><summary>Answer</summary><p>\(a_x=u_t+uu_x+vu_y=1+(x+t)=x+t+1\); \(a_y=v_t+uv_x+vv_y=-1+(y-t)=y-t-1\).</p></details></div>
+
+<div class="ex"><p><b>P2.</b> For \(u=1,\ v=t,\ w=0\) find the streamlines at time \(t\) and the path line of the particle at \((x_0,y_0)\) at \(t=0\).</p>
+<details><summary>Answer</summary><p>Streamlines: \(dx/1=dy/t\Rightarrow y=tx+c\). Path line: \(x=x_0+t,\ y=y_0+t^2/2\), i.e. \(y=y_0+\tfrac12(x-x_0)^2\), a parabola (different from the streamlines).</p></details></div>
+
+<div class="ex"><p><b>P3.</b> Show that \(\mathbf q=(x,y,z)/r^3\) (\(r^2=x^2+y^2+z^2\)) is incompressible and irrotational for \(r\ne0\), and find \(\phi\).</p>
+<details><summary>Answer</summary><p>\(\partial_x(xr^{-3})=r^{-3}-3x^2r^{-5}\); sum over components \(=3r^{-3}-3r^{-3}=0\). \(\mathbf q=\hat{\mathbf r}/r^2\) is radial and depends on \(r\) only, so curl \(=0\); \(\phi=-1/r\).</p></details></div>
+
+<div class="ex"><p><b>P4.</b> For the linear field \(u=a_1x+b_1y+c_1z,\ v=a_2x+b_2y+c_2z,\ w=a_3x+b_3y+c_3z\) (constants), find the conditions for incompressibility and irrotationality.</p>
+<details><summary>Answer</summary><p>Incompressible: \(a_1+b_2+c_3=0\). Irrotational: \(c_2=b_3,\ a_3=c_1,\ b_1=a_2\) (the coefficient matrix is symmetric).</p></details></div>
+
+<div class="ex"><p><b>P5.</b> Show that \(\mathbf q=(2xy,\ x^2-y^2,\ 0)\) is a possible irrotational incompressible flow; find \(\phi\) and \(\psi\).</p>
+<details><summary>Answer</summary><p>\(u_x+v_y=2y-2y=0\); \(v_x-u_y=2x-2x=0\). \(\phi_x=2xy\Rightarrow\phi=x^2y+f(y)\), \(\phi_y=x^2+f'=x^2-y^2\Rightarrow\phi=x^2y-\tfrac13y^3\). \(\psi_y=2xy\Rightarrow\psi=xy^2+g(x)\), \(-\psi_x=-y^2-g'=x^2-y^2\Rightarrow g=-\tfrac13x^3\); \(\psi=xy^2-\tfrac13x^3\), which is harmonic.</p></details></div>
+
+<div class="ex"><p><b>P6.</b> The flow \(u=kx,\ v=-ky\) (steady, no body force). Find the pressure \(p(x,y)\) if \(p=p_0\) at the origin.</p>
+<details><summary>Answer</summary><p>Irrotational, so Bernoulli holds everywhere: \(p+\tfrac12\rho k^2(x^2+y^2)=p_0\), \(p=p_0-\tfrac12\rho k^2(x^2+y^2)\). (Check with Euler: \(uu_x=k^2x=-p_x/\rho\).)</p></details></div>
+
+<div class="ex"><p><b>P7.</b> A Venturi meter has pipe area \(0.02\ \text{m}^2\), throat area \(0.01\ \text{m}^2\); \(p_1-p_2=3000\) Pa; water \(\rho=1000\). Find \(Q\).</p>
+<details><summary>Answer</summary><p>\(Q=A_1A_2\sqrt{\dfrac{2\Delta p}{\rho(A_1^2-A_2^2)}}=2\times10^{-4}\sqrt{\dfrac{6000}{1000\times3\times10^{-4}}}=2\times10^{-4}\sqrt{20000}\approx0.0283\ \text{m}^3/\text{s}\).</p></details></div>
+
+<div class="ex"><p><b>P8.</b> A tank of height \(H\) stands on the ground, full of water, with a small hole at depth \(h\) below the surface. Show the horizontal range of the jet on the ground is \(2\sqrt{h(H-h)}\) and find the depth giving maximum range.</p>
+<details><summary>Answer</summary><p>\(v=\sqrt{2gh}\); fall time from height \(H-h\): \(t=\sqrt{2(H-h)/g}\); range \(R=vt=2\sqrt{h(H-h)}\). Maximum when \(h=H/2\), \(R_{\max}=H\). (Holes at \(h\) and \(H-h\) give equal range.)</p></details></div>
+
+<div class="ex"><p><b>P9.</b> Convert the Lagrangian description \(x=ae^t,\ y=be^{-t},\ z=c\) to Eulerian form and find streamlines.</p>
+<details><summary>Answer</summary><p>\(u=\dot x=x\), \(v=\dot y=-y\), \(w=0\), steady. \(\nabla\cdot\mathbf q=0\). Streamlines \(xy=ab=\) const (also the pathlines since flow is steady).</p></details></div>
+
+<div class="ex"><p><b>P10.</b> Verify that \(q_r=U\cos\theta\,(1-a^2/r^2)\), \(q_\theta=-U\sin\theta\,(1+a^2/r^2)\) satisfies 2D continuity in polar coordinates. What happens on \(r=a\)?</p>
+<details><summary>Answer</summary><p>\(\frac1r\partial_r(rq_r)=\frac{U\cos\theta}r\partial_r(r-a^2/r)=\frac{U\cos\theta}r(1+a^2/r^2)\); \(\frac1r\partial_\theta q_\theta=-\frac{U\cos\theta}r(1+a^2/r^2)\). Sum \(=0\). On \(r=a\): \(q_r=0\): the circle is a streamline (flow past a fixed cylinder).</p></details></div>
+
+<div class="ex"><p><b>P11.</b> The free surface of a wave is \(z=\eta(x,t)\). Write the kinematic condition.</p>
+<details><summary>Answer</summary><p>\(F=z-\eta(x,t)\); \(DF/Dt=0\Rightarrow w=\eta_t+u\eta_x\) on \(z=\eta\). Linearised: \(w=\eta_t\) at \(z=0\).</p></details></div>
+
+<div class="ex"><p><b>P12.</b> A piston drives incompressible liquid with acceleration \(\dot U(t)\) through a uniform horizontal pipe of length \(L\), the pressure at the open far end being \(p_a\). Find the pressure at the piston.</p>
+<details><summary>Answer</summary><p>Uniform pipe, so \(q=U(t)\) everywhere. 1D Euler: \(\rho\dot U=-\partial p/\partial x\Rightarrow p\) is linear in \(x\): \(p_{\rm piston}=p_a+\rho L\dot U\).</p></details></div>
+
+<h2>14. UPSC-style Questions with Full Solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> Derive the equation of continuity in vector form. Deduce that for an incompressible fluid \(\nabla\cdot\mathbf q=0\), and test \(\mathbf q=(x^2-yz,\ y^2-zx,\ z^2-xy)\). (10 marks)</p>
+<details><summary>Solution</summary>
+<p>Derivation: Section 5. Test: for \(\mathbf q=(x^2-yz,\ y^2-zx,\ z^2-xy)\), \(\nabla\cdot\mathbf q=2x+2y+2z\ne0\), so this is not incompressible. For \(\mathbf q=(x^2-yz,\ y^2-zx,\ -2(x+y)z)\), \(\nabla\cdot\mathbf q=2x+2y-2(x+y)=0\): incompressible (Example 7).</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> Derive Euler's equation of motion for an inviscid fluid, and deduce Bernoulli's equation for steady flow of an incompressible fluid under gravity. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>Euler: Section 8 (momentum balance on a material volume with pressure force \(-\iint p\mathbf n\,dS=-\iiint\nabla p\,dV\)). Bernoulli: for steady flow \(\partial_t\mathbf q=0\); the force is \(\mathbf F=-\nabla(gz)\) and \(\rho\) constant so \(\nabla p/\rho=\nabla(p/\rho)\). Use Lamb's form: \(\nabla\big(\tfrac12q^2+\tfrac p\rho+gz\big)=-\boldsymbol\zeta\times\mathbf q\). Taking the dot product with \(\mathbf q\) (or equivalently moving a displacement \(d\mathbf s\) along a streamline, where \(d\mathbf s\parallel\mathbf q\)), the right side \(=0\); so \(\tfrac12q^2+\dfrac p\rho+gz\) is constant along a streamline. If the flow is also irrotational, it is the same constant everywhere.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Show that the velocity potential \(\phi=\tfrac12a(x^2+y^2-2z^2)\) satisfies Laplace's equation, and find the streamlines. (10 marks)</p>
+<details><summary>Solution</summary>
+<p>\(\mathbf q=\nabla\phi=(ax,\ ay,\ -2az)\). \(\nabla^2\phi=a+a-2a=0\) &#10003; (so \(\nabla\cdot\mathbf q=0\); and \(\mathbf q=\nabla\phi\) so it is irrotational). Streamlines: \(\dfrac{dx}{ax}=\dfrac{dy}{ay}=\dfrac{dz}{-2az}\). From the first two, \(y=c_1x\). From the first and third: \(\dfrac{dx}x=-\dfrac{dz}{2z}\Rightarrow2\ln x=-\ln z+\) const \(\Rightarrow zx^2=c_2\). The streamlines are the curves \(y=c_1x,\ zx^2=c_2\) (equivalently \(z(x^2+y^2)=c_2'\)).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> A cylindrical tank of cross-section \(A\) contains water to depth \(H\). A small hole of area \(a\ll A\) is opened at the bottom. Find the time to empty. (10 marks)</p>
+<details><summary>Solution</summary>
+<p>At depth \(h\): efflux speed \(\sqrt{2gh}\) (quasi-steady Bernoulli, neglecting the surface speed since \(a\ll A\)). Volume balance: \(-A\dfrac{dh}{dt}=a\sqrt{2gh}\Rightarrow\dfrac{dh}{\sqrt h}=-\dfrac a A\sqrt{2g}\,dt\). Integrating from \(H\) to \(0\): \(2\sqrt H=\dfrac aA\sqrt{2g}\,T\), \(T=\dfrac Aa\sqrt{\dfrac{2H}g}\). (Retaining the surface speed, Bernoulli gives \(v^2(1-a^2/A^2)=2gh\), which multiplies \(T\) by \(\sqrt{1-a^2/A^2}\).)</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> A spherical cavity of radius \(R(t)\) in an infinite incompressible liquid of density \(\rho\) and far pressure \(p_\infty\) expands or collapses spherically. Show that the radial velocity is \(q_r=R^2\dot R/r^2\) and that the pressure at the cavity wall satisfies \(\dfrac{p_R-p_\infty}\rho=R\ddot R+\tfrac32\dot R^2\). (15 marks)</p>
+<details><summary>Solution</summary>
+<p>Spherical symmetry: \(q_r=q_r(r,t)\). Continuity: \(\partial_r(r^2q_r)=0\Rightarrow r^2q_r=f(t)\). Kinematic condition at \(r=R(t)\): \(q_r=\dot R\Rightarrow f=R^2\dot R\). So \(q_r=R^2\dot R/r^2\). Potential: \(q_r=\partial_r\phi\Rightarrow\phi=-R^2\dot R/r\). Unsteady Bernoulli (no body force, \(f(t)\) absorbed using the condition at \(\infty\) where \(q\to0\), \(\phi\to0\), \(p\to p_\infty\)): \(\phi_t+\tfrac12q_r^2+\dfrac p\rho=\dfrac{p_\infty}\rho\). Now \(\phi_t=-\dfrac{2R\dot R^2+R^2\ddot R}r\). At \(r=R\): \(\phi_t=-(2\dot R^2+R\ddot R)\), \(\tfrac12q_r^2=\tfrac12\dot R^2\). So \(\dfrac{p_R-p_\infty}\rho=2\dot R^2+R\ddot R-\tfrac12\dot R^2=R\ddot R+\tfrac32\dot R^2\). &#9632; (This is the Rayleigh equation for cavitation bubbles.)</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> The velocity in a steady two-dimensional flow of an inviscid incompressible fluid with no body force is \(u=x^2-y^2,\ v=-2xy\). Show that the flow is irrotational, find the stream function, and find the pressure if \(p=p_0\) at the origin. Verify with Euler's equation. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>\(u_x+v_y=2x-2x=0\); \(v_x-u_y=-2y+2y=0\). Stream function: \(\psi_y=x^2-y^2\Rightarrow\psi=x^2y-\tfrac13y^3+g(x)\); \(-\psi_x=-2xy-g'=-2xy\Rightarrow g=0\): \(\psi=x^2y-\tfrac13y^3\) (harmonic: \(2y-2y=0\)). Speed: \(q^2=(x^2-y^2)^2+4x^2y^2=(x^2+y^2)^2\). Bernoulli (irrotational, steady): \(p=p_0-\tfrac12\rho q^2=p_0-\tfrac12\rho(x^2+y^2)^2\). Check: \(\mathbf a=(uu_x+vu_y,\ uv_x+vv_y)=\big((x^2-y^2)2x+(-2xy)(-2y),\ (x^2-y^2)(-2y)+(-2xy)(-2x)\big)=\big(2x(x^2+y^2),\ 2y(x^2+y^2)\big)\). And \(-\nabla p/\rho=\big(2x(x^2+y^2),\,2y(x^2+y^2)\big)\). &#10003;</p></details></div>
+
+<hr>
+<p class="nav"><a href="29-hamilton-rigid-body.html">&larr; Previous: 29. Hamilton's equations, rigid body</a> | <a href="index.html">Index</a> | <a href="31-potential-flow-vortex.html">Next: 31. Potential flow, vortex motion &rarr;</a></p>
+</body></html>

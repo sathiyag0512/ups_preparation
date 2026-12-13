@@ -1,0 +1,275 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Space Technology</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<p><a href="index.html">&larr; Science and Technology index</a></p>
+<h1>5. Space Technology: ISRO, Launch Vehicles, Satellites, Missions, Space Economy and Law</h1>
+<div class="box"><b>Syllabus coverage.</b><br>
+<b>Prelims:</b> Orbits (LEO, MEO, GEO, SSO, polar), launch vehicles (SLV, ASLV, PSLV, GSLV, LVM3, SSLV), cryogenic technology, satellite series (INSAT/GSAT, IRS/EOS, Cartosat, RISAT), NavIC and GAGAN, Chandrayaan, Mangalyaan, Aditya-L1, AstroSat, XPoSat, Gaganyaan, NISAR, SpaDeX, space debris, Lagrange points, IN-SPACe, NSIL, Indian Space Policy 2023, space treaties, Artemis Accords.<br>
+<b>Mains GS3:</b> Achievements of Indians in science and technology; indigenisation of technology and developing new technology; awareness in space; applications of space technology in development, disaster management, communication, governance; commercialisation and privatisation of space; space security, militarisation and debris; international cooperation.<br>
+<b>Tamil Nadu angle:</b> Kulasekarapattinam (Thoothukudi) SSLV launch complex (foundation 2024; verify progress); ISRO Propulsion Complex, Mahendragiri (Tirunelveli district; liquid and cryogenic engine testing); Mylswamy Annadurai (Chandrayaan-1 and Mangalyaan programme directors era, from Coimbatore district); P. Veeramuthuvel (Chandrayaan-3 project director, Villupuram); Nigar Shaji (Aditya-L1 project director, Tenkasi); K. Sivan (Nagercoil), V. Narayanan (Kanyakumari; ISRO Chairman since January 2025; cryogenic expert); Tamil Nadu Space Industrial Policy 2025 (verify); Chennai-Hosur private space cluster.<br>
+<b>Time-sensitive note:</b> mission outcomes, dates and policy numbers marked <i>verify latest</i> must be checked against ISRO/PIB before the exam.</div>
+
+<h2>Part A &ndash; Detailed Notes</h2>
+<h3>1. First principles: why a rocket needs speed and why orbits have heights</h3>
+<ul>
+<li><b>Orbit = continuous falling.</b> A satellite is a projectile moving so fast sideways that the Earth's surface curves away beneath it as fast as it falls. Gravity supplies the centripetal force: GMm/r<sup>2</sup> = mv<sup>2</sup>/r, so <b>v = &radic;(GM/r)</b>. Higher orbit (larger r) means <i>lower</i> speed and <i>longer</i> period.</li>
+<li><b>Period:</b> T = 2&pi;&radic;(r<sup>3</sup>/GM) (Kepler's third law: T<sup>2</sup> &prop; r<sup>3</sup>). With r about 6,371 km + 400 km (ISS-like) the speed is about 7.7 km/s and the period about 92 minutes. For r = 42,164 km from Earth's centre, T = 23 h 56 min = one sidereal day, which gives the <b>geostationary orbit</b> (altitude about 35,786 km above the equator).</li>
+<li><b>Escape velocity</b> v<sub>e</sub> = &radic;(2GM/R) = about 11.2 km/s from Earth's surface (about 2.4 km/s from the Moon; about 5 km/s from Mars). A satellite in LEO needs about 7.8 km/s horizontal speed; because of gravity and drag losses the rocket must provide about 9.3&ndash;10 km/s of velocity change (delta-v).</li>
+<li><b>Tsiolkovsky rocket equation:</b> &Delta;v = v<sub>exhaust</sub> &times; ln(m<sub>0</sub>/m<sub>f</sub>). Because of the logarithm, to reach orbit a rocket must be mostly fuel (mass ratio 10 or more), which is why <b>staging</b> (dropping dead weight) and <b>high exhaust velocity</b> (specific impulse) matter. Cryogenic engines (LH<sub>2</sub>/LOX) give I<sub>sp</sub> about 450 s versus about 250&ndash;290 s for solids and storable liquids; this is why cryogenic upper stages lift heavier GTO payloads.</li>
+<li><b>Worked example (maths angle):</b> If exhaust velocity is 3 km/s and the stage must give &Delta;v = 6 km/s, then m<sub>0</sub>/m<sub>f</sub> = e<sup>2</sup> = 7.4, so 86% of the stage mass must be propellant. Doubling the exhaust velocity to 6 km/s needs only e<sup>1</sup> = 2.7 (63% propellant). Hence the premium on cryogenic and semi-cryogenic engines.</li>
+<li><b>Gravity assist / Hohmann transfer:</b> Mars Orbiter Mission used repeated Earth-bound orbit raising and then a Hohmann-like trans-Mars injection (about 300 days). Chandrayaan-3 used the same low-cost idea: multiple Earth orbit raisings, translunar injection, lunar orbit insertion, then descent. This is why India's missions are cheaper but slower than direct-ascent missions.</li>
+</ul>
+<h3>2. Orbits and their uses</h3>
+<table>
+<tr><th>Orbit</th><th>Altitude / property</th><th>Use</th></tr>
+<tr><td>LEO (Low Earth Orbit)</td><td>160&ndash;2,000 km; period 90&ndash;130 min</td><td>Earth observation, ISS, Starlink-type constellations, crewed flights (Gaganyaan about 400 km)</td></tr>
+<tr><td>Polar / Sun-synchronous (SSO)</td><td>About 600&ndash;900 km; inclination about 97&ndash;99&deg; (retrograde); passes over a place at the same local solar time</td><td>Remote sensing (IRS, Cartosat, Resourcesat, EOS) as shadows and lighting stay consistent. PSLV is the specialist.</td></tr>
+<tr><td>MEO</td><td>2,000&ndash;35,786 km (GPS about 20,200 km)</td><td>Navigation (GPS, GLONASS, Galileo, BeiDou)</td></tr>
+<tr><td>GTO (Geostationary Transfer Orbit)</td><td>Elliptical, perigee about 200 km, apogee 35,786 km</td><td>Intermediate orbit; satellite then fires its apogee motor to circularise</td></tr>
+<tr><td>GEO / Geostationary</td><td>35,786 km, zero inclination, period 24 h, moves west to east</td><td>Communication (INSAT/GSAT), weather (INSAT-3D/3DR), DTH. Appears fixed over a point. Only on the equatorial plane.</td></tr>
+<tr><td>IGSO / GSO inclined</td><td>35,786 km but inclined; traces a figure of 8</td><td>NavIC uses 3 GEO + 4 IGSO satellites, giving regional coverage over India and up to 1,500 km beyond</td></tr>
+<tr><td>Molniya / Tundra</td><td>Highly elliptical</td><td>High-latitude communication (Russia)</td></tr>
+<tr><td>Lagrange point L1</td><td>About 1.5 million km sunward of Earth; gravitational balance of Sun and Earth; halo orbit</td><td>Aditya-L1 (continuous Sun view, no eclipses); SOHO. L2 (opposite side): JWST, Gaia</td></tr>
+</table>
+<pre>
+ Earth-Sun line (not to scale)
+ SUN ------------------------- L1 --- EARTH --- L2
+   (Aditya-L1 sits at L1, ~1.5 million km from Earth = ~1% of Sun distance)
+
+ Orbit heights above Earth:
+ LEO ~400-800 km  |  GPS MEO ~20,200 km  |  GEO 35,786 km  |  Moon ~384,400 km
+</pre>
+<div class="note"><b>Trap.</b> Geostationary = geosynchronous + zero inclination + circular. All geostationary satellites are geosynchronous, but not vice versa. A satellite in a polar orbit cannot be geostationary. SSO is retrograde-ish (inclination slightly above 90&deg;) because the Earth's equatorial bulge precesses the orbit by about 1&deg;/day to follow the Sun.</div>
+
+<h3>3. ISRO: institutions and organisation</h3>
+<ul>
+<li><b>INCOSPAR</b> 1962 (Vikram Sarabhai, under DAE); <b>ISRO</b> formed 15 August 1969; <b>Department of Space</b> and Space Commission set up 1972 (under the Prime Minister). Headquarters Bengaluru (Antariksh Bhavan).</li>
+<li><b>Centres:</b> VSSC Thiruvananthapuram (launch vehicles), URSC (formerly ISAC) Bengaluru (satellites), SDSC-SHAR Sriharikota (launch site; Andhra Pradesh), LPSC (liquid propulsion; Valiamala and Bengaluru; IPRC Mahendragiri, Tamil Nadu), SAC Ahmedabad (payloads), NRSC Hyderabad (remote sensing data), IIRS Dehradun, NARL Gadanki, ISTRAC Bengaluru (tracking and telemetry), MCF Hassan (master control facility for GSO satellites), HSFC Bengaluru (human spaceflight).</li>
+<li><b>Commercial arms:</b> <b>Antrix Corporation</b> (1992; marketing), <b>NewSpace India Limited (NSIL)</b> (2019; PSU for demand-driven production and operations; builds PSLV through industry consortium, LVM3 production), <b>IN-SPACe</b> (Indian National Space Promotion and Authorisation Centre, 2020; single-window regulator and promoter for private players, an autonomous agency under the Department of Space).</li>
+<li><b>Reform timeline:</b> June 2020 opening of the sector to private participation; IN-SPACe set up; <b>Indian Space Policy 2023</b> (ISRO to focus on R&amp;D, advanced technology, human spaceflight and deep space; IN-SPACe the authorisation body; NSIL the commercial arm); <b>FDI relaxation 2024</b>: up to 74% automatic route in satellite manufacturing and operation, up to 49% automatic in launch vehicles and spaceports (beyond that government route), 100% in component/sub-system manufacturing (verify latest). A <b>Rs 1,000 crore venture capital fund</b> for space start-ups was approved in 2024 (verify). A comprehensive <b>Space Activities Bill</b> has been long awaited (verify status).</li>
+</ul>
+<h3>4. Launch vehicles</h3>
+<table>
+<tr><th>Vehicle</th><th>Features</th><th>Payload / remarks</th></tr>
+<tr><td>SLV-3</td><td>4 stages, all solid; first successful flight July 1980 (Rohini RS-1); India became the 6th nation with orbital launch capability. Project head: A.P.J. Abdul Kalam.</td><td>40 kg to LEO</td></tr>
+<tr><td>ASLV</td><td>5 stages solid, strap-ons; 1987&ndash;1994 development; first success 1992</td><td>150 kg LEO; technology demonstrator for strap-ons, closed loop guidance</td></tr>
+<tr><td>PSLV</td><td>4 stages: solid (HPS3) - liquid (Vikas, L40 Earth-storable) - solid - liquid; PS1 with strap-ons in XL version. First flight 1993 failed (PSLV-D1); consistently reliable from 1994/1997.</td><td>About 1,750 kg to SSO; 1,425 kg to GTO (XL). "Workhorse". PSLV-C37 (15 Feb 2017) put 104 satellites in orbit (record then). Launched Chandrayaan-1, Mangalyaan, AstroSat, Aditya-L1, XPoSat, SpaDeX. PSLV-C61 (EOS-09, May 2025) suffered a third-stage anomaly; verify latest return to flight.</td></tr>
+<tr><td>GSLV Mk II</td><td>3 stages: solid (S139) with 4 liquid strap-ons (L40) - liquid (L40 Vikas second stage) - cryogenic upper stage (CUS, CE-7.5 indigenous)</td><td>About 2,200 kg to GTO. GSLV-D5 (Jan 2014) first success with indigenous cryogenic engine. Used for GSAT-6A, NVS-01/02, NISAR (GSLV-F16, July 2025).</td></tr>
+<tr><td>LVM3 (formerly GSLV Mk III)</td><td>3 stages: 2 solid S200 boosters (largest in the world's class) - L110 liquid core (2 Vikas) - C25 cryogenic with CE-20 engine (indigenous, 25 t propellant). Human-rated version HRLV for Gaganyaan.</td><td>About 4,000 kg to GTO, about 8,000 kg to LEO. Chandrayaan-2 and 3, OneWeb India launches (36 satellites each, 2022-23), CMS-03 (verify), commercial heavy satellites (verify latest)</td></tr>
+<tr><td>SSLV</td><td>3 solid stages plus liquid Velocity Trimming Module (VTM); launch-on-demand in about 72 hours with minimal staff; first developmental flight Aug 2022 partially failed (SSLV-D1), D2 success Feb 2023, D3 Aug 2024 (EOS-08). Technology transferred to HAL (2025; verify).</td><td>500 kg to 500 km LEO; 300 kg to SSO. For small satellites; Kulasekarapattinam will serve SSLV.</td></tr>
+<tr><td>RLV-TD / Pushpak</td><td>Reusable Launch Vehicle Technology Demonstrator: winged body. RLV-LEX autonomous landing tests (2023, 2024: LEX-01 to LEX-03).</td><td>Aim: lower cost per kg by reusability</td></tr>
+<tr><td>NGLV (Next Generation Launch Vehicle)</td><td>Semi-cryogenic SCE-200 engine (LOX + kerosene (RP-1 grade)) at about 200 t thrust; reusable first stage planned (verify)</td><td>Target about 30 t to LEO for BAS modules; NGLV approved Sept 2024 (verify)</td></tr>
+</table>
+<div class="def"><b>Cryogenic engine.</b> Uses propellants liquefied at very low temperatures: liquid hydrogen (about &minus;253&deg;C) as fuel and liquid oxygen (about &minus;183&deg;C) as oxidiser. Difficulty: extreme cold materials, turbo-pumps, insulation. India's effort began after the 1991 Russia deal (KVD-1 engines, 7 delivered) was scrapped under US MTCR pressure (1993). India developed CE-7.5 (GSLV-D5, 2014) and the more powerful CE-20 (LVM3, 2017 flight).</div>
+<div class="note"><b>Semi-cryogenic</b> uses LOX + refined kerosene: easier storage, cheaper, higher density, reusable; the SCE-200 target is a major step. <b>Air-breathing / scramjet:</b> ISRO tested a scramjet engine (ATV-D02, 2016) and a TSTO concept; DRDO tested HSTDV in 2020.</div>
+
+<h3>5. Satellite families</h3>
+<table>
+<tr><th>Family</th><th>Role</th><th>Examples and notes</th></tr>
+<tr><td>INSAT / GSAT</td><td>Telecom, broadcasting, weather, search and rescue. INSAT system is one of the largest domestic communication satellite systems in the Asia-Pacific.</td><td>INSAT-1B (1983) started the revolution; INSAT-3D / 3DR (weather); GSAT-7 (Rukmini; Navy; 2013), GSAT-7A (Air Force; "Angry Bird"; 2018), GSAT-11 (heaviest, about 5.8 t; Ariane-5, 2018; high-throughput), GSAT-24 (NSIL's first demand-driven), GSAT-N2 (Ka band high throughput, 2024 on Falcon 9; verify), CMS-01.</td></tr>
+<tr><td>IRS / EOS</td><td>Earth observation (land, water, crops). IRS-1A (1988) launched from Baikonur. India has the world's largest constellation of civil remote sensing satellites. Newer ones renamed EOS.</td><td>Resourcesat (LISS), Cartosat (sub-metre PAN; Cartosat-3 launched Nov 2019 at 0.25 m), Oceansat (ocean colour; Oceansat-3 EOS-06 2022), RISAT (radar imaging, all-weather, day-night; RISAT-1A = EOS-04), Megha-Tropiques (with CNES; tropical water cycle), SARAL (with CNES; altimetry), Scatsat-1, EOS-08, EOS-09 (RISAT-1B equivalent; lost in PSLV-C61; verify).</td></tr>
+<tr><td>Navigation</td><td>NavIC (Navigation with Indian Constellation; formerly IRNSS)</td><td>7 satellites planned 1A to 1G, 2013-2016; NVS-01 (GSLV-F12, May 2023; second generation with L1 band, atomic clock indigenous), NVS-02 (Jan 2025, orbit raising problem; verify). 1A atomic clock failure 2017&ndash;2018. Accuracy better than 20 m over India (Standard Positioning Service SPS) and encrypted Restricted Service (RS) for military. <b>GAGAN</b>: GPS Aided GEO Augmented Navigation, with AAI, for aviation (first in the world for equatorial region). India's NavIC is one of only 4 global/regional systems (GPS-USA, GLONASS-Russia, Galileo-EU, BeiDou-China; plus Japan's QZSS regional).</td></tr>
+<tr><td>Science satellites</td><td>Astronomy, solar, atmosphere</td><td>Aryabhata (1975; X-ray astronomy; launched from Kapustin Yar by USSR), Bhaskara (1979), AstroSat (2015; India's first multi-wavelength observatory; UVIT, SXT, LAXPC, CZTI), XPoSat (1 Jan 2024; India's first polarimetry mission to study X-ray sources, second in the world after NASA's IXPE; POLIX and XSPECT instruments), Aditya-L1, NISAR.</td></tr>
+<tr><td>Technology demonstrators</td><td>Test new technologies</td><td>APPLE (1981, experimental GEO comsat), SRE-1 (capsule recovery 2007), IMS-1, INS-1 series, TDS-01, <b>SpaDeX</b> (two small satellites SDX01 Chaser and SDX02 Target, about 220 kg each, launched on PSLV-C60 on 30 Dec 2024; docking achieved 16 Jan 2025 making India the fourth country after USSR/Russia, USA and China with space docking capability; undocking and power transfer demonstrated; verify later phases).</td></tr>
+</table>
+<h3>6. Planetary and scientific missions</h3>
+<table>
+<tr><th>Mission</th><th>Key facts</th><th>Outcome / significance</th></tr>
+<tr><td><b>Chandrayaan-1</b></td><td>22 Oct 2008, PSLV-C11; orbiter plus Moon Impact Probe (MIP); 11 payloads including NASA's Moon Mineralogy Mapper (M3) and Mini-SAR</td><td>MIP hit near the south pole; M3 confirmed water molecules/hydroxyl on lunar surface (2009). Contact lost August 2009. First Indian lunar mission. India's tricolour reached the Moon.</td></tr>
+<tr><td><b>Mars Orbiter Mission (Mangalyaan)</b></td><td>Launched 5 Nov 2013 (PSLV-C25); Mars Orbit Insertion 24 Sept 2014; cost about Rs 450 crore (about $74 million). Payloads: Mars Colour Camera, Methane Sensor for Mars, Lyman Alpha Photometer, MENCA (exospheric composition), TIR spectrometer.</td><td>India first in the world to reach Mars orbit in the first attempt and first Asian nation to reach Mars orbit. Planned for 6 months; operated for about 8 years; contact lost in 2022 (battery drained due to long eclipse). MOM-2 / Mangalyaan-2 lander concept under study (verify).</td></tr>
+<tr><td><b>Chandrayaan-2</b></td><td>22 July 2019, GSLV Mk III-M1; orbiter + Vikram lander + Pragyan rover</td><td>Orbiter working (imaging, mapping; detected argon-40, water-ice indications); Vikram crashed during the final descent on 6 Sept 2019 due to software and velocity-control issue.</td></tr>
+<tr><td><b>Chandrayaan-3</b></td><td>14 July 2023, LVM3-M4; lander Vikram + rover Pragyan + Propulsion Module; landing 23 Aug 2023 (about 18:04 IST) at about 69.37&deg;S, 32.32&deg;E; landing site named <b>Shiv Shakti Point</b>; 23 August declared National Space Day. Payloads: ChaSTE (thermal probe: temperature profile), RAMBHA-LP (plasma), ILSA (seismic), LRA (NASA laser retroreflector), APXS and LIBS on Pragyan (elemental composition), SHAPE on propulsion module (spectro-polarimetry of Earth).</td><td>India: 4th country to soft-land on the Moon (after USSR, USA, China) and first to land near the south polar region. Confirmed sulphur and other elements in the regolith, measured temperature gradient (surface about 50&deg;C vs about 10 cm below much cooler), detected possible moonquakes. Cost about Rs 615 crore.</td></tr>
+<tr><td><b>Aditya-L1</b></td><td>2 Sept 2023 PSLV-C57; inserted into halo orbit around L1 on 6 Jan 2024. Payloads: VELC (visible emission line coronagraph; main payload built by IIA, Bengaluru), SUIT, ASPEX, PAPA, SoLEXS, HEL1OS, magnetometer. Project director Nigar Shaji.</td><td>First Indian space-based solar observatory. Studies corona, solar wind, CMEs, space weather that threatens satellites and power grids.</td></tr>
+<tr><td><b>AstroSat</b></td><td>28 Sept 2015, PSLV-C30</td><td>Multi-wavelength; discovered extreme-UV light from galaxy AUDFs01 (2020)</td></tr>
+<tr><td><b>NISAR</b> (NASA-ISRO Synthetic Aperture Radar)</td><td>Launched 30 July 2025, GSLV-F16, to SSO about 740 km; L-band (NASA) + S-band (ISRO) dual-frequency SAR; 12-day repeat; about $1.5 billion; costliest Earth-imaging satellite</td><td>Tracks ice sheets, crop growth, soil moisture, forest biomass, land deformation (earthquakes, landslides). Data open. Verify commissioning status.</td></tr>
+<tr><td><b>Chandrayaan-4, LUPEX, Venus Orbiter</b></td><td>Chandrayaan-4: sample return mission, approved Sept 2024 (target about 2027&ndash;28; verify). LUPEX (Chandrayaan-5): ISRO-JAXA lunar polar exploration rover. Venus Orbiter Mission (Shukrayaan-1): approved Sept 2024, launch about 2028 (verify).</td><td>Pipeline missions; do not assume a launch date</td></tr>
+</table>
+<h3>7. Human spaceflight: Gaganyaan and the space station</h3>
+<ul>
+<li><b>Gaganyaan:</b> India's human spaceflight programme (approved Dec 2018, cost about Rs 9,023 crore; extended in 2024 with additional missions and up to about Rs 20,193 crore total including BAS-1 precursors; verify). Plan: three crew to about 400 km LEO for up to 3 days and safe return to the sea (Bay of Bengal off Sriharikota/Arabian Sea; Indian Navy recovery). Vehicle: human-rated LVM3 (HRLV), <b>Orbital Module</b> (Crew Module + Service Module), <b>Crew Escape System</b> (CES) with solid motors.</li>
+<li><b>Tests:</b> TV-D1 (21 Oct 2023: abort demonstration; success), Integrated Air Drop Test (IADT), Pad Abort Test; uncrewed G1 mission with humanoid <b>Vyommitra</b> (verify date and outcome; originally 2024, repeatedly delayed).</li>
+<li><b>Astronaut selection:</b> four test pilots (Group Captains Prasanth Balakrishnan Nair, Ajit Krishnan, Angad Prathap and Shubhanshu Shukla) named in Feb 2024; trained in Russia (Yuri Gagarin Cosmonaut Training Centre) and in Bengaluru. Shubhanshu Shukla flew to the ISS as pilot on Axiom-4 (launched 25 June 2025; returned July 2025; verify) and became the first Indian on the ISS and the second Indian in space after Rakesh Sharma (Soyuz T-11, 1984).</li>
+<li><b>Bharatiya Antariksh Station (BAS):</b> target of first module BAS-1 around 2028 and full station (5 modules) by 2035; Indian astronaut on the Moon by 2040 (announced vision; verify).</li>
+<li><b>Life support:</b> Environmental Control and Life Support System (ECLSS), thermal protection (reentry at about 7.8 km/s, plasma heating of about 1,600&deg;C or more; ablative tiles), parachute-based descent, Crew Module Recovery by Navy.</li>
+</ul>
+<h3>8. Applications of space technology</h3>
+<ul>
+<li><b>Communication:</b> DTH, VSAT, telemedicine, tele-education (EDUSAT 2004), disaster communication, broadband in remote areas (BharatNet augmentation). Satcom licences and satellite spectrum: administrative allocation under the Telecom Act 2023 vs auction debate; Starlink, OneWeb (Eutelsat) and Jio-SES have sought licences (verify latest).</li>
+<li><b>Remote sensing:</b> NRSC's Bhuvan geo-portal; crop acreage and yield forecasting (FASAL); drought monitoring (NADAMS); forest cover; groundwater prospects mapping (Rajiv Gandhi National Drinking Water Mission); urban planning; SVAMITVA drone mapping (Survey of India); PM Gati Shakti National Master Plan on a GIS platform (BISAG-N); fisheries advisories: <b>Potential Fishing Zone (PFZ)</b> advisories by INCOIS using sea-surface temperature and chlorophyll; flood hazard atlas; glacial lake outburst monitoring.</li>
+<li><b>Disaster management:</b> cyclone track and intensity (INSAT-3D, Scatsat winds), flood inundation maps (Bihar, Assam), forest fire alerts, landslide mapping (Kerala 2018, 2024 Wayanad), earthquake damage assessment, International Charter on Space and Major Disasters (India a member since 2001). Tamil Nadu: Cyclone Michaung (2023), Fengal (2024) tracking; Chennai floods; TN Disaster Management uses satellite mapping.</li>
+<li><b>Navigation:</b> NavIC for fisheries (emergency messaging to fishermen beyond mobile coverage), vehicle tracking, power grid time synchronisation; mandatory-compatibility push in smartphones (verify).</li>
+<li><b>Governance and economy:</b> Space-based banking time stamps, ISRO Geoportal, Digital India land records, PM Fasal Bima Yojana (smart sampling and loss assessment using remote sensing), MGNREGA assets mapping (Sampada, Yuktdhara).</li>
+<li><b>Space economy:</b> India accounts for roughly 2&ndash;3% of the global space economy (about $8&ndash;9 billion); government's goal about $44 billion by 2033 with 8% global share (verify). Start-ups: Skyroot Aerospace (Vikram-S, first private rocket to cross the Karman line sub-orbitally, 18 Nov 2022; Vikram-1 orbital launch planned; verify), Agnikul Cosmos (Agnibaan SOrTeD, May 2024; world's first single-piece 3D-printed engine; launch pad Dhanush at Sriharikota; Chennai-based, IIT Madras incubated), Pixxel (hyperspectral; Bengaluru), Dhruva Space, Digantara (space situational awareness), Bellatrix, SatSure, GalaxEye (SAR). Many are in Chennai/Hosur belt (Agnikul).</li>
+</ul>
+<h3>9. Space debris, security and law</h3>
+<ul>
+<li><b>Space debris:</b> over 1 million fragments larger than 1 cm; about 30,000+ tracked objects (verify numbers). Orbital speed about 7.5 km/s makes a 1 cm bit as lethal as a bowling ball at highway speed (kinetic energy &prop; v<sup>2</sup>). <b>Kessler Syndrome:</b> cascading collisions that make LEO unusable. 2007 Chinese ASAT test and 2009 Iridium-Cosmos collision, 2021 Russian ASAT test created thousands of fragments.</li>
+<li><b>India's measures:</b> ISRO System for Safe and Sustainable Space Operations Management (<b>IS4OM</b>), <b>Project NETRA</b> (Network for space object Tracking and Analysis; early warning for debris), multi-object tracking radar at Sriharikota, Space Situational Awareness Control Centre (Bengaluru), a goal of <b>Debris Free Space Missions (DFSM) by 2030</b>; PSLV-C58's POEM-3 platform; PSLV fourth stage deorbited.</li>
+<li><b>Mission Shakti:</b> 27 March 2019, DRDO's anti-satellite (ASAT) kinetic kill of Microsat-R at about 300 km (low altitude so debris decays quickly); India the fourth country (after USA, Russia, China) to demonstrate such capability. India says it is for deterrence and not for an arms race.</li>
+<li><b>Treaties:</b> Outer Space Treaty 1967 (no sovereignty claims, no nuclear weapons or WMD in orbit, peaceful use; India party), Rescue Agreement 1968, Liability Convention 1972 (launching state absolutely liable for damage on Earth), Registration Convention 1975, Moon Agreement 1979 (common heritage of mankind; few parties; India has signed; not major spacefaring parties; verify status). Partial Test Ban Treaty 1963 bans nuclear tests in space. <b>Artemis Accords</b> (US-led, 2020; non-binding principles, safety zones, resource extraction); India signed on 21 June 2023. China-Russia led ILRS is the alternative lunar framework. UN COPUOS and the Conference on Disarmament discuss PAROS (Prevention of an Arms Race in Outer Space). <b>Space Resources:</b> US Commercial Space Launch Competitiveness Act 2015 and Luxembourg law allow ownership of extracted resources; contested.</li>
+<li><b>Defence space:</b> Defence Space Agency (2019), Defence Space Research Organisation, Space-Based Surveillance Phase III (SBS-3; 52 satellites; approved Oct 2024; verify), Mission Shakti, tri-service integrated space cell.</li>
+</ul>
+<div class="ex"><b>Maths in practice.</b> Why is the geostationary altitude 35,786 km? Set T = 86,164 s (sidereal day). GM = 3.986&times;10<sup>14</sup> m<sup>3</sup>/s<sup>2</sup>. r<sup>3</sup> = GM T<sup>2</sup>/(4&pi;<sup>2</sup>) = 3.986&times;10<sup>14</sup> &times; 7.424&times;10<sup>9</sup>/39.48 = 7.5&times;10<sup>22</sup>, so r = 4.216&times;10<sup>7</sup> m. Subtract Earth's radius 6.378&times;10<sup>6</sup> m: altitude = 35,786 km. Orbit speed v = 2&pi;r/T = 3.07 km/s. Notice that GEO satellites are slower than LEO ones (7.7 km/s) but harder to reach because climbing the gravity well costs energy.</div>
+<div class="ex"><b>Doppler / signal delay.</b> Signal round trip to GEO = 2 &times; 35,786 km / (3&times;10<sup>5</sup> km/s) = about 0.24 s, so about 0.5 s end-to-end lag in a two-way satellite call. LEO constellations (550 km) give about 4 ms, which is why they are favoured for broadband.</div>
+
+<h3>10. Reading the policy: challenges and way forward</h3>
+<ul>
+<li><b>Challenges:</b> thin share in the global launch market (India gets &lt;2% of global commercial launches); heavy-lift capacity (LVM3 vs Falcon 9, Falcon Heavy, Ariane 6); reusability gap; delays in Gaganyaan; PSLV anomalies (2025) damage reputation; manpower and private sector capital intensity; dependence on foreign components (some chips, sensors); budget small (about Rs 13,400 crore in 2025-26, about 0.04% GDP, versus NASA about $25 billion; verify); legal uncertainty about liability, insurance and licensing; spectrum allocation for satcom.</li>
+<li><b>Way forward:</b> pass Space Activities Bill with liability and insurance rules; Space Situational Awareness; lean on NSIL for production by private industry (HAL-L&amp;T PSLV consortium); reusable and semi-cryogenic NGLV; cover the launch of Kulasekarapattinam; satellite-direct-to-device; in-orbit servicing; clear spectrum policy; international partnerships (NASA, CNES, JAXA, Roscosmos, ESA) while retaining strategic autonomy; space ethics (debris, dark skies, equitable access).</li>
+</ul>
+
+<h2>Part B &ndash; Prelims Focus</h2>
+<h3>Quick facts and numbers</h3>
+<table>
+<tr><th>Item</th><th>Fact</th></tr>
+<tr><td>First Indian satellite</td><td>Aryabhata, 1975 (Soviet Kosmos-3M)</td></tr>
+<tr><td>First Indian-launched satellite</td><td>Rohini RS-1, SLV-3, 1980 (Sriharikota)</td></tr>
+<tr><td>First Indian in space</td><td>Rakesh Sharma, 1984, Soyuz T-11 (Salyut-7)</td></tr>
+<tr><td>Space Applications Centre</td><td>Ahmedabad</td></tr>
+<tr><td>Launch sites</td><td>Sriharikota (SDSC-SHAR; first and second launch pads, Sriharikota is an island between Pulicat lake and the Bay of Bengal; chosen for proximity to equator and eastward launch assistance from Earth's rotation, about 0.4 km/s at that latitude); Thumba (TERLS; sounding rockets; Kerala; first rocket 21 Nov 1963); Kulasekarapattinam (planned, Tamil Nadu; southern trajectory for SSLV avoids overflying Sri Lanka)</td></tr>
+<tr><td>Why launch east</td><td>Earth's surface rotates eastwards, about 465 m/s at the equator (v = &omega;R cos&phi;). Eastward launch from a low-latitude site adds up to about 0.45 km/s free.</td></tr>
+<tr><td>Why equatorial site for GEO</td><td>Zero inclination needs less plane-change delta-v</td></tr>
+<tr><td>Space Day</td><td>23 August (National Space Day, from 2024)</td></tr>
+<tr><td>Chandrayaan-3 landing</td><td>23 Aug 2023; Shiv Shakti Point; Chandrayaan-2 touch point named Tiranga Point</td></tr>
+</table>
+<h3>Trap statements</h3>
+<ul>
+<li>"Chandrayaan-3 landed on the lunar South Pole." Wrong; it landed in the south <i>polar region</i> at about 69&deg;S, not at the pole (90&deg;S). Cf. Luna-25 (Russia) crashed near 57&deg;S in Aug 2023.</li>
+<li>"India was the first country to land on the Moon's south pole region and the fourth to soft land": correct combination. "Fourth to reach the Moon's orbit" is wrong.</li>
+<li>"Mangalyaan used a cryogenic upper stage": wrong; PSLV with liquid and solid stages. It used a PSLV-XL.</li>
+<li>"NavIC provides global coverage": wrong; regional (India and about 1,500 km around).</li>
+<li>"GSLV Mk III uses indigenous cryogenic CE-7.5": wrong; it uses CE-20. CE-7.5 flies on GSLV Mk II.</li>
+<li>"Geostationary satellites orbit over any latitude": wrong; only above the equator.</li>
+<li>"Aditya-L1 landed on L1 and is stationary": it is in a halo orbit around L1, not at a stable position, and needs station-keeping.</li>
+<li>"IN-SPACe is a subsidiary of ISRO": it is an autonomous body under Department of Space; NSIL is the PSU. Antrix is the older commercial arm.</li>
+<li>"Artemis Accords are a UN treaty": it is a non-binding US-led set of principles; India joined 2023.</li>
+<li>"Space debris is only a problem in GEO": mostly LEO, but GEO has a graveyard orbit about 300 km above for retired satellites.</li>
+<li>"Sriharikota is in Tamil Nadu": Tirupati (earlier Nellore) district, Andhra Pradesh. Kulasekarapattinam is the Tamil Nadu site.</li>
+</ul>
+
+<h3>Prelims MCQs</h3>
+
+<p><b>Q1.</b> A satellite in a geostationary orbit:<br>1. has an orbital period equal to Earth's sidereal rotation period<br>2. orbits at about 35,786 km above the equator<br>3. can be placed over Chennai at 13&deg;N<br>Which are correct?<br>(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3</p>
+<details><summary>Answer</summary><b>(a)</b>. Statement 3 is wrong: the orbit lies on the equatorial plane; a satellite can be stationed in longitude near India (e.g., 83&deg;E) but not at 13&deg;N latitude.</details>
+
+<p><b>Q2.</b> If the radius of a circular orbit of a satellite is quadrupled, its period becomes:<br>(a) 2 times (b) 4 times (c) 8 times (d) 16 times</p>
+<details><summary>Answer</summary><b>(c)</b>. T &prop; r<sup>3/2</sup>, so 4<sup>1.5</sup> = 8.</details>
+
+<p><b>Q3.</b> Which one of the following launch vehicles first used an indigenously developed cryogenic upper stage in a successful flight?<br>(a) PSLV-C25 (b) GSLV-D5 (c) GSLV Mk III-D1 (d) SSLV-D2</p>
+<details><summary>Answer</summary><b>(b)</b>. GSLV-D5, January 2014, with the CE-7.5 stage. GSLV Mk III-D1 (2017) used CE-20 (also indigenous, later).</details>
+
+<p><b>Q4.</b> In the context of the Mars Orbiter Mission, consider:<br>1. India became the first nation to reach Mars orbit in its first attempt.<br>2. It was launched by GSLV.<br>3. It carried a Methane Sensor for Mars.<br>(a) 1 only (b) 1 and 3 only (c) 2 and 3 only (d) 1, 2 and 3</p>
+<details><summary>Answer</summary><b>(b)</b>. Launched by PSLV-C25 (statement 2 wrong).</details>
+
+<p><b>Q5.</b> Aditya-L1 is placed in:<br>(a) a geostationary orbit (b) a halo orbit around the Sun-Earth L1 point (c) Sun-synchronous polar orbit (d) lunar orbit</p>
+<details><summary>Answer</summary><b>(b)</b>. About 1.5 million km from Earth; allows uninterrupted view of the Sun.</details>
+
+<p><b>Q6.</b> Why are remote sensing satellites generally placed in Sun-synchronous orbits?<br>(a) To remain stationary above a point<br>(b) To image a given place at the same local solar time, giving consistent illumination<br>(c) To avoid van Allen belts altogether<br>(d) To receive uninterrupted communication from ground stations</p>
+<details><summary>Answer</summary><b>(b)</b>.</details>
+
+<p><b>Q7.</b> NavIC (IRNSS) constellation consists of:<br>(a) 7 satellites, all geostationary<br>(b) 7 satellites: 3 in GEO and 4 in inclined geosynchronous orbit<br>(c) 24 satellites in MEO<br>(d) 5 GEO and 3 polar satellites</p>
+<details><summary>Answer</summary><b>(b)</b>. Operational constellation: 3 GEO + 4 IGSO (some first generation satellites have reduced function; verify).</details>
+
+<p><b>Q8.</b> GAGAN is:<br>(a) India's satellite-based augmentation system for GPS for civil aviation<br>(b) a rocket stage<br>(c) a weather radar network<br>(d) the Indian Space Station</p>
+<details><summary>Answer</summary><b>(a)</b>. Joint ISRO and Airports Authority of India project.</details>
+
+<p><b>Q9.</b> Chandrayaan-3 landed near the Moon's south polar region. Which of the following is NOT a payload on the Vikram lander?<br>(a) ChaSTE (b) ILSA (c) RAMBHA-LP (d) VELC</p>
+<details><summary>Answer</summary><b>(d)</b>. VELC is on Aditya-L1.</details>
+
+<p><b>Q10.</b> XPoSat is designed to study:<br>(a) polarisation of cosmic X-rays from bright sources like black holes and neutron stars<br>(b) soil moisture<br>(c) the Sun's corona<br>(d) ocean colour</p>
+<details><summary>Answer</summary><b>(a)</b>. POLIX payload; second in the world after IXPE.</details>
+
+<p><b>Q11.</b> Consider the statements about the Indian Space Policy 2023:<br>1. ISRO will be focused on R&amp;D and new technologies, shifting from operational missions to NSIL.<br>2. IN-SPACe is the single-window agency to authorise private space activities.<br>3. It makes private companies fully free from any government authorisation.<br>(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3</p>
+<details><summary>Answer</summary><b>(a)</b>. Private players still need IN-SPACe authorisation.</details>
+
+<p><b>Q12.</b> The world's first single-piece 3D-printed semi-cryogenic engine was demonstrated in 2024 by:<br>(a) Skyroot Aerospace (b) Agnikul Cosmos (c) Pixxel (d) Digantara</p>
+<details><summary>Answer</summary><b>(b)</b>. Agnibaan SOrTeD flew from the Dhanush private launch pad in May 2024. Agnikul is Chennai-based.</details>
+
+<p><b>Q13.</b> SpaDeX mission demonstrated:<br>(a) Orbital docking of two spacecraft, making India the fourth country with this capability<br>(b) soft landing on Mars<br>(c) reusable first stage landing<br>(d) laser communication with the Moon</p>
+<details><summary>Answer</summary><b>(a)</b>. Docked 16 Jan 2025 (verify).</details>
+
+<p><b>Q14.</b> The Liability Convention (1972) provides that:<br>(a) the launching state is absolutely liable for damage caused by its space object on the surface of the Earth or to aircraft in flight<br>(b) only private operators are liable<br>(c) no compensation is possible<br>(d) liability applies only to fault in space</p>
+<details><summary>Answer</summary><b>(a)</b>. Fault-based liability applies for damage in outer space.</details>
+
+<p><b>Q15.</b> "Kessler Syndrome" refers to:<br>(a) solar storms disabling satellites<br>(b) cascading collisions among orbital debris making orbits unusable<br>(c) the doppler shift of signals<br>(d) failure of re-entry heat shields</p>
+<details><summary>Answer</summary><b>(b)</b>.</details>
+
+<p><b>Q16.</b> Which of the following is the heaviest operational Indian launch vehicle?<br>(a) PSLV (b) SSLV (c) LVM3 (d) GSLV Mk II</p>
+<details><summary>Answer</summary><b>(c)</b>. Lift-off mass about 640 tonnes; about 4 t to GTO, 8 t to LEO.</details>
+
+<p><b>Q17.</b> ISRO Propulsion Complex is located at:<br>(a) Mahendragiri, Tamil Nadu (b) Sriharikota (c) Thumba (d) Hassan</p>
+<details><summary>Answer</summary><b>(a)</b>. Tirunelveli district; tests cryogenic and liquid stages. Hassan has the Master Control Facility.</details>
+
+<p><b>Q18.</b> Mission Shakti (2019) was conducted at an altitude of about 300 km mainly so that:<br>(a) debris would decay quickly under atmospheric drag<br>(b) the target was a geostationary satellite<br>(c) it could avoid radio interference<br>(d) the interceptor was nuclear</p>
+<details><summary>Answer</summary><b>(a)</b>. A kinetic kill vehicle (DRDO) hit Microsat-R in LEO.</details>
+
+<p><b>Q19.</b> Under the Outer Space Treaty (1967), which is correct?<br>1. Celestial bodies are not subject to national appropriation.<br>2. Nuclear weapons may not be placed in orbit.<br>3. Conventional weapons in orbit are explicitly banned.<br>(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2, and 3</p>
+<details><summary>Answer</summary><b>(a)</b>. The treaty bans WMD in orbit and military bases on celestial bodies but does not ban conventional weapons in orbit, a gap noted in PAROS debates.</details>
+
+<p><b>Q20.</b> NISAR is a joint mission of ISRO and:<br>(a) ESA (b) NASA (c) JAXA (d) CNES</p>
+<details><summary>Answer</summary><b>(b)</b>. Dual-frequency L and S band SAR.</details>
+
+<p><b>Q21.</b> The Moon Impact Probe in Chandrayaan-1 and Chandrayaan-1 data are associated with which discovery?<br>(a) water molecules and hydroxyl on the lunar surface (with NASA's M3)<br>(b) lunar volcanism<br>(c) life on Moon<br>(d) magnetic field of Moon</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q22.</b> Which of these helps fishermen with potential fishing zone advisories?<br>(a) INCOIS, Hyderabad using satellite sea-surface temperature and chlorophyll (b) DRDO (c) Survey of India (d) NHAI</p>
+<details><summary>Answer</summary><b>(a)</b>. Indian National Centre for Ocean Information Services.</details>
+
+<p><b>Q23.</b> Which statement about the Lagrange points is correct?<br>(a) L1 to L3 are stable; L4 and L5 are unstable<br>(b) L4 and L5 are stable; L1 to L3 are unstable and require station-keeping<br>(c) All five are stable<br>(d) Lagrange points exist only for the Earth-Moon system</p>
+<details><summary>Answer</summary><b>(b)</b>. For a primary mass ratio above about 25, L4 and L5 are stable (Trojan asteroids at Jupiter's L4/L5).</details>
+
+<p><b>Q24.</b> What is the key purpose of an apogee motor firing for a communication satellite delivered into GTO?<br>(a) Raise perigee to circularise the orbit at GEO height<br>(b) Reduce the orbital inclination to the sun<br>(c) Deploy solar panels<br>(d) Reduce the satellite's mass</p>
+<details><summary>Answer</summary><b>(a)</b>. Burn at apogee (where speed is lowest) raises the perigee; plane change to near zero inclination is combined.</details>
+
+<h2>Part C &ndash; Mains Focus</h2>
+<h3>Themes and dimensions</h3>
+<ul>
+<li><b>Development dimension:</b> space as a public good: connectivity, weather, agriculture, fisheries, disaster early warning. ISRO's &ldquo;frugal engineering&rdquo; and the Mangalyaan cost (less than the film <i>Gravity</i>'s often-quoted budget).</li>
+<li><b>Economic dimension:</b> commercialisation through NSIL and IN-SPACe; downstream (applications, data) is where most value lies (about 75% of the space economy is ground segment and services); India's challenge is to move from component supplier to full-stack provider; employment and start-up ecosystem; export of launch services; PPP in manufacturing (PSLV by HAL-L&amp;T).</li>
+<li><b>Strategic and security dimension:</b> dual-use nature; Mission Shakti; Defence Space Agency; satellite-based ISR (RISAT, Cartosat, GSAT-7 series), NavIC for military; Chinese space growth (BeiDou, Tiangong, lunar missions); US-India iCET/TRUST initiative on space cooperation; PAROS; counter-space threats (jamming, cyber attacks on satellites, as seen with the Viasat hack in 2022).</li>
+<li><b>Ethical and legal dimension:</b> peaceful use vs weaponisation; space as common heritage; equity (Global South access); debris as an environmental externality; resource extraction on the Moon; planetary protection (contamination); astronaut safety (Gaganyaan's no-compromise on human-rating); data privacy from high-resolution imaging; light pollution/astronomy.</li>
+<li><b>Environmental dimension:</b> rocket emissions in the stratosphere (black carbon, alumina), reentry pollution, cumulative effect of mega-constellations on astronomy and the ozone layer.</li>
+<li><b>Federal and regional dimension:</b> a southern launch complex in Tamil Nadu creating an industrial cluster (like Sriharikota-Chennai-Hosur), land acquisition, fishermen livelihoods near the Thoothukudi coast.</li>
+</ul>
+<h3>Mains questions with outlines</h3>
+<ol>
+<li><b>Discuss the achievements of ISRO since 2008 and challenges for the next decade. (GS3, 15 marks)</b><details><summary>Outline</summary>Intro: ISRO's evolution from Aryabhata to Chandrayaan-3. Body: Chandrayaan-1, MOM, Chandrayaan-3, Aditya-L1, AstroSat, NavIC, record launches, SpaDeX. Challenges: Gaganyaan delays, heavy launch limited, PSLV reliability, reusability, small private share, budget. Way forward: NGLV, BAS, private participation, Space Activities Bill. Conclusion: from frugal to frontier.</details></li>
+<li><b>Examine the Indian Space Policy 2023 and the role of IN-SPACe and NSIL. Will it make India a global space economy leader? (GS3, 250 words)</b><details><summary>Outline</summary>Context of 2020 reforms; roles of ISRO, NSIL, IN-SPACe; FDI changes; market share; gaps: liability law, spectrum, launch infrastructure, funding; global benchmarks (SpaceX, China commercial launch). Verdict: necessary but needs enabling legislation and demand creation by government anchor tenancy.</details></li>
+<li><b>Space technology is a force multiplier for development. Illustrate with examples from India. (GS3, 150 words)</b><details><summary>Outline</summary>Connectivity, DTH, telemedicine, PFZ for fishermen, FASAL, disaster early warning (Cyclone Fani 2019 fewer deaths), Bhuvan, PM Gati Shakti, NavIC. Cautions: last-mile, data access.</details></li>
+<li><b>What is space debris? Discuss the threats and the international and Indian response. (GS3, 250 words)</b><details><summary>Outline</summary>Definition, numbers, Kessler Syndrome, ASAT tests; threat to GEO/LEO assets and Gaganyaan; guidelines (IADC, UN COPUOS LTS guidelines 2019), Liability Convention; India's IS4OM, NETRA, DFSM-2030; need for binding norms, active debris removal, polluter pays.</details></li>
+<li><b>Militarisation vs weaponisation of space: is India's Mission Shakti consistent with its commitment to peaceful uses? (GS2/3, 250 words)</b><details><summary>Outline</summary>Distinction (passive military use is allowed; weapons in orbit controversial); OST 1967 text; Mission Shakti rationale (deterrence, low altitude, debris decay); China's 2007 ASAT; India's support for PAROS and No First Placement of weapons; need for norms on destructive ASAT tests (US moratorium 2022).</details></li>
+<li><b>Critically analyse the Chandrayaan-3 mission and its geopolitical significance. (GS3, 150 words)</b><details><summary>Outline</summary>Technical achievement; first near south pole; water-ice interest; Artemis Accords; cost; soft power; scientific data; but a mission life of 14 days only; next steps Chandrayaan-4/LUPEX; ISRO's credibility; supply chain role of Indian industry (about 500 companies).</details></li>
+<li><b>Gaganyaan is as much about technology capacity as about prestige. Discuss. (GS3, 250 words)</b><details><summary>Outline</summary>Human-rating, life support, crew escape; spin-offs (materials, medical, robotics); BAS-2035 goal; costs vs welfare opportunity cost; international comparison; ethical safety. Conclude that capability and spin-offs justify.</details></li>
+<li><b>Discuss how the Outer Space Treaty framework needs updating for commercial space and resource utilisation. (GS2/3, 250 words)</b><details><summary>Outline</summary>OST principles; gaps (resource rights, mega constellations, military use); Artemis Accords vs ILRS; Moon Agreement failure; role of UN COPUOS; India's national law; recommendations.</details></li>
+<li><b>Evaluate the role of private players in India's space sector with reference to launch vehicles and satellites. (GS3, 15 marks)</b><details><summary>Outline</summary>Skyroot, Agnikul, Pixxel, Dhruva, Digantara; PLI-like support, FDI, IN-SPACe facilities (ISRO test facilities opened); risk: capital, offtake; ideal: anchor orders from govt/defence, tech transfer (SSLV to HAL), insurance, export; Tamil Nadu cluster.</details></li>
+<li><b>Satellite navigation is strategic infrastructure. Compare NavIC with GPS and suggest improvements. (GS3)</b><details><summary>Outline</summary>Regional vs global; L5 and S bands; limited chipset adoption; need for more satellites (NVS series); atomic clock indigenisation; integration in phones, ports, railways; strategic autonomy as seen in Kargil 1999 denial of GPS data (widely cited).</details></li>
+</ol>
+
+<h3>Model Answer 1 (150 words)</h3>
+<p><b>Q. Space technology is a force multiplier for development. Illustrate with Indian examples.</b></p>
+<div class="box">Space technology multiplies development outcomes by delivering information and connectivity at a scale that terrestrial systems cannot match cheaply. <b>Communication:</b> INSAT/GSAT networks enable DTH, VSAT, banking links, tele-education and telemedicine in remote and island regions. <b>Agriculture:</b> FASAL and NADAMS use satellite data for acreage, yield and drought assessment; PMFBY uses remote sensing for loss estimation. <b>Fisheries:</b> INCOIS Potential Fishing Zone advisories raise catch and reduce fuel use for coastal fishers, including in Tamil Nadu; NavIC messaging warns fishermen of cyclones. <b>Disaster management:</b> INSAT-3D and Scatsat tracking of Cyclone Fani (2019) allowed evacuation of over a million people with low casualties. <b>Governance:</b> Bhuvan, SVAMITVA mapping and PM Gati Shakti use geospatial layers for planning. Challenges: last-mile adoption, data literacy and spectrum for satcom. With NISAR and private start-ups, downstream applications can deepen. Thus space is not a luxury but infrastructure for inclusive growth.</div>
+<h3>Model Answer 2 (250 words)</h3>
+<p><b>Q. What is space debris? Discuss the threats and the international and Indian response.</b></p>
+<div class="box"><b>Introduction.</b> Space debris is non-functional human-made objects in orbit: dead satellites, spent rocket stages and fragments from collisions or anti-satellite tests. Over a million pieces larger than 1 cm orbit at about 7.5 km/s.<br>
+<b>Threats.</b> (1) Kinetic energy &prop; v<sup>2</sup>, so even small bits can disable satellites. (2) Kessler Syndrome: collision cascades can make useful LEO shells unusable. (3) Risk to crewed flights (ISS manoeuvres; Gaganyaan). (4) Mega-constellations raise collision risk and affect astronomy. (5) Strategic: debris from ASAT tests (China 2007, Russia 2021) endangers all states. (6) Re-entry hazard on the ground.<br>
+<b>International response.</b> Outer Space Treaty and Liability Convention (state responsibility and liability); IADC guidelines and UN COPUOS Long-Term Sustainability Guidelines (2019), 25-year deorbit norm (US FCC reduced to 5 years); UN General Assembly resolutions against destructive ASAT tests; but no binding debris law and no enforcement.<br>
+<b>Indian response.</b> ISRO's IS4OM, Project NETRA, Space Situational Awareness Control Centre, passivation and deorbiting of PSLV upper stages (POEM), Debris Free Space Missions target by 2030, start-ups like Digantara. Mission Shakti was done at about 300 km to ensure rapid decay.<br>
+<b>Way forward.</b> Binding norms, active debris removal, polluter-pays registration fees, data sharing, and India's national Space Activities law with insurance and deorbit obligations.<br>
+<b>Conclusion.</b> Orbits are a finite commons; sustainability is the condition for every space benefit.</div>
+
+<h3>Keywords for answers</h3>
+<p>Frugal innovation &middot; dual-use &middot; downstream value chain &middot; anchor tenancy &middot; strategic autonomy &middot; human-rating &middot; space situational awareness &middot; Kessler Syndrome &middot; common heritage of mankind &middot; Artemis Accords &middot; PAROS &middot; NavIC &middot; Atmanirbhar &middot; spin-off &middot; reusability &middot; IN-SPACe single window &middot; Space Activities Bill &middot; planetary protection &middot; space-based ISR.</p>
+
+<h2>Part D &ndash; Revision Sheet</h2>
+<div class="box">
+<ul>
+<li>Orbit: v = &radic;(GM/r); T &prop; r<sup>3/2</sup>; GEO 35,786 km; escape 11.2 km/s; rocket equation &Delta;v = v<sub>e</sub> ln(m<sub>0</sub>/m<sub>f</sub>).</li>
+<li>Vehicles: SLV-3 (1980) &rarr; ASLV &rarr; PSLV (SSO workhorse) &rarr; GSLV Mk II (CE-7.5) &rarr; LVM3 (CE-20, 4 t GTO) &rarr; SSLV (500 kg) &rarr; RLV and NGLV (SCE-200).</li>
+<li>Moon: C-1 (2008, water), C-2 (2019, Vikram crash), C-3 (23 Aug 2023, 4th to land, first near south pole). C-4 sample return and LUPEX planned.</li>
+<li>Mars 2014 (first attempt; PSLV; Rs 450 crore). Sun: Aditya-L1 (2 Sep 2023; L1 halo 6 Jan 2024). X-ray polarimetry: XPoSat (1 Jan 2024). Docking: SpaDeX (Jan 2025). Radar: NISAR (July 2025). Human: Gaganyaan; BAS-2035; Moon 2040.</li>
+<li>Institutions: ISRO 1969, DoS 1972, Antrix 1992, NSIL 2019, IN-SPACe 2020, Space Policy 2023; FDI 74% (satellites) and 49% (launch) automatic (verify).</li>
+<li>Law: OST 1967, Rescue 1968, Liability 1972, Registration 1975, Moon 1979, Artemis Accords (India 2023). Mission Shakti 27 Mar 2019.</li>
+<li>Tamil Nadu: Mahendragiri IPRC, Kulasekarapattinam, Agnikul (Chennai), ISRO chairman V. Narayanan, Veeramuthuvel, Nigar Shaji, Annadurai.</li>
+<li>Verify latest: Gaganyaan G1 date, PSLV return to flight, NavIC status, BAS timeline, FDI limits, budget numbers.</li>
+</ul></div>
+
+<p>&larr; <a href="04-biotech-genetics.html">Previous: Biotechnology and Genetics</a> | <a href="06-defence-nuclear.html">Next: Defence and Nuclear &rarr;</a></p>
+</body></html>

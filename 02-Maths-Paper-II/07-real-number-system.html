@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07. Real Number System, Countability, Bounds, Completeness</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>07. Real Number System, Countability, Bounds, Completeness</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Ordered field axioms; supremum and infimum; least upper bound property; Archimedean property; density of rationals and irrationals; intervals and nested interval theorem; countable and uncountable sets; Cantor's theorem; limit points of a set; Bolzano&ndash;Weierstrass theorem for sets; open and closed sets of \(\mathbb R\).</p>
+<p><b>Prerequisites:</b> Basic set theory (union, intersection, functions, injective/surjective/bijective), mathematical induction, Paper I calculus intuition.</p>
+<p><b>UPSC question style:</b> (i) "Prove that \(\mathbb Q\) is countable / \(\mathbb R\) is uncountable" (10-15 marks); (ii) find \(\sup,\inf\) of a given set and prove using the \(\varepsilon\)-characterisation; (iii) prove the Archimedean property or density of \(\mathbb Q\); (iv) show that a given set is (un)countable; (v) true/false with justification in the short-answer part (e.g. "every bounded infinite set has a limit point in the set").</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>The rationals \(\mathbb Q\) form an ordered field, yet they have "holes": there is no rational \(x\) with \(x^2=2\). Calculus needs limits of bounded monotone sequences, intermediate values, maxima of continuous functions: all these rest on the <b>completeness</b> of \(\mathbb R\). This chapter fixes exactly what completeness means (the least upper bound property), derives its immediate consequences, and then measures the "size" of \(\mathbb R\) compared to \(\mathbb N\) and \(\mathbb Q\) (countability). Everything in Chapters 08&ndash;13 is built on these facts.</p>
+
+<h2>2. The Real Field: Axioms</h2>
+<div class="def">
+<p>\(\mathbb R\) is a set with operations \(+,\cdot\) and a relation \(<\) such that:</p>
+<ol>
+<li><b>Field axioms:</b> \(+\) and \(\cdot\) are associative, commutative; \(0\) and \(1\ne0\) exist; every \(x\) has an additive inverse \(-x\); every \(x\neq0\) has a multiplicative inverse; \(x(y+z)=xy+xz\).</li>
+<li><b>Order axioms:</b> for any \(x,y\) exactly one of \(x<y,\ x=y,\ y<x\) holds (trichotomy); \(x<y,\ y<z\Rightarrow x<z\); \(x<y\Rightarrow x+z<y+z\); \(x<y,\ z>0\Rightarrow xz<yz\).</li>
+<li><b>Completeness (Least Upper Bound axiom):</b> every non-empty subset of \(\mathbb R\) that is bounded above has a least upper bound (supremum) in \(\mathbb R\).</li>
+</ol>
+</div>
+<p>\(\mathbb Q\) satisfies 1 and 2 but not 3. Hence "complete ordered field" characterises \(\mathbb R\) uniquely (up to isomorphism).</p>
+
+<div class="thm"><p><b>Theorem 1 (elementary consequences).</b> In an ordered field: (a) \(x\cdot0=0\); (b) \((-1)x=-x\); (c) \(x\neq0\Rightarrow x^2>0\); in particular \(1>0\); (d) \(x>0\Rightarrow 1/x>0\); (e) \(|x+y|\le|x|+|y|\) and \(\big||x|-|y|\big|\le|x-y|\).</p>
+<details><summary>Proof</summary>
+<p>(a) \(x\cdot0=x(0+0)=x\cdot0+x\cdot0\); add \(-(x\cdot0)\) to both sides: \(0=x\cdot0\).</p>
+<p>(b) \(x+(-1)x=(1+(-1))x=0\cdot x=0\), so \((-1)x\) is the additive inverse of \(x\) (inverses are unique).</p>
+<p>(c) If \(x>0\) then \(x\cdot x>x\cdot0=0\). If \(x<0\) then \(-x>0\) (add \(-x\) to both sides) and \(x^2=(-x)(-x)>0\) by the previous case. As \(1=1^2\), \(1>0\).</p>
+<p>(d) \(1/x\neq0\); if \(1/x<0\) then \(1=x\cdot(1/x)<0\) (positive times negative is negative), contradicting (c).</p>
+<p>(e) \(-|x|\le x\le|x|\) and \(-|y|\le y\le|y|\); add: \(-(|x|+|y|)\le x+y\le|x|+|y|\), i.e. \(|x+y|\le|x|+|y|\). Then \(|x|=|(x-y)+y|\le|x-y|+|y|\) gives \(|x|-|y|\le|x-y|\); by symmetry \(|y|-|x|\le|x-y|\). \(\square\)</p></details></div>
+
+<h2>3. Bounds, Supremum, Infimum</h2>
+<div class="def">
+<p>Let \(A\subseteq\mathbb R\) be non-empty. \(M\) is an <b>upper bound</b> of \(A\) if \(a\le M\) for all \(a\in A\); \(A\) is bounded above if one exists. \(s=\sup A\) (least upper bound) means: (i) \(s\) is an upper bound; (ii) if \(M\) is any upper bound then \(s\le M\). Equivalently (i) and (ii'): for every \(\varepsilon>0\) there is \(a\in A\) with \(a>s-\varepsilon\).</p>
+<p>Lower bounds and \(\inf A\) (greatest lower bound) are defined symmetrically: \(\inf A=t\) iff \(t\) is a lower bound and for every \(\varepsilon>0\) some \(a\in A\) has \(a<t+\varepsilon\).</p>
+<p>\(\max A\) exists iff \(\sup A\in A\); similarly for \(\min\). The sup need not belong to \(A\): \(\sup(0,1)=1\notin(0,1)\).</p>
+</div>
+
+<div class="thm"><p><b>Theorem 2 (equivalence of the two forms of sup).</b> \(s\) satisfies (ii) iff it satisfies (ii').</p>
+<details><summary>Proof</summary>
+<p>(ii)&rArr;(ii'): suppose for some \(\varepsilon>0\) no \(a\in A\) exceeds \(s-\varepsilon\). Then \(s-\varepsilon\) is an upper bound smaller than \(s\), contradicting (ii).</p>
+<p>(ii')&rArr;(ii): let \(M\) be an upper bound with \(M<s\). Take \(\varepsilon=s-M>0\); by (ii') some \(a\in A\) has \(a>s-\varepsilon=M\), contradicting that \(M\) is an upper bound. So \(s\le M\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 3 (greatest lower bound property).</b> Every non-empty set \(A\) bounded below has an infimum, and \(\inf A=-\sup(-A)\) where \(-A=\{-a:a\in A\}\).</p>
+<details><summary>Proof</summary>
+<p>If \(m\) is a lower bound of \(A\), then \(a\ge m\Rightarrow-a\le-m\), so \(-m\) is an upper bound of \(-A\). Thus \(-A\) is non-empty and bounded above; let \(s=\sup(-A)\). Claim \(-s=\inf A\). For \(a\in A\), \(-a\le s\), so \(a\ge-s\): \(-s\) is a lower bound. If \(m\) is any lower bound of \(A\), then \(-m\) is an upper bound of \(-A\), so \(s\le-m\), i.e. \(m\le-s\). Hence \(-s\) is the greatest lower bound. \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 4 (sup of sums).</b> If \(A,B\) are non-empty and bounded above, then \(A+B=\{a+b\}\) is bounded above and \(\sup(A+B)=\sup A+\sup B\). If \(c>0\), \(\sup(cA)=c\sup A\).</p>
+<details><summary>Proof</summary>
+<p>Let \(\alpha=\sup A,\beta=\sup B\). Each \(a+b\le\alpha+\beta\), so \(\alpha+\beta\) is an upper bound. Given \(\varepsilon>0\) choose \(a>\alpha-\varepsilon/2\), \(b>\beta-\varepsilon/2\); then \(a+b>\alpha+\beta-\varepsilon\). By (ii'), \(\alpha+\beta=\sup(A+B)\). For \(cA\): \(ca\le c\alpha\); and choosing \(a>\alpha-\varepsilon/c\) gives \(ca>c\alpha-\varepsilon\). \(\square\)</p></details></div>
+
+<div class="note"><p><b>Trap.</b> \(\sup(A\cdot B)=\sup A\cdot\sup B\) is false in general (e.g. \(A=B=\{-2,-1\}\): \(AB=\{1,2,4\}\), \(\sup=4\) but \(\sup A\sup B=1\)). It holds for sets of non-negative numbers.</p></div>
+
+<h2>4. Archimedean Property and Density</h2>
+<div class="thm"><p><b>Theorem 5 (Archimedean property).</b> \(\mathbb N\) is not bounded above in \(\mathbb R\). Equivalently, for any \(x,y>0\) there is \(n\in\mathbb N\) with \(nx>y\).</p>
+<details><summary>Proof</summary>
+<p>Suppose \(\mathbb N\) is bounded above. By completeness \(s=\sup\mathbb N\) exists. By (ii') with \(\varepsilon=1\) there is \(n\in\mathbb N\) with \(n>s-1\), so \(n+1>s\), but \(n+1\in\mathbb N\), contradicting that \(s\) is an upper bound. For the second form apply the first to the real number \(y/x\): some \(n>y/x\), i.e. \(nx>y\). \(\square\)</p></details></div>
+<p><b>Corollaries.</b> (a) For each \(\varepsilon>0\) there is \(n\) with \(1/n<\varepsilon\). (b) \(\inf\{1/n:n\in\mathbb N\}=0\). (c) For every real \(x\) there is a unique integer \(m\) with \(m\le x<m+1\) (floor function; existence uses well-ordering of the set \(\{k\in\mathbb Z:k>x\}\) which is non-empty and bounded below).</p>
+
+<div class="thm"><p><b>Theorem 6 (density of \(\mathbb Q\)).</b> Between any two reals \(x<y\) there is a rational.</p>
+<details><summary>Proof</summary>
+<p>Since \(y-x>0\), by Archimedes choose \(n\) with \(n(y-x)>1\), i.e. \(ny>nx+1\). Let \(m=\lfloor nx\rfloor+1\). Then \(m-1\le nx<m\), so \(nx<m\le nx+1<ny\). Dividing by \(n\): \(x<m/n<y\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 7 (existence of \(\sqrt2\); irrationals exist and are dense).</b> (a) There is a positive real \(r\) with \(r^2=2\), and \(r\notin\mathbb Q\). (b) Between any two reals lies an irrational.</p>
+<details><summary>Proof</summary>
+<p>(a) <i>Irrationality.</i> Suppose \(r=p/q\) in lowest terms with \(p^2=2q^2\). Then \(p^2\) even &rArr; \(p\) even, \(p=2k\), so \(4k^2=2q^2\), \(q^2=2k^2\), \(q\) even: contradiction with lowest terms.</p>
+<p><i>Existence.</i> Let \(E=\{x>0:x^2<2\}\). \(1\in E\); and \(E\) is bounded above by 2 (if \(x\ge2\), \(x^2\ge4\)). Let \(r=\sup E\), \(1\le r\le2\). We show \(r^2=2\) by excluding \(r^2<2\) and \(r^2>2\).</p>
+<p>Suppose \(r^2<2\). Take \(0<h<1\) with \(h<\dfrac{2-r^2}{2r+1}\). Then \((r+h)^2=r^2+2rh+h^2<r^2+h(2r+1)<2\), so \(r+h\in E\), contradicting that \(r\) is an upper bound.</p>
+<p>Suppose \(r^2>2\). Take \(0<h<\dfrac{r^2-2}{2r}\) (also \(h<r\)). Then \((r-h)^2=r^2-2rh+h^2>r^2-2rh>2\). So for \(x\in E\): \(x^2<2<(r-h)^2\) gives \(x<r-h\) (since both positive). Hence \(r-h\) is an upper bound smaller than \(r\): contradiction. So \(r^2=2\).</p>
+<p>(b) Given \(x<y\), choose rationals \(q_1\) with \(x/\sqrt2<q_1<y/\sqrt2\) by Theorem 6, and \(q_1\neq0\) (shrink the interval if needed, e.g. apply Theorem 6 once more between \(q_1\) and \(y/\sqrt2\) if \(q_1=0\)). Then \(q_1\sqrt2\in(x,y)\) and is irrational (else \(\sqrt2=(q_1\sqrt2)/q_1\) rational). \(\square\)</p></details></div>
+
+<h2>5. Intervals and the Nested Interval Theorem</h2>
+<div class="def"><p>Intervals: \([a,b]\) closed, \((a,b)\) open, \([a,b),(a,b]\) half-open, and unbounded rays. A set \(I\subseteq\mathbb R\) is an interval iff \(x<z<y,\ x,y\in I\Rightarrow z\in I\).</p></div>
+<div class="thm"><p><b>Theorem 8 (Nested Interval Theorem).</b> If \(I_n=[a_n,b_n]\) with \(I_1\supseteq I_2\supseteq\cdots\), then \(\bigcap_nI_n\neq\emptyset\). If moreover \(b_n-a_n\to0\), the intersection is a single point.</p>
+<details><summary>Proof</summary>
+<p>Nestedness gives \(a_1\le a_2\le\cdots\le a_n\le b_n\le\cdots\le b_1\). So every \(b_m\) is an upper bound of \(A=\{a_n\}\) (for \(n\le m\): \(a_n\le a_m\le b_m\); for \(n>m\): \(a_n\le b_n\le b_m\)). Let \(\xi=\sup A\). Then \(a_n\le\xi\) for all \(n\), and \(\xi\le b_m\) for all \(m\) (least upper bound). So \(\xi\in\bigcap[a_n,b_n]\). If \(\xi'\) is another point of the intersection, \(|\xi-\xi'|\le b_n-a_n\to0\) for every \(n\), forcing \(\xi=\xi'\). \(\square\)</p></details></div>
+<div class="note"><p><b>Counter-examples.</b> Closedness is essential: \(\bigcap(0,1/n)=\emptyset\). Boundedness is essential: \(\bigcap[n,\infty)=\emptyset\). The theorem fails in \(\mathbb Q\) (take rational intervals shrinking to \(\sqrt2\)).</p></div>
+
+<h2>6. Equivalent Forms of Completeness</h2>
+<p>The following statements are equivalent in an ordered field that is Archimedean: (1) least upper bound property; (2) every bounded monotone sequence converges; (3) nested interval property; (4) every Cauchy sequence converges (Chapter 08); (5) Bolzano&ndash;Weierstrass. In UPSC, you may quote any as known unless the question says "prove". The usual derivation chain used in this course is: LUB &rArr; monotone convergence &rArr; Bolzano&ndash;Weierstrass &rArr; Cauchy completeness.</p>
+
+<h2>7. Worked Examples (Bounds)</h2>
+<div class="ex"><p><b>Example 1.</b> Find \(\sup,\inf,\max,\min\) of \(A=\{1/n:n\in\mathbb N\}\).</p>
+<details><summary>Solution</summary><p>\(0<1/n\le1\), so \(1\) is the largest element: \(\max A=\sup A=1\). Lower bound \(0\). For \(\varepsilon>0\), Archimedes gives \(n\) with \(1/n<\varepsilon\), so \(0\) is the greatest lower bound: \(\inf A=0\notin A\), so no minimum.</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> \(A=\{x\in\mathbb Q: x^2<2\}\). Show \(A\) is bounded above in \(\mathbb Q\) but has no supremum in \(\mathbb Q\); and \(\sup A=\sqrt2\) in \(\mathbb R\).</p>
+<details><summary>Solution</summary><p>Bounded by 2. In \(\mathbb R\), let \(r=\sup A\). By density of \(\mathbb Q\) both \(A\) and \(E\) of Theorem 7 have the same sup \(\sqrt2\) (any positive real \(x<\sqrt2\) has a rational \(q\) with \(x<q<\sqrt2\), so \(q\in A\)). The real sup \(\sqrt2\) is irrational, so no rational is the least upper bound within \(\mathbb Q\): any rational upper bound \(u\) satisfies \(u>\sqrt2\) and there is a smaller rational upper bound between \(\sqrt2\) and \(u\).</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Find \(\sup,\inf\) of \(A=\left\{\dfrac{n}{n+1}:n\in\mathbb N\right\}\).</p>
+<details><summary>Solution</summary><p>\(\frac n{n+1}=1-\frac1{n+1}\) is increasing: min \(=\frac12\) (at \(n=1\)) so \(\inf=\min=\frac12\). Upper bound 1. Given \(\varepsilon>0\) pick \(n\) with \(\frac1{n+1}<\varepsilon\); then \(\frac n{n+1}>1-\varepsilon\). So \(\sup A=1\), not attained.</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> \(A=\{(-1)^n+\frac1n:n\ge1\}\). Find \(\sup\) and \(\inf\).</p>
+<details><summary>Solution</summary><p>Terms: \(n=1:-1+1=0\); \(n=2:1+\frac12=\frac32\); \(n=3:-1+\frac13\); \(n=4:1+\frac14\); ... Even \(n\): \(1+1/n\le\frac32\), maximum at \(n=2\): \(\sup A=\max A=\frac32\). Odd \(n\): \(-1+1/n\ge-1\) with value \(>-1\) always (since \(1/n>0\)); even terms \(>1\). Any \(\varepsilon\): odd \(n>1/\varepsilon\) gives term \(<-1+\varepsilon\). So \(\inf A=-1\), not attained.</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Let \(A=\{x\in\mathbb R:x^2-5x+6<0\}\cup\{7\}\). Find sup and inf.</p>
+<details><summary>Solution</summary><p>\(x^2-5x+6=(x-2)(x-3)<0\iff2<x<3\). So \(A=(2,3)\cup\{7\}\). \(\sup A=\max A=7\); \(\inf A=2\) (not attained).</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> If \(A\subseteq B\) are non-empty bounded sets, show \(\inf B\le\inf A\le\sup A\le\sup B\).</p>
+<details><summary>Solution</summary><p>\(\sup B\) bounds every element of \(B\), hence of \(A\), so it is an upper bound of \(A\); thus \(\sup A\le\sup B\). Similarly \(\inf B\) is a lower bound of \(A\): \(\inf B\le\inf A\). And for any \(a\in A\), \(\inf A\le a\le\sup A\).</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Let \(A,B\) be non-empty bounded sets of positive reals and \(AB=\{ab\}\). Prove \(\sup AB=\sup A\cdot\sup B\).</p>
+<details><summary>Solution</summary><p>Let \(\alpha,\beta\) be the sups (positive). \(ab\le\alpha\beta\), so it is an upper bound. Given \(\varepsilon\in(0,1)\) choose \(a>\alpha(1-\varepsilon)\), \(b>\beta(1-\varepsilon)\) (possible by (ii') since \(\alpha\varepsilon>0\)). Then \(ab>\alpha\beta(1-\varepsilon)^2>\alpha\beta(1-2\varepsilon)\). As \(\varepsilon\) is arbitrary, \(\alpha\beta\) is the least upper bound (a smaller upper bound \(M<\alpha\beta\) would be exceeded by \(\alpha\beta(1-2\varepsilon)\) once \(2\varepsilon<1-M/(\alpha\beta)\)).</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Prove: if \(x\ge0\) and \(x<\varepsilon\) for every \(\varepsilon>0\), then \(x=0\).</p>
+<details><summary>Solution</summary><p>If \(x>0\), take \(\varepsilon=x/2\): then \(x<x/2\), false. Hence \(x=0\). (This "arbitrary small" argument is used constantly.)</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Show that \(\sup\{x\in\mathbb Q:x<a\}=a\) for every real \(a\).</p>
+<details><summary>Solution</summary><p>\(a\) is an upper bound. If \(M<a\) were an upper bound, density of \(\mathbb Q\) gives rational \(q\) with \(M<q<a\), so \(q\) is in the set and exceeds \(M\): contradiction. So the sup is \(a\).</p></details></div>
+
+<h2>8. Countability</h2>
+<div class="def">
+<p>A set \(A\) is <b>finite</b> if it is empty or in bijection with \(\{1,\dots,n\}\); <b>countably infinite</b> (denumerable) if there is a bijection \(A\to\mathbb N\); <b>countable</b> if finite or countably infinite; <b>uncountable</b> otherwise. Equivalent: \(A\) is countable iff there is an injection \(A\to\mathbb N\) (iff \(A=\emptyset\) or there is a surjection \(\mathbb N\to A\)). Two sets have the same <b>cardinality</b> if a bijection exists; \(\mathbb N\) has cardinality \(\aleph_0\), \(\mathbb R\) has cardinality \(\mathfrak c\).</p>
+</div>
+
+<div class="thm"><p><b>Theorem 9.</b> Every subset of a countable set is countable. In particular every infinite subset of \(\mathbb N\) is countably infinite.</p>
+<details><summary>Proof</summary>
+<p>Let \(S\subseteq\mathbb N\) be infinite. Define \(f(1)=\min S\), and recursively \(f(n+1)=\min(S\setminus\{f(1),\dots,f(n)\})\) (non-empty since \(S\) is infinite; the min exists by well-ordering). Then \(f\) is strictly increasing, hence injective; and surjective: if \(s\in S\), then \(f(n)\ge n\) by induction, and the elements of \(S\) below \(s\) are finitely many, so \(s\) is picked at some step \(\le s\). So \(f:\mathbb N\to S\) is a bijection. For a general countable \(A\) with injection \(g:A\to\mathbb N\) and \(B\subseteq A\): \(g|_B\) is a bijection onto \(g(B)\subseteq\mathbb N\), which is countable. \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 10.</b> \(\mathbb N\times\mathbb N\) is countable; hence \(\mathbb Z\), \(\mathbb Q\) are countable, and a countable union of countable sets is countable.</p>
+<details><summary>Proof</summary>
+<p><i>\(\mathbb N\times\mathbb N\).</i> Define \(\phi(m,n)=2^{m-1}(2n-1)\). Every positive integer is uniquely a power of 2 times an odd number, so \(\phi\) is a bijection \(\mathbb N\times\mathbb N\to\mathbb N\).</p>
+<p><i>\(\mathbb Z\).</i> The map \(n\mapsto 2n\) (for \(n>0\)), \(n\mapsto-2n+1\) (for \(n\le0\)) is a bijection \(\mathbb Z\to\mathbb N\).</p>
+<p><i>\(\mathbb Q\).</i> Map \(p/q\) in lowest terms (\(q>0\)) to \((p,q)\in\mathbb Z\times\mathbb N\). This is injective, and \(\mathbb Z\times\mathbb N\) is countable (product of countable sets, via \(\mathbb N\times\mathbb N\)). So \(\mathbb Q\) injects into a countable set and, being infinite, is countably infinite.</p>
+<p><i>Unions.</i> Let \(A_1,A_2,\ldots\) be countable, with surjections \(f_i:\mathbb N\to A_i\) (assuming each non-empty). Then \((i,j)\mapsto f_i(j)\) is a surjection \(\mathbb N\times\mathbb N\to\bigcup A_i\); composing with the bijection \(\mathbb N\to\mathbb N\times\mathbb N\) gives a surjection from \(\mathbb N\), so the union is countable. (Uses the countable axiom of choice for choosing the \(f_i\).) \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 11.</b> The set of all finite subsets of \(\mathbb N\), and the set of all polynomials with integer coefficients, are countable. Consequently the set of <b>algebraic numbers</b> (roots of non-zero integer polynomials) is countable.</p>
+<details><summary>Proof</summary>
+<p>For fixed degree \(n\), polynomials \(a_nx^n+\dots+a_0\) correspond to \((a_0,\dots,a_n)\in\mathbb Z^{n+1}\), a finite product of countable sets, hence countable (induction with Theorem 10). The union over \(n\ge0\) is countable. Each non-zero polynomial has finitely many roots, so the set of algebraic numbers is a countable union of finite sets: countable. \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 12 (Cantor).</b> The interval \([0,1]\) (hence \(\mathbb R\)) is uncountable.</p>
+<details><summary>Proof (nested intervals)</summary>
+<p>Suppose \([0,1]=\{x_1,x_2,x_3,\dots\}\) were countable (it is infinite, so it would be countably infinite). Divide \([0,1]\) into three closed subintervals of length \(1/3\); at least one does not contain \(x_1\); call it \(I_1\). Divide \(I_1\) into three closed thirds; choose one \(I_2\subset I_1\) not containing \(x_2\). Continue: \(I_n\subset I_{n-1}\) closed, length \(3^{-n}\), \(x_n\notin I_n\). By the Nested Interval Theorem there is \(\xi\in\bigcap I_n\subseteq[0,1]\). But \(\xi=x_k\) for some \(k\), while \(x_k\notin I_k\ni\xi\): contradiction. \(\square\)</p></details>
+<details><summary>Proof (diagonal argument)</summary>
+<p>List the reals of \([0,1]\) as decimals \(x_k=0.d_{k1}d_{k2}d_{k3}\ldots\) (for numbers with two expansions choose the one not ending in all 9's). Define \(y=0.e_1e_2e_3\ldots\) with \(e_n=5\) if \(d_{nn}\neq5\), \(e_n=6\) if \(d_{nn}=5\). Then \(y\in[0,1]\), has no 0/9 digits so its expansion is unique, and differs from \(x_n\) in the \(n\)-th digit; so \(y\) is not in the list. Contradiction. \(\square\)</p></details></div>
+
+<div class="note"><p><b>Corollaries.</b> (a) The irrationals are uncountable (else \(\mathbb R=\mathbb Q\cup\mathbb I\) would be countable). (b) Transcendental numbers exist and are uncountable (algebraic numbers are countable). (c) Every non-degenerate interval is uncountable (it is in bijection with \(\mathbb R\) or contains a bijective copy of \((0,1)\), e.g. \(x\mapsto a+(b-a)x\)). (d) \(\mathbb R\) and \((0,1)\) are equinumerous via \(x\mapsto\tan(\pi(x-\frac12))\).</p></div>
+
+<div class="thm"><p><b>Theorem 13 (Cantor's theorem on power sets).</b> For any set \(A\) there is no surjection \(f:A\to\mathcal P(A)\). So \(|A|<|\mathcal P(A)|\). In particular \(\mathcal P(\mathbb N)\) is uncountable.</p>
+<details><summary>Proof</summary>
+<p>Let \(f:A\to\mathcal P(A)\) be any map. Put \(D=\{a\in A:a\notin f(a)\}\). If \(D=f(a_0)\) for some \(a_0\), then \(a_0\in D\iff a_0\notin f(a_0)=D\): contradiction. So \(D\) is not in the range. Since \(a\mapsto\{a\}\) is an injection \(A\to\mathcal P(A)\), \(|A|\le|\mathcal P(A)|\), and strict inequality follows. \(\square\)</p></details></div>
+
+<h2>9. Limit Points, Open and Closed Sets</h2>
+<div class="def">
+<p>A <b>neighbourhood</b> of \(x\) is an open interval \((x-\delta,x+\delta)\), \(\delta>0\). \(x\) is a <b>limit point</b> (accumulation point) of \(A\) if every neighbourhood of \(x\) contains a point of \(A\) other than \(x\). \(x\in A\) is an <b>isolated point</b> if it is not a limit point of \(A\). \(A\) is <b>open</b> if each of its points has a neighbourhood inside \(A\); <b>closed</b> if it contains all its limit points (equivalently, its complement is open). The derived set \(A'\) is the set of limit points; the closure is \(\bar A=A\cup A'\).</p>
+</div>
+<p>Facts: a finite set has no limit points; \(\mathbb Z\) has none; \(\{1/n\}'=\{0\}\); \(\mathbb Q'=\mathbb R\); \((a,b)'=[a,b]'=[a,b]\). Arbitrary unions and finite intersections of open sets are open; arbitrary intersections and finite unions of closed sets are closed.</p>
+
+<div class="thm"><p><b>Theorem 14.</b> \(x\) is a limit point of \(A\) iff every neighbourhood of \(x\) contains infinitely many points of \(A\).</p>
+<details><summary>Proof</summary>
+<p>(&lArr;) trivial. (&rArr;) Suppose some neighbourhood \(N=(x-\delta,x+\delta)\) has only finitely many points of \(A\setminus\{x\}\): \(a_1,\dots,a_k\). Let \(\delta'=\min(\delta,|x-a_1|,\dots,|x-a_k|)>0\) (or \(\delta\) if \(k=0\)). Then \((x-\delta',x+\delta')\) contains no point of \(A\setminus\{x\}\), contradicting that \(x\) is a limit point. \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 15 (Bolzano&ndash;Weierstrass for sets).</b> Every bounded infinite subset \(A\) of \(\mathbb R\) has at least one limit point in \(\mathbb R\).</p>
+<details><summary>Proof</summary>
+<p>\(A\subseteq[a,b]\) for some \(a<b\). Bisect \([a,b]\): at least one half contains infinitely many points of \(A\); call it \(I_1\). Bisect \(I_1\) and keep a half \(I_2\) with infinitely many points of \(A\); continue. We obtain nested closed intervals \(I_n\) of length \((b-a)/2^n\to0\), each containing infinitely many points of \(A\). By the Nested Interval Theorem there is \(\xi\in\bigcap I_n\). Any neighbourhood \((\xi-\delta,\xi+\delta)\) contains \(I_n\) once \((b-a)/2^n<\delta\) (since \(\xi\in I_n\)), hence infinitely many points of \(A\). By Theorem 14, \(\xi\) is a limit point. \(\square\)</p></details></div>
+<div class="note"><p><b>Both hypotheses needed.</b> \(\mathbb N\) is infinite but unbounded with no limit point; \(\{1,\tfrac12,\tfrac13\}\) is bounded but finite. The limit point need not belong to \(A\): \(\{1/n\}\) has limit point \(0\notin A\).</p></div>
+
+<div class="thm"><p><b>Theorem 16.</b> A set \(F\subseteq\mathbb R\) is closed iff \(\mathbb R\setminus F\) is open; the closure \(\bar A\) is closed; a bounded closed non-empty set contains its \(\sup\) and \(\inf\).</p>
+<details><summary>Proof of the last assertion</summary>
+<p>Let \(s=\sup F\). By (ii') every neighbourhood \((s-\varepsilon,s+\varepsilon)\) contains a point of \(F\) (some \(a>s-\varepsilon\), \(a\le s\)). Either \(s\in F\), or \(s\notin F\) and then each such point differs from \(s\), so \(s\) is a limit point; closedness gives \(s\in F\) either way. Same for \(\inf\). \(\square\)</p></details></div>
+
+<h2>10. More Worked Examples (Countability, Limit Points)</h2>
+<div class="ex"><p><b>Example 10.</b> Prove that the set of all intervals with rational end points is countable.</p>
+<details><summary>Solution</summary><p>Each such interval \((p,q)\) corresponds to a pair in \(\mathbb Q\times\mathbb Q\), countable by Theorem 10. (Open, closed or half-open versions give a finite union of four countable sets.)</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Show that any family of pairwise disjoint non-degenerate intervals in \(\mathbb R\) is countable.</p>
+<details><summary>Solution</summary><p>Each interval contains a rational (density); choose one \(q_I\) in each interval \(I\). By disjointness \(I\mapsto q_I\) is injective into \(\mathbb Q\). Hence the family is countable.</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Find the limit points of \(A=\{\frac1m+\frac1n:m,n\in\mathbb N\}\).</p>
+<details><summary>Solution</summary><p>Fix \(m\), let \(n\to\infty\): \(\frac1m+\frac1n\to\frac1m\), and these points are distinct from \(\frac1m\) (as \(1/n>0\)). Thus each \(\frac1m\) is a limit point. Letting \(m\to\infty\) too gives \(0\). No other point is: for \(x\notin\{0,1,\tfrac12,\dots\}\), points of \(A\) near \(x\) would require both \(m,n\) bounded (otherwise the sum is near \(\frac1m\) or \(0\)), giving finitely many values. So \(A'=\{0\}\cup\{1/m:m\in\mathbb N\}\).</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Is \(A=\{x\in\mathbb R:x\text{ has a decimal expansion using only digits }4\text{ and }7\}\) countable?</p>
+<details><summary>Solution</summary><p>Consider \(x=0.a_1a_2a_3\ldots\) with \(a_i\in\{4,7\}\). Distinct digit sequences give distinct reals (no digit 0 or 9, so no double expansions). The map from binary sequences \(\{0,1\}^{\mathbb N}\) is injective. If \(A\) (in \([0,1]\)) were countable, list \(x_n\) and flip the \(n\)-th digit (\(4\leftrightarrow7\)) to get a member of \(A\) not in the list. So \(A\) is uncountable.</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Prove \(\mathbb R\setminus\mathbb Q\) is dense and uncountable but \(\mathbb Q\) is neither open nor closed.</p>
+<details><summary>Solution</summary><p>Dense: Theorem 7(b). Uncountable: Corollary (a). \(\mathbb Q\) not open: every interval has irrationals. Not closed: \(\sqrt2=\lim\) of rationals is a limit point outside \(\mathbb Q\).</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Prove that if \(A\) is uncountable and \(B\) is countable then \(A\setminus B\) is uncountable.</p>
+<details><summary>Solution</summary><p>If \(A\setminus B\) were countable then \(A\subseteq(A\setminus B)\cup B\) would be a union of two countable sets, countable: contradiction.</p></details></div>
+
+<h2>11. Common Mistakes and Tricks</h2>
+<ul>
+<li>Confusing \(\sup\) with \(\max\): the sup need not belong to the set. Always state whether it is attained.</li>
+<li>Declaring \(\inf\) of \(\{1/n\}\) to be \(1/n\)'s "last term". There is no last term; \(\inf=0\) by Archimedes.</li>
+<li>Saying "limit points belong to the set": false. Isolated points of the set are not limit points; limit points need not be in the set.</li>
+<li>Using the empty set: \(\sup\emptyset\) is not defined in \(\mathbb R\) (every number is an upper bound).</li>
+<li>Claiming \(\mathbb Q\) is complete because it is dense. Density and completeness are different.</li>
+<li>In Cantor's diagonal proof, forgetting the double decimal expansions (\(0.4999\ldots=0.5\)). Use digits 5/6 as above.</li>
+<li><b>Trick (sup/inf with a parameter):</b> rewrite as \(c\pm\) a monotone term and test the \(\varepsilon\)-condition.</li>
+<li><b>Trick (countability):</b> to show countable, build an injection into \(\mathbb N,\mathbb Z\) or \(\mathbb Q\) (e.g. a finite string of rationals); to show uncountable, inject \(\mathbb R\), \((0,1)\), or \(\{0,1\}^{\mathbb N}\) into the set, or diagonalise.</li>
+</ul>
+
+<h2>12. Formula / Summary Sheet</h2>
+<div class="box">
+<ul>
+<li>\(s=\sup A\iff s\) upper bound and \(\forall\varepsilon>0\ \exists a\in A:\ a>s-\varepsilon\). \(t=\inf A\iff t\) lower bound and \(\forall\varepsilon\ \exists a:\ a<t+\varepsilon\).</li>
+<li>\(\inf A=-\sup(-A)\); \(\sup(A+B)=\sup A+\sup B\); \(\sup(cA)=c\sup A\) (\(c>0\)); \(\sup(-A)=-\inf A\).</li>
+<li>Archimedean: \(\forall x\,\exists n\in\mathbb N:\ n>x\). Density: \(\mathbb Q\) and \(\mathbb R\setminus\mathbb Q\) are dense in \(\mathbb R\).</li>
+<li>Nested closed bounded intervals have non-empty intersection.</li>
+<li>Countable: \(\mathbb N,\mathbb Z,\mathbb Q\), \(\mathbb N^k\), algebraic numbers, finite subsets of \(\mathbb N\), countable unions of countable sets, rational-endpoint intervals. Uncountable: \(\mathbb R\), any interval, \(\mathbb R\setminus\mathbb Q\), transcendentals, \(\mathcal P(\mathbb N)\), \(\{0,1\}^{\mathbb N}\), Cantor set.</li>
+<li>Bolzano&ndash;Weierstrass: bounded + infinite &rArr; has a limit point. Closed set \(\Leftrightarrow\) contains its limit points.</li>
+</ul>
+</div>
+
+<h2>13. Practice Problems (with answers)</h2>
+<div class="ex"><p><b>P1.</b> Find \(\sup,\inf\) of \(\{x\in\mathbb R:x^2<3x-2\}\).</p><details><summary>Answer</summary><p>\(x^2-3x+2<0\iff1<x<2\). \(\sup=2,\ \inf=1\); neither attained.</p></details></div>
+<div class="ex"><p><b>P2.</b> Find \(\sup,\inf\) of \(\{\frac{n}{2n+1}\}\).</p><details><summary>Answer</summary><p>\(\frac n{2n+1}=\frac12-\frac1{2(2n+1)}\) increases from \(\frac13\) to \(\frac12\). \(\inf=\min=\frac13\), \(\sup=\frac12\) not attained.</p></details></div>
+<div class="ex"><p><b>P3.</b> Find \(\sup,\inf\) of \(\{(-1)^n(1+\frac1n)\}\).</p><details><summary>Answer</summary><p>Even \(n\): \(1+\frac1n\in(1,\frac32]\); odd \(n\): \(-(1+\frac1n)\in[-2,-1)\). \(\sup=\frac32\) (at \(n=2\)), \(\inf=-2\) (at \(n=1\)), both attained.</p></details></div>
+<div class="ex"><p><b>P4.</b> Prove that \(\sqrt2+\sqrt3\) is irrational.</p><details><summary>Answer</summary><p>Let \(x=\sqrt2+\sqrt3\). \(x^2=5+2\sqrt6\), so \(\sqrt6=(x^2-5)/2\). If \(x\in\mathbb Q\) then \(\sqrt6\in\mathbb Q\). But \(\sqrt6\) is irrational: if \(\sqrt6=p/q\) lowest terms, \(p^2=6q^2\), \(p\) even, \(p=2k\), \(2k^2=3q^2\), \(q\) even: contradiction.</p></details></div>
+<div class="ex"><p><b>P5.</b> If \(A\subseteq\mathbb R\) is bounded and \(B=\{|x-y|:x,y\in A\}\), show \(\sup B=\sup A-\inf A\).</p><details><summary>Answer</summary><p>\(|x-y|\le\sup A-\inf A\) as both lie in \([\inf A,\sup A]\). Given \(\varepsilon\) choose \(x>\sup A-\varepsilon/2\), \(y<\inf A+\varepsilon/2\): then \(|x-y|=x-y>\sup A-\inf A-\varepsilon\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Prove the set of all sequences of 0's and 1's is uncountable.</p><details><summary>Answer</summary><p>Given a list \(s_1,s_2,\dots\), define \(t_n=1-s_n(n)\). Then \(t\) differs from \(s_n\) at place \(n\): not in the list.</p></details></div>
+<div class="ex"><p><b>P7.</b> Prove: every non-empty open subset of \(\mathbb R\) is uncountable.</p><details><summary>Answer</summary><p>It contains an interval \((x-\delta,x+\delta)\), which is uncountable (bijection with \(\mathbb R\)); a set with an uncountable subset is uncountable (Theorem 9).</p></details></div>
+<div class="ex"><p><b>P8.</b> Show \(\mathbb N\times\mathbb N\) is countable using the enumeration along diagonals.</p><details><summary>Answer</summary><p>Listing \((1,1);(1,2),(2,1);(1,3),(2,2),(3,1);\dots\) by increasing \(m+n\) assigns \((m,n)\) the position \(\frac{(m+n-1)(m+n-2)}2+m\), a bijection to \(\mathbb N\). E.g. \((2,2)\): \(\frac{3\cdot2}2+2=5\) (correct: fifth in list).</p></details></div>
+<div class="ex"><p><b>P9.</b> Let \(A\) be bounded above, \(s=\sup A\notin A\). Show \(s\) is a limit point of \(A\).</p><details><summary>Answer</summary><p>For each \(\varepsilon\), some \(a\in A\) has \(s-\varepsilon<a\le s\), and \(a\neq s\) since \(s\notin A\). So every neighbourhood of \(s\) meets \(A\setminus\{s\}\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Find the derived set of \(\{\frac{(-1)^n}n+\frac1{n^2}\}\) and \(\{n+\frac1n\}\).</p><details><summary>Answer</summary><p>First: terms \(\to0\) with values distinct from 0: derived set \(\{0\}\). Second: unbounded, terms spaced by about 1, no limit point: derived set \(\emptyset\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Prove that between any two distinct reals there are infinitely many rationals.</p><details><summary>Answer</summary><p>Between \(x<y\) pick \(q_1\). Between \(q_1\) and \(y\) pick \(q_2>q_1\), and so on: \(x<q_1<q_2<\cdots<y\), infinitely many.</p></details></div>
+<div class="ex"><p><b>P12.</b> Is \(\bigcap_{n}(-\frac1n,\frac1n)\) open? Is \(\bigcup_n[\frac1n,1-\frac1n]\) closed?</p><details><summary>Answer</summary><p>The first equals \(\{0\}\): not open. The second is \((0,1)\) (for \(n\ge2\); \(\frac1n\to0\), \(1-\frac1n\to1\)): not closed. So infinite intersections of open sets need not be open and infinite unions of closed sets need not be closed.</p></details></div>
+<div class="ex"><p><b>P13.</b> Show that if \(a<b\) are reals and \(b-a>1\), then there is an integer in \((a,b)\).</p><details><summary>Answer</summary><p>Let \(m=\lfloor a\rfloor+1\). Then \(a<m\le a+1<b\).</p></details></div>
+
+<h2>14. PYQ-style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> State and prove the Archimedean property of real numbers. Hence show that for every \(\varepsilon>0\) there is \(n\) with \(1/n<\varepsilon\), and that the rationals are dense. (10 marks)</p><details><summary>Solution</summary><p>See Theorems 5 and 6 in full. Summary: Archimedes by contradiction using \(\sup\mathbb N\); apply to \(y/x\); \(1/n<\varepsilon\) by taking \(n>1/\varepsilon\); density: choose \(n(y-x)>1\), \(m=\lfloor nx\rfloor+1\), then \(x<m/n<y\).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Prove that the set of rational numbers is countable and the set of real numbers in \([0,1]\) is uncountable. (15 marks)</p><details><summary>Solution</summary><p>Theorem 10 (via \(\phi(m,n)=2^{m-1}(2n-1)\) and the injection \(p/q\mapsto(p,q)\)) and Theorem 12 (nested-interval or diagonal argument). Write both proofs completely: examiners award marks for the construction of the intervals and the use of the nested interval theorem to produce the point \(\xi\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Let \(S\) be a non-empty bounded subset of \(\mathbb R\), \(c>0\). Prove \(\sup(cS)=c\sup S\) and \(\inf(-S)=-\sup S\). (8 marks)</p><details><summary>Solution</summary><p>Theorem 4 (second part) and Theorem 3. Let \(\alpha=\sup S\). \(cs\le c\alpha\), and for \(\varepsilon>0\) pick \(s>\alpha-\varepsilon/c\) so \(cs>c\alpha-\varepsilon\). For \(-S\): \(-s\ge-\alpha\) so \(-\alpha\) is a lower bound; given \(\varepsilon\), \(s>\alpha-\varepsilon\Rightarrow-s<-\alpha+\varepsilon\): so \(\inf(-S)=-\alpha\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> State and prove the Bolzano&ndash;Weierstrass theorem for sets. Give an example of a bounded infinite set whose only limit point is not in the set. (10 marks)</p><details><summary>Solution</summary><p>Theorem 15 with the bisection proof. Example: \(A=\{1/n:n\in\mathbb N\}\), \(A'=\{0\}\), \(0\notin A\) (so \(A\) is not closed).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Prove that the set of algebraic numbers is countable and deduce that there exist transcendental numbers. (12 marks)</p><details><summary>Solution</summary><p>Theorem 11. Deduction: \(\mathbb R\) is uncountable but algebraic numbers (in particular all real ones) are countable; so \(\mathbb R\setminus\{\text{algebraic}\}\neq\emptyset\), indeed is uncountable (Example 15).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Let \(A=\{\frac{1}{m}+\frac{1}{n}:m,n\in\mathbb N\}\). Determine \(\sup A,\inf A\), whether attained, and the set of limit points. (10 marks)</p><details><summary>Solution</summary><p>\(\frac1m+\frac1n\le2\) with equality at \(m=n=1\): \(\max A=\sup A=2\). \(\frac1m+\frac1n>0\) and can be made \(<\varepsilon\) with \(m=n>2/\varepsilon\): \(\inf A=0\), not attained. Limit points: \(\{0\}\cup\{1/m\}\) (Example 12).</p></details></div>
+<div class="ex"><p><b>Q7.</b> Show that the set \(\mathbb Q\cap[0,1]\) can be enumerated, and use the enumeration to give an open set of total length at most \(\varepsilon\) containing it. (10 marks)</p><details><summary>Solution</summary><p>Enumerate \(\mathbb Q\cap[0,1]=\{q_1,q_2,\dots\}\) (subset of countable \(\mathbb Q\), infinite). Let \(U=\bigcup_k(q_k-\varepsilon2^{-k-2},q_k+\varepsilon2^{-k-2})\): open, contains every \(q_k\), and total length \(\le\sum_{k\ge1}\varepsilon2^{-k-1}=\varepsilon/2<\varepsilon\). Note this does not contradict density of \(\mathbb Q\): \(U\) does not cover \([0,1]\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="06-fields-extensions.html">&larr; Previous: 06. Fields, field extensions</a> | <a href="index.html">Index</a> | <a href="08-sequences-series.html">Next: 08. Sequences and series &rarr;</a></p>
+</body></html>

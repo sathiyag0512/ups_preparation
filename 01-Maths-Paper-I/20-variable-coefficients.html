@@ -1,0 +1,163 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>20. Variable coefficients, Cauchy–Euler, variation of parameters, known solution</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>20. Variable coefficients, Cauchy–Euler, variation of parameters, known solution</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Second-order linear ODEs with variable coefficients: Cauchy–Euler and Legendre linear equations, method of variation of parameters, reduction of order when one solution is known, exact equations, removal of the first-derivative term (normal form), change of the independent variable.</p>
+<p><b>Prerequisites:</b> Chapters 17 and 19 (operator method for constant coefficients).</p>
+<p><b>UPSC weightage / style:</b> Typically one 10-mark question: "Solve $x^2y''+\dots$" (Cauchy–Euler with non-homogeneous term), "given that $y=x$ is a solution, find the general solution", or "solve by variation of parameters". Frequently combined with Laplace transforms for a 15–20 mark pair.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>When coefficients depend on $x$, solutions are usually not elementary. But important families reduce to constant coefficients through a substitution (Cauchy–Euler, Legendre), and if one solution is known, the order can be reduced; variation of parameters then handles any right-hand side.</p>
+
+<h2>2. Standard form and general theory</h2>
+<div class='box def'>$y''+P(x)y'+Q(x)y=R(x)$ with $P,Q,R$ continuous on an interval $I$. The homogeneous equation ($R=0$) has a 2-dimensional solution space on $I$; the general solution is $y_c+y_p$ (same proof as Theorem 2 of Chapter 19). The Wronskian $W=y_1y_2'-y_2y_1'$ satisfies <b>Abel's identity</b> $W'=-PW$, i.e. $W(x)=W(x_0)\exp\!\big(-\int_{x_0}^xP\big)$.</div>
+
+<h2>3. Reduction of order (one solution known)</h2>
+<div class='box thm'><b>Theorem.</b> Let $y_1\neq0$ solve $y''+Py'+Qy=0$. Then a second, independent solution is
+$$y_2=y_1\int\frac{e^{-\int P\,dx}}{y_1^2}dx.$$
+For $y''+Py'+Qy=R$, putting $y=vy_1$ gives $v''y_1+(2y_1'+Py_1)v'=R$, a first-order linear equation for $w=v'$.
+<p><i>Proof.</i> $y=vy_1$: $y'=v'y_1+vy_1'$, $y''=v''y_1+2v'y_1'+vy_1''$. Substituting: $v(y_1''+Py_1'+Qy_1)+v''y_1+v'(2y_1'+Py_1)=R$; the first bracket vanishes. So $w=v'$ satisfies $w'+\Big(\dfrac{2y_1'}{y_1}+P\Big)w=\dfrac R{y_1}$. For $R=0$: $\dfrac{w'}w=-2\dfrac{y_1'}{y_1}-P$, $w=\dfrac{e^{-\int P}}{y_1^2}$ ($=W/y_1^2$). Then $v=\int w$ and $y_2=vy_1$. It is independent since $v$ is non-constant ($w\neq0$). $\blacksquare$</p></div>
+<div class='box thm'><b>Finding a first solution by inspection.</b> For $y''+Py'+Qy=0$:
+<ul>
+<li>$1+P+Q=0\Rightarrow y=e^x$;&nbsp; $1-P+Q=0\Rightarrow y=e^{-x}$;&nbsp; $P+Qx=0\Rightarrow y=x$;&nbsp; $m^2+Pm+Q=0$ (constant $m$) $\Rightarrow y=e^{mx}$;&nbsp; $n(n-1)+Pnx+Qx^2=0\Rightarrow y=x^n$.</li>
+</ul>
+These are immediate substitutions.</div>
+<div class='box ex'><b>Example 1.</b> Solve $xy''-(2x+1)y'+(x+1)y=0$.
+<details><summary>Solution</summary>$P=-\dfrac{2x+1}x$, $Q=\dfrac{x+1}x$: $1+P+Q=\dfrac{x-2x-1+x+1}x=0$, so $y_1=e^x$. $e^{-\int P}=e^{\int(2+1/x)dx}=xe^{2x}$. $y_2=e^x\int\dfrac{xe^{2x}}{e^{2x}}dx=\dfrac{x^2}2e^x$. Take $y_2=x^2e^x$. General: $y=(c_1+c_2x^2)e^x$. (Check $x^2e^x$: $xy''=(2x+4x^2+x^3)e^x$, $-(2x+1)y'=-(2x+5x^2+2x^3)e^x$, $(x+1)y=(x^3+x^2)e^x$; coefficients of $x^3,x^2,x$ cancel: $1-2+1$, $4-5+1$, $2-2$ ✓.)</details></div>
+<div class='box ex'><b>Example 2.</b> Given that $y_1=e^{x^2}$ solves $y''-4xy'+(4x^2-2)y=0$, find the general solution.
+<details><summary>Solution</summary>$e^{-\int P}=e^{2x^2}$; $y_2=e^{x^2}\int\dfrac{e^{2x^2}}{e^{2x^2}}dx=xe^{x^2}$. $y=(c_1+c_2x)e^{x^2}$.</details></div>
+<div class='box ex'><b>Example 3.</b> Given $y=x$ solves the homogeneous part, solve $(x^2+1)y''-2xy'+2y=6(x^2+1)^2$.
+<details><summary>Solution</summary>Standard form: $P=-\dfrac{2x}{1+x^2}$, $R=6(1+x^2)$. $y=vx$: $xv''+(2+Px)v'=R$, and $2+Px=\dfrac2{1+x^2}$. So $w=v'$ satisfies $w'+\dfrac{2}{x(1+x^2)}w=\dfrac{6(1+x^2)}x$. IF $=\exp\int\Big(\dfrac2x-\dfrac{2x}{1+x^2}\Big)dx=\dfrac{x^2}{1+x^2}$. $\dfrac{x^2w}{1+x^2}=\int6x\,dx=3x^2+c_1$, so $w=3(1+x^2)+c_1\Big(1+\dfrac1{x^2}\Big)$. $v=3x+x^3+c_1\Big(x-\dfrac1x\Big)+c_2$. $y=vx=x^4+3x^2+c_1(x^2-1)+c_2x$. (Check: $x^2-1$ solves the homogeneous equation: $2(x^2+1)-4x^2+2x^2-2=0$ ✓; $x^4+3x^2$: $(x^2+1)(12x^2+6)-2x(4x^3+6x)+2x^4+6x^2=6x^4+12x^2+6$ ✓.)</details></div>
+
+<h2>4. Variation of parameters (variable coefficients)</h2>
+<div class='box thm'><b>Theorem.</b> If $y_1,y_2$ are independent solutions of $y''+Py'+Qy=0$ with Wronskian $W$, a particular solution of $y''+Py'+Qy=R$ is $y_p=-y_1\int\dfrac{y_2R}W\,dx+y_2\int\dfrac{y_1R}W\,dx$. (Proof as in Chapter 19 §6, which never used constancy of coefficients.) <b>Equation must first be in standard form (coefficient of $y''$ equal to 1).</b></div>
+<div class='box ex'><b>Example 4.</b> Solve $x^2y''-2xy'+2y=x^3$ (solutions $x,x^2$ of the homogeneous equation).
+<details><summary>Solution</summary>Standard form: $R=x$ (divide by $x^2$: $R=x^3/x^2=x$). $W=x\cdot2x-x^2\cdot1=x^2$. $y_p=-x\int\dfrac{x^2\cdot x}{x^2}dx+x^2\int\dfrac{x\cdot x}{x^2}dx=-x\cdot\dfrac{x^2}2+x^2\cdot x=\dfrac{x^3}2$. $y=c_1x+c_2x^2+\dfrac{x^3}2$. (Check: $3x^3-3x^3+x^3=x^3$ ✓.)</details></div>
+
+<h2>5. Cauchy–Euler (homogeneous linear) equation</h2>
+<div class='box def'>$x^2y''+axy'+by=R(x)$ ($a,b$ constants), more generally $x^ny^{(n)}+a_1x^{n-1}y^{(n-1)}+\dots+a_ny=R$.</div>
+<div class='box thm'><b>Theorem.</b> The substitution $x=e^t$ ($t=\ln x$, $x>0$) converts it to a constant-coefficient equation: with $\theta=\dfrac d{dt}$, $\ xy'=\theta y$, $\ x^2y''=\theta(\theta-1)y$, $\ x^3y'''=\theta(\theta-1)(\theta-2)y$.
+<p><i>Proof.</i> $\dfrac{dy}{dx}=\dfrac{dy}{dt}\dfrac{dt}{dx}=\dfrac1x\dfrac{dy}{dt}$, so $xy'=\theta y$. $\dfrac{d^2y}{dx^2}=-\dfrac1{x^2}\dfrac{dy}{dt}+\dfrac1x\cdot\dfrac1x\dfrac{d^2y}{dt^2}=\dfrac1{x^2}(\theta^2-\theta)y$. The third follows by induction. $\blacksquare$</p>
+Homogeneous case: try $y=x^m$: $m(m-1)+am+b=0$. Distinct real roots: $c_1x^{m_1}+c_2x^{m_2}$; equal: $(c_1+c_2\ln x)x^m$; complex $\alpha\pm i\beta$: $x^\alpha[c_1\cos(\beta\ln x)+c_2\sin(\beta\ln x)]$. For $x<0$ use $|x|$.</div>
+<div class='box ex'><b>Example 5.</b> Solve (a) $x^2y''-3xy'+4y=0$; (b) $x^2y''+xy'+y=0$.
+<details><summary>Solution</summary>(a) $m^2-4m+4=0$, $m=2$ double: $y=(c_1+c_2\ln x)x^2$. (b) $m^2+1=0$: $y=c_1\cos\ln x+c_2\sin\ln x$.</details></div>
+<div class='box ex'><b>Example 6.</b> Solve $x^2y''-2y=x^2$.
+<details><summary>Solution</summary>$(\theta^2-\theta-2)y=e^{2t}$, i.e. $(\theta-2)(\theta+1)y=e^{2t}$. CF: $c_1e^{2t}+c_2e^{-t}=c_1x^2+c_2/x$. Resonance: $f'(2)=2\cdot2-1=3$, $PI=\dfrac{te^{2t}}3=\dfrac{x^2\ln x}3$. $y=c_1x^2+\dfrac{c_2}x+\dfrac{x^2\ln x}3$. (Check: $y''=\tfrac13(2\ln x+3)$; $x^2y''-2y=x^2$ ✓.)</details></div>
+<div class='box ex'><b>Example 7.</b> Solve $x^2y''-xy'+y=\ln x$.
+<details><summary>Solution</summary>$(\theta^2-2\theta+1)y=t$. CF: $(c_1+c_2t)e^t=(c_1+c_2\ln x)x$. $PI=\dfrac1{(1-\theta)^2}t=(1+2\theta+\dots)t=t+2$. $y=(c_1+c_2\ln x)x+\ln x+2$. (Check: $y_p=\ln x+2$: $-1-1+\ln x+2=\ln x$ ✓.)</details></div>
+<div class='box ex'><b>Example 8.</b> Solve $x^2y''-xy'-3y=x^2\ln x$.
+<details><summary>Solution</summary>$(\theta^2-2\theta-3)y=te^{2t}$. CF: $c_1x^3+c_2x^{-1}$. $PI=e^{2t}\dfrac1{(\theta+2)^2-2(\theta+2)-3}t=e^{2t}\dfrac1{\theta^2+2\theta-3}t=-\dfrac{e^{2t}}3\Big(1-\dfrac{2\theta+\theta^2}3\Big)^{-1}t=-\dfrac{e^{2t}}3\Big(t+\dfrac23\Big)$. $y=c_1x^3+\dfrac{c_2}x-\dfrac{x^2}3\Big(\ln x+\dfrac23\Big)$.</details></div>
+<div class='box ex'><b>Example 9.</b> Solve $x^2y''+xy'+y=\sin(2\ln x)\sin(\ln x)$.
+<details><summary>Solution</summary>$(\theta^2+1)y=\sin2t\sin t=\tfrac12(\cos t-\cos3t)$. $\dfrac1{\theta^2+1}\cos t=\dfrac{t\sin t}2$; $\dfrac1{\theta^2+1}\cos3t=-\dfrac{\cos3t}8$. $PI=\dfrac{t\sin t}4+\dfrac{\cos3t}{16}$. $y=c_1\cos t+c_2\sin t+\dfrac{t\sin t}4+\dfrac{\cos3t}{16}$, $t=\ln x$.</details></div>
+
+<h2>6. Legendre's linear equation</h2>
+<div class='box def'>$(ax+b)^2y''+A(ax+b)y'+By=R(x)$. Put $ax+b=e^z$ ($z=\ln(ax+b)$). Then $(ax+b)y'=a\theta y$, $(ax+b)^2y''=a^2\theta(\theta-1)y$ ($\theta=d/dz$): constant-coefficient equation in $z$. (Proof: same as Cauchy–Euler, since $dz/dx=a/(ax+b)$.)</div>
+<div class='box ex'><b>Example 10.</b> Solve $(1+x)^2y''+(1+x)y'+y=4\cos\ln(1+x)$.
+<details><summary>Solution</summary>$z=\ln(1+x)$: $[\theta(\theta-1)+\theta+1]y=(\theta^2+1)y=4\cos z$. $PI=4\cdot\dfrac{z\sin z}2=2z\sin z$. $y=c_1\cos z+c_2\sin z+2z\sin z$, $z=\ln(1+x)$.</details></div>
+<div class='box ex'><b>Example 11.</b> Solve $(2x+3)^2y''-2(2x+3)y'-12y=6x$.
+<details><summary>Solution</summary>$2x+3=e^z$: $4\theta(\theta-1)y-4\theta y-12y=4(\theta^2-2\theta-3)y$; $6x=3e^z-9$. $(\theta^2-2\theta-3)y=\tfrac34e^z-\tfrac94$. $PI=\dfrac{3e^z}{4(1-2-3)}-\dfrac{9/4}{-3}=-\dfrac3{16}e^z+\dfrac34$. CF $=c_1e^{3z}+c_2e^{-z}$. $y=c_1(2x+3)^3+\dfrac{c_2}{2x+3}+\dfrac{3-6x}{16}$. (Check: $y_p=\frac{3-6x}{16}$, $y'=-\frac38$, $y''=0$: $\frac34(2x+3)-\frac34(3-6x)=6x$ ✓.)</details></div>
+
+<h2>7. Exact equations</h2>
+<div class='box thm'><b>Theorem.</b> $P_0y''+P_1y'+P_2y=R$ is exact (the left side is $\dfrac d{dx}[P_0y'+(P_1-P_0')y]$) iff $P_0''-P_1'+P_2=0$. Then $P_0y'+(P_1-P_0')y=\int R\,dx+c_1$ is a first-order linear equation.
+<p><i>Proof.</i> $\dfrac d{dx}[P_0y'+(P_1-P_0')y]=P_0y''+P_0'y'+(P_1-P_0')y'+(P_1'-P_0'')y=P_0y''+P_1y'+(P_1'-P_0'')y$. This equals the left side iff $P_2=P_1'-P_0''$. (Necessity: if the form is $\frac d{dx}[Ay'+By]=Ay''+(A'+B)y'+B'y$ then $P_0=A$, $P_1=A'+B$, $P_2=B'$, giving $P_2=P_1'-P_0''$.) $\blacksquare$</p></div>
+<div class='box ex'><b>Example 12.</b> Solve $x^2y''+4xy'+2y=e^x$.
+<details><summary>Solution</summary>$P_0''-P_1'+P_2=2-4+2=0$: exact. $x^2y'+(4x-2x)y=x^2y'+2xy=(x^2y)'=e^x+c_1$. So $x^2y=e^x+c_1x+c_2$, $y=\dfrac{e^x+c_1x+c_2}{x^2}$.</details></div>
+<div class='box ex'><b>Example 13.</b> Solve $(1-x^2)y''-2xy'=2$.
+<details><summary>Solution</summary>$P_0''-P_1'+P_2=-2+2+0=0$. $\big((1-x^2)y'\big)'=2\Rightarrow(1-x^2)y'=2x+c_1$, $y'=\dfrac{2x+c_1}{1-x^2}$. $y=-\ln|1-x^2|+\dfrac{c_1}2\ln\Big|\dfrac{1+x}{1-x}\Big|+c_2$.</details></div>
+
+<h2>8. Normal form (removal of the first-derivative term)</h2>
+<div class='box thm'><b>Theorem.</b> Put $y=uv$ with $v=e^{-\frac12\int P\,dx}$ in $y''+Py'+Qy=R$. Then $u''+Iu=\dfrac{R}{v}$ where $I=Q-\dfrac{P'}2-\dfrac{P^2}4$.
+<p><i>Proof.</i> $y''+Py'+Qy=u''v+u'(2v'+Pv)+u(v''+Pv'+Qv)$. Choose $2v'+Pv=0$, i.e. $v=e^{-\frac12\int P}$. Then $v'=-\frac P2v$, $v''=-\frac{P'}2v+\frac{P^2}4v$, so $v''+Pv'+Qv=v\big(Q-\frac{P'}2-\frac{P^2}4\big)=vI$. Dividing by $v$ gives the claim. $\blacksquare$</p>
+If $I$ is constant (or of the form $k/x^2$), the normal form is solvable.</div>
+<div class='box ex'><b>Example 14.</b> Solve $y''+4xy'+(4x^2+2)y=0$.
+<details><summary>Solution</summary>$P=4x$, $v=e^{-x^2}$; $I=4x^2+2-2-4x^2=0$. $u''=0\Rightarrow u=c_1+c_2x$. $y=(c_1+c_2x)e^{-x^2}$ (check $e^{-x^2}$: $(4x^2-2)-8x^2+4x^2+2=0$ ✓).</details></div>
+<div class='box ex'><b>Example 15.</b> Solve $y''+2xy'+(x^2+3)y=0$ (practice analogue).
+<details><summary>Solution</summary>$I=x^2+3-1-x^2=2$, $v=e^{-x^2/2}$, $u''+2u=0$: $y=e^{-x^2/2}\big(c_1\cos\sqrt2x+c_2\sin\sqrt2x\big)$.</details></div>
+
+<h2>9. Change of the independent variable</h2>
+<div class='box thm'><b>Theorem.</b> Put $z=z(x)$ in $y''+Py'+Qy=R$. Then $z'^2\dfrac{d^2y}{dz^2}+(z''+Pz')\dfrac{dy}{dz}+Qy=R$. Choose $z$ so that $\dfrac{Q}{z'^2}$ is a constant $\pm k^2$ (i.e. $z=\int\sqrt{\pm Q}\,dx/k$) and check that $\dfrac{z''+Pz'}{z'^2}$ is constant (best: zero).
+<p><i>Proof.</i> $y'=y_zz'$, $y''=y_{zz}z'^2+y_zz''$; substitute and divide by $z'^2$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 16.</b> Solve $y''+\cot x\,y'+4y\,\mathrm{cosec}^2x=0$.
+<details><summary>Solution</summary>Take $z=\ln\tan\dfrac x2$: $z'=\dfrac1{\sin x}$, $z''=-\dfrac{\cos x}{\sin^2x}$, $Pz'=\dfrac{\cos x}{\sin^2x}$ so $z''+Pz'=0$; $\dfrac Q{z'^2}=4$. Equation: $y_{zz}+4y=0$, $y=c_1\cos2z+c_2\sin2z$ with $z=\ln\tan\dfrac x2$.</details></div>
+<div class='box ex'><b>Example 17.</b> Solve $y''-\dfrac1xy'+4x^2y=0$.
+<details><summary>Solution</summary>$z=x^2$: $z'=2x$, $z''=2$, $z''+Pz'=2-2=0$, $Q/z'^2=1$. $y_{zz}+y=0$: $y=c_1\cos x^2+c_2\sin x^2$.</details></div>
+
+<h2>10. Strategy</h2>
+<ol>
+<li>Coefficients of form $x^k$ for $y^{(k)}$ ($x^2y''$, $xy'$, $y$)? Cauchy–Euler; $(ax+b)^k$: Legendre.</li>
+<li>Check exactness $P_0''-P_1'+P_2=0$.</li>
+<li>Look for $y=e^x,e^{-x},x,x^n$ by the $1\pm P+Q$ tests.</li>
+<li>Compute $I=Q-\frac{P'}2-\frac{P^2}4$; if constant/$\frac k{x^2}$ use normal form.</li>
+<li>Test $Q/z'^2$ trick with $z=\int\sqrt Q$.</li>
+<li>Right-hand side with two known solutions: variation of parameters.</li>
+</ol>
+
+<h2>11. Common mistakes</h2>
+<ul class='box note'>
+<li>Variation of parameters without dividing by the leading coefficient first (using $R=x^3$ instead of $x$ in Example 4).</li>
+<li>In Cauchy–Euler, writing $x^2y''=\theta^2y$; the correct operator is $\theta(\theta-1)$.</li>
+<li>Forgetting $a^2$, $a$ factors in Legendre's equation; or not converting the right-hand side $x\to(e^z-b)/a$.</li>
+<li>In reduction of order, using $y_2=y_1\int\frac{e^{\int P}}{y_1^2}$ (wrong sign in the exponent).</li>
+<li>Applying the exactness test before dividing by anything (the test is for the form as given with coefficient $P_0$ of $y''$).</li>
+<li>Using a particular integral term that is already in the CF without a factor of $t$ (resonance in $\theta$-form, see Example 6).</li>
+</ul>
+
+<h2>12. Summary / formula sheet</h2>
+<ul>
+<li>Abel: $W=W_0e^{-\int P}$. Second solution: $y_2=y_1\int\dfrac{e^{-\int P}}{y_1^2}$.</li>
+<li>Cauchy–Euler: $x=e^t$; $xy'=\theta y$, $x^2y''=\theta(\theta-1)y$, $x^3y'''=\theta(\theta-1)(\theta-2)y$.</li>
+<li>Legendre: $ax+b=e^z$, $(ax+b)^ky^{(k)}=a^k\theta(\theta-1)\cdots(\theta-k+1)y$.</li>
+<li>Exactness: $P_0''-P_1'+P_2=0$; first integral $P_0y'+(P_1-P_0')y=\int R+c$.</li>
+<li>Normal form: $y=uv$, $v=e^{-\frac12\int P}$, $u''+Iu=R/v$, $I=Q-\frac{P'}2-\frac{P^2}4$.</li>
+<li>Variation of parameters: $y_p=-y_1\int\frac{y_2R}W+y_2\int\frac{y_1R}W$ (standard form).</li>
+</ul>
+
+<h2>13. Practice problems</h2>
+<ol>
+<li>Given $y=x$ solves $(1-x^2)y''-2xy'+2y=0$, find a second solution.
+<details><summary>Answer</summary>$P=-\dfrac{2x}{1-x^2}$, $e^{-\int P}=\dfrac1{1-x^2}$. $y_2=x\int\dfrac{dx}{x^2(1-x^2)}=x\int\Big(\dfrac1{x^2}+\dfrac1{1-x^2}\Big)dx=\dfrac x2\ln\dfrac{1+x}{1-x}-1$.</details></li>
+<li>Solve $x^2y''+4xy'+2y=0$.
+<details><summary>Answer</summary>$m^2+3m+2=0$, $m=-1,-2$: $y=\dfrac{c_1}x+\dfrac{c_2}{x^2}$.</details></li>
+<li>Solve $x^2y''-xy'+2y=0$.
+<details><summary>Answer</summary>$m^2-2m+2=0$, $m=1\pm i$: $y=x[c_1\cos\ln x+c_2\sin\ln x]$.</details></li>
+<li>Solve $x^2y''-xy'-3y=x^2\ln x$.
+<details><summary>Answer</summary>Example 8.</details></li>
+<li>Solve $x^2y''+xy'-y=x^2$.
+<details><summary>Answer</summary>$(\theta^2-1)y=e^{2t}$: $y=c_1x+\dfrac{c_2}x+\dfrac{x^2}3$ (check: $\tfrac23x^2+\tfrac23x^2-\tfrac13x^2=x^2$ ✓).</details></li>
+<li>Solve $(2x+1)^2y''-2(2x+1)y'+4y=0$.
+<details><summary>Answer</summary>$z=\ln(2x+1)$: $4\theta(\theta-1)-4\theta+4=4(\theta-1)^2$; $y=(c_1+c_2z)e^z=(2x+1)[c_1+c_2\ln(2x+1)]$.</details></li>
+<li>Solve $(2x+3)^2y''-2(2x+3)y'-12y=6x$.
+<details><summary>Answer</summary>Example 11.</details></li>
+<li>Show that $xy''+2y'=\sin x$ is exact and solve it.
+<details><summary>Answer</summary>$P_0=x,P_1=2,P_2=0$: $0-0+0=0$. $xy'+(2-1)y=\int\sin x=-\cos x+c_1$, i.e. $(xy)'=-\cos x+c_1$, $xy=-\sin x+c_1x+c_2$.</details></li>
+<li>Solve $y''-4xy'+(4x^2-2)y=0$.
+<details><summary>Answer</summary>Example 2: $(c_1+c_2x)e^{x^2}$.</details></li>
+<li>Reduce to normal form and solve $y''+2xy'+(x^2+3)y=0$.
+<details><summary>Answer</summary>Example 15.</details></li>
+<li>Solve $y''-\dfrac1xy'+4x^2y=0$.
+<details><summary>Answer</summary>$y=c_1\cos x^2+c_2\sin x^2$.</details></li>
+<li>Solve $xy''-(2x+1)y'+(x+1)y=0$.
+<details><summary>Answer</summary>Example 1: $y=(c_1+c_2x^2)e^x$.</details></li>
+<li>Solve $x^2y''+xy'+y=x$.
+<details><summary>Answer</summary>$(\theta^2+1)y=e^t$: $PI=\dfrac{e^t}2=\dfrac x2$. $y=c_1\cos\ln x+c_2\sin\ln x+\dfrac x2$.</details></li>
+</ol>
+
+<h2>14. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>Solve $(x^2+1)y''-2xy'+2y=6(x^2+1)^2$, given that $y=x$ is a solution of the corresponding homogeneous equation.
+<details><summary>Solution</summary>Example 3: $y=c_1x+c_2(x^2-1)+x^4+3x^2$.</details></li>
+<li>Solve $x^2\dfrac{d^2y}{dx^2}+x\dfrac{dy}{dx}+y=\sin(2\ln x)\sin(\ln x)$.
+<details><summary>Solution</summary>Example 9.</details></li>
+<li>Solve by the method of variation of parameters $x^2y''-2xy'+2y=x^3$ (solutions $x$, $x^2$ of the homogeneous equation).
+<details><summary>Solution</summary>Example 4: $y=c_1x+c_2x^2+\tfrac12x^3$.</details></li>
+<li>Solve $(1+x)^2y''+(1+x)y'+y=4\cos\ln(1+x)$.
+<details><summary>Solution</summary>Example 10.</details></li>
+<li>Find the general solution of $y''+\cot x\,y'+4y\,\mathrm{cosec}^2x=0$ by changing the independent variable.
+<details><summary>Solution</summary>Example 16.</details></li>
+<li>Show that $x^2y''+4xy'+2y=e^x$ is exact and solve it.
+<details><summary>Solution</summary>Example 12.</details></li>
+<li>Given that $e^{x^2}$ is a solution of $y''-4xy'+(4x^2-2)y=0$, find the general solution; hence solve $y''-4xy'+(4x^2-2)y=e^{x^2}$.
+<details><summary>Solution</summary>Homogeneous: $(c_1+c_2x)e^{x^2}$ (Example 2). For the non-homogeneous: with $y_1=e^{x^2},y_2=xe^{x^2}$, $W=e^{2x^2}$, $R=e^{x^2}$: $y_p=-e^{x^2}\int\dfrac{xe^{x^2}e^{x^2}}{e^{2x^2}}dx+xe^{x^2}\int\dfrac{e^{x^2}e^{x^2}}{e^{2x^2}}dx=-\dfrac{x^2}2e^{x^2}+x^2e^{x^2}=\dfrac{x^2}2e^{x^2}$. General: $y=\Big(c_1+c_2x+\dfrac{x^2}2\Big)e^{x^2}$. (Check via $y=ue^{x^2}$: equation becomes $u''=1$ ✓.)</details></li>
+</ol>
+
+<div class='nav'><a href='19-linear-constant-coefficients.html'>← Second-order linear ODE with constant coefficients</a><a href='21-laplace-transforms.html'>Laplace and inverse Laplace transforms, IVPs →</a></div></body></html>

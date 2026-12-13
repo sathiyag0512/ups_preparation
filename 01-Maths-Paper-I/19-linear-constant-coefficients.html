@@ -1,0 +1,158 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>19. Second-order linear ODE with constant coefficients</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>19. Second-order linear ODE with constant coefficients</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Linear ODEs of second order with constant coefficients: complementary function, particular integral (operator methods, undetermined coefficients, variation of parameters), resonance, and physical applications (oscillators, circuits). Extension to order $n$.</p>
+<p><b>Prerequisites:</b> Chapter 17; complex numbers (Euler's formula $e^{i\theta}=\cos\theta+i\sin\theta$); integration techniques.</p>
+<p><b>UPSC weightage / style:</b> One 8–10 mark question nearly every year: "Solve $(D^2+aD+b)y=R(x)$" with $R$ of the form $e^{ax}\cdot$polynomial$\cdot\sin/\cos$, or a variation of parameters problem (e.g. $\sec x$, $\tan x$, $\mathrm{cosec}$, $e^x/x$). Operator speed and error-free algebra decide marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Springs, pendulums (small oscillations), LCR circuits and many mechanical systems obey $y''+ay'+by=R(x)$. This is the simplest class of ODE with a complete theory: the solution set is an affine plane, and operator calculus gives the answer mechanically.</p>
+
+<h2>2. Structure of solutions</h2>
+<div class='box def'>Let $D=\dfrac d{dx}$ and $L=D^2+aD+b$ with constants $a,b$. The equation $Ly=R$ is <b>homogeneous</b> if $R=0$, otherwise <b>non-homogeneous</b>. A solution of $Ly=0$ is called a complementary-function (CF) piece; any one solution of $Ly=R$ is a <b>particular integral</b> (PI).</div>
+<div class='box thm'><b>Theorem 1 (superposition).</b> If $y_1,y_2$ solve $Ly=0$ then so does $c_1y_1+c_2y_2$. If $Ly_1=R_1$ and $Ly_2=R_2$ then $L(y_1+y_2)=R_1+R_2$. (Linearity of $L$.)</div>
+<div class='box thm'><b>Theorem 2 (general solution).</b> If $y_1,y_2$ are linearly independent solutions of $Ly=0$ and $y_p$ solves $Ly=R$, then every solution is $y=c_1y_1+c_2y_2+y_p$.
+<p><i>Proof.</i> If $y$ solves $Ly=R$, then $L(y-y_p)=0$. It suffices to show every solution $u$ of $Lu=0$ equals $c_1y_1+c_2y_2$. Choose $x_0$; the Wronskian $W(x_0)=y_1y_2'-y_2y_1'\neq0$ (see below), so the system $c_1y_1(x_0)+c_2y_2(x_0)=u(x_0)$, $c_1y_1'(x_0)+c_2y_2'(x_0)=u'(x_0)$ is solvable. Then $v=u-c_1y_1-c_2y_2$ solves $Lv=0$ with $v(x_0)=v'(x_0)=0$; by uniqueness (Picard, Chapter 17), $v\equiv0$. $\blacksquare$</p></div>
+<div class='box thm'><b>Theorem 3 (Abel).</b> For $y''+ay'+by=0$, $W=y_1y_2'-y_2y_1'$ satisfies $W'=-aW$, so $W(x)=W(x_0)e^{-a(x-x_0)}$. Hence $W$ is either identically zero or never zero.
+<p><i>Proof.</i> $W'=y_1y_2''-y_2y_1''=y_1(-ay_2'-by_2)-y_2(-ay_1'-by_1)=-a(y_1y_2'-y_2y_1')=-aW$. $\blacksquare$</p></div>
+
+<h2>3. Complementary function</h2>
+<p>Try $y=e^{mx}$: $L e^{mx}=(m^2+am+b)e^{mx}$. So $e^{mx}$ is a solution iff $m$ is a root of the <b>auxiliary equation</b> $m^2+am+b=0$.</p>
+<table>
+<tr><th>Roots</th><th>CF</th></tr>
+<tr><td>Real distinct $m_1\neq m_2$</td><td>$c_1e^{m_1x}+c_2e^{m_2x}$</td></tr>
+<tr><td>Real equal $m_1=m_2=m$</td><td>$(c_1+c_2x)e^{mx}$</td></tr>
+<tr><td>Complex $\alpha\pm i\beta$</td><td>$e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$</td></tr>
+</table>
+<p><i>Justification.</i> Distinct: $W=(m_2-m_1)e^{(m_1+m_2)x}\neq0$. Equal roots: $L=(D-m)^2$; $(D-m)(xe^{mx})=e^{mx}$ and $(D-m)e^{mx}=0$, so $xe^{mx}$ is a solution, and $W(e^{mx},xe^{mx})=e^{2mx}\neq0$. Complex: $e^{(\alpha\pm i\beta)x}$ are solutions; real and imaginary parts of a complex solution of a real equation are separately solutions: $e^{\alpha x}\cos\beta x,\ e^{\alpha x}\sin\beta x$, with $W=\beta e^{2\alpha x}\neq0$.</p>
+<p><b>Order $n$.</b> $f(D)y=0$: each root $m$ of multiplicity $r$ contributes $(c_0+c_1x+\dots+c_{r-1}x^{r-1})e^{mx}$; a complex pair $\alpha\pm i\beta$ of multiplicity $r$ contributes $e^{\alpha x}[(A_0+\dots+A_{r-1}x^{r-1})\cos\beta x+(B_0+\dots+B_{r-1}x^{r-1})\sin\beta x]$.</p>
+
+<div class='box ex'><b>Example 1.</b> Solve (a) $y''-5y'+6y=0$; (b) $y''-4y'+4y=0$; (c) $y''+2y'+5y=0$; (d) $y'''-y=0$.
+<details><summary>Solution</summary>(a) $m=2,3$: $y=c_1e^{2x}+c_2e^{3x}$. (b) $(m-2)^2$: $y=(c_1+c_2x)e^{2x}$. (c) $m=-1\pm2i$: $y=e^{-x}(c_1\cos2x+c_2\sin2x)$. (d) $m^3=1$: $m=1,\,-\tfrac12\pm\tfrac{\sqrt3}2i$: $y=c_1e^x+e^{-x/2}\big(c_2\cos\tfrac{\sqrt3x}2+c_3\sin\tfrac{\sqrt3x}2\big)$.</details></div>
+<div class='box ex'><b>Example 2 (IVP).</b> Solve $y''+9y=0$, $y(0)=0$, $y'(0)=3$.
+<details><summary>Solution</summary>$y=c_1\cos3x+c_2\sin3x$; $y(0)=c_1=0$; $y'(0)=3c_2=3$. $y=\sin3x$.</details></div>
+
+<h2>4. Particular integral by operator methods</h2>
+<p>Write $PI=\dfrac1{f(D)}R$, where $\dfrac1{f(D)}$ means "any particular solution of $f(D)y=R$". Basic rules:</p>
+<div class='box thm'>
+<ol>
+<li><b>$R=e^{ax}$.</b> $f(D)e^{ax}=f(a)e^{ax}$, so $PI=\dfrac{e^{ax}}{f(a)}$ if $f(a)\neq0$. If $f(D)=(D-a)^r\varphi(D)$ with $\varphi(a)\neq0$: $PI=\dfrac{x^r}{r!\,\varphi(a)}e^{ax}$ (for $r=1$: $\dfrac{xe^{ax}}{f'(a)}$).</li>
+<li><b>$R=\sin ax$ or $\cos ax$.</b> Since $D^2\sin ax=-a^2\sin ax$, replace $D^2$ by $-a^2$: if $f(D)=\phi(D^2)+D\psi(D^2)$ the denominator $f(D)$ is reduced to the form $pD+q$ and rationalised: $\dfrac1{pD+q}=\dfrac{q-pD}{q^2-p^2D^2}$. Failure case: $\dfrac1{D^2+a^2}\sin ax=-\dfrac{x\cos ax}{2a}$, $\ \dfrac1{D^2+a^2}\cos ax=\dfrac{x\sin ax}{2a}$.</li>
+<li><b>$R=e^{ax}V$.</b> $\dfrac1{f(D)}e^{ax}V=e^{ax}\dfrac1{f(D+a)}V$.</li>
+<li><b>$R=$ polynomial.</b> Write $f(D)=c(1+\phi(D))$ (or $D^k\cdot$ this if $f(0)=0$) and expand $\dfrac1{1+\phi}=1-\phi+\phi^2-\dots$ (finite, since $D^{\deg+1}$ kills the polynomial).</li>
+<li><b>$R=xV$.</b> $\dfrac1{f(D)}xV=x\dfrac1{f(D)}V-\dfrac{f'(D)}{[f(D)]^2}V$.</li>
+</ol>
+<p><i>Proofs.</i> (3): $D(e^{ax}V)=e^{ax}(D+a)V$, so $f(D)(e^{ax}V)=e^{ax}f(D+a)V$; set $V=\dfrac1{f(D+a)}U$. Then $f(D)(e^{ax}V)=e^{ax}U$, i.e. $\dfrac1{f(D)}e^{ax}U=e^{ax}\dfrac1{f(D+a)}U$. (1) resonance: $\dfrac1{f(D)}e^{ax}=e^{ax}\dfrac1{f(D+a)}1=e^{ax}\dfrac1{D^r\varphi(D+a)}1=e^{ax}\dfrac1{\varphi(a)}\dfrac1{D^r}1=\dfrac{x^r}{r!\varphi(a)}e^{ax}$. (2) resonance: $\dfrac1{D^2+a^2}e^{iax}=\dfrac{xe^{iax}}{2ia}$ by (1) ($f'(ia)=2ia$); since $\dfrac{xe^{iax}}{2ia}=\dfrac{x\sin ax}{2a}-i\dfrac{x\cos ax}{2a}$, the imaginary part gives $-\dfrac{x\cos ax}{2a}$ (for $\sin ax$) and the real part gives $\dfrac{x\sin ax}{2a}$ (for $\cos ax$). (5): $f(D)(xU)=xf(D)U+f'(D)U$. Put $U=\dfrac1{f(D)}V$: $f(D)(xU)=xV+f'(D)U$, so $xV=f(D)(xU)-f'(D)U$, hence $\dfrac1{f(D)}(xV)=xU-\dfrac1{f(D)}f'(D)U=x\dfrac1fV-\dfrac{f'}{f^2}V$. $\blacksquare$</p></div>
+
+<div class='box ex'><b>Example 3.</b> $(D^2-3D+2)y=e^{3x}$ and $(D^2-3D+2)y=e^{2x}$.
+<details><summary>Solution</summary>$f=(D-1)(D-2)$. First: $PI=\dfrac{e^{3x}}{9-9+2}=\dfrac{e^{3x}}2$. Second: $a=2$ is a simple root, $f'(2)=2\cdot2-3=1$: $PI=xe^{2x}$. (Check: $y=xe^{2x}$, $y'=e^{2x}(1+2x)$, $y''=e^{2x}(4+4x)$; $y''-3y'+2y=e^{2x}(4+4x-3-6x+2x)=e^{2x}$ ✓.) CF $=c_1e^x+c_2e^{2x}$.</details></div>
+<div class='box ex'><b>Example 4.</b> $(D^2+D+1)y=\sin2x$.
+<details><summary>Solution</summary>$D^2\to-4$: $PI=\dfrac1{D-3}\sin2x=\dfrac{D+3}{D^2-9}\sin2x=\dfrac{D+3}{-13}\sin2x=-\dfrac{2\cos2x+3\sin2x}{13}$. (Verify: $y''+y'+y=\dfrac{(8c+12s)+(4s-6c)-(2c+3s)}{13}=\dfrac{13s}{13}$ ✓.) CF $=e^{-x/2}\big(c_1\cos\tfrac{\sqrt3}2x+c_2\sin\tfrac{\sqrt3}2x\big)$.</details></div>
+<div class='box ex'><b>Example 5.</b> $(D^2+4)y=\sin2x$.
+<details><summary>Solution</summary>Resonance: $PI=-\dfrac{x\cos2x}{4}$. (Check: $y'=-\tfrac{\cos2x}4+\tfrac{x\sin2x}2$, $y''=\sin2x+x\cos2x$, $y''+4y=\sin2x$ ✓.)</details></div>
+<div class='box ex'><b>Example 6.</b> $(D^2+3D+2)y=x^2$.
+<details><summary>Solution</summary>$\dfrac1{2+3D+D^2}=\dfrac12\Big[1+\dfrac{3D+D^2}2\Big]^{-1}=\dfrac12\Big[1-\dfrac{3D}2-\dfrac{D^2}2+\dfrac{9D^2}4\Big]=\dfrac12\Big[1-\dfrac{3D}2+\dfrac{7D^2}4\Big]$ (up to $D^2$). $PI=\dfrac12\big[x^2-3x+\tfrac72\big]=\dfrac{x^2}2-\dfrac{3x}2+\dfrac74$. (Check: $y''+3y'+2y=1+3x-\tfrac92+x^2-3x+\tfrac72=x^2$ ✓.)</details></div>
+<div class='box ex'><b>Example 7.</b> Solve $(D^2-2D+1)y=e^x$ and $(D^2-2D+1)y=xe^x$.
+<details><summary>Solution</summary>$e^x$: $r=2$, $\varphi=1$: $PI=\dfrac{x^2}2e^x$. For $xe^x$: $PI=e^x\dfrac1{D^2}x=\dfrac{x^3}6e^x$.</details></div>
+<div class='box ex'><b>Example 8 ($xV$ with a trigonometric $V$).</b> $(D^2-1)y=x\sin x$.
+<details><summary>Solution</summary>$\dfrac1{D^2-1}x\,e^{ix}=e^{ix}\dfrac1{(D+i)^2-1}x=e^{ix}\dfrac1{D^2+2iD-2}x=-\dfrac12e^{ix}\big[1-iD-\tfrac{D^2}2\big]^{-1}x=-\dfrac12e^{ix}(x+i)$. Imaginary part: $-\dfrac12(x\sin x+\cos x)$. So $PI=-\dfrac12(x\sin x+\cos x)$. (Check: $y'=-\tfrac12x\cos x$, $y''=-\tfrac12\cos x+\tfrac12x\sin x$, $y''-y=x\sin x$ ✓.)</details></div>
+<div class='box ex'><b>Example 9 ($R$ with trig product).</b> $(D^2+4)y=\sin^2x$.
+<details><summary>Solution</summary>$\sin^2x=\tfrac12-\tfrac12\cos2x$. $\dfrac1{D^2+4}\tfrac12=\tfrac18$; $\dfrac1{D^2+4}\cos2x=\dfrac{x\sin2x}4$. $PI=\tfrac18-\dfrac{x\sin2x}8$. (Check: $y''=-\tfrac{\cos2x}2+\tfrac{x\sin2x}2$ and $4y=\tfrac12-\tfrac{x\sin2x}2$, sum $=\tfrac{1-\cos2x}2$ ✓.)</details></div>
+<div class='box ex'><b>Example 10.</b> $(D^2-2D+2)y=e^x\cos x$.
+<details><summary>Solution</summary>$f(D+1)=D^2+1$. $PI=e^x\dfrac1{D^2+1}\cos x=e^x\dfrac{x\sin x}2$. CF $=e^x(c_1\cos x+c_2\sin x)$.</details></div>
+
+<h2>5. Undetermined coefficients (a check or alternative)</h2>
+<table>
+<tr><th>$R(x)$</th><th>Trial $y_p$ (multiply by $x^s$, $s$ = multiplicity of the corresponding root)</th></tr>
+<tr><td>$P_n(x)$</td><td>$A_nx^n+\dots+A_0$</td></tr>
+<tr><td>$e^{ax}P_n(x)$</td><td>$e^{ax}(A_nx^n+\dots+A_0)$</td></tr>
+<tr><td>$e^{ax}[P\cos bx+Q\sin bx]$</td><td>$e^{ax}[(\ldots)\cos bx+(\ldots)\sin bx]$</td></tr>
+</table>
+<p>It works only for these $R$; for $\sec x,\tan x,\ldots$ use variation of parameters.</p>
+
+<h2>6. Variation of parameters</h2>
+<div class='box thm'><b>Theorem.</b> If $y_1,y_2$ are independent solutions of $y''+ay'+by=0$ with Wronskian $W=y_1y_2'-y_2y_1'$, then a particular solution of $y''+ay'+by=R$ is
+$$y_p=-y_1\int\frac{y_2R}{W}dx+y_2\int\frac{y_1R}{W}dx.$$
+<p><i>Proof.</i> Seek $y_p=u_1y_1+u_2y_2$ with the extra condition $u_1'y_1+u_2'y_2=0$. Then $y_p'=u_1y_1'+u_2y_2'$ and $y_p''=u_1y_1''+u_2y_2''+u_1'y_1'+u_2'y_2'$. Substituting into $L$ and using $Ly_i=0$ gives $u_1'y_1'+u_2'y_2'=R$. Solving the $2\times2$ system by Cramer's rule: $u_1'=-\dfrac{y_2R}W$, $u_2'=\dfrac{y_1R}W$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 11.</b> Solve $y''+y=\sec x$.
+<details><summary>Solution</summary>$y_1=\cos x$, $y_2=\sin x$, $W=1$. $y_p=-\cos x\int\tan x\,dx+\sin x\int1\,dx=\cos x\ln|\cos x|+x\sin x$. (Check: $y'=-\sin x\ln\cos x+x\cos x$; $y''=-\cos x\ln\cos x+\dfrac{\sin^2x}{\cos x}+\cos x-x\sin x$; $y''+y=\dfrac{\sin^2x}{\cos x}+\cos x=\sec x$ ✓.) General: $y=c_1\cos x+c_2\sin x+\cos x\ln|\cos x|+x\sin x$.</details></div>
+<div class='box ex'><b>Example 12.</b> Solve $y''+4y=\tan2x$.
+<details><summary>Solution</summary>$y_1=\cos2x$, $y_2=\sin2x$, $W=2$. $\int\dfrac{y_1R}W=\int\dfrac{\sin2x}2dx=-\dfrac{\cos2x}4$. $\int\dfrac{y_2R}W=\int\dfrac{\sin^22x}{2\cos2x}dx=\tfrac12\int(\sec2x-\cos2x)dx=\tfrac14\ln|\sec2x+\tan2x|-\tfrac14\sin2x$. $y_p=-\cos2x\big[\tfrac14\ln|\sec2x+\tan2x|-\tfrac14\sin2x\big]-\tfrac14\sin2x\cos2x=-\tfrac14\cos2x\ln|\sec2x+\tan2x|$.</details></div>
+
+<h2>7. Applications</h2>
+<div class='box thm'><b>Mass–spring.</b> $m\ddot x+c\dot x+kx=F(t)$. Roots of $m\lambda^2+c\lambda+k=0$ have discriminant $c^2-4mk$: $>0$ overdamped (two decaying exponentials); $=0$ critically damped $(A+Bt)e^{-ct/2m}$; $<0$ underdamped $e^{-ct/2m}(A\cos\omega t+B\sin\omega t)$, $\omega=\dfrac{\sqrt{4mk-c^2}}{2m}$. Undamped forced oscillation $\ddot x+\omega_0^2x=F\cos\omega_0t$ is resonant: $x_p=\dfrac{Ft\sin\omega_0t}{2\omega_0}$, amplitude growing linearly. LCR circuit: $L\ddot q+R\dot q+q/C=E(t)$ has identical mathematics ($m\to L,c\to R,k\to1/C$).</div>
+<div class='box ex'><b>Example 13.</b> $\ddot x+6\dot x+9x=0$, $x(0)=1$, $\dot x(0)=0$.
+<details><summary>Solution</summary>$(\lambda+3)^2=0$: $x=(A+Bt)e^{-3t}$. $x(0)=A=1$. $\dot x=(B-3A-3Bt)e^{-3t}$, $\dot x(0)=B-3=0$, $B=3$. $x=(1+3t)e^{-3t}$.</details></div>
+
+<h2>8. Common mistakes</h2>
+<ul class='box note'>
+<li>Using $PI=e^{ax}/f(a)$ when $f(a)=0$ (division by zero): must use the resonance rule.</li>
+<li>Replacing $D$ (not $D^2$) by $-a^2$ in the trigonometric rule; only $D^2\to-a^2$.</li>
+<li>Forgetting that $\dfrac1D$ is integration and the "constant" is absorbed in the CF.</li>
+<li>Writing $e^{ax}V$ rule as $f(D-a)$ — it is $f(D+a)$.</li>
+<li>Complex-root CF: sign of $\beta$ irrelevant; but the coefficient in front is $e^{\alpha x}$, not $e^{\beta x}$.</li>
+<li>Variation of parameters: using $W=y_1'y_2-y_1y_2'$ (wrong sign) or omitting the division by $W$; always verify with one differentiation.</li>
+<li>Expanding $1/(1+\phi)$ to too few terms for a high-degree polynomial.</li>
+</ul>
+
+<h2>9. Summary / formula sheet</h2>
+<ul>
+<li>CF from the roots of $f(m)=0$ (three cases; multiplicity $r$ gives polynomial of degree $r-1$ times $e^{mx}$).</li>
+<li>$\dfrac1{f(D)}e^{ax}=\dfrac{e^{ax}}{f(a)}$; if $f(a)=0$ simple: $\dfrac{xe^{ax}}{f'(a)}$; double: $\dfrac{x^2e^{ax}}{f''(a)}$.</li>
+<li>$D^2\to-a^2$ for $\sin ax,\cos ax$; resonance: $\dfrac{\sin ax}{D^2+a^2}=-\dfrac{x\cos ax}{2a}$, $\dfrac{\cos ax}{D^2+a^2}=\dfrac{x\sin ax}{2a}$.</li>
+<li>$\dfrac1{f(D)}e^{ax}V=e^{ax}\dfrac1{f(D+a)}V$; $\dfrac1{f(D)}xV=x\dfrac V{f(D)}-\dfrac{f'(D)}{f(D)^2}V$.</li>
+<li>Variation of parameters: $y_p=-y_1\int\dfrac{y_2R}W+y_2\int\dfrac{y_1R}W$.</li>
+</ul>
+
+<h2>10. Practice problems</h2>
+<ol>
+<li>Solve $y''-y=0$, $y(0)=2$, $y'(0)=0$.
+<details><summary>Answer</summary>$y=c_1e^x+c_2e^{-x}$, $c_1+c_2=2$, $c_1-c_2=0$: $y=2\cosh x$.</details></li>
+<li>Solve $(D+1)^2y=e^{-x}$.
+<details><summary>Answer</summary>$y=(c_1+c_2x)e^{-x}+\dfrac{x^2}2e^{-x}$.</details></li>
+<li>Solve $(D^2-4)y=x^2$.
+<details><summary>Answer</summary>$PI=-\tfrac14(1-\tfrac{D^2}4)^{-1}x^2=-\tfrac14(x^2+\tfrac12)$. $y=c_1e^{2x}+c_2e^{-2x}-\dfrac{x^2}4-\dfrac18$.</details></li>
+<li>Solve $(D^2+1)y=\cos x$.
+<details><summary>Answer</summary>$y=c_1\cos x+c_2\sin x+\dfrac{x\sin x}2$.</details></li>
+<li>Solve $(D^2-5D+6)y=e^{4x}$.
+<details><summary>Answer</summary>$y=c_1e^{2x}+c_2e^{3x}+\dfrac{e^{4x}}2$.</details></li>
+<li>Solve $(D+2)^2y=xe^{-2x}$.
+<details><summary>Answer</summary>$y=(c_1+c_2x)e^{-2x}+\dfrac{x^3}6e^{-2x}$.</details></li>
+<li>Solve $(D^2-2D+2)y=e^x\cos x$.
+<details><summary>Answer</summary>$y=e^x(c_1\cos x+c_2\sin x)+\dfrac{x}2e^x\sin x$.</details></li>
+<li>Solve $(D^2+D)y=x^2+2x$.
+<details><summary>Answer</summary>$PI=\dfrac1D(1-D+D^2)(x^2+2x)=\dfrac1D(x^2)=\dfrac{x^3}3$. $y=c_1+c_2e^{-x}+\dfrac{x^3}3$.</details></li>
+<li>Solve $y''+4y=\sin^2x$.
+<details><summary>Answer</summary>Example 9: $y=c_1\cos2x+c_2\sin2x+\tfrac18-\tfrac{x\sin2x}8$.</details></li>
+<li>Solve $\ddot x+6\dot x+9x=0$, $x(0)=1,\dot x(0)=0$.
+<details><summary>Answer</summary>$x=(1+3t)e^{-3t}$.</details></li>
+<li>Solve $y'''-3y''+3y'-y=0$.
+<details><summary>Answer</summary>$(D-1)^3$: $y=(c_1+c_2x+c_3x^2)e^x$.</details></li>
+<li>Form the ODE whose general solution is $y=e^x(A\cos x+B\sin x)$.
+<details><summary>Answer</summary>Roots $1\pm i$: $m^2-2m+2=0$: $y''-2y'+2y=0$.</details></li>
+<li>Solve $y''+y=\mathrm{cosec}\,x$ by variation of parameters.
+<details><summary>Answer</summary>$W=1$: $y_p=-\cos x\int\sin x\,\mathrm{cosec}\,x\,dx+\sin x\int\cos x\,\mathrm{cosec}\,x\,dx=-x\cos x+\sin x\ln|\sin x|$.</details></li>
+<li>Solve $(D^2-2D+1)y=\dfrac{e^x}x$ by variation of parameters.
+<details><summary>Answer</summary>$y_1=e^x,y_2=xe^x$, $W=e^{2x}$. $y_p=-e^x\int\dfrac{xe^x\cdot e^x/x}{e^{2x}}dx+xe^x\int\dfrac{e^x\cdot e^x/x}{e^{2x}}dx=-xe^x+xe^x\ln x$. The term $-xe^x$ is absorbed in the CF: $y=(c_1+c_2x)e^x+xe^x\ln x$.</details></li>
+</ol>
+
+<h2>11. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>Solve $y''-3y'+2y=xe^{3x}+\sin2x$.
+<details><summary>Solution</summary>CF $=c_1e^x+c_2e^{2x}$. For $xe^{3x}$: $f(D+3)=D^2+3D+2$; $\dfrac1{2+3D+D^2}x=\tfrac12(x-\tfrac32)$; $PI_1=e^{3x}\big(\tfrac x2-\tfrac34\big)$ (verified by substitution). For $\sin2x$: $\dfrac1{-2-3D}\sin2x=-\dfrac{2-3D}{4-9D^2}\sin2x=-\dfrac{2-3D}{40}\sin2x=\dfrac{3\cos2x-\sin2x}{20}$. $y=c_1e^x+c_2e^{2x}+\dfrac{e^{3x}(2x-3)}4+\dfrac{3\cos2x-\sin2x}{20}$.</details></li>
+<li>Solve $y''+a^2y=\sec ax$ by variation of parameters.
+<details><summary>Solution</summary>$y_1=\cos ax,y_2=\sin ax$, $W=a$. $y_p=-\dfrac{\cos ax}a\int\tan ax\,dx+\dfrac{\sin ax}a\int dx=\dfrac{\cos ax\ln|\cos ax|}{a^2}+\dfrac{x\sin ax}a$. $y=c_1\cos ax+c_2\sin ax+y_p$.</details></li>
+<li>Solve $(D-2)^2y=8x^2e^{2x}\sin2x$.
+<details><summary>Solution</summary>CF $=(c_1+c_2x)e^{2x}$. $PI=8e^{2x}\dfrac1{D^2}(x^2\sin2x)$. $\dfrac1{D^2}x^2e^{2ix}=e^{2ix}\dfrac1{(D+2i)^2}x^2=-\dfrac14e^{2ix}\big(1-\tfrac{iD}2\big)^{-2}x^2=-\dfrac14e^{2ix}\big(x^2-\tfrac32+2ix\big)$. Imaginary part: $-\dfrac14\big[(x^2-\tfrac32)\sin2x+2x\cos2x\big]$. So $PI=-2e^{2x}\big[(x^2-\tfrac32)\sin2x+2x\cos2x\big]$. (Check: $u''=8x^2\sin2x$ for $u=-2[\ldots]$ ✓.)</details></li>
+<li>Solve $y''+4y=x\sin x$.
+<details><summary>Solution</summary>$\dfrac1{D^2+4}xe^{ix}=e^{ix}\dfrac1{D^2+2iD+3}x=\dfrac{e^{ix}}3\big(x-\tfrac{2i}3\big)$. Imaginary part: $\dfrac13\big(x\sin x-\tfrac23\cos x\big)$. $y=c_1\cos2x+c_2\sin2x+\dfrac{x\sin x}3-\dfrac{2\cos x}9$ (verified).</details></li>
+<li>Solve $y''-2y'+5y=e^x\sin2x$.
+<details><summary>Solution</summary>CF $=e^x(c_1\cos2x+c_2\sin2x)$; resonance. $f(D+1)=D^2+4$: $PI=e^x\dfrac1{D^2+4}\sin2x=-\dfrac{xe^x\cos2x}4$.</details></li>
+<li>A particle of unit mass on a spring ($k=4$) is acted on by force $8\cos2t$ starting from rest at equilibrium. Find $x(t)$ and comment.
+<details><summary>Solution</summary>$\ddot x+4x=8\cos2t$; $PI=8\cdot\dfrac{t\sin2t}4=2t\sin2t$; $x=c_1\cos2t+c_2\sin2t+2t\sin2t$; $x(0)=0\Rightarrow c_1=0$; $\dot x(0)=2c_2=0$. $x=2t\sin2t$: amplitude grows without bound (resonance).</details></li>
+<li>Show that if $y_1,y_2$ are solutions of $y''+ay'+by=0$ then $W(x)=W(x_0)e^{-a(x-x_0)}$; hence deduce that two solutions are independent iff $W(x_0)\neq0$ at one point.
+<details><summary>Solution</summary>Theorem 3 above. If $W(x_0)\ne0$ then $W\ne0$ everywhere so they are independent; if $W(x_0)=0$ then $W\equiv0$ and one can find $(c_1,c_2)\neq0$ with $c_1y_1+c_2y_2$ having zero value and slope at $x_0$, hence identically zero by uniqueness.</details></li>
+</ol>
+
+<div class='nav'><a href='18-orthogonal-trajectories-clairaut.html'>← Orthogonal trajectories, higher degree, Clairaut, singular solutions</a><a href='20-variable-coefficients.html'>Variable coefficients, Cauchy–Euler, variation of parameters, known solution →</a></div></body></html>

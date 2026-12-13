@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28. Generalized Coordinates, Constraints, Lagrange's Equations</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>28. Generalized Coordinates, Constraints and Lagrange's Equations</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Constraints (holonomic, non-holonomic, scleronomic, rheonomic); degrees of freedom; generalized coordinates, velocities, momenta and forces; virtual work and D'Alembert's principle; derivation of Lagrange's equations of the second kind; kinetic energy as a quadratic form; conservative systems and the Lagrangian \(L=T-V\); cyclic (ignorable) coordinates and conservation laws; the energy integral; small oscillations and normal modes; Lagrange multipliers for constraint forces.</p>
+<p><b>Prerequisites:</b> Newton's laws, work and energy, polar/spherical coordinates, partial derivatives and the chain rule (Paper I, Chapter 11), second-order linear ODEs with constant coefficients, eigenvalues of a \(2\times2\) matrix.</p>
+<p><b>UPSC question style:</b> Almost every year a 10-20 mark question asks you to (i) <i>derive</i> Lagrange's equations from D'Alembert's principle, or (ii) <i>set up</i> the Lagrangian of a concrete system (simple/double pendulum, bead on a rotating wire, particle in a central field, Atwood machine, rolling cylinder) and obtain the equation(s) of motion, or (iii) define holonomic/non-holonomic constraints with examples. Marks are given for choosing coordinates, writing \(T\) and \(V\) correctly, and the algebra of the Euler-Lagrange equations.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Newton's equations \(m_i\ddot{\mathbf r}_i=\mathbf F_i+\mathbf R_i\) contain the unknown <i>reaction forces</i> \(\mathbf R_i\) of constraints (tension in a string, normal reaction of a wire). For a bead on a rotating hoop, the reaction is a vector that depends on the motion itself, so one cannot simply integrate. Lagrange's idea: describe the configuration by the minimum number of independent parameters (the <i>generalized coordinates</i>) that automatically respect the constraints. Then the reactions, which do no work in virtual displacements, disappear, and the dynamics reduces to one scalar function \(L(q,\dot q,t)\) and one second-order equation per degree of freedom. The method works in any coordinate system, exposes conserved quantities (symmetries), and is the doorway to Hamilton's equations (Chapter 29).</p>
+
+<h2>2. Constraints and Degrees of Freedom</h2>
+<div class="def">
+<p>A system of \(N\) particles at \(\mathbf r_1,\dots,\mathbf r_N\) has \(3N\) Cartesian coordinates. A <b>constraint</b> is a restriction on the positions (and possibly velocities) of the particles.</p>
+<ul>
+<li><b>Holonomic constraint:</b> expressible as an equation \(f(\mathbf r_1,\dots,\mathbf r_N,t)=0\) between coordinates (and time) only. Examples: rigid body \(|\mathbf r_i-\mathbf r_j|=c_{ij}\); a bob on a string of length \(l\): \(x^2+y^2=l^2\); a particle on the surface \(z=h(x,y)\).</li>
+<li><b>Non-holonomic constraint:</b> not of that form: it involves inequalities (a particle on or outside a sphere, \(r\ge a\); a gas molecule in a container) or non-integrable velocity relations (a disc rolling without slipping on a plane while free to turn about its vertical axis; a skate blade).</li>
+<li><b>Scleronomic</b> (Greek: rigid) constraint: time does not appear explicitly. <b>Rheonomic</b> (flowing): time appears explicitly, e.g. a bead on a wire rotating with given angular speed \(\omega\), a pendulum whose point of suspension moves as \(x_s=A\cos\Omega t\).</li>
+</ul>
+<p><b>Degrees of freedom (DOF)</b> \(n=3N-k\), where \(k\) is the number of independent holonomic constraints. <b>Generalized coordinates</b> \(q_1,\dots,q_n\) are any \(n\) independent parameters that fix the configuration; they may be lengths, angles, areas, etc. Then
+\[\mathbf r_i=\mathbf r_i(q_1,\dots,q_n,t),\qquad i=1,\dots,N.\]
+The <b>generalized velocities</b> are \(\dot q_j\).</p>
+</div>
+
+<div class="note"><p><b>Count of DOF (memorise).</b> Free particle in space: 3. Particle on a surface: 2. Particle on a curve: 1. Rigid body, free: 6 (3 translation + 3 rotation). Rigid body with one fixed point: 3. Rigid body rotating about a fixed axis: 1. Rigid body moving in a plane: 3. Double pendulum (planar): 2. Spherical pendulum: 2. Two particles joined by a rigid rod in space: \(6-1=5\).</p></div>
+
+<div class="ex"><p><b>Example 1.</b> Classify the constraints and find DOF: (a) a particle moving on a sphere \(x^2+y^2+z^2=a^2\); (b) a particle constrained to lie inside the sphere; (c) a bead on a straight wire rotating in a plane about a fixed point with angular speed \(\omega\); (d) a rigid body of \(N\) particles.</p>
+<details><summary>Solution</summary>
+<p>(a) \(f=x^2+y^2+z^2-a^2=0\): holonomic, scleronomic; \(n=3-1=2\) (use \(\theta,\phi\)).</p>
+<p>(b) \(x^2+y^2+z^2\le a^2\): inequality, so non-holonomic; no reduction of DOF (3 in the interior).</p>
+<p>(c) In polar coordinates the wire is \(\theta=\omega t\): \(f=\theta-\omega t=0\) is holonomic but rheonomic. \(n=1\) with \(q=r\).</p>
+<p>(d) The \(\binom N2\) distance conditions are not all independent for \(N\ge4\); the number of DOF is 6 for a body that is not collinear. The constraints \(|\mathbf r_i-\mathbf r_j|=c_{ij}\) are holonomic, scleronomic.</p></details></div>
+
+<div class="ex"><p><b>Example 2 (a classic non-holonomic constraint).</b> A vertical disc of radius \(a\) rolls without slipping on a horizontal plane. Show that the rolling condition cannot be integrated.</p>
+<details><summary>Solution</summary>
+<p>Let the contact point be \((x,y)\), \(\phi\) the angle between the disc's plane (heading) and the \(x\)-axis, and \(\theta\) the rotation of the disc about its axle. No slipping gives
+\[\dot x=a\dot\theta\cos\phi,\qquad \dot y=a\dot\theta\sin\phi,\]
+i.e. \(dx-a\cos\phi\,d\theta=0,\ dy-a\sin\phi\,d\theta=0\). These are Pfaffian equations in the four variables \(x,y,\theta,\phi\). They are not exact and, since \(\phi\) can change independently, no relation \(f(x,y,\theta,\phi)=0\) follows (the disc can reach any \((x,y,\phi,\theta)\) by rolling along suitable paths). So there are 4 coordinates but only 2 velocity constraints: the system has 4 position DOF but only 2 velocity DOF. This is non-holonomic.</p></details></div>
+
+<h2>3. Generalized Velocity, Momentum, Force</h2>
+<p>Given \(\mathbf r_i=\mathbf r_i(q,t)\), the chain rule gives
+\[\mathbf v_i=\dot{\mathbf r}_i=\sum_{j=1}^{n}\frac{\partial\mathbf r_i}{\partial q_j}\dot q_j+\frac{\partial\mathbf r_i}{\partial t}.\tag{1}\]
+<div class="thm"></p><p><b>Lemma (two "cancellation of dots" identities).</b></p>
+<p>(a) \(\displaystyle\frac{\partial\mathbf v_i}{\partial\dot q_j}=\frac{\partial\mathbf r_i}{\partial q_j}\); &nbsp; (b) \(\displaystyle\frac{d}{dt}\Big(\frac{\partial\mathbf r_i}{\partial q_j}\Big)=\frac{\partial\mathbf v_i}{\partial q_j}\).</p>
+<p><b>Proof.</b> (a) In (1) the functions \(\partial\mathbf r_i/\partial q_k\) and \(\partial\mathbf r_i/\partial t\) depend on \(q,t\) only, not on \(\dot q\). So differentiating (1) w.r.t. \(\dot q_j\) leaves only the \(k=j\) coefficient.</p>
+<p>(b) \(\dfrac{d}{dt}\dfrac{\partial\mathbf r_i}{\partial q_j}=\sum_k\dfrac{\partial^2\mathbf r_i}{\partial q_k\partial q_j}\dot q_k+\dfrac{\partial^2\mathbf r_i}{\partial t\,\partial q_j}\). On the other hand differentiating (1) w.r.t. \(q_j\) gives \(\sum_k\dfrac{\partial^2\mathbf r_i}{\partial q_j\partial q_k}\dot q_k+\dfrac{\partial^2\mathbf r_i}{\partial q_j\partial t}\). Equal by equality of mixed partials. &#9632;</p></div>
+
+<div class="def">
+<p>The <b>kinetic energy</b> is \(T=\tfrac12\sum_i m_i\mathbf v_i\cdot\mathbf v_i\). The <b>generalized momentum</b> is \(p_j=\partial T/\partial\dot q_j\) (or \(\partial L/\partial\dot q_j\), see below). The <b>generalized force</b> from the applied forces \(\mathbf F_i\) is
+\[Q_j=\sum_{i=1}^N\mathbf F_i\cdot\frac{\partial\mathbf r_i}{\partial q_j},\]
+so that the virtual work is \(\delta W=\sum_i\mathbf F_i\cdot\delta\mathbf r_i=\sum_jQ_j\,\delta q_j\). Note \(Q_j\,\delta q_j\) has dimension of work: if \(q_j\) is an angle, \(Q_j\) is a torque.</p></div>
+
+<h2>4. D'Alembert's Principle</h2>
+<p>Write \(\mathbf F_i\) for the applied force and \(\mathbf R_i\) for the constraint reaction on particle \(i\). Newton: \(\mathbf F_i+\mathbf R_i-m_i\ddot{\mathbf r}_i=\mathbf 0\) (the term \(-m_i\ddot{\mathbf r}_i\) is the "inertial force"). A <b>virtual displacement</b> \(\delta\mathbf r_i\) is an infinitesimal displacement, consistent with the constraints at a frozen instant (time not varied). For <i>ideal</i> constraints (smooth surfaces, inextensible strings, rolling without slipping, rigid connections) the reactions do no virtual work: \(\sum_i\mathbf R_i\cdot\delta\mathbf r_i=0\). Hence
+\[\boxed{\sum_i(\mathbf F_i-m_i\ddot{\mathbf r}_i)\cdot\delta\mathbf r_i=0.}\tag{2}\]
+This is <b>D'Alembert's principle</b>. For a system in <i>statics</i> (\(\ddot{\mathbf r}_i=0\)) it reduces to the <b>principle of virtual work</b>: \(\sum\mathbf F_i\cdot\delta\mathbf r_i=0\), equivalently \(Q_j=0\) for every \(j\) (holonomic case).</p>
+
+<h2>5. Lagrange's Equations</h2>
+<div class="thm"><p><b>Theorem (Lagrange's equations of the second kind).</b> For a holonomic system with ideal constraints and generalized coordinates \(q_1,\dots,q_n\),
+\[\frac{d}{dt}\Big(\frac{\partial T}{\partial\dot q_j}\Big)-\frac{\partial T}{\partial q_j}=Q_j,\qquad j=1,\dots,n.\]
+If all forces are derivable from a potential \(V(q,t)\) (\(Q_j=-\partial V/\partial q_j\)), then with \(L=T-V\),
+\[\frac{d}{dt}\Big(\frac{\partial L}{\partial\dot q_j}\Big)-\frac{\partial L}{\partial q_j}=0.\]</p>
+<p><b>Proof.</b> Because the \(q_j\) are independent, \(\delta\mathbf r_i=\sum_j\frac{\partial\mathbf r_i}{\partial q_j}\delta q_j\) (no \(\delta t\) term). Substituting in (2):
+\[\sum_j\Big[Q_j-\sum_im_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q_j}\Big]\delta q_j=0.\]
+As the \(\delta q_j\) are arbitrary and independent, each bracket vanishes. Now compute, using the Lemma,
+\[\sum_im_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q_j}=\frac{d}{dt}\Big(\sum_im_i\mathbf v_i\cdot\frac{\partial\mathbf r_i}{\partial q_j}\Big)-\sum_im_i\mathbf v_i\cdot\frac{d}{dt}\frac{\partial\mathbf r_i}{\partial q_j}\]
+\[=\frac{d}{dt}\Big(\sum_im_i\mathbf v_i\cdot\frac{\partial\mathbf v_i}{\partial\dot q_j}\Big)-\sum_im_i\mathbf v_i\cdot\frac{\partial\mathbf v_i}{\partial q_j}=\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j},\]
+because \(\partial T/\partial\dot q_j=\sum m_i\mathbf v_i\cdot\partial\mathbf v_i/\partial\dot q_j\) and similarly for \(q_j\). This gives the first form. For conservative forces, \(Q_j=\sum\mathbf F_i\cdot\partial\mathbf r_i/\partial q_j=-\sum\nabla_iV\cdot\partial\mathbf r_i/\partial q_j=-\partial V/\partial q_j\). Since \(V\) does not depend on \(\dot q_j\), \(\partial L/\partial\dot q_j=\partial T/\partial\dot q_j\), and moving \(-\partial V/\partial q_j\) to the left gives the second form. &#9632;</p></div>
+
+<div class="note"><p><b>Recipe.</b> (1) Count DOF, choose \(q_j\). (2) Write \(\mathbf r_i(q,t)\), differentiate, form \(T\) (including time-dependent constraints, which add terms). (3) Write \(V\). (4) \(L=T-V\). (5) Compute \(p_j=\partial L/\partial\dot q_j\), \(\partial L/\partial q_j\), form the \(n\) equations. Reaction forces never appear.</p></div>
+
+<h2>6. Structure of the Kinetic Energy; Conservation Laws</h2>
+<div class="thm"><p><b>Theorem (form of \(T\)).</b> With \(\mathbf r_i=\mathbf r_i(q,t)\), \(T=T_2+T_1+T_0\), where \(T_2=\tfrac12\sum_{j,k}a_{jk}\dot q_j\dot q_k\) (\(a_{jk}=\sum_im_i\frac{\partial\mathbf r_i}{\partial q_j}\!\cdot\!\frac{\partial\mathbf r_i}{\partial q_k}\)) is homogeneous quadratic in \(\dot q\), \(T_1=\sum_jb_j\dot q_j\), \(T_0=\tfrac12\sum m_i|\partial\mathbf r_i/\partial t|^2\). For scleronomic constraints \(T=T_2\) only, and then by Euler's theorem on homogeneous functions \(\sum_j\dot q_j\,\partial T/\partial\dot q_j=2T\).</p>
+<p><b>Proof.</b> Substitute (1) into \(\tfrac12\sum m_i\mathbf v_i^2\) and group by powers of \(\dot q\). If \(\partial\mathbf r_i/\partial t=0\), \(T_1=T_0=0\). The matrix \((a_{jk})\) is symmetric and positive definite, because \(T_2>0\) unless all velocities vanish. &#9632;</p></div>
+
+<div class="thm"><p><b>Theorem (cyclic coordinates).</b> If \(L\) does not contain \(q_k\) explicitly (\(q_k\) is <i>cyclic</i> or <i>ignorable</i>), then \(p_k=\partial L/\partial\dot q_k\) is constant.</p>
+<p><b>Proof.</b> Lagrange's equation reads \(\dot p_k=\partial L/\partial q_k=0\). &#9632;</p></div>
+<p>Examples: if \(L\) is independent of the azimuth \(\phi\), then \(p_\phi\) (angular momentum about the axis) is conserved; independence of an \(x\) coordinate gives linear momentum conservation.</p>
+
+<div class="thm"><p><b>Theorem (energy / Jacobi integral).</b> If \(L\) does not depend explicitly on \(t\), then \(h=\sum_j\dot q_j\dfrac{\partial L}{\partial\dot q_j}-L\) is constant. If moreover the constraints are scleronomic and \(V\) is independent of velocities, \(h=T+V=E\), the total energy.</p>
+<p><b>Proof.</b> \(\dfrac{dh}{dt}=\sum_j\big[\ddot q_jp_j+\dot q_j\dot p_j\big]-\sum_j\Big[\dfrac{\partial L}{\partial q_j}\dot q_j+p_j\ddot q_j\Big]-\dfrac{\partial L}{\partial t}=\sum_j\dot q_j\Big(\dot p_j-\dfrac{\partial L}{\partial q_j}\Big)-\dfrac{\partial L}{\partial t}=-\dfrac{\partial L}{\partial t}\), using Lagrange's equations. This is 0 when \(L\) has no explicit \(t\). In the scleronomic case \(L=T_2-V\), \(\sum\dot q_jp_j=2T\), so \(h=2T-(T-V)=T+V\). &#9632;</p></div>
+<div class="note"><p>For <b>rheonomic</b> constraints \(h\) is conserved but \(h\ne T+V\) (it differs by \(T_0-T_2\) terms: \(h=T_2-T_0+V\)), and the actual energy \(T+V\) is generally <i>not</i> conserved because the constraint does work. Example: the bead on a rotating hoop in section 8.</p></div>
+
+<h2>7. Solved Examples (easy to UPSC level)</h2>
+
+<div class="ex"><p><b>Example 3 (simple pendulum).</b> A bob of mass \(m\) hangs from a fixed point by a light inextensible string of length \(l\). Find the equation of motion and the period for small oscillations.</p>
+<details><summary>Solution</summary>
+<p>One DOF: \(q=\theta\), the angle from the downward vertical. Position \((l\sin\theta,\,-l\cos\theta)\), so \(v^2=l^2\dot\theta^2\), \(T=\tfrac12ml^2\dot\theta^2\). Taking \(V=0\) at the pivot level, \(V=-mgl\cos\theta\). Hence
+\[L=\tfrac12ml^2\dot\theta^2+mgl\cos\theta.\]
+\(\partial L/\partial\dot\theta=ml^2\dot\theta\), \(\partial L/\partial\theta=-mgl\sin\theta\). Lagrange: \(ml^2\ddot\theta+mgl\sin\theta=0\), i.e. \(\ddot\theta+\frac gl\sin\theta=0\). For small \(\theta\), \(\sin\theta\approx\theta\): \(\ddot\theta+\frac gl\theta=0\), period \(2\pi\sqrt{l/g}\). The tension never appeared.</p></details></div>
+
+<div class="ex"><p><b>Example 4 (particle in plane polar coordinates).</b> Derive the equations of motion of a particle of mass \(m\) acted on by force \(\mathbf F=F_r\hat{\mathbf r}+F_\theta\hat{\boldsymbol\theta}\).</p>
+<details><summary>Solution</summary>
+<p>\(x=r\cos\theta,\ y=r\sin\theta\), so \(v^2=\dot r^2+r^2\dot\theta^2\), \(T=\tfrac12m(\dot r^2+r^2\dot\theta^2)\). Generalized forces: \(Q_r=\mathbf F\cdot\partial\mathbf r/\partial r=F_r\); \(Q_\theta=\mathbf F\cdot\partial\mathbf r/\partial\theta=F\cdot(r\hat{\boldsymbol\theta})=rF_\theta\).</p>
+<p>\(r\): \(\dfrac{d}{dt}(m\dot r)-mr\dot\theta^2=F_r\Rightarrow m(\ddot r-r\dot\theta^2)=F_r\).</p>
+<p>\(\theta\): \(\dfrac{d}{dt}(mr^2\dot\theta)-0=rF_\theta\Rightarrow m(r\ddot\theta+2\dot r\dot\theta)=F_\theta\).</p>
+<p>These are the familiar radial and transverse components of acceleration, obtained without vector calculus.</p></details></div>
+
+<div class="ex"><p><b>Example 5 (Atwood's machine).</b> Masses \(m_1,m_2\) are connected by a light inextensible string over a smooth light pulley. Find the acceleration and tension.</p>
+<details><summary>Solution</summary>
+<p>String length fixed: if \(m_1\) is at depth \(x\) below the pulley, \(m_2\) is at depth \(l-x\). One DOF \(x\). \(T=\tfrac12(m_1+m_2)\dot x^2\), \(V=-m_1gx-m_2g(l-x)\). \(L=\tfrac12(m_1+m_2)\dot x^2+(m_1-m_2)gx+\text{const}\). Equation: \((m_1+m_2)\ddot x=(m_1-m_2)g\), so
+\[\ddot x=\frac{m_1-m_2}{m_1+m_2}g.\]
+For \(m_1=3,m_2=1\): \(\ddot x=g/2\). Tension (needs Newton on one mass, or a multiplier): \(m_1g-\tau=m_1\ddot x\Rightarrow\tau=\dfrac{2m_1m_2}{m_1+m_2}g\) (=\(1.5g\) for these masses).</p></details></div>
+
+<div class="ex"><p><b>Example 6 (central force; Kepler's second law).</b> A particle moves under \(V=V(r)\) in a plane. Obtain the conservation laws.</p>
+<details><summary>Solution</summary>
+<p>\(L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-V(r)\). \(\theta\) is cyclic, so \(p_\theta=mr^2\dot\theta=\) const \(=mh\): \(r^2\dot\theta=h\) (areal velocity \(\tfrac12r^2\dot\theta=h/2\) constant). Time does not appear in \(L\), so \(E=\tfrac12m(\dot r^2+r^2\dot\theta^2)+V=\tfrac12m\dot r^2+\dfrac{mh^2}{2r^2}+V(r)\) is constant. The \(r\)-equation becomes \(m\ddot r=\dfrac{mh^2}{r^3}-V'(r)\), a one-dimensional problem with effective potential \(V_{\rm eff}=V+\dfrac{mh^2}{2r^2}\).</p></details></div>
+
+<div class="ex"><p><b>Example 7 (bead on a rotating hoop; rheonomic).</b> A smooth circular hoop of radius \(a\) rotates with constant angular velocity \(\omega\) about a vertical diameter. A bead of mass \(m\) slides on it. Find the equation of motion, the equilibrium positions, and show that \(T+V\) is not conserved but \(h\) is.</p>
+<details><summary>Solution</summary>
+<p>\(q=\theta\), the angle of the bead from the downward vertical. The azimuth is \(\phi=\omega t\) (given, not free). In spherical coordinates \(v^2=a^2\dot\theta^2+a^2\sin^2\theta\,\omega^2\), so
+\[T=\tfrac12ma^2(\dot\theta^2+\omega^2\sin^2\theta),\quad V=-mga\cos\theta,\quad L=\tfrac12ma^2(\dot\theta^2+\omega^2\sin^2\theta)+mga\cos\theta.\]
+Equation: \(ma^2\ddot\theta=ma^2\omega^2\sin\theta\cos\theta-mga\sin\theta\), i.e.
+\[\ddot\theta=\sin\theta\Big(\omega^2\cos\theta-\frac ga\Big).\]
+Equilibria: \(\sin\theta=0\) (\(\theta=0,\pi\)) or \(\cos\theta=\dfrac{g}{a\omega^2}\), which exists only if \(\omega^2>g/a\). Then the lowest point \(\theta=0\) becomes unstable: linearise near \(0\): \(\ddot\theta\approx(\omega^2-g/a)\theta\); stable iff \(\omega^2<g/a\).</p>
+<p>\(L\) has no explicit \(t\), so \(h=\sum\dot\theta p_\theta-L=\tfrac12ma^2\dot\theta^2-\tfrac12ma^2\omega^2\sin^2\theta-mga\cos\theta\) is conserved (this is \(T_2-T_0+V\)). But \(T+V=h+ma^2\omega^2\sin^2\theta\) varies: the hoop's motor does work on the bead.</p></details></div>
+
+<div class="ex"><p><b>Example 8 (spherical pendulum).</b> A bob of mass \(m\) on a string of length \(l\) moves on a sphere. Obtain the equations of motion and two first integrals.</p>
+<details><summary>Solution</summary>
+<p>2 DOF: \(\theta\) from the downward vertical, \(\phi\) azimuth. \(v^2=l^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)\), \(V=-mgl\cos\theta\).
+\[L=\tfrac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+mgl\cos\theta.\]
+\(\theta\): \(ml^2\ddot\theta-ml^2\sin\theta\cos\theta\,\dot\phi^2+mgl\sin\theta=0\Rightarrow\ddot\theta=\sin\theta\cos\theta\,\dot\phi^2-\frac gl\sin\theta\).
+\(\phi\): cyclic, \(p_\phi=ml^2\sin^2\theta\,\dot\phi=\) const \(=ml^2 k\) (conservation of angular momentum about the vertical).
+Energy: \(\tfrac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)-mgl\cos\theta=E\).
+Conical pendulum (\(\theta=\alpha\) const): \(\dot\theta=\ddot\theta=0\) gives \(\dot\phi^2\cos\alpha=g/l\), so \(\dot\phi=\sqrt{g/(l\cos\alpha)}\), as expected.</p></details></div>
+
+<div class="ex"><p><b>Example 9 (cylinder rolling down an incline).</b> A uniform solid cylinder of mass \(m\), radius \(a\), rolls without slipping down a rough plane inclined at \(\alpha\). Find its acceleration.</p>
+<details><summary>Solution</summary>
+<p>Rolling without slipping is holonomic here: \(\dot x=a\dot\psi\) integrates to \(x=a\psi\), so one DOF \(x\) (distance down the slope). \(T=\tfrac12m\dot x^2+\tfrac12I\dot\psi^2\) with \(I=\tfrac12ma^2\): \(T=\tfrac12m\dot x^2+\tfrac14m\dot x^2=\tfrac34m\dot x^2\). \(V=-mgx\sin\alpha\). Equation: \(\tfrac32m\ddot x=mg\sin\alpha\), so \(\ddot x=\tfrac23g\sin\alpha\). Friction does no work (instantaneous contact point at rest) and never appears. For a hoop the factor is \(\tfrac12\), for a solid sphere \(\tfrac57\) (\(T=\tfrac7{10}m\dot x^2\)).</p></details></div>
+
+<div class="ex"><p><b>Example 10 (pendulum with a moving support).</b> The support of a simple pendulum moves horizontally as \(x_s=f(t)\). Find the equation of motion.</p>
+<details><summary>Solution</summary>
+<p>Bob at \((f+l\sin\theta,\,-l\cos\theta)\); \(v^2=\dot f^2+2l\dot f\dot\theta\cos\theta+l^2\dot\theta^2\). \(L=\tfrac12m(\dot f^2+2l\dot f\dot\theta\cos\theta+l^2\dot\theta^2)+mgl\cos\theta\). Then
+\(\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot\theta}=m(l^2\ddot\theta+l\ddot f\cos\theta-l\dot f\dot\theta\sin\theta)\), \(\dfrac{\partial L}{\partial\theta}=-ml\dot f\dot\theta\sin\theta-mgl\sin\theta\). Subtract:
+\[\ddot\theta+\frac{\ddot f}{l}\cos\theta+\frac gl\sin\theta=0.\]
+The \(\dot f\dot\theta\sin\theta\) terms cancel: the support's velocity matters only through its acceleration, as in an accelerated frame (effective gravity \(g-\ddot f\) in the horizontal direction).</p></details></div>
+
+<div class="ex"><p><b>Example 11 (double pendulum).</b> Masses \(m_1,m_2\) hang from strings \(l_1,l_2\) (the second string attached to \(m_1\)). Write \(L\), and for \(m_1=m_2=m\), \(l_1=l_2=l\), find the normal-mode frequencies for small oscillations.</p>
+<details><summary>Solution</summary>
+<p>Coordinates \(\theta_1,\theta_2\) from the vertical. \(m_1:(l_1\sin\theta_1,-l_1\cos\theta_1)\); \(m_2:(l_1\sin\theta_1+l_2\sin\theta_2,\,-l_1\cos\theta_1-l_2\cos\theta_2)\). Then \(v_2^2=l_1^2\dot\theta_1^2+l_2^2\dot\theta_2^2+2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)\) and
+\[L=\tfrac12(m_1+m_2)l_1^2\dot\theta_1^2+\tfrac12m_2l_2^2\dot\theta_2^2+m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)+(m_1+m_2)gl_1\cos\theta_1+m_2gl_2\cos\theta_2.\]
+Equal case, small angles (\(\cos(\theta_1-\theta_2)\approx1\), \(\cos\theta\approx1-\theta^2/2\)): 
+\[L\approx\tfrac12ml^2(2\dot\theta_1^2+\dot\theta_2^2+2\dot\theta_1\dot\theta_2)-\tfrac12mgl(2\theta_1^2+\theta_2^2)+\text{const}.\]
+Equations: \(2\ddot\theta_1+\ddot\theta_2+2\frac gl\theta_1=0\); \(\ddot\theta_1+\ddot\theta_2+\frac gl\theta_2=0\). Put \(\theta_j=A_j e^{i\omega t}\), \(\lambda=\omega^2l/g\): \((2-2\lambda)A_1-\lambda A_2=0\), \(-\lambda A_1+(1-\lambda)A_2=0\). Determinant: \((2-2\lambda)(1-\lambda)-\lambda^2=\lambda^2-4\lambda+2=0\Rightarrow\lambda=2\pm\sqrt2\). So
+\[\omega^2=(2\pm\sqrt2)\frac gl.\]
+Mode shapes: from the second equation \(A_2=\lambda A_1/(1-\lambda)\): for \(\lambda=2+\sqrt2\), \(A_2/A_1=-\sqrt2\) (out of phase, fast mode); for \(\lambda=2-\sqrt2\), \(A_2/A_1=+\sqrt2\) (in phase, slow mode).</p></details></div>
+
+<div class="ex"><p><b>Example 12 (two coupled masses).</b> Two particles of mass \(m\) lie on a smooth line between two walls, joined to the walls and to each other by three identical springs of constant \(k\). Find the normal modes.</p>
+<details><summary>Solution</summary>
+<p>\(x_1,x_2\) displacements from equilibrium. \(T=\tfrac12m(\dot x_1^2+\dot x_2^2)\); \(V=\tfrac12kx_1^2+\tfrac12k(x_2-x_1)^2+\tfrac12kx_2^2\). Equations: \(m\ddot x_1=-2kx_1+kx_2\), \(m\ddot x_2=kx_1-2kx_2\). Adding: \(\ddot s=-\frac km s\) for \(s=x_1+x_2\) (\(\omega_1^2=k/m\), masses in phase). Subtracting: \(\ddot d=-\frac{3k}{m}d\) for \(d=x_1-x_2\) (\(\omega_2^2=3k/m\), out of phase). \(s,d\) are the <i>normal coordinates</i>: they diagonalise both \(T\) and \(V\).</p></details></div>
+
+<div class="ex"><p><b>Example 13 (particle on the inside of a smooth cone).</b> A particle slides on the smooth inner surface of the cone \(\theta=\alpha\) (half-angle \(\alpha\), vertex down, axis vertical). Find the condition for a horizontal circular orbit and the frequency of small radial oscillations about it.</p>
+<details><summary>Solution</summary>
+<p>Use \(r\) (distance from the axis) and \(\phi\). Height \(z=r\cot\alpha\). \(v^2=\dot r^2+\dot z^2+r^2\dot\phi^2=\dot r^2/\sin^2\alpha+r^2\dot\phi^2\). \(L=\tfrac12m(\dot r^2\csc^2\alpha+r^2\dot\phi^2)-mgr\cot\alpha\). \(\phi\) cyclic: \(r^2\dot\phi=h\). \(r\)-equation: \(\ddot r\csc^2\alpha=r\dot\phi^2-g\cot\alpha\), so
+\[\ddot r=\sin^2\alpha\Big(\frac{h^2}{r^3}-g\cot\alpha\Big).\]
+Circular orbit at \(r_0\): \(h^2=g\cot\alpha\,r_0^3\), i.e. \(\dot\phi_0^2=g\cot\alpha/r_0\). Put \(r=r_0+\xi\): \(\ddot\xi=\sin^2\alpha\cdot(-3h^2/r_0^4)\xi=-\dfrac{3g\sin^2\alpha\cot\alpha}{r_0}\xi\). So \(\omega^2=\dfrac{3g\sin\alpha\cos\alpha}{r_0}\), always stable.</p></details></div>
+
+<div class="ex"><p><b>Example 14 (constraint force via Lagrange multiplier).</b> Find the tension in the string of the simple pendulum using the method of multipliers.</p>
+<details><summary>Solution</summary>
+<p>Keep \(r,\theta\) as coordinates with the constraint \(f=r-l=0\). \(L=\tfrac12m(\dot r^2+r^2\dot\theta^2)+mgr\cos\theta\). The modified equations are \(\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q_j}-\dfrac{\partial L}{\partial q_j}=\lambda\dfrac{\partial f}{\partial q_j}\) (so \(\lambda\partial f/\partial q_j\) is the constraint force, a generalised force). For \(r\): \(m\ddot r-mr\dot\theta^2-mg\cos\theta=\lambda\). With \(r=l\), \(\ddot r=0\): \(\lambda=-(ml\dot\theta^2+mg\cos\theta)\). The force on the bob along \(+\hat r\) is \(\lambda\), so the inward tension is \(\tau=ml\dot\theta^2+mg\cos\theta\), as expected. The \(\theta\)-equation gives the usual pendulum equation.</p></details></div>
+
+<div class="ex"><p><b>Example 15 (damping through generalised force).</b> A pendulum bob experiences air resistance \(\mathbf F=-c\mathbf v\). Find \(Q_\theta\) and the equation of motion.</p>
+<details><summary>Solution</summary>
+<p>\(\mathbf v=l\dot\theta\hat{\boldsymbol\theta}\), \(\partial\mathbf r/\partial\theta=l\hat{\boldsymbol\theta}\). \(Q_\theta=-c\,l\dot\theta\cdot l=-cl^2\dot\theta\). Lagrange's equation with \(L=T-V\) and the non-potential force: \(\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot\theta}-\dfrac{\partial L}{\partial\theta}=Q_\theta\Rightarrow ml^2\ddot\theta+mgl\sin\theta=-cl^2\dot\theta\), i.e. \(\ddot\theta+\frac cm\dot\theta+\frac gl\sin\theta=0\). Equivalently, Rayleigh's dissipation function \(\mathcal R=\tfrac12cl^2\dot\theta^2\) gives \(Q_\theta=-\partial\mathcal R/\partial\dot\theta\).</p></details></div>
+
+<h2>8. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Writing \(T\) with the wrong velocity.</b> For rheonomic constraints keep the explicit \(t\)-dependence <i>before</i> differentiating w.r.t. \(\dot q\); do not set \(\dot\phi=\omega\) before forming \(\partial T/\partial\dot q\) for a coordinate that is actually free.</li>
+<li><b>Wrong sign of \(V\).</b> Pick a reference level and be consistent. Measuring \(\theta\) from the <i>upward</i> vertical flips the sign of \(\cos\theta\).</li>
+<li><b>Confusing \(d/dt\) with \(\partial/\partial t\).</b> \(\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q}\) is a total derivative: the chain rule applies to every \(q,\dot q\) inside.</li>
+<li><b>Missing the cross-term in the double pendulum</b> \(m_2l_1l_2\dot\theta_1\dot\theta_2\cos(\theta_1-\theta_2)\).</li>
+<li><b>Claiming \(h=T+V\) always.</b> Only for scleronomic constraints (see Example 7).</li>
+<li><b>Using Lagrange's equations with non-ideal constraints</b> (sliding friction): the friction force must be put in \(Q_j\).</li>
+<li><b>Non-holonomic systems:</b> the plain equations do not apply; use multipliers with velocity constraints \(\sum_ja_{lj}\dot q_j+a_{lt}=0\): \(\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=\sum_l\lambda_la_{lj}\).</li>
+<li><b>Trick:</b> first look for cyclic coordinates and the energy integral; they reduce a 2-DOF problem to a 1-DOF one (Examples 6, 8, 13).</li>
+<li><b>Trick (small oscillations):</b> expand \(T\) to quadratic order in \(\dot q\) (matrix \(M\) at equilibrium) and \(V\) to quadratic order in \(q-q_0\) (matrix \(K\)); frequencies from \(\det(K-\omega^2M)=0\).</li>
+</ul>
+
+<h2>9. Formula Sheet</h2>
+<table>
+<tr><th>Item</th><th>Formula</th></tr>
+<tr><td>DOF</td><td>\(n=3N-k\) (holonomic constraints \(k\))</td></tr>
+<tr><td>Velocity</td><td>\(\mathbf v_i=\sum_j\frac{\partial\mathbf r_i}{\partial q_j}\dot q_j+\frac{\partial\mathbf r_i}{\partial t}\)</td></tr>
+<tr><td>Generalized force</td><td>\(Q_j=\sum_i\mathbf F_i\cdot\partial\mathbf r_i/\partial q_j\)</td></tr>
+<tr><td>D'Alembert</td><td>\(\sum(\mathbf F_i-m_i\ddot{\mathbf r}_i)\cdot\delta\mathbf r_i=0\)</td></tr>
+<tr><td>Lagrange (general)</td><td>\(\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=Q_j\)</td></tr>
+<tr><td>Lagrange (conservative)</td><td>\(\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0,\ L=T-V\)</td></tr>
+<tr><td>Cyclic</td><td>\(\partial L/\partial q_k=0\Rightarrow p_k=\) const</td></tr>
+<tr><td>Jacobi integral</td><td>\(h=\sum\dot q_jp_j-L\); \(dh/dt=-\partial L/\partial t\)</td></tr>
+<tr><td>Polar \(T\)</td><td>\(\tfrac12m(\dot r^2+r^2\dot\theta^2)\)</td></tr>
+<tr><td>Spherical \(T\)</td><td>\(\tfrac12m(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2)\)</td></tr>
+<tr><td>Cylindrical \(T\)</td><td>\(\tfrac12m(\dot\rho^2+\rho^2\dot\phi^2+\dot z^2)\)</td></tr>
+<tr><td>Small oscillation</td><td>\(\det(K-\omega^2M)=0\)</td></tr>
+<tr><td>Multiplier (holonomic \(f=0\))</td><td>\(\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=\lambda\frac{\partial f}{\partial q_j}\)</td></tr>
+</table>
+
+<h2>10. Practice Problems</h2>
+
+<div class="ex"><p><b>P1.</b> Find the DOF of (a) three particles joined by three rigid rods (a triangle) moving freely in space; (b) a planar rod moving in its plane; (c) two particles each constrained to a fixed sphere.</p>
+<details><summary>Answer</summary><p>(a) 6 (rigid body). (b) 3 (centre coordinates and orientation). (c) \(2\times2=4\).</p></details></div>
+
+<div class="ex"><p><b>P2.</b> A bead of mass \(m\) slides on a smooth helix \(x=a\cos\phi,\ y=a\sin\phi,\ z=c\phi\) (\(z\) vertical up). Find the acceleration \(\ddot\phi\).</p>
+<details><summary>Answer</summary><p>\(v^2=(a^2+c^2)\dot\phi^2\), \(V=mgc\phi\), \(L=\tfrac12m(a^2+c^2)\dot\phi^2-mgc\phi\). So \(\ddot\phi=-\dfrac{gc}{a^2+c^2}\), and the vertical acceleration is \(\ddot z=-g\dfrac{c^2}{a^2+c^2}\).</p></details></div>
+
+<div class="ex"><p><b>P3.</b> A mass \(m\) on a spring (constant \(k\)) moves on a smooth horizontal line. Write \(L\), the equation, and the energy integral.</p>
+<details><summary>Answer</summary><p>\(L=\tfrac12m\dot x^2-\tfrac12kx^2\); \(m\ddot x+kx=0\); \(h=\tfrac12m\dot x^2+\tfrac12kx^2\) constant; \(\omega=\sqrt{k/m}\).</p></details></div>
+
+<div class="ex"><p><b>P4.</b> A particle of mass \(m\) moves on a smooth horizontal table, attached by a light string through a hole to a mass \(M\) hanging below. Using \(r,\theta\), find \(L\), the equations of motion, the circular-orbit radius and the frequency of small radial oscillations.</p>
+<details><summary>Answer</summary><p>\(L=\tfrac12(m+M)\dot r^2+\tfrac12mr^2\dot\theta^2-Mgr\) (+const). \(r^2\dot\theta=h\); \((m+M)\ddot r=\dfrac{mh^2}{r^3}-Mg\). Circular orbit: \(mh^2/r_0^3=Mg\), i.e. \(r_0\dot\theta^2=Mg/m\). Perturb: \(\omega^2=\dfrac{3Mg}{(m+M)r_0}\).</p></details></div>
+
+<div class="ex"><p><b>P5.</b> A bead slides on the smooth parabolic wire \(y=x^2\) in a vertical plane (\(y\) up). Find the equation of motion and the small-oscillation frequency.</p>
+<details><summary>Answer</summary><p>\(L=\tfrac12m\dot x^2(1+4x^2)-mgx^2\). Equation: \((1+4x^2)\ddot x+4x\dot x^2+2gx=0\). For small \(x\): \(\ddot x+2gx=0\), \(\omega=\sqrt{2g}\).</p></details></div>
+
+<div class="ex"><p><b>P6.</b> The point of suspension of a simple pendulum moves vertically as \(y_s=f(t)\). Show \(\ddot\theta+\dfrac{g+\ddot f}{l}\sin\theta=0\).</p>
+<details><summary>Answer</summary><p>Bob \((l\sin\theta,\ f-l\cos\theta)\): \(v^2=l^2\dot\theta^2+\dot f^2+2l\dot f\dot\theta\sin\theta\); \(V=mg(f-l\cos\theta)\). \(\frac{d}{dt}\frac{\partial L}{\partial\dot\theta}=m(l^2\ddot\theta+l\ddot f\sin\theta+l\dot f\dot\theta\cos\theta)\); \(\frac{\partial L}{\partial\theta}=ml\dot f\dot\theta\cos\theta-mgl\sin\theta\). Subtract and divide by \(ml^2\).</p></details></div>
+
+<div class="ex"><p><b>P7.</b> For the Kepler potential \(V=-\mu m/r\) show that radial oscillations about a circular orbit have the same frequency as the orbital angular velocity.</p>
+<details><summary>Answer</summary><p>\(\ddot r=h^2/r^3-\mu/r^2\). Circular: \(h^2=\mu r_0\), \(\dot\theta_0^2=h^2/r_0^4=\mu/r_0^3\). Linearise: coefficient \(=-3h^2/r_0^4+2\mu/r_0^3=-\mu/r_0^3\). So \(\omega_r^2=\mu/r_0^3=\dot\theta_0^2\): orbits close (ellipses).</p></details></div>
+
+<div class="ex"><p><b>P8.</b> A particle in the plane is acted on by \(\mathbf F=(-y,x)\). Find \(Q_r,Q_\theta\) and write the equations of motion. Is the force conservative?</p>
+<details><summary>Answer</summary><p>\(\mathbf F=r\hat{\boldsymbol\theta}\). \(Q_r=0\), \(Q_\theta=r\cdot r=r^2\). Equations: \(m(\ddot r-r\dot\theta^2)=0\); \(\frac{d}{dt}(mr^2\dot\theta)=r^2\). Not conservative: \(\partial_xF_y-\partial_yF_x=2\ne0\), and angular momentum is not conserved.</p></details></div>
+
+<div class="ex"><p><b>P9.</b> Two identical simple pendula (mass \(m\), length \(l\)) are joined by a light spring of constant \(k\) (natural length equal to the separation of the pivots, attached at the bobs). Find the normal frequencies for small oscillations.</p>
+<details><summary>Answer</summary><p>\(L=\tfrac12ml^2(\dot\theta_1^2+\dot\theta_2^2)-\tfrac12mgl(\theta_1^2+\theta_2^2)-\tfrac12kl^2(\theta_1-\theta_2)^2\). Normal coordinates \(\theta_1\pm\theta_2\): \(\omega_1^2=g/l\) (in phase), \(\omega_2^2=g/l+2k/m\) (anti-phase).</p></details></div>
+
+<div class="ex"><p><b>P10.</b> In Example 7, for what \(\theta\) is the bead in relative equilibrium if \(\omega^2=2g/a\)? Is it stable?</p>
+<details><summary>Answer</summary><p>\(\cos\theta=g/(a\omega^2)=\tfrac12\Rightarrow\theta=60^\circ\) (and \(-60^\circ\)). Let \(F(\theta)=\sin\theta(\omega^2\cos\theta-g/a)\); \(F'(\theta_0)=\sin\theta_0\cdot(-\omega^2\sin\theta_0)=-\omega^2\sin^2\theta_0<0\), so stable. (The bottom \(\theta=0\) is unstable here since \(\omega^2>g/a\).)</p></details></div>
+
+<div class="ex"><p><b>P11.</b> A pendulum bob is pulled up slowly so that its length is \(l(t)\) (string passes through a fixed ring). Show \(l\ddot\theta+2\dot l\dot\theta+g\sin\theta=0\).</p>
+<details><summary>Answer</summary><p>\(T=\tfrac12m(\dot l^2+l^2\dot\theta^2)\), \(V=-mgl\cos\theta\). \(\frac{d}{dt}(ml^2\dot\theta)=-mgl\sin\theta\Rightarrow l^2\ddot\theta+2l\dot l\dot\theta+gl\sin\theta=0\). Divide by \(l\). Angular momentum \(l^2\dot\theta\) is not conserved because gravity exerts torque (only conserved if \(g=0\)).</p></details></div>
+
+<div class="ex"><p><b>P12.</b> A uniform rod of length \(2a\) and mass \(m\) swings in a vertical plane about a smooth horizontal axis through one end. Find the equation of motion and the length of the equivalent simple pendulum.</p>
+<details><summary>Answer</summary><p>\(I=\tfrac43ma^2\), \(T=\tfrac23ma^2\dot\theta^2\), \(V=-mga\cos\theta\). \(\tfrac43ma^2\ddot\theta=-mga\sin\theta\Rightarrow\ddot\theta=-\dfrac{3g}{4a}\sin\theta\). Equivalent length \(\tfrac43a\); small-oscillation period \(2\pi\sqrt{4a/3g}\).</p></details></div>
+
+<h2>11. UPSC-style Questions with Full Solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> Define generalized coordinates. State D'Alembert's principle and derive Lagrange's equations of motion for a holonomic system. (15 marks)</p>
+<details><summary>Solution</summary>
+<p><i>Definitions.</i> For a system with \(N\) particles and \(k\) holonomic constraints, \(n=3N-k\) independent parameters \(q_1,\dots,q_n\) with \(\mathbf r_i=\mathbf r_i(q,t)\) are generalized coordinates.</p>
+<p><i>D'Alembert's principle.</i> \(\sum_i(\mathbf F_i-m_i\ddot{\mathbf r}_i)\cdot\delta\mathbf r_i=0\) for virtual displacements compatible with ideal constraints (reactions do no virtual work).</p>
+<p><i>Derivation.</i> With \(\delta\mathbf r_i=\sum_j\frac{\partial\mathbf r_i}{\partial q_j}\delta q_j\): \(\sum_jQ_j\delta q_j=\sum_j\big(\sum_im_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q_j}\big)\delta q_j\). Using \(\frac{\partial\mathbf v_i}{\partial\dot q_j}=\frac{\partial\mathbf r_i}{\partial q_j}\) and \(\frac{d}{dt}\frac{\partial\mathbf r_i}{\partial q_j}=\frac{\partial\mathbf v_i}{\partial q_j}\), \(\sum_im_i\ddot{\mathbf r}_i\cdot\frac{\partial\mathbf r_i}{\partial q_j}=\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}\). Independence of \(\delta q_j\) gives \(\frac{d}{dt}\frac{\partial T}{\partial\dot q_j}-\frac{\partial T}{\partial q_j}=Q_j\). For \(Q_j=-\partial V/\partial q_j\) with \(V\) independent of \(\dot q\): \(\frac{d}{dt}\frac{\partial L}{\partial\dot q_j}-\frac{\partial L}{\partial q_j}=0\). (Full proof: Section 5.)</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> Distinguish holonomic from non-holonomic constraints, and scleronomic from rheonomic, with examples. Classify: (i) a particle moving on the surface of a fixed sphere; (ii) a particle on a sphere whose radius increases as \(a=a_0+ut\); (iii) a gas molecule in a closed spherical vessel. (8 marks)</p>
+<details><summary>Solution</summary>
+<p>Definitions as in Section 2. (i) \(x^2+y^2+z^2-a^2=0\): holonomic, scleronomic. (ii) \(x^2+y^2+z^2-(a_0+ut)^2=0\): holonomic, rheonomic. (iii) \(x^2+y^2+z^2\le a^2\): inequality, non-holonomic (and scleronomic, as the vessel is fixed). Another non-holonomic example: a disc rolling without slipping on a plane (Example 2).</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> A particle of mass \(m\) moves under gravity on a smooth cycloid \(x=a(\theta+\sin\theta),\ y=a(1-\cos\theta)\) (\(y\) vertically up, so the vertex is at the bottom). Show that the oscillation is exactly harmonic with period \(4\pi\sqrt{a/g}\), independent of amplitude. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>\(\dot x=a(1+\cos\theta)\dot\theta,\ \dot y=a\sin\theta\,\dot\theta\). \(v^2=a^2\dot\theta^2[(1+\cos\theta)^2+\sin^2\theta]=2a^2\dot\theta^2(1+\cos\theta)=4a^2\cos^2\!\tfrac\theta2\,\dot\theta^2\). Also \(V=mga(1-\cos\theta)=2mga\sin^2\tfrac\theta2\). Put \(s=\sin\tfrac\theta2\); then \(\dot s=\tfrac12\cos\tfrac\theta2\,\dot\theta\), so \(v^2=16a^2\dot s^2\).
+\[L=8ma^2\dot s^2-2mga\,s^2.\]
+Lagrange for \(s\) (a legitimate generalized coordinate): \(16ma^2\ddot s=-4mga\,s\), so \(\ddot s=-\dfrac{g}{4a}s\). This is exactly simple harmonic with \(\omega=\tfrac12\sqrt{g/a}\), period \(4\pi\sqrt{a/g}\), for all amplitudes (tautochrone property; the equivalent simple pendulum has length \(4a\)).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> A double pendulum has \(m_1=3m\), \(m_2=m\), \(l_1=l_2=l\). Obtain the Lagrangian for small oscillations and find the normal frequencies and modes. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>From Example 11 with general masses, for small angles
+\[T=\tfrac12l^2\big[(m_1+m_2)\dot\theta_1^2+2m_2\dot\theta_1\dot\theta_2+m_2\dot\theta_2^2\big],\quad V=\tfrac12gl\big[(m_1+m_2)\theta_1^2+m_2\theta_2^2\big].\]
+With \(m_1=3m,m_2=m\): \(M=ml^2\begin{pmatrix}4&1\\1&1\end{pmatrix}\), \(K=mgl\begin{pmatrix}4&0\\0&1\end{pmatrix}\). Let \(\lambda=\omega^2l/g\): \(\det\begin{pmatrix}4(1-\lambda)&-\lambda\\-\lambda&1-\lambda\end{pmatrix}=4(1-\lambda)^2-\lambda^2=0\Rightarrow2(1-\lambda)=\pm\lambda\), so \(\lambda=\tfrac23\) or \(2\).
+\[\omega_1^2=\frac{2g}{3l},\qquad\omega_2^2=\frac{2g}{l}.\]
+Modes: second row \(-\lambda A_1+(1-\lambda)A_2=0\Rightarrow A_2=\lambda A_1/(1-\lambda)\): for \(\lambda=\tfrac23\), \(A_2=2A_1\) (in phase); for \(\lambda=2\), \(A_2=-2A_1\) (anti-phase). Check the first row for \(\lambda=2\): \(4(-1)A_1-2(-2A_1)=0\). &#10003;</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> Obtain the equations of motion of a particle in spherical polar coordinates by Lagrange's method, and deduce the components of acceleration. (10 marks)</p>
+<details><summary>Solution</summary>
+<p>\(T=\tfrac12m(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2)\). \(Q_r=F_r\), \(Q_\theta=rF_\theta\), \(Q_\phi=r\sin\theta F_\phi\) (since \(\partial\mathbf r/\partial\theta=r\hat{\boldsymbol\theta}\), \(\partial\mathbf r/\partial\phi=r\sin\theta\,\hat{\boldsymbol\phi}\)).</p>
+<p>\(r\): \(m\ddot r-mr\dot\theta^2-mr\sin^2\theta\,\dot\phi^2=F_r\).</p>
+<p>\(\theta\): \(\frac{d}{dt}(mr^2\dot\theta)-mr^2\sin\theta\cos\theta\,\dot\phi^2=rF_\theta\Rightarrow m(r\ddot\theta+2\dot r\dot\theta-r\sin\theta\cos\theta\,\dot\phi^2)=F_\theta\).</p>
+<p>\(\phi\): \(\frac{d}{dt}(mr^2\sin^2\theta\,\dot\phi)=r\sin\theta F_\phi\Rightarrow m(r\sin\theta\,\ddot\phi+2\dot r\sin\theta\,\dot\phi+2r\cos\theta\,\dot\theta\dot\phi)=F_\phi\).</p>
+<p>The left-hand brackets are the components \(a_r,a_\theta,a_\phi\) of acceleration.</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> A smooth wire in the form of the parabola \(z=r^2/(2c)\) (cylindrical \(r,\phi,z\); \(z\) vertically up) rotates about the \(z\)-axis with constant angular velocity \(\omega\). A bead of mass \(m\) slides on it. Obtain its equation of motion, and discuss the stability of \(r=0\). (15 marks)</p>
+<details><summary>Solution</summary>
+<p>One DOF \(r\); \(\phi=\omega t\), \(z=r^2/2c\), \(\dot z=r\dot r/c\). \(T=\tfrac12m[\dot r^2(1+r^2/c^2)+r^2\omega^2]\), \(V=mgr^2/(2c)\).
+\[\frac{d}{dt}\Big[m\dot r\Big(1+\frac{r^2}{c^2}\Big)\Big]-m\Big[\frac{r\dot r^2}{c^2}+r\omega^2\Big]+\frac{mgr}{c}=0\]
+\[\Rightarrow\Big(1+\frac{r^2}{c^2}\Big)\ddot r+\frac{r\dot r^2}{c^2}+r\Big(\frac gc-\omega^2\Big)=0.\]
+Near \(r=0\): \(\ddot r\approx-(g/c-\omega^2)r\). Stable (oscillatory) if \(\omega^2<g/c\), unstable if \(\omega^2>g/c\). For \(\omega^2=g/c\) the equation becomes \((1+r^2/c^2)\ddot r+r\dot r^2/c^2=0\): every position on the wire is an equilibrium (centrifugal force balances the gravity component along the wire everywhere). The Jacobi integral \(h=\tfrac12m[\dot r^2(1+r^2/c^2)-r^2\omega^2]+mgr^2/2c\) is conserved, but \(T+V\) is not.</p></details></div>
+
+<hr>
+<p class="nav"><a href="27-number-systems-boolean-algorithms.html">&larr; Previous: 27. Number systems, Boolean algebra</a> | <a href="index.html">Index</a> | <a href="29-hamilton-rigid-body.html">Next: 29. Hamilton's equations, rigid body &rarr;</a></p>
+</body></html>

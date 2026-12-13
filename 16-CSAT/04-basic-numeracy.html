@@ -1,0 +1,382 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Basic Numeracy: Number System, Percentage, Ratio, Averages, Time-Work-Speed, Mixtures, Interest, Probability, Geometry</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<p><a href="index.html">&larr; CSAT index</a></p>
+<h1>4. Basic Numeracy: Number System, Percentage, Ratio, Averages, Time-Work-Speed, Mixtures, Interest, Probability, Geometry</h1>
+<div class="box"><b>Exam pattern and weightage.</b><br>
+<b>Paper:</b> CSAT is 80 questions, 200 marks, 2 hours; each question 2.5 marks; one-third negative marking. It is qualifying at 33% = 66 marks. Roughly 27 net correct answers are needed.<br>
+<b>Syllabus line:</b> "Basic numeracy (numbers and their relations, orders of magnitude, etc.) (Class X level)", plus data interpretation and data sufficiency (covered in <a href="05-data-interpretation-sufficiency.html">chapter 5</a>).<br>
+<b>Weightage:</b> Quantitative questions (numeracy plus data interpretation) have often contributed somewhere around a quarter of the paper in recent years, but the exact count changes yearly. Do not rely on an official number; count it from the last ten papers. In practice, questions are Class X level: percentages, ratio and proportion, averages, time-work, speed-distance, simple and compound interest, number properties, basic geometry and mensuration, basic probability, and permutation-combination basics.<br>
+<b>Your position:</b> You are strong in mathematics. The gap is not ability but calculation speed and the habit of over-formalising. UPSC questions reward estimation, approximations, and divisibility checks. Stay at Class X methods.<br>
+<b>Note on questions:</b> All practice questions in this chapter are original and UPSC-style. They are not copied from past papers and carry no year tags.</div>
+
+<h2>Part A &ndash; Concepts, Formulas and Shortcut Methods</h2>
+
+<h3>1. Number system</h3>
+<div class="def"><b>Types.</b> Natural numbers N = {1, 2, 3, ...}; whole numbers add 0; integers add negatives; rational numbers = p/q (q not 0); irrational numbers: non-terminating, non-repeating (sqrt 2, pi). Prime numbers have exactly two factors (2, 3, 5, 7, ...); 1 is neither prime nor composite; 2 is the only even prime.</div>
+<ul>
+<li><b>Divisibility tests:</b> 2: last digit even. 3: digit sum divisible by 3. 4: last two digits divisible by 4. 5: last digit 0 or 5. 6: by 2 and 3. 8: last three digits divisible by 8. 9: digit sum divisible by 9. 11: (sum of digits at odd places) - (sum at even places) is 0 or a multiple of 11. 7: double the last digit and subtract from the rest; repeat.</li>
+<li><b>Sums:</b> 1 + 2 + ... + n = n(n+1)/2. Sum of first n odd numbers = n squared. Sum of first n even numbers = n(n+1). Sum of squares = n(n+1)(2n+1)/6. Sum of cubes = [n(n+1)/2] squared.</li>
+<li><b>HCF and LCM:</b> HCF x LCM = product of two numbers. Use prime factorisation. For fractions: HCF = HCF of numerators / LCM of denominators; LCM = LCM of numerators / HCF of denominators. Largest number dividing a, b, c leaving remainders r1, r2, r3 = HCF of (a - r1), (b - r2), (c - r3). Least number leaving remainder r with divisors d1, d2, d3 = LCM(d1, d2, d3) + r. Largest n-digit number divisible by k: subtract (that n-digit maximum mod k) from the maximum.</li>
+<li><b>Unit digit cycles:</b> Cycle length 4 for 2 (2, 4, 8, 6), 3 (3, 9, 7, 1), 7 (7, 9, 3, 1), 8 (8, 4, 2, 6); length 2 for 4 (4, 6) and 9 (9, 1); 0, 1, 5, 6 do not change. Reduce the power modulo 4 (use 4 when the remainder is 0).</li>
+<li><b>Remainders:</b> Use cycles of powers: 2^3 = 8 which leaves remainder 1 when divided by 7, so 2^n mod 7 repeats every 3. For a number divided by 9, the remainder equals the digit-sum's remainder.</li>
+<li><b>Number of factors:</b> If N = p^a x q^b x r^c, the number of factors = (a+1)(b+1)(c+1). The number of trailing zeros in n! = floor(n/5) + floor(n/25) + floor(n/125) + ...</li>
+<li><b>Orders of magnitude:</b> Know 1 lakh = 10^5, 1 crore = 10^7, 1 million = 10^6, 1 billion = 10^9, 1 trillion = 10^12. India uses lakh and crore. A common error is confusing 1 crore (10^7) and 1 billion (10^9: 100 crore).</li>
+<li><b>Squares and cubes to know:</b> up to 30 squared (900), cubes up to 12 (1728). Square roots: sqrt 2 = 1.414, sqrt 3 = 1.732, sqrt 5 = 2.236.</li>
+<li><b>Surds and indices:</b> a^m x a^n = a^(m+n); (a^m)^n = a^(mn); a^0 = 1; a^(-n) = 1/a^n.</li>
+</ul>
+
+<h3>2. Percentage</h3>
+<div class="def"><b>Definition.</b> x% means x/100. If the quantity changes from A to B, change% = (B - A) / A x 100, always relative to the <i>original</i>.</div>
+<ul>
+<li><b>Fraction-percentage table to memorise:</b> 1/2 = 50%; 1/3 = 33.33%; 1/4 = 25%; 1/5 = 20%; 1/6 = 16.67%; 1/7 = 14.29%; 1/8 = 12.5%; 1/9 = 11.11%; 1/10 = 10%; 1/11 = 9.09%; 1/12 = 8.33%; 1/15 = 6.67%; 1/16 = 6.25%; 1/20 = 5%.</li>
+<li><b>Successive change:</b> a% then b%: net = a + b + ab/100. A rise of 20% then a fall of 20% gives 20 - 20 - 4 = -4% (net 4% loss).</li>
+<li><b>If A is x% more than B</b>, then B is x/(100 + x) x 100 % less than A. If A is 25% more, B is 20% less. If A is x% less than B, B is x/(100 - x) x 100 % more than A.</li>
+<li><b>Price and consumption:</b> If price rises by x%, to keep expenditure same reduce consumption by x/(100 + x) x 100 %. For a 25% price rise, reduce by 20%.</li>
+<li><b>Population growth/decay:</b> P (1 + r/100)^n or P (1 - r/100)^n.</li>
+<li><b>Elections:</b> With two candidates and no invalid votes, a margin of m% of total votes means the difference between votes = m% of total. If the winner has 55%, the margin is 10%.</li>
+<li><b>Percentage points versus percent:</b> A move from 10% to 12% is 2 percentage points but a 20% relative increase.</li>
+</ul>
+
+<h3>3. Ratio, proportion and partnership</h3>
+<ul>
+<li>a : b = a/b. Compound ratio multiplies the terms. Duplicate ratio is the square, sub-duplicate the square root.</li>
+<li>Proportion a : b = c : d means ad = bc. Mean proportion of a and b = sqrt(ab). Third proportional to a, b: b^2/a.</li>
+<li><b>Dividing a sum in ratio a : b : c:</b> shares = total x a/(a + b + c), etc.</li>
+<li><b>Direct and inverse variation:</b> Work done and men in direct proportion; days and men in inverse proportion. M1 D1 H1 / W1 = M2 D2 H2 / W2.</li>
+<li><b>Ages:</b> Write present ages in terms of x, then use "after n years" or "n years ago", adding or subtracting n from every person. The difference between two ages never changes.</li>
+<li><b>Partnership:</b> Profit is divided in the ratio of capital x time. Add the sleeping partner's share after deducting management commission, if any.</li>
+</ul>
+
+<h3>4. Averages</h3>
+<ul>
+<li>Average = total / count. Total = average x count.</li>
+<li><b>Replacing a member:</b> If a person leaves and another joins, the change in total = change in average x count.</li>
+<li><b>Average speed</b> for equal distances = 2xy/(x + y) (harmonic mean), not (x + y)/2. For equal times it is the arithmetic mean.</li>
+<li><b>Average of consecutive numbers</b> = the middle value (or mean of the first and last). Average of first n natural numbers = (n + 1)/2. Average of first n even numbers = n + 1; of odd numbers = n.</li>
+<li><b>Combined average:</b> (n1 a1 + n2 a2) / (n1 + n2). Weighted mean lies between the two averages and closer to the one with more members.</li>
+<li><b>Shortcut with an assumed mean:</b> Subtract a convenient base (say 50) from every number, average the differences, add back.</li>
+</ul>
+
+<h3>5. Time and work; pipes and cisterns</h3>
+<ul>
+<li>If A completes a job in a days, rate = 1/a per day. Together: 1/a + 1/b; time = ab/(a + b). For 3 workers: 1/(1/a + 1/b + 1/c).</li>
+<li><b>Efficiency approach:</b> Take the LCM of the days as total work units (e.g., 12 and 15 days: total 60 units; A = 5 units/day; B = 4 units/day). Everything then becomes whole-number arithmetic.</li>
+<li><b>Wages:</b> Divide the payment in the ratio of work done (efficiency x days).</li>
+<li><b>Men-days:</b> M1 x D1 = M2 x D2 for the same job. With hours: M x D x H constant.</li>
+<li><b>Pipes:</b> Inlet adds, outlet subtracts. If a fills in x hours and b empties in y hours, net time = xy/(y - x) (when y &gt; x).</li>
+<li><b>Alternate working:</b> Compute work in a two-day cycle, then handle the remainder.</li>
+</ul>
+
+<h3>6. Time, speed and distance; trains; boats</h3>
+<ul>
+<li>Distance = speed x time. Convert units: km/h to m/s multiply by 5/18; m/s to km/h multiply by 18/5. 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s.</li>
+<li><b>Same distance, different speeds:</b> time inversely proportional to speed. Ratio of speeds 3 : 4 means ratio of times 4 : 3.</li>
+<li><b>Trains:</b> Crossing a pole or a man: time = length / speed. Crossing a platform or a bridge: time = (length of train + length of platform) / speed. Two trains in opposite directions: relative speed = sum; same direction: difference; distance to cover = sum of lengths.</li>
+<li><b>Boats and streams:</b> If boat speed in still water = u and stream = v: downstream = u + v; upstream = u - v. u = (D + U)/2; v = (D - U)/2.</li>
+<li><b>Meeting problems:</b> Two persons approaching: relative speed = sum. A chases B: relative speed = difference; time = initial gap / relative speed.</li>
+<li><b>Circular track:</b> Meeting in opposite directions after track length / (v1 + v2); in the same direction after track length / (v1 - v2).</li>
+</ul>
+
+<h3>7. Mixtures and alligation</h3>
+<div class="def"><b>Alligation rule.</b> When two quantities of price (or concentration) p1 (cheaper) and p2 (dearer) are mixed to give a mean price m, the ratio (quantity of cheaper) : (quantity of dearer) = (p2 - m) : (m - p1).</div>
+<ul>
+<li>Draw the "X" diagram: cheaper and dearer on the left, mean in the centre, the differences diagonally on the right.</li>
+<li><b>Adding water:</b> If a mixture contains milk and water in ratio a : b, and water w litres is added, find the new ratio from the actual quantities. Never add ratio terms directly.</li>
+<li><b>Replacement (repeated):</b> A container holds V litres of pure liquid; x litres are drawn and replaced with water, n times; final pure liquid = V (1 - x/V)^n.</li>
+<li><b>Profit by mixing:</b> Cost of mixture = weighted average of costs; sell at some profit percent over that.</li>
+</ul>
+
+<h3>8. Simple and compound interest</h3>
+<ul>
+<li><b>SI</b> = P x R x T / 100. Amount A = P + SI. A sum becomes n times itself in T years if R x T = 100(n - 1).</li>
+<li><b>CI</b> = P (1 + R/100)^T - P (annual compounding). Half-yearly: rate R/2 per half-year, 2T periods. Quarterly: R/4, 4T.</li>
+<li><b>Difference CI - SI:</b> For 2 years: P (R/100)^2. For 3 years: P (R/100)^2 (3 + R/100).</li>
+<li><b>Rule of 72:</b> Time to double under annual compounding is about 72/R years.</li>
+<li><b>Installments:</b> Solve through the present value; UPSC rarely asks.</li>
+</ul>
+
+<h3>9. Profit and loss, discount</h3>
+<ul>
+<li>Profit% = (SP - CP)/CP x 100. SP = CP x (100 + P%)/100. Percentages are always on the cost price unless the question says "on selling price".</li>
+<li><b>Discount:</b> Always on marked price (MP). SP = MP x (100 - d)/100. Successive discounts d1 and d2: net = d1 + d2 - d1 d2 / 100.</li>
+<li><b>Dishonest dealer:</b> Profit% = (error / true weight used) x 100 if sold at cost price.</li>
+<li><b>Same SP with one profit and one loss of x%:</b> always a loss of (x/10)^2 %.</li>
+</ul>
+
+<h3>10. Probability, permutations and combinations (basics)</h3>
+<ul>
+<li><b>Probability</b> = favourable outcomes / total outcomes (equally likely). 0 &le; P &le; 1; P(not E) = 1 - P(E).</li>
+<li>Coin: n tosses have 2^n outcomes; exactly r heads: C(n, r) / 2^n. Dice: two dice have 36 outcomes; sum 7 has 6 outcomes; sum 12 only 1; sum 2 only 1.</li>
+<li>Cards: 52 total, 4 suits of 13, 12 face cards, 4 aces, 26 red.</li>
+<li><b>"Or" and "and":</b> For mutually exclusive events P(A or B) = P(A) + P(B); in general subtract P(A and B). For independent events P(A and B) = P(A) x P(B).</li>
+<li><b>Factorial and arrangement:</b> n! ways to arrange n distinct things; nPr = n!/(n - r)!; nCr = n!/(r!(n - r)!); nCr = nC(n - r).</li>
+<li><b>Repeated letters:</b> Arrangements of n items where one repeats p times and another q times = n!/(p! q!).</li>
+<li><b>Together/never together:</b> Together = treat as a block; never together = total - together.</li>
+<li><b>At least one:</b> Use the complement: total - none.</li>
+</ul>
+
+<h3>11. Geometry and mensuration</h3>
+<table>
+<tr><th>Figure</th><th>Area / Surface</th><th>Volume / other</th></tr>
+<tr><td>Rectangle</td><td>l x b; perimeter 2(l + b); diagonal sqrt(l^2 + b^2)</td><td></td></tr>
+<tr><td>Square</td><td>a^2; perimeter 4a; diagonal a x sqrt 2</td><td></td></tr>
+<tr><td>Triangle</td><td>(1/2) b h; Heron: sqrt(s(s-a)(s-b)(s-c)), s = perimeter/2</td><td>Equilateral: (sqrt 3/4) a^2; height (sqrt 3/2) a</td></tr>
+<tr><td>Right triangle</td><td>(1/2) x legs product</td><td>Hypotenuse^2 = sum of squares of legs; inradius = (a + b - c)/2; circumradius = c/2</td></tr>
+<tr><td>Parallelogram / rhombus / trapezium</td><td>b h; (1/2) d1 d2; (1/2)(a + b) h</td><td></td></tr>
+<tr><td>Circle</td><td>pi r^2; circumference 2 pi r</td><td>Sector area = (theta/360) pi r^2; arc = (theta/360) 2 pi r</td></tr>
+<tr><td>Cuboid</td><td>Surface 2(lb + bh + hl)</td><td>Volume lbh; diagonal sqrt(l^2 + b^2 + h^2)</td></tr>
+<tr><td>Cube</td><td>Surface 6a^2</td><td>Volume a^3; diagonal a sqrt 3</td></tr>
+<tr><td>Cylinder</td><td>Curved 2 pi r h; total 2 pi r (r + h)</td><td>Volume pi r^2 h</td></tr>
+<tr><td>Cone</td><td>Curved pi r l; total pi r (r + l); l = sqrt(r^2 + h^2)</td><td>Volume (1/3) pi r^2 h</td></tr>
+<tr><td>Sphere</td><td>4 pi r^2</td><td>Volume (4/3) pi r^3; hemisphere curved 2 pi r^2, volume (2/3) pi r^3</td></tr>
+</table>
+<ul>
+<li><b>Angles:</b> Sum of interior angles of an n-sided polygon = (n - 2) x 180&deg;; each angle of a regular polygon = (n - 2) x 180/n. Exterior angles sum to 360&deg;. Angles on a straight line = 180&deg;.</li>
+<li><b>Similar triangles:</b> Areas are in the ratio of squares of sides; volumes of similar solids in the ratio of cubes.</li>
+<li><b>Circle theorems:</b> The angle in a semicircle is 90&deg;. The angle at the centre is twice the angle at the circumference on the same arc. Tangent is perpendicular to the radius at the point of contact.</li>
+<li><b>Use pi = 22/7</b> when radius is a multiple of 7; otherwise 3.14. Check the options before choosing.</li>
+<li><b>Melting/recasting:</b> Volume stays the same; surface area changes.</li>
+</ul>
+
+<h3>12. Estimation and approximation</h3>
+<ul>
+<li>Round to one or two significant digits and compare against options; if the options differ by more than 5%, estimation is enough.</li>
+<li>Use the fraction table above to convert percentages (e.g., 12.5% of 480 = 480/8 = 60).</li>
+<li>For large products, split: 48 x 25 = 48 x 100/4 = 1200.</li>
+<li>Use the last-digit check on multiplication options when two options are close.</li>
+</ul>
+
+<h2>Part B &ndash; Worked Examples (easy to UPSC level)</h2>
+<h3>Number system</h3>
+<div class="ex"><b>Example 1 (easy).</b> Sum of the first 25 odd numbers?<br><b>Solution.</b> Sum of the first n odd numbers = n squared = 25 squared = <b>625</b>.</div>
+<div class="ex"><b>Example 2.</b> Unit digit of 7^2025?<br><b>Solution.</b> The cycle of 7 is 7, 9, 3, 1 (length 4). 2025 mod 4 = 1, so the first term in the cycle: <b>7</b>.</div>
+<div class="ex"><b>Example 3.</b> Remainder when 2^100 is divided by 7?<br><b>Solution.</b> 2^3 = 8 leaves remainder 1. 100 = 3 x 33 + 1, so 2^100 = (2^3)^33 x 2 leaves 1 x 2 = <b>2</b>.</div>
+<div class="ex"><b>Example 4.</b> Find the HCF and LCM of 84 and 126.<br><b>Solution.</b> 84 = 2^2 x 3 x 7; 126 = 2 x 3^2 x 7. HCF = 2 x 3 x 7 = 42. LCM = 2^2 x 3^2 x 7 = 252. Check: 42 x 252 = 10584 = 84 x 126. <b>HCF 42, LCM 252.</b></div>
+<div class="ex"><b>Example 5.</b> Number of trailing zeros in 50!?<br><b>Solution.</b> floor(50/5) + floor(50/25) = 10 + 2 = <b>12</b>.</div>
+<div class="ex"><b>Example 6.</b> What is the smallest number to add to 5000 to make it divisible by 11?<br><b>Solution.</b> 11 x 454 = 4994, remainder 6. Add 11 - 6 = <b>5</b>.</div>
+<div class="ex"><b>Example 7.</b> How many factors does 360 have?<br><b>Solution.</b> 360 = 2^3 x 3^2 x 5. Factors = (3 + 1)(2 + 1)(1 + 1) = 4 x 3 x 2 = <b>24</b>.</div>
+<div class="ex"><b>Example 8 (UPSC-level).</b> Largest four-digit number divisible by 12, 15 and 20?<br><b>Solution.</b> LCM = 60. 9999 / 60 leaves remainder 39. 9999 - 39 = <b>9960</b>.</div>
+
+<h3>Percentage</h3>
+<div class="ex"><b>Example 9.</b> A price rises 20% and then falls 20%. Net change?<br><b>Solution.</b> 20 - 20 - 400/100 = -4%. Check: 100 x 1.2 x 0.8 = 96. <b>4% decrease.</b></div>
+<div class="ex"><b>Example 10.</b> A town of 50,000 grows 10% a year. Population after 2 years?<br><b>Solution.</b> 50,000 x 1.1 x 1.1 = <b>60,500</b>.</div>
+<div class="ex"><b>Example 11.</b> A's salary is 25% more than B's. By what percent is B's less than A's?<br><b>Solution.</b> 25/125 x 100 = <b>20%</b>.</div>
+<div class="ex"><b>Example 12.</b> In a two-candidate election with no invalid votes, a candidate got 45% of the votes and lost by 2000 votes. Total votes?<br><b>Solution.</b> Other candidate got 55%, margin 10% of total = 2000. Total = <b>20,000</b>.</div>
+<div class="ex"><b>Example 13.</b> The price of sugar rises by 25%. By how much should a family cut consumption to keep expenditure unchanged?<br><b>Solution.</b> 25/125 x 100 = <b>20%</b>.</div>
+
+<h3>Ratio and proportion</h3>
+<div class="ex"><b>Example 14.</b> Divide 2100 in the ratio 2 : 3 : 5.<br><b>Solution.</b> Total parts 10, one part 210. Shares: <b>420, 630, 1050</b>.</div>
+<div class="ex"><b>Example 15.</b> A father is 40, his son is 10. After how many years will the father be 3 times as old as the son?<br><b>Solution.</b> 40 + x = 3(10 + x), so 40 + x = 30 + 3x, 2x = 10, x = <b>5 years</b>. Check: 45 = 3 x 15.</div>
+<div class="ex"><b>Example 16.</b> A invests 6000 for 12 months and B invests 8000 for 6 months. Profit is 9000. B's share?<br><b>Solution.</b> Capital x time: A 72,000; B 48,000; ratio 3 : 2. B's share = 9000 x 2/5 = <b>3600</b> (A gets 5400).</div>
+
+<h3>Averages</h3>
+<div class="ex"><b>Example 17.</b> The average of five numbers is 20. When one number is removed, the average of the rest is 18. What is the number removed?<br><b>Solution.</b> Total 100; remaining total 72; removed = <b>28</b>.</div>
+<div class="ex"><b>Example 18.</b> A car goes from A to B at 60 km/h and returns at 40 km/h. Average speed?<br><b>Solution.</b> 2 x 60 x 40 / 100 = <b>48 km/h</b>, not 50.</div>
+<div class="ex"><b>Example 19.</b> The average age of 30 students is 15. Including the teacher, it becomes 16. Teacher's age?<br><b>Solution.</b> 31 x 16 - 30 x 15 = 496 - 450 = <b>46 years</b>.</div>
+
+<h3>Time and work; speed</h3>
+<div class="ex"><b>Example 20.</b> A can do a job in 12 days and B in 15 days. Together?<br><b>Solution.</b> Take 60 units: A = 5, B = 4 per day; together 9 per day; 60/9 = <b>6 2/3 days</b>.</div>
+<div class="ex"><b>Example 21.</b> An inlet fills a tank in 6 hours; an outlet empties it in 8 hours. If both are open, how long to fill?<br><b>Solution.</b> Net = 1/6 - 1/8 = 1/24. <b>24 hours.</b></div>
+<div class="ex"><b>Example 22.</b> Two trains 150 m and 100 m long run in opposite directions at 60 and 40 km/h. How long do they take to cross each other?<br><b>Solution.</b> Relative speed 100 km/h = 250/9 m/s. Distance 250 m. Time = 250 / (250/9) = <b>9 s</b>.</div>
+<div class="ex"><b>Example 23.</b> A boat goes downstream at 15 km/h and upstream at 9 km/h. Find the speed in still water and of the stream.<br><b>Solution.</b> Still water = (15 + 9)/2 = <b>12 km/h</b>; stream = (15 - 9)/2 = <b>3 km/h</b>.</div>
+<div class="ex"><b>Example 24.</b> A 300 m train travels at 36 km/h. How long to pass a pole?<br><b>Solution.</b> 36 km/h = 10 m/s. Time = 300/10 = <b>30 s</b>.</div>
+
+<h3>Mixtures</h3>
+<div class="ex"><b>Example 25.</b> In what ratio should tea at 60 per kg and 80 per kg be mixed to sell at 68 per kg?<br><b>Solution.</b> Cheaper : dearer = (80 - 68) : (68 - 60) = 12 : 8 = <b>3 : 2</b>.</div>
+<div class="ex"><b>Example 26.</b> A 40-litre mixture has milk and water in ratio 3 : 1. If 10 litres of water are added, new ratio?<br><b>Solution.</b> Milk 30, water 10. After adding: 30 : 20 = <b>3 : 2</b>.</div>
+
+<h3>Interest and profit</h3>
+<div class="ex"><b>Example 27.</b> Find CI and SI on 8000 at 10% for 2 years and the difference.<br><b>Solution.</b> SI = 8000 x 10 x 2 / 100 = 1600. CI = 8000 x 1.21 - 8000 = 1680. Difference <b>80</b> (= P (R/100)^2 = 8000 x 0.01).</div>
+<div class="ex"><b>Example 28.</b> At simple interest a sum doubles in 5 years. In how many years will it become triple, and what is the rate?<br><b>Solution.</b> Rate x 5 = 100, so R = 20%. For triple, R x T = 200, T = <b>10 years</b>.</div>
+<div class="ex"><b>Example 29.</b> A shopkeeper marks goods 20% above cost and gives a 10% discount. Profit percent?<br><b>Solution.</b> CP 500, MP 600, SP = 540. Profit = 40/500 = <b>8%</b>. (Net = 20 - 10 - 2 = 8.)</div>
+
+<h3>Probability and counting</h3>
+<div class="ex"><b>Example 30.</b> Two dice are thrown. Probability that the sum is 7?<br><b>Solution.</b> Favourable: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6; total 36; <b>1/6</b>.</div>
+<div class="ex"><b>Example 31.</b> A bag has 4 red and 6 blue balls. Two are drawn without replacement. Probability both are red?<br><b>Solution.</b> C(4,2)/C(10,2) = 6/45 = <b>2/15</b>. (Also 4/10 x 3/9 = 12/90.)</div>
+<div class="ex"><b>Example 32.</b> Arrangements of the letters of "LEVEL"?<br><b>Solution.</b> 5 letters; L twice and E twice: 5!/(2! x 2!) = 120/4 = <b>30</b>.</div>
+<div class="ex"><b>Example 33 (UPSC-level).</b> A committee of 3 is chosen from 5 men and 4 women, with at least one woman. In how many ways?<br><b>Solution.</b> Total C(9,3) = 84. Without a woman C(5,3) = 10. Required = <b>74</b>.</div>
+
+<h3>Geometry and mensuration</h3>
+<div class="ex"><b>Example 34.</b> A cuboid is 5 m x 4 m x 3 m. Volume, surface area, and diagonal?<br><b>Solution.</b> Volume 60 cubic m. Surface = 2(20 + 12 + 15) = 94 sq m. Diagonal = sqrt(25 + 16 + 9) = sqrt 50, about 7.07 m.</div>
+<div class="ex"><b>Example 35.</b> A cylinder has radius 7 cm and height 10 cm. Volume and curved surface?<br><b>Solution.</b> Volume = (22/7) x 49 x 10 = <b>1540 cubic cm</b>. CSA = 2 x (22/7) x 7 x 10 = <b>440 sq cm</b>.</div>
+<div class="ex"><b>Example 36.</b> A right triangle has sides 3, 4, 5. Area, inradius, circumradius?<br><b>Solution.</b> Area 6. Inradius = (3 + 4 - 5)/2 = <b>1</b>. Circumradius = 5/2 = <b>2.5</b>.</div>
+<div class="ex"><b>Example 37.</b> A cone has radius 3 and height 4. Slant height, curved area?<br><b>Solution.</b> l = sqrt(9 + 16) = 5. Curved area = pi x 3 x 5 = <b>15 pi</b>.</div>
+<div class="ex"><b>Example 38.</b> Sum of interior angles of a hexagon, and each angle of a regular hexagon?<br><b>Solution.</b> (6 - 2) x 180 = <b>720&deg;</b>; each = 120&deg;.</div>
+<div class="ex"><b>Example 39 (UPSC-level).</b> A ladder 13 m long leans on a wall, its foot 5 m from the wall. At what height does it touch the wall?<br><b>Solution.</b> Height = sqrt(169 - 25) = sqrt(144) = <b>12 m</b>.</div>
+<div class="ex"><b>Example 40.</b> A square is inscribed in a circle of radius r. Area of the square?<br><b>Solution.</b> Diagonal = 2r, so area = diagonal squared / 2 = 4 r^2 / 2 = <b>2 r^2</b>.</div>
+
+<h2>Part C &ndash; Common Traps</h2>
+<ul>
+<li><b>Percentage base:</b> Percent change is always on the original value. 25% more and 20% less are not mirror images; they are inverse of each other (A is 25% more than B means B is 20% less than A).</li>
+<li><b>Average speed:</b> Equal distances give the harmonic mean, not the arithmetic mean.</li>
+<li><b>Units:</b> Mixing km/h and m/s, minutes and hours, lakh and crore. Convert first.</li>
+<li><b>Train problems:</b> Forgetting the train's own length when crossing a platform; using the sum of speeds for the same direction.</li>
+<li><b>CI versus SI:</b> For one year they are equal. Half-yearly compounding doubles the periods and halves the rate.</li>
+<li><b>Ratio addition:</b> Adding 10 litres of water to a 3 : 1 mixture does not make it 3 : 11. Convert to actual quantities.</li>
+<li><b>Discount versus profit:</b> Discount is on marked price; profit is on cost price.</li>
+<li><b>Probability:</b> Without replacement, change both the numerator and denominator at the second draw. "At least one" is best done by the complement.</li>
+<li><b>Permutation versus combination:</b> If order matters (arrangement, seating, codes), permutation; if only the group matters (committee, selection), combination.</li>
+<li><b>Geometry units:</b> Area in square units, volume in cubic units; do not divide a volume by an area as if both are lengths.</li>
+<li><b>1 is not prime;</b> 2 is the only even prime; 0 is even and neither positive nor negative.</li>
+<li><b>Calculation traps:</b> Options that match a common error (for example, 50 for the average speed question). If your answer is the "obvious" one, recheck.</li>
+</ul>
+
+<h2>Part D &ndash; Timed Practice Set</h2>
+<div class="box"><b>Instructions.</b> 40 original, UPSC-style questions. Target time: 45 minutes (about 68 seconds each). Marking: 2.5 for each correct, minus about 0.83 for each wrong answer. The 33% line for this set is 33 marks out of 100, i.e. about 14 net correct; aim for 24 or more. Attempt, then open the explanation.</div>
+
+<p><b>Q1.</b> The unit digit of 3^47 is:<br>(a) 1 (b) 3 (c) 7 (d) 9</p>
+<details><summary>Answer</summary><p><b>(c)</b> The cycle of 3 is 3, 9, 7, 1. 47 mod 4 = 3, the third term: 7.</p></details>
+
+<p><b>Q2.</b> The remainder when 3^100 is divided by 5 is:<br>(a) 1 (b) 2 (c) 3 (d) 4</p>
+<details><summary>Answer</summary><p><b>(a)</b> 3^4 = 81 leaves remainder 1. 100 is a multiple of 4, so the remainder is 1.</p></details>
+
+<p><b>Q3.</b> The LCM of 12, 18 and 30 is:<br>(a) 90 (b) 120 (c) 180 (d) 360</p>
+<details><summary>Answer</summary><p><b>(c)</b> 12 = 2^2 x 3, 18 = 2 x 3^2, 30 = 2 x 3 x 5. LCM = 2^2 x 3^2 x 5 = 180.</p></details>
+
+<p><b>Q4.</b> The HCF of 108 and 144 is:<br>(a) 12 (b) 18 (c) 24 (d) 36</p>
+<details><summary>Answer</summary><p><b>(d)</b> 108 = 2^2 x 3^3; 144 = 2^4 x 3^2. HCF = 2^2 x 3^2 = 36.</p></details>
+
+<p><b>Q5.</b> The least number which when divided by 8, 12 and 15 leaves a remainder of 5 in each case is:<br>(a) 115 (b) 120 (c) 125 (d) 245</p>
+<details><summary>Answer</summary><p><b>(c)</b> LCM(8, 12, 15) = 120; add 5: 125.</p></details>
+
+<p><b>Q6.</b> The sum of the first 20 natural numbers is:<br>(a) 190 (b) 200 (c) 210 (d) 420</p>
+<details><summary>Answer</summary><p><b>(c)</b> 20 x 21 / 2 = 210.</p></details>
+
+<p><b>Q7.</b> How many prime numbers lie between 1 and 30?<br>(a) 9 (b) 10 (c) 11 (d) 12</p>
+<details><summary>Answer</summary><p><b>(b)</b> 2, 3, 5, 7, 11, 13, 17, 19, 23, 29: ten primes.</p></details>
+
+<p><b>Q8.</b> 30% of 40% of 500 is:<br>(a) 40 (b) 50 (c) 60 (d) 70</p>
+<details><summary>Answer</summary><p><b>(c)</b> 0.3 x 0.4 x 500 = 60.</p></details>
+
+<p><b>Q9.</b> A salary is cut by 20%. By what percent must it be raised to restore the original?<br>(a) 20% (b) 22.5% (c) 25% (d) 30%</p>
+<details><summary>Answer</summary><p><b>(c)</b> 20/80 x 100 = 25%.</p></details>
+
+<p><b>Q10.</b> Two successive discounts of 20% and 10% are equal to a single discount of:<br>(a) 28% (b) 30% (c) 25% (d) 29%</p>
+<details><summary>Answer</summary><p><b>(a)</b> 100 x 0.8 x 0.9 = 72, so the discount is 28%.</p></details>
+
+<p><b>Q11.</b> A's income is 20% less than B's. B's income is more than A's by:<br>(a) 20% (b) 22% (c) 25% (d) 30%</p>
+<details><summary>Answer</summary><p><b>(c)</b> A = 80, B = 100: difference 20 on A's 80 = 25%.</p></details>
+
+<p><b>Q12.</b> A sum of 1260 is divided among three persons in the ratio 2 : 3 : 4. The largest share is:<br>(a) 280 (b) 420 (c) 560 (d) 630</p>
+<details><summary>Answer</summary><p><b>(c)</b> One part = 1260/9 = 140. Largest = 4 x 140 = 560.</p></details>
+
+<p><b>Q13.</b> Two numbers are in the ratio 3 : 4 and the sum of their squares is 625. Their difference is:<br>(a) 4 (b) 5 (c) 7 (d) 10</p>
+<details><summary>Answer</summary><p><b>(b)</b> Numbers 3k and 4k: 25 k^2 = 625, k = 5; numbers 15 and 20; difference 5.</p></details>
+
+<p><b>Q14.</b> The mean proportional between 4 and 25 is:<br>(a) 8 (b) 10 (c) 12.5 (d) 14.5</p>
+<details><summary>Answer</summary><p><b>(b)</b> sqrt(4 x 25) = 10.</p></details>
+
+<p><b>Q15.</b> The average of the first 10 even natural numbers is:<br>(a) 10 (b) 11 (c) 12 (d) 20</p>
+<details><summary>Answer</summary><p><b>(b)</b> 2 + 4 + ... + 20 = 110; 110/10 = 11 (n + 1 shortcut).</p></details>
+
+<p><b>Q16.</b> The average of 11 results is 50. The average of the first six is 49 and of the last six is 52. The sixth result is:<br>(a) 52 (b) 54 (c) 56 (d) 58</p>
+<details><summary>Answer</summary><p><b>(c)</b> The sixth result is counted twice: 6 x 49 + 6 x 52 - 11 x 50 = 294 + 312 - 550 = 56.</p></details>
+
+<p><b>Q17.</b> A man goes from his house to office at 30 km/h and returns at 20 km/h. His average speed is:<br>(a) 24 km/h (b) 25 km/h (c) 26 km/h (d) 22.5 km/h</p>
+<details><summary>Answer</summary><p><b>(a)</b> 2 x 30 x 20 / 50 = 24.</p></details>
+
+<p><b>Q18.</b> A can do a work in 10 days and B in 15 days. They start together, but A leaves after 3 days. The total time to finish the work is:<br>(a) 9 days (b) 10 days (c) 10.5 days (d) 12 days</p>
+<details><summary>Answer</summary><p><b>(c)</b> Together 1/6 per day; 3 days = 1/2. The remaining 1/2 by B at 1/15 per day takes 7.5 days. Total 10.5.</p></details>
+
+<p><b>Q19.</b> 12 men complete a job in 15 days. How many days will 20 men take?<br>(a) 6 (b) 8 (c) 9 (d) 10</p>
+<details><summary>Answer</summary><p><b>(c)</b> Men x days = 180; 180/20 = 9.</p></details>
+
+<p><b>Q20.</b> Pipe A fills a tank in 12 hours and pipe B drains it in 18 hours. If both are open, the tank fills in:<br>(a) 24 hours (b) 30 hours (c) 36 hours (d) 48 hours</p>
+<details><summary>Answer</summary><p><b>(c)</b> 1/12 - 1/18 = 1/36.</p></details>
+
+<p><b>Q21.</b> A 200 m train moving at 20 m/s crosses a 300 m platform in:<br>(a) 10 s (b) 15 s (c) 20 s (d) 25 s</p>
+<details><summary>Answer</summary><p><b>(d)</b> Distance 500 m / 20 = 25 s.</p></details>
+
+<p><b>Q22.</b> Two trains, 120 m and 80 m long, run in the same direction at 50 km/h and 30 km/h. The faster train takes how long to overtake the slower one completely?<br>(a) 24 s (b) 30 s (c) 36 s (d) 45 s</p>
+<details><summary>Answer</summary><p><b>(c)</b> Relative speed 20 km/h = 50/9 m/s. Distance 200 m. Time = 200 x 9 / 50 = 36 s.</p></details>
+
+<p><b>Q23.</b> A boat's speed in still water is 8 km/h and the stream flows at 2 km/h. Total time for 30 km downstream and 30 km back upstream:<br>(a) 6 hours (b) 7 hours (c) 8 hours (d) 9 hours</p>
+<details><summary>Answer</summary><p><b>(c)</b> Downstream 10 km/h: 3 h. Upstream 6 km/h: 5 h. Total 8 h.</p></details>
+
+<p><b>Q24.</b> 54 km/h equals how many metres per second?<br>(a) 12 (b) 15 (c) 18 (d) 20</p>
+<details><summary>Answer</summary><p><b>(b)</b> 54 x 5/18 = 15.</p></details>
+
+<p><b>Q25.</b> A 30-litre mixture has milk and water in the ratio 7 : 3. How much water must be added to make the ratio 7 : 5?<br>(a) 4 L (b) 5 L (c) 6 L (d) 8 L</p>
+<details><summary>Answer</summary><p><b>(c)</b> Milk 21, water 9. For 7 : 5, water = 15. Add 6 L.</p></details>
+
+<p><b>Q26.</b> Rice costing 40 per kg is mixed with rice costing 50 per kg in the ratio 2 : 3. Average cost per kg?<br>(a) 44 (b) 45 (c) 46 (d) 47</p>
+<details><summary>Answer</summary><p><b>(c)</b> (2 x 40 + 3 x 50)/5 = 230/5 = 46.</p></details>
+
+<p><b>Q27.</b> Simple interest on 5000 at 8% per annum for 3 years is:<br>(a) 1000 (b) 1200 (c) 1250 (d) 1400</p>
+<details><summary>Answer</summary><p><b>(b)</b> 5000 x 8 x 3 / 100 = 1200.</p></details>
+
+<p><b>Q28.</b> Compound interest on 10,000 at 10% per annum for 2 years, compounded annually, is:<br>(a) 2000 (b) 2050 (c) 2100 (d) 2200</p>
+<details><summary>Answer</summary><p><b>(c)</b> 10,000 x 1.21 = 12,100; CI = 2,100.</p></details>
+
+<p><b>Q29.</b> The difference between CI and SI on 5000 at 10% for 2 years is:<br>(a) 25 (b) 50 (c) 75 (d) 100</p>
+<details><summary>Answer</summary><p><b>(b)</b> P (R/100)^2 = 5000 x 0.01 = 50.</p></details>
+
+<p><b>Q30.</b> At simple interest, a sum doubles in 8 years. The rate per annum is:<br>(a) 10% (b) 12% (c) 12.5% (d) 15%</p>
+<details><summary>Answer</summary><p><b>(c)</b> R x 8 = 100, R = 12.5%.</p></details>
+
+<p><b>Q31.</b> An article bought for 800 is sold for 920. Profit percent?<br>(a) 12% (b) 14% (c) 15% (d) 16%</p>
+<details><summary>Answer</summary><p><b>(c)</b> 120/800 = 15%.</p></details>
+
+<p><b>Q32.</b> An article marked at 1200 is sold at a 15% discount. Selling price?<br>(a) 1000 (b) 1020 (c) 1050 (d) 1080</p>
+<details><summary>Answer</summary><p><b>(b)</b> 1200 x 0.85 = 1020.</p></details>
+
+<p><b>Q33.</b> A fair coin is tossed three times. Probability of exactly two heads?<br>(a) 1/8 (b) 1/4 (c) 3/8 (d) 1/2</p>
+<details><summary>Answer</summary><p><b>(c)</b> C(3,2)/8 = 3/8.</p></details>
+
+<p><b>Q34.</b> One card is drawn from a standard pack of 52. Probability that it is a king or a heart?<br>(a) 4/13 (b) 17/52 (c) 1/4 (d) 5/13</p>
+<details><summary>Answer</summary><p><b>(a)</b> 4 kings + 13 hearts - 1 king of hearts = 16; 16/52 = 4/13.</p></details>
+
+<p><b>Q35.</b> In how many ways can 3 persons be selected from 8 persons?<br>(a) 24 (b) 56 (c) 112 (d) 336</p>
+<details><summary>Answer</summary><p><b>(b)</b> C(8,3) = 56. (Option 336 is the permutation.)</p></details>
+
+<p><b>Q36.</b> The number of distinct arrangements of the letters of BANANA is:<br>(a) 30 (b) 60 (c) 90 (d) 120</p>
+<details><summary>Answer</summary><p><b>(b)</b> 6!/(3! x 2!) = 720/12 = 60.</p></details>
+
+<p><b>Q37.</b> The area of a triangle with sides 13 cm, 14 cm and 15 cm is:<br>(a) 72 sq cm (b) 84 sq cm (c) 90 sq cm (d) 105 sq cm</p>
+<details><summary>Answer</summary><p><b>(b)</b> s = 21; area = sqrt(21 x 8 x 7 x 6) = sqrt(7056) = 84.</p></details>
+
+<p><b>Q38.</b> The circumference of a circle is 44 cm. Its area (use pi = 22/7) is:<br>(a) 144 sq cm (b) 154 sq cm (c) 160 sq cm (d) 176 sq cm</p>
+<details><summary>Answer</summary><p><b>(b)</b> 2 x (22/7) x r = 44, r = 7. Area = (22/7) x 49 = 154.</p></details>
+
+<p><b>Q39.</b> The perimeter of a rectangle is 36 cm and its length and breadth are in the ratio 5 : 4. Its area is:<br>(a) 72 (b) 80 (c) 81 (d) 90</p>
+<details><summary>Answer</summary><p><b>(b)</b> Half perimeter 18 = 9k, k = 2: sides 10 and 8; area 80.</p></details>
+
+<p><b>Q40.</b> The sum of the interior angles of an octagon is:<br>(a) 900&deg; (b) 1080&deg; (c) 1260&deg; (d) 1440&deg;</p>
+<details><summary>Answer</summary><p><b>(b)</b> (8 - 2) x 180 = 1080&deg;.</p></details>
+
+<h2>Part E &ndash; Strategy</h2>
+<ul>
+<li><b>Order:</b> Attempt percentage, ratio, averages, simple interest, number properties and basic geometry first (under 60 seconds). Next: time-work, speed, mixtures, probability. Skip lengthy multi-step problems unless time remains.</li>
+<li><b>Use options:</b> Back-substitute into the options when the equation is heavy (ages, mixtures). Four options give a quick way to verify.</li>
+<li><b>Estimation first:</b> If options differ widely, round numbers and choose.</li>
+<li><b>Daily drill:</b> 15 minutes of mental arithmetic: squares to 30, cubes to 12, fraction-percentage table, tables up to 20.</li>
+<li><b>Mistake log:</b> Note the category of each error: concept, arithmetic, reading, unit. Most CSAT losses are reading and unit errors, not hard maths.</li>
+<li><b>Target:</b> Since you need roughly 27 net correct out of 80, getting 80% of the easy quantitative questions here helps cover any shortfall in comprehension.</li>
+<li><b>Negative marking:</b> Guess only after eliminating two options.</li>
+<li><b>Revision:</b> Revise this chapter's formula sheet twice a week until you can recall it without looking.</li>
+</ul>
+
+<h2>Part F &ndash; Formula Revision Sheet</h2>
+<table>
+<tr><th>Topic</th><th>Formula or rule</th></tr>
+<tr><td>Sums</td><td>n(n+1)/2; odd n^2; even n(n+1); squares n(n+1)(2n+1)/6</td></tr>
+<tr><td>HCF and LCM</td><td>HCF x LCM = product of two numbers; remainder problems: LCM + r or HCF of (a - r)</td></tr>
+<tr><td>Factors; zeros</td><td>(a+1)(b+1)(c+1); n!: floor(n/5) + floor(n/25) + ...</td></tr>
+<tr><td>Successive change</td><td>a + b + ab/100</td></tr>
+<tr><td>A is x% more than B</td><td>B is x/(100+x) x 100 % less</td></tr>
+<tr><td>Price up x%</td><td>Reduce use by x/(100+x) x 100 %</td></tr>
+<tr><td>Average speed</td><td>Equal distance 2xy/(x+y)</td></tr>
+<tr><td>Work</td><td>ab/(a+b); LCM units; M1D1 = M2D2; pipe net = xy/(y-x)</td></tr>
+<tr><td>Speed</td><td>km/h x 5/18 = m/s; train: length + length / relative speed</td></tr>
+<tr><td>Boats</td><td>u = (D+U)/2; v = (D-U)/2</td></tr>
+<tr><td>Alligation</td><td>(p2 - m) : (m - p1)</td></tr>
+<tr><td>SI; CI</td><td>PRT/100; P(1+R/100)^T - P; CI-SI (2 yrs) P(R/100)^2</td></tr>
+<tr><td>Profit; discount</td><td>On CP; on MP; net discount d1 + d2 - d1d2/100; equal SP profit/loss x%: loss (x/10)^2 %</td></tr>
+<tr><td>Probability</td><td>Favourable/total; complement; independent: multiply</td></tr>
+<tr><td>P and C</td><td>nCr = n!/(r!(n-r)!); n!/(p!q!); together: block; never together: total - together</td></tr>
+<tr><td>Polygon</td><td>(n-2) x 180</td></tr>
+<tr><td>Solids</td><td>Cuboid 2(lb+bh+hl), lbh; cylinder pi r^2 h, 2 pi r h; cone (1/3) pi r^2 h, pi r l; sphere (4/3) pi r^3, 4 pi r^2</td></tr>
+<tr><td>Triangle</td><td>Heron sqrt(s(s-a)(s-b)(s-c)); equilateral (sqrt3/4)a^2; right: inradius (a+b-c)/2</td></tr>
+</table>
+
+<p>&larr; <a href="03-analytical-reasoning.html">Previous: Analytical reasoning</a> | <a href="index.html">Index</a> | <a href="05-data-interpretation-sufficiency.html">Next: Data interpretation, data sufficiency</a> &rarr;</p>
+</body></html>

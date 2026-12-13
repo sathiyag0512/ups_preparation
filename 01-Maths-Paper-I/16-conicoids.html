@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16. Central Conicoids, Paraboloids, Tangent Planes, Generators, Confocals</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>16. Central Conicoids, Paraboloids, Tangent Planes, Generators, Confocal Conicoids</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Ellipsoid, hyperboloids of one and two sheets, elliptic and hyperbolic paraboloids (standard forms and shapes); tangent planes and the condition of tangency; polar planes; normals; plane sections with given centre; diametral planes and conjugate diameters; director sphere; generating lines of the hyperboloid of one sheet and hyperbolic paraboloid; confocal conicoids.</p>
+<p><b>Prerequisites:</b> Chapters 14-15 (planes, lines, sphere), orthogonal matrices (Chapter 07).</p>
+<p><b>UPSC weightage / style:</b> Usually one 15-20 mark question: tangent-plane conditions and loci (director sphere), generators through a point or with a given property, conjugate diameters, confocal conicoids (orthogonality, equation through a point/plane).</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Conicoids (quadrics) are to space what conics are to the plane. Their tangent planes, polars and diameters follow the same "replace \(x^2\) by \(xx_1\)" pattern as for conics; their new feature is that two of them (hyperboloid of one sheet, hyperbolic paraboloid) are <i>ruled</i> surfaces - made of straight lines - and that a family of confocal conicoids cuts space into an orthogonal net of surfaces.</p>
+
+<h2>2. Standard Forms</h2>
+<table border="1" cellpadding="4">
+<tr><th>Surface</th><th>Equation</th><th>Sections</th></tr>
+<tr><td>Ellipsoid</td><td>\(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\)</td><td>ellipses in all three coordinate planes; bounded</td></tr>
+<tr><td>Hyperboloid of one sheet</td><td>\(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\)</td><td>ellipse (\(z=k\)); hyperbolas in \(xz,yz\) planes; connected, ruled</td></tr>
+<tr><td>Hyperboloid of two sheets</td><td>\(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=-1\)</td><td>ellipses for \(|z|>c\); two separate sheets</td></tr>
+<tr><td>Elliptic paraboloid</td><td>\(\frac{x^2}{a^2}+\frac{y^2}{b^2}=2z\)</td><td>ellipses \(z=k>0\); parabolas in vertical planes</td></tr>
+<tr><td>Hyperbolic paraboloid</td><td>\(\frac{x^2}{a^2}-\frac{y^2}{b^2}=2z\)</td><td>hyperbolas \(z=k\); parabolas; saddle, ruled</td></tr>
+</table>
+<p>The first three are <b>central conicoids</b> (centre at the origin, symmetric about the origin and all coordinate planes); they can be written \(Ax^2+By^2+Cz^2=1\) with \(A,B,C\) of arbitrary signs: ellipsoid (\(A,B,C>0\)), hyperboloid of one sheet (two positive, one negative), of two sheets (one positive, two negative). The <b>asymptotic cone</b> of the hyperboloids is \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=0\).</p>
+
+<h2>3. Tangent Planes, Polars, Normals</h2>
+<div class="thm">
+<p><b>Theorem 1.</b> Let \(S:\ Ax^2+By^2+Cz^2=1\) and \(P_1=(x_1,y_1,z_1)\).</p>
+<ol>
+<li><b>Tangent plane</b> at \(P_1\in S\): \(Axx_1+Byy_1+Czz_1=1\).</li>
+<li><b>Polar plane</b> of any \(P_1\): the same equation (it is the locus of harmonic conjugates; for \(P_1\) outside \(S\) it contains the points of contact of tangent lines from \(P_1\)).</li>
+<li><b>Condition for tangency:</b> the plane \(lx+my+nz=p\) touches \(S\) iff \(\dfrac{l^2}A+\dfrac{m^2}B+\dfrac{n^2}C=p^2\). For the ellipsoid: \(a^2l^2+b^2m^2+c^2n^2=p^2\); for \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\): \(a^2l^2+b^2m^2-c^2n^2=p^2\); for the two-sheeted \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=-1\): \(c^2n^2-a^2l^2-b^2m^2=p^2\).</li>
+<li><b>Normal</b> at \(P_1\in S\): \(\dfrac{x-x_1}{Ax_1}=\dfrac{y-y_1}{By_1}=\dfrac{z-z_1}{Cz_1}\).</li>
+</ol>
+<p><i>Proof.</i> (1) The gradient of \(F=Ax^2+By^2+Cz^2-1\) at \(P_1\) is \(2(Ax_1,By_1,Cz_1)\); the tangent plane is \(\nabla F\cdot(\mathbf x-\mathbf x_1)=0\): \(Ax_1x+By_1y+Cz_1z=Ax_1^2+By_1^2+Cz_1^2=1\). (4) is the line along \(\nabla F\). (3) The tangent plane at \(P_1\) coincides with \(lx+my+nz=p\) iff \(Ax_1=\frac lp,By_1=\frac mp,Cz_1=\frac np\); then \(P_1\in S\) gives \(A\frac{l^2}{A^2p^2}+\dots=1\), i.e. \(\frac{l^2}A+\frac{m^2}B+\frac{n^2}C=p^2\). Conversely, if this holds, the point \(P_1=\big(\frac l{Ap},\frac m{Bp},\frac n{Cp}\big)\) lies on \(S\) and the plane is tangent there. \(\square\)</p>
+<p>(For the two-sheeted hyperboloid write it as \(-\frac{x^2}{a^2}-\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\), i.e. \(A=-\frac1{a^2},B=-\frac1{b^2},C=\frac1{c^2}\); then \(\frac{l^2}A+\frac{m^2}B+\frac{n^2}C=-a^2l^2-b^2m^2+c^2n^2=p^2\).)</p>
+</div>
+<div class="note"><p><b>Paraboloid.</b> For \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=2z\): tangent plane at \((x_1,y_1,z_1)\): \(\frac{xx_1}{a^2}+\frac{yy_1}{b^2}=z+z_1\). The plane \(lx+my+nz=p\) touches iff \(a^2l^2+b^2m^2+2np=0\). For \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=2z\): \(a^2l^2-b^2m^2+2np=0\). <i>Proof of the first:</i> The tangent plane \(\frac{x_1}{a^2}x+\frac{y_1}{b^2}y-z=z_1\) matches \(lx+my+nz=p\) iff \(\frac{x_1}{a^2l}=\frac{y_1}{b^2m}=\frac{-1}{n}=\frac{z_1}p\). So \(x_1=-\frac{a^2l}n\), \(y_1=-\frac{b^2m}n\), \(z_1=-\frac pn\); then \(\frac{x_1^2}{a^2}+\frac{y_1^2}{b^2}=2z_1\) gives \(\frac{a^2l^2+b^2m^2}{n^2}=-\frac{2p}n\), i.e. \(a^2l^2+b^2m^2+2np=0\).</p></div>
+
+<div class="ex"><p><b>Example 1.</b> Tangent plane and normal to \(x^2+2y^2+3z^2=6\) at \((1,1,1)\).</p>
+<details><summary>Solution</summary><p>The gradient of \(x^2+2y^2+3z^2\) at \((1,1,1)\) is \((2x,4y,6z)=(2,4,6)\parallel(1,2,3)\). Tangent plane: \(x+2y+3z=6\); normal: \(\frac{x-1}1=\frac{y-1}2=\frac{z-1}3\).</p></details></div>
+<div class="ex"><p><b>Example 2.</b> Tangent planes to \(\frac{x^2}4+\frac{y^2}9+z^2=1\) parallel to \(x+y+z=0\).</p>
+<details><summary>Solution</summary><p>Planes \(x+y+z=p\): \(a^2l^2+b^2m^2+c^2n^2=4+9+1=14=p^2\): \(x+y+z=\pm\sqrt{14}\).</p></details></div>
+<div class="ex"><p><b>Example 3.</b> Tangent plane at \((2,3,1)\) to \(\frac{x^2}4+\frac{y^2}9=2z\); verify with the tangency condition.</p>
+<details><summary>Solution</summary><p>\((2,3,1)\): \(1+1=2\) \(\checkmark\). Tangent: \(\frac{2x}4+\frac{3y}9=z+1\Rightarrow3x+2y-6z=6\). Condition \(a^2l^2+b^2m^2+2np\) with \(l=3,m=2,n=-6,p=6\), \(a^2=4,b^2=9\): \(36+36-72=0\) \(\checkmark\).</p></details></div>
+<div class="ex"><p><b>Example 4.</b> For which \(p\) does \(x+2y+2z=p\) touch \(\frac{x^2}9+\frac{y^2}4-z^2=1\)?</p>
+<details><summary>Solution</summary><p>\(a^2l^2+b^2m^2-c^2n^2=9\cdot1+4\cdot4-1\cdot4=21=p^2\): \(p=\pm\sqrt{21}\).</p></details></div>
+
+<h3>3.1 Director sphere and director plane</h3>
+<div class="thm">
+<p><b>Theorem 2.</b> The locus of the point of intersection of three mutually perpendicular tangent planes to the ellipsoid \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\) is the sphere \(x^2+y^2+z^2=a^2+b^2+c^2\) (the <b>director sphere</b>). For the paraboloid \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=2z\) the locus is the plane \(z=-\frac{a^2+b^2}2\) (the <b>director plane</b>).</p>
+<p><i>Proof.</i> Let the planes be \(l_ix+m_iy+n_iz=p_i\) (\(i=1,2,3\)), with \((l_i,m_i,n_i)\) unit normals; the matrix \(M=(l_i,m_i,n_i)\) is orthogonal, so both its rows and columns are orthonormal. If \((x,y,z)\) is on all three planes, \(M\mathbf x=\mathbf p\), so \(p_1^2+p_2^2+p_3^2=|M\mathbf x|^2=x^2+y^2+z^2\). Tangency gives \(p_i^2=a^2l_i^2+b^2m_i^2+c^2n_i^2\); summing over \(i\) and using column orthonormality (\(\sum_il_i^2=1\) etc.): \(\sum p_i^2=a^2+b^2+c^2\). Hence \(x^2+y^2+z^2=a^2+b^2+c^2\). For the paraboloid: \(a^2l_i^2+b^2m_i^2+2n_ip_i=0\); summing: \(a^2+b^2+2\sum n_ip_i=0\), and \(\sum_in_ip_i=\sum_in_i(l_ix+m_iy+n_iz)=x\sum n_il_i+y\sum n_im_i+z\sum n_i^2=z\) (columns orthonormal). So \(z=-\frac{a^2+b^2}2\). \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 5.</b> Director spheres of \(\frac{x^2}{16}+\frac{y^2}9+\frac{z^2}4=1\) and of \(\frac{x^2}9+\frac{y^2}4=2z\).</p>
+<details><summary>Solution</summary><p>Ellipsoid: \(x^2+y^2+z^2=16+9+4=29\). Paraboloid: \(z=-\frac{9+4}2=-\frac{13}2\).</p></details></div>
+
+<h3>3.2 Plane section with a given centre; diametral planes; conjugate diameters</h3>
+<div class="thm">
+<p><b>Theorem 3.</b> (i) The plane section of \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\) having its centre at an interior point \((\alpha,\beta,\gamma)\) is the section by the plane \(\dfrac{\alpha x}{a^2}+\dfrac{\beta y}{b^2}+\dfrac{\gamma z}{c^2}=\dfrac{\alpha^2}{a^2}+\dfrac{\beta^2}{b^2}+\dfrac{\gamma^2}{c^2}\). (ii) The midpoints of chords parallel to the direction \((l,m,n)\) lie on the <b>diametral plane</b> \(\dfrac{lx}{a^2}+\dfrac{my}{b^2}+\dfrac{nz}{c^2}=0\). (iii) The <b>conjugate</b> semi-diameters \(OP_1,OP_2,OP_3\) (each lying in the diametral plane of the direction of the others) satisfy: \(OP_1^2+OP_2^2+OP_3^2=a^2+b^2+c^2\), and the volume of the parallelepiped on them is \(abc\).</p>
+<p><i>Proof.</i> (i) A chord with midpoint \(M=(\alpha,\beta,\gamma)\) and direction \((l,m,n)\) has end points \(M\pm t(l,m,n)\); both lie on the surface iff \(\sum\frac{(\alpha\pm tl)^2}{a^2}=1\); subtracting the two equations gives \(\frac{\alpha l}{a^2}+\frac{\beta m}{b^2}+\frac{\gamma n}{c^2}=0\): the direction of every chord through \(M\) with midpoint \(M\) is perpendicular to \(\big(\frac\alpha{a^2},\frac\beta{b^2},\frac\gamma{c^2}\big)\). Hence the section plane (which consists of such chords) has this normal and passes through \(M\): \(\sum\frac{\alpha(x-\alpha)}{a^2}=0\). (ii) The midpoint \(M\) of a chord of direction \((l,m,n)\) satisfies the same relation, now viewed as a condition on \(M\). (iii) The map \((x,y,z)\mapsto(x/a,y/b,z/c)\) sends the ellipsoid to the unit sphere \(u^2+v^2+w^2=1\), the direction \((l,m,n)\) to \((l/a,m/b,n/c)\), and the diametral plane \(\frac la\cdot\frac xa+\frac mb\cdot\frac yb+\frac nc\cdot\frac zc=0\) to the plane \(\frac lau+\frac mbv+\frac ncw=0\) through \(O\) perpendicular to the image direction. So conjugate diameters correspond to mutually perpendicular radii of the unit sphere, i.e. \(P_i=(a\lambda_i,b\mu_i,c\nu_i)\) with \(N=(\lambda_i,\mu_i,\nu_i)\) orthogonal. Then \(\sum OP_i^2=a^2\sum\lambda_i^2+b^2\sum\mu_i^2+c^2\sum\nu_i^2=a^2+b^2+c^2\) (columns orthonormal), and the volume is \(|\det(P_i)|=abc|\det N|=abc\). \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 6.</b> Plane section of \(\frac{x^2}4+\frac{y^2}{16}+\frac{z^2}9=1\) whose centre is \((1,2,0)\).</p>
+<details><summary>Solution</summary><p>Check interior: \(\frac14+\frac4{16}=\frac12<1\). Plane: \(\frac{x}{4}+\frac{2y}{16}+0=\frac14+\frac14\Rightarrow\frac x4+\frac y8=\frac12\Rightarrow2x+y=4\). (Passes through \((1,2,0)\).)</p></details></div>
+
+<h2>4. Generating Lines (Ruled Surfaces)</h2>
+<div class="thm">
+<p><b>Theorem 4 (hyperboloid of one sheet).</b> On \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\), write \(\big(\frac xa-\frac zc\big)\big(\frac xa+\frac zc\big)=\big(1-\frac yb\big)\big(1+\frac yb\big)\). Two families of straight lines lie on it:
+\[\text{I: }\ \frac xa-\frac zc=k\Big(1-\frac yb\Big),\ \ \frac xa+\frac zc=\frac1k\Big(1+\frac yb\Big);\qquad\text{II: }\ \frac xa-\frac zc=k'\Big(1+\frac yb\Big),\ \ \frac xa+\frac zc=\frac1{k'}\Big(1-\frac yb\Big).\]
+Through each point of the surface passes exactly one generator of each system. Two generators of the same system never meet; two generators of opposite systems always lie in one plane (they intersect, unless parallel).
+</p>
+<p><i>Proof.</i> Multiplying the two equations of I (or II) gives the surface equation, so every point of each such line is on the surface. Put \(u=\frac xa-\frac zc,v=\frac xa+\frac zc,w=\frac yb\). I: \(u=k(1-w),v=\frac{1+w}k\); II: \(u=k'(1+w),v=\frac{1-w}{k'}\). A point \((u,v,w)\) on the surface has \(uv=(1-w)(1+w)\); the generator of I through it has \(k=\frac u{1-w}=\frac{1+w}v\) (consistent by the surface equation) when \(w\ne\pm1\), and the cases \(w=\pm1\) are handled with the other ratio: exactly one \(k\) (possibly \(0\) or \(\infty\)); similarly for II. <i>Same system:</i> equal \(u\) from two members with \(k_1\ne k_2\) forces \(1-w=0\), and then \(v=\frac2{k_1}=\frac2{k_2}\), impossible. <i>Opposite systems:</i> \(k(1-w)=k'(1+w)\) gives \(w=\frac{k-k'}{k+k'}\), and the \(v\)-equations \(\frac{1+w}k=\frac{1-w}{k'}\) reduce to the same relation: a unique common point (if \(k+k'=0\) the lines are parallel). \(\square\)</p>
+<p><b>Direction ratios.</b> A line through \(P_1\in S\) with direction \((l,m,n)\) lies on \(S\) iff both \(\dfrac{lx_1}{a^2}+\dfrac{my_1}{b^2}-\dfrac{nz_1}{c^2}=0\) and \(\dfrac{l^2}{a^2}+\dfrac{m^2}{b^2}-\dfrac{n^2}{c^2}=0\). (Substituting \(P_1+r(l,m,n)\) in \(S=1\) gives \(2r(\cdots)+r^2(\cdots)=0\) for all \(r\).)</p>
+<p><b>Hyperbolic paraboloid</b> \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=2z\): systems \(\frac xa-\frac yb=k,\ \ k\Big(\frac xa+\frac yb\Big)=2z\) and \(\frac xa+\frac yb=k',\ \ k'\Big(\frac xa-\frac yb\Big)=2z\); same properties (generators of one system are skew; opposite systems meet; all generators of one system are parallel to a fixed plane).</p>
+</div>
+<div class="ex"><p><b>Example 7.</b> Generators of \(x^2+y^2-z^2=1\) through \((1,1,1)\), and the angle between them.</p>
+<details><summary>Solution</summary><p>Directions \((l,m,n)\): \(l+m-n=0\) and \(l^2+m^2-n^2=0\). Then \(n=l+m\Rightarrow l^2+m^2=(l+m)^2\Rightarrow lm=0\): \((l,m,n)=(0,1,1)\) or \((1,0,1)\). Generators: \(x=1,\ y=z\) and \(y=1,\ x=z\) (verify: \((1,t,t)\): \(1+t^2-t^2=1\) \(\checkmark\)). \(\cos\theta=\frac{(0,1,1)\cdot(1,0,1)}{\sqrt2\sqrt2}=\frac12\): \(60^\circ\).</p></details></div>
+<div class="ex"><p><b>Example 8.</b> Generators of \(\frac{x^2}4+\frac{y^2}9-\frac{z^2}{16}=1\) through \((2,0,0)\).</p>
+<details><summary>Solution</summary><p>\(\frac{2l}4=0\Rightarrow l=0\); \(\frac{m^2}9=\frac{n^2}{16}\Rightarrow m:n=3:\pm4\). Generators \(x=2,\ \frac y3=\pm\frac z4\) (two lines).</p></details></div>
+<div class="ex"><p><b>Example 9.</b> Generators of \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\) through \((a\cos\alpha,\,b\sin\alpha,\,0)\).</p>
+<details><summary>Solution</summary><p>Conditions: \(\frac{l\cos\alpha}a+\frac{m\sin\alpha}b=0\) and \(\frac{l^2}{a^2}+\frac{m^2}{b^2}=\frac{n^2}{c^2}\). Take \(l=a\sin\alpha,m=-b\cos\alpha\): first holds; second gives \(\frac{n^2}{c^2}=1\), \(n=\pm c\). Generators: \(\dfrac{x-a\cos\alpha}{a\sin\alpha}=\dfrac{y-b\sin\alpha}{-b\cos\alpha}=\dfrac z{\pm c}\).</p></details></div>
+<div class="ex"><p><b>Example 10.</b> Generators of \(\frac{x^2}9-\frac{y^2}4=2z\) through the origin.</p>
+<details><summary>Solution</summary><p>System 1 with \(k=0\): \(\frac x3-\frac y2=0,\ z=0\). System 2 with \(k'=0\): \(\frac x3+\frac y2=0,\ z=0\). Both are in the plane \(z=0\) (check: \((3t,2t,0)\): \(t^2-t^2=0=2z\)).</p></details></div>
+
+<h2>5. Confocal Conicoids</h2>
+<div class="def">
+<p>For \(a^2>b^2>c^2>0\), the family \(S_\lambda:\ \dfrac{x^2}{a^2+\lambda}+\dfrac{y^2}{b^2+\lambda}+\dfrac{z^2}{c^2+\lambda}=1\) is the <b>confocal system</b>. The type depends on \(\lambda\): ellipsoid for \(\lambda>-c^2\); hyperboloid of one sheet for \(-b^2<\lambda<-c^2\); hyperboloid of two sheets for \(-a^2<\lambda<-b^2\); imaginary for \(\lambda<-a^2\). Degenerate members: \(\lambda=-c^2\) gives the ellipse \(\frac{x^2}{a^2-c^2}+\frac{y^2}{b^2-c^2}=1,z=0\) etc. (focal conics).</p>
+</div>
+<div class="thm">
+<p><b>Theorem 5.</b> (i) Through any point \((x,y,z)\) with \(xyz\ne0\) there pass exactly three members of the system: one ellipsoid, one hyperboloid of one sheet, one of two sheets (the three roots \(\lambda_1>-c^2>\lambda_2>-b^2>\lambda_3>-a^2\) of the cubic \(\sum\frac{x^2}{a^2+\lambda}=1\)). (ii) They intersect at that point <b>orthogonally</b>. (iii) \(x^2+y^2+z^2=a^2+b^2+c^2+\lambda_1+\lambda_2+\lambda_3\), and \(x^2=\dfrac{(a^2+\lambda_1)(a^2+\lambda_2)(a^2+\lambda_3)}{(a^2-b^2)(a^2-c^2)}\) (similarly for \(y^2,z^2\)). (iv) Exactly one member of the system touches a given plane \(lx+my+nz=p\) (unit normal \(l^2+m^2+n^2=1\)): \(\lambda=p^2-(a^2l^2+b^2m^2+c^2n^2)\).</p>
+<p><i>Proof.</i> (i) Put \(f(\lambda)=\sum\frac{x^2}{a^2+\lambda}-1\). On \((-c^2,\infty)\): \(f\to+\infty\) as \(\lambda\to-c^2{}^+\) and \(f\to-1\) as \(\lambda\to\infty\): a root. On \((-b^2,-c^2)\): \(f\to+\infty\) as \(\lambda\to-b^2{}^+\) (the \(y\)-term) and \(f\to-\infty\) as \(\lambda\to-c^2{}^-\) (the \(z\)-term, denominator \(\to0^-\)): a root. On \((-a^2,-b^2)\): similarly \(+\infty\) to \(-\infty\): a root. The numerator of \(f\) is a cubic, so these are all the roots. (ii) At the point, the normals of \(S_\lambda,S_\mu\) are \(\big(\frac x{a^2+\lambda},\frac y{b^2+\lambda},\frac z{c^2+\lambda}\big)\) and with \(\mu\). Their dot product is \(\sum\frac{x^2}{(a^2+\lambda)(a^2+\mu)}=\frac1{\mu-\lambda}\sum\Big(\frac{x^2}{a^2+\lambda}-\frac{x^2}{a^2+\mu}\Big)=\frac{1-1}{\mu-\lambda}=0\). (iii) Clearing denominators in \(f(\lambda)=0\): \(\lambda^3+(a^2+b^2+c^2-x^2-y^2-z^2)\lambda^2+\dots=0\), and the sum of roots is \(x^2+y^2+z^2-(a^2+b^2+c^2)\). Also \(f(\lambda)=-\frac{\prod(\lambda-\lambda_i)}{\prod(\lambda+a_k^2)}\) (same poles and roots, value \(\to-1\) at \(\infty\)); the residue at \(\lambda=-a^2\) is \(x^2\), giving the stated formula. (iv) \(S_\lambda\) is \(Ax^2+\cdots=1\) with \(A=\frac1{a^2+\lambda}\) etc.; tangency condition \((a^2+\lambda)l^2+(b^2+\lambda)m^2+(c^2+\lambda)n^2=p^2\) is linear in \(\lambda\). \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 11.</b> Confocal to \(\frac{x^2}4+\frac{y^2}9+z^2=1\) touching the plane \(x+y+z=4\).</p>
+<details><summary>Solution</summary><p>Unnormalised normal \((1,1,1)\): the condition \((a^2+\lambda)l^2+(b^2+\lambda)m^2+(c^2+\lambda)n^2=p^2\) holds for any scaling of \((l,m,n,p)\). \(4+9+1+3\lambda=16\Rightarrow\lambda=\frac23\). Surface: \(\frac{x^2}{14/3}+\frac{y^2}{29/3}+\frac{z^2}{5/3}=1\), i.e. \(\frac{3x^2}{14}+\frac{3y^2}{29}+\frac{3z^2}5=1\).</p></details></div>
+<div class="ex"><p><b>Example 12.</b> For \(a^2=9,b^2=4,c^2=1\) and the point \((1,1,1)\), find \(\lambda_1+\lambda_2+\lambda_3\) for the three confocals through it.</p>
+<details><summary>Solution</summary><p>The cubic: \(\frac1{9+\lambda}+\frac1{4+\lambda}+\frac1{1+\lambda}=1\Rightarrow(\lambda^2+5\lambda+4)+(\lambda^2+10\lambda+9)+(\lambda^2+13\lambda+36)=(9+\lambda)(4+\lambda)(1+\lambda)\), i.e. \(3\lambda^2+28\lambda+49=\lambda^3+14\lambda^2+49\lambda+36\), so \(\lambda^3+11\lambda^2+21\lambda-13=0\). Sum of roots \(=-11\), agreeing with \(x^2+y^2+z^2-(a^2+b^2+c^2)=3-14=-11\) (Theorem 5(iii)).</p></details></div>
+
+<h2>6. Common Mistakes and Tricks</h2>
+<ul>
+<li>Tangent plane condition: know the sign pattern. For hyperboloids the \(c^2n^2\) term carries a minus sign (one sheet) and \(p^2\) changes sign for two sheets.</li>
+<li>Always check that a given point lies on the surface before writing "tangent at the point".</li>
+<li>Section with given centre needs an <i>interior</i> point; the plane is perpendicular to \((\alpha/a^2,\beta/b^2,\gamma/c^2)\).</li>
+<li>For generators: both conditions (point condition and the quadratic in direction ratios) are needed; the two roots give the two generators.</li>
+<li>In confocal problems, put the system in the form \(\frac{x^2}{a^2+\lambda}+\dots\); the sign of \(\lambda\) determines the type. Use the cubic's coefficients (symmetric functions) rather than solving.</li>
+<li>Director sphere: the radius is \(\sqrt{a^2+b^2+c^2}\) for the ellipsoid; for the one-sheeted hyperboloid the director sphere is \(x^2+y^2+z^2=a^2+b^2-c^2\), which is imaginary if \(c^2>a^2+b^2\) (then no such triple of planes exists).</li>
+<li>Do not confuse the polar plane with the tangent plane unless the pole is on the surface.</li>
+</ul>
+
+<h2>7. Summary / Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>Tangent plane at \((x_1,y_1,z_1)\): \(\frac{xx_1}{a^2}+\frac{yy_1}{b^2}+\frac{zz_1}{c^2}=1\) (ellipsoid); sign of \(z\)-term negative for hyperboloid; paraboloid: \(\frac{xx_1}{a^2}+\frac{yy_1}{b^2}=z+z_1\).</li>
+<li>Touching planes \(lx+my+nz=p\): ellipsoid \(a^2l^2+b^2m^2+c^2n^2=p^2\); H1: \(a^2l^2+b^2m^2-c^2n^2=p^2\); paraboloid: \(a^2l^2+b^2m^2+2np=0\).</li>
+<li>Director sphere \(x^2+y^2+z^2=a^2+b^2+c^2\); paraboloid director plane \(z=-\frac{a^2+b^2}2\).</li>
+<li>Section with centre \((\alpha,\beta,\gamma)\): \(\sum\frac{\alpha x}{a^2}=\sum\frac{\alpha^2}{a^2}\). Conjugate semi-diameters: \(\sum r_i^2=a^2+b^2+c^2\), volume \(abc\).</li>
+<li>Generators of H1: two systems; same system skew, opposite systems intersect.</li>
+<li>Confocals: three through a point, orthogonal; \(\sum\lambda_i=r^2-\sum a^2\); touching a plane: \(\lambda=p^2-\sum a^2l^2\).</li>
+</ul>
+</div>
+
+<h2>8. Practice Problems</h2>
+<ol>
+<li>Tangent plane of \(2x^2+3y^2+4z^2=9\) at \((1,1,1)\).<details><summary>Answer</summary>\(2x+3y+4z=9\).</details></li>
+<li>Tangent planes of \(\frac{x^2}{25}+\frac{y^2}{16}+\frac{z^2}9=1\) parallel to \(x+y+z=0\).<details><summary>Answer</summary>\(p^2=25+16+9=50\): \(x+y+z=\pm5\sqrt2\).</details></li>
+<li>Locus of intersection of three mutually perpendicular tangent planes to \(\frac{x^2}{16}+\frac{y^2}9+\frac{z^2}4=1\).<details><summary>Answer</summary>\(x^2+y^2+z^2=29\).</details></li>
+<li>Normal at \((1,1,1)\) to \(x^2+2y^2+3z^2=6\).<details><summary>Answer</summary>\(\frac{x-1}1=\frac{y-1}2=\frac{z-1}3\).</details></li>
+<li>Section of \(\frac{x^2}4+\frac{y^2}{16}+\frac{z^2}9=1\) with centre \((1,2,0)\).<details><summary>Answer</summary>\(2x+y=4\).</details></li>
+<li>Generators of \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\) through \((a,0,0)\).<details><summary>Answer</summary>\(l=0\), \(\frac{m^2}{b^2}=\frac{n^2}{c^2}\): \(x=a,\ \frac yb=\pm\frac zc\).</details></li>
+<li>Does \(x+2y+2z=7\) touch \(\frac{x^2}9+\frac{y^2}4-z^2=1\)?<details><summary>Answer</summary>\(p^2=21\ne49\): no.</details></li>
+<li>Tangent plane to \(\frac{x^2}4+\frac{y^2}9=2z\) at \((2,3,1)\).<details><summary>Answer</summary>\(3x+2y-6z=6\).</details></li>
+<li>Locus of intersection of three mutually perpendicular tangent planes to \(\frac{x^2}9+\frac{y^2}4=2z\).<details><summary>Answer</summary>\(z=-\frac{13}2\).</details></li>
+<li>Identify: (a) \(\frac{x^2}4-\frac{y^2}9-\frac{z^2}{16}=1\); (b) \(x^2+y^2-z^2=-1\); (c) \(x^2-y^2=2z\); (d) \(x^2+y^2=2z\).<details><summary>Answer</summary>(a) hyperboloid of two sheets (axis \(x\)); (b) hyperboloid of two sheets (axis \(z\)); (c) hyperbolic paraboloid; (d) elliptic paraboloid (circular).</details></li>
+<li>Condition that \(lx+my+nz=p\) touches \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=2z\).<details><summary>Answer</summary>\(a^2l^2-b^2m^2+2np=0\).</details></li>
+<li>The sum of the squares of three conjugate semi-diameters of \(\frac{x^2}{9}+\frac{y^2}{4}+z^2=1\).<details><summary>Answer</summary>\(9+4+1=14\).</details></li>
+<li>Confocal touching \(x+y+z=4\) of \(\frac{x^2}4+\frac{y^2}9+z^2=1\).<details><summary>Answer</summary>\(\lambda=\frac23\) (Example 11).</details></li>
+<li>Find \(\lambda_1+\lambda_2+\lambda_3\) for the point \((2,2,2)\) when \(a^2=9,b^2=4,c^2=1\).<details><summary>Answer</summary>\(12-14=-2\).</details></li>
+</ol>
+
+<h2>9. UPSC-Style (PYQ-type) Questions</h2>
+<p><i>Written in the style of past Paper I questions; not reproductions and no year is claimed.</i></p>
+<div class="ex"><p><b>Q1.</b> Prove that the locus of the point of intersection of three mutually perpendicular tangent planes to the ellipsoid \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\) is a sphere, and find it. (12 marks)</p>
+<details><summary>Solution</summary><p>Theorem 2: \(x^2+y^2+z^2=a^2+b^2+c^2\).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Find the equations of the generators of \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\) through \((a\cos\alpha,b\sin\alpha,0)\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 9: \(\frac{x-a\cos\alpha}{a\sin\alpha}=\frac{y-b\sin\alpha}{-b\cos\alpha}=\frac z{\pm c}\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Prove that two generators of the same system of a hyperboloid of one sheet do not intersect, while two generators of opposite systems do. (12 marks)</p>
+<details><summary>Solution</summary><p>Theorem 4 proof.</p></details></div>
+<div class="ex"><p><b>Q4.</b> Show that the locus of the point of intersection of three mutually perpendicular tangent planes to the paraboloid \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=2z\) is the plane \(z=-\frac{a^2+b^2}2\). (10 marks)</p>
+<details><summary>Solution</summary><p>Theorem 2 (second part).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Show that three confocal conicoids pass through a given point and that they cut each other orthogonally; if \(\lambda_1,\lambda_2,\lambda_3\) are the parameters, prove \(x^2+y^2+z^2=a^2+b^2+c^2+\lambda_1+\lambda_2+\lambda_3\). (15 marks)</p>
+<details><summary>Solution</summary><p>Theorem 5 (i)-(iii).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Find the plane section of \(\frac{x^2}4+\frac{y^2}{16}+\frac{z^2}9=1\) whose centre is \((1,2,0)\), and show that the lines \(x=a,\ \frac yb=\frac zc\) and \(x=a,\ \frac yb=-\frac zc\) lie on \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\). (12 marks)</p>
+<details><summary>Solution</summary><p>Example 6: \(2x+y=4\). For the lines: points \((a,bt,\pm ct)\) give \(1+t^2-t^2=1\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="15-sphere-cone-cylinder.html">&larr; Previous: 15. Sphere, cone, cylinder</a> | <a href="index.html">Index</a> | <a href="17-first-order-first-degree.html">Next: 17. First order, first degree equations &rarr;</a></p>
+</body></html>

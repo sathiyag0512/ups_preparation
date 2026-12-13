@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. Functions of Several Variables</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>11. Functions of Several Variables: Partial Derivatives, Euler, Jacobian, Lagrange Multipliers</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Limits and continuity of \(f(x,y)\); partial derivatives; differentiability and total differential; equality of mixed partials; chain rule; homogeneous functions and Euler's theorem; Jacobians and functional dependence; implicit differentiation; Taylor's theorem in two variables; maxima and minima (Hessian test); constrained extrema by Lagrange multipliers.</p>
+<p><b>Prerequisites:</b> Chapters 08-09 (single-variable calculus, Taylor), quadratic forms (Chapter 07 helps).</p>
+<p><b>UPSC weightage / style:</b> One or two questions each year (10-20 marks): Euler's theorem with a transcendental function, Jacobian/functional dependence, extremum of a polynomial in two or three variables, Lagrange multipliers (geometric maximum/minimum), counter-examples on partial derivatives.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Physical quantities depend on several variables. A single "derivative" becomes a family of rates (partial derivatives) and, when they combine well, a linear approximation (differentiability). The Jacobian measures how a change of variables distorts area and volume; the Hessian and Lagrange multipliers extend extremum theory to many variables.</p>
+
+<h2>2. Limits and Continuity</h2>
+<div class="def">
+<p>\(\displaystyle\lim_{(x,y)\to(a,b)}f(x,y)=L\) means: \(\forall\varepsilon>0\ \exists\delta>0\) with \(0<\sqrt{(x-a)^2+(y-b)^2}<\delta\Rightarrow|f(x,y)-L|<\varepsilon\). The limit must be the same along <i>every</i> path. \(f\) is continuous at \((a,b)\) if the limit equals \(f(a,b)\). The repeated limits \(\lim_x\lim_y f\) are different objects and neither implies the other.</p>
+</div>
+<div class="ex"><p><b>Example 1.</b> Discuss \(\lim_{(x,y)\to(0,0)}\dfrac{xy}{x^2+y^2}\) and \(\lim\dfrac{x^2y}{x^2+y^2}\).</p>
+<details><summary>Solution</summary><p>First: along \(y=mx\), value \(\frac m{1+m^2}\), depends on \(m\): the limit does not exist. Second: \(\frac{x^2}{x^2+y^2}\le1\) so \(\big|\frac{x^2y}{x^2+y^2}\big|\le|y|\to0\): limit \(0\).</p></details></div>
+
+<h2>3. Partial Derivatives and Differentiability</h2>
+<div class="def">
+<p>\(f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h\), \(f_y\) similarly. Second order: \(f_{xx},f_{xy}=(f_x)_y\), \(f_{yx}=(f_y)_x\), \(f_{yy}\).</p>
+<p><b>Differentiability.</b> \(f\) is differentiable at \((a,b)\) if there are constants \(A,B\) with
+\[f(a+h,b+k)-f(a,b)=Ah+Bk+\varepsilon_1h+\varepsilon_2k,\quad \varepsilon_1,\varepsilon_2\to0\text{ as }(h,k)\to(0,0).\]
+Then \(A=f_x,B=f_y\) and the <b>total differential</b> is \(df=f_xdx+f_ydy\).</p>
+</div>
+<p><b>Hierarchy:</b> continuous partials in a neighbourhood (\(C^1\)) \(\Rightarrow\) differentiable \(\Rightarrow\) continuous and partials exist. None of the reverse implications holds. Existence of partials alone does not even give continuity.</p>
+<div class="ex"><p><b>Example 2.</b> Show \(f(x,y)=\dfrac{xy}{\sqrt{x^2+y^2}}\), \(f(0,0)=0\), is continuous with \(f_x(0,0)=f_y(0,0)=0\) but not differentiable at the origin.</p>
+<details><summary>Solution</summary><p>\(|f|\le\frac12\sqrt{x^2+y^2}\to0\): continuous. \(f(h,0)=0\) so \(f_x=0\); same for \(f_y\). If differentiable, \(A=B=0\) and \(\frac{f(h,k)}{\sqrt{h^2+k^2}}=\frac{hk}{h^2+k^2}\) would tend to \(0\); but along \(k=h\) it equals \(\frac12\). Not differentiable.</p></details></div>
+
+<div class="thm">
+<p><b>Theorem 1 (Schwarz / Clairaut).</b> If \(f_x,f_y,f_{xy}\) exist in a neighbourhood of \((a,b)\) and \(f_{xy}\) is continuous at \((a,b)\), then \(f_{yx}(a,b)\) exists and equals \(f_{xy}(a,b)\).</p>
+<p><i>Proof.</i> Let \(\Delta=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)\). Put \(\phi(x)=f(x,b+k)-f(x,b)\); then \(\Delta=\phi(a+h)-\phi(a)=h\phi'(a+\theta_1h)=h[f_x(a+\theta_1h,b+k)-f_x(a+\theta_1h,b)]\) by LMVT, and again by LMVT in \(y\): \(\Delta=hk\,f_{xy}(a+\theta_1h,b+\theta_2k)\). Hence \(\frac{\Delta}{hk}\to f_{xy}(a,b)\) as \((h,k)\to0\) by continuity. Now let \(k\to0\) first (for fixed \(h\)): \(\frac\Delta{hk}\to\frac{f_y(a+h,b)-f_y(a,b)}h\). Thus \(\frac{f_y(a+h,b)-f_y(a,b)}h\to f_{xy}(a,b)\) as \(h\to0\), which says \(f_{yx}(a,b)=f_{xy}(a,b)\). \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 3 (mixed partials can differ).</b> \(f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}\), \(f(0,0)=0\). Find \(f_{xy}(0,0)\), \(f_{yx}(0,0)\).</p>
+<details><summary>Solution</summary><p>\(f_x(0,y)=\lim_{h\to0}\frac{f(h,y)}h=\lim\frac{y(h^2-y^2)}{h^2+y^2}=-y\) (\(y\ne0\)). So \(f_{xy}(0,0)=\frac{d}{dy}(-y)=-1\). \(f_y(x,0)=\lim_{k\to0}\frac{f(x,k)}k=\lim\frac{x(x^2-k^2)}{x^2+k^2}=x\). So \(f_{yx}(0,0)=1\). They differ because \(f_{xy}\) is not continuous at the origin.</p></details></div>
+
+<h3>Chain rule, implicit functions</h3>
+<div class="thm">
+<p><b>Chain rule.</b> If \(z=f(x,y)\) is differentiable and \(x=x(t),y=y(t)\) are differentiable, then \(\frac{dz}{dt}=f_x\frac{dx}{dt}+f_y\frac{dy}{dt}\). If \(x=x(u,v),y=y(u,v)\): \(z_u=f_xx_u+f_yy_u\), \(z_v=f_xx_v+f_yy_v\). If \(F(x,y)=0\) defines \(y(x)\) with \(F_y\ne0\): \(\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}\).</p>
+<p><i>Proof (first form).</i> By differentiability, \(\Delta z=f_x\Delta x+f_y\Delta y+\varepsilon_1\Delta x+\varepsilon_2\Delta y\). Divide by \(\Delta t\) and let \(\Delta t\to0\) (then \(\Delta x,\Delta y\to0\), \(\varepsilon_i\to0\)). The implicit form follows from \(\frac d{dx}F(x,y(x))=F_x+F_yy'=0\). \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 4.</b> If \(x=r\cos\theta,y=r\sin\theta\), show \(z_x^2+z_y^2=z_r^2+\frac1{r^2}z_\theta^2\).</p>
+<details><summary>Solution</summary><p>\(z_r=z_x\cos\theta+z_y\sin\theta\); \(z_\theta=-rz_x\sin\theta+rz_y\cos\theta\). Then \(z_r^2+\frac{z_\theta^2}{r^2}=(z_x\cos\theta+z_y\sin\theta)^2+(-z_x\sin\theta+z_y\cos\theta)^2=z_x^2+z_y^2\).</p></details></div>
+<div class="ex"><p><b>Example 5.</b> Find \(\frac{dy}{dx}\) for \(x^3+y^3=3axy\).</p>
+<details><summary>Solution</summary><p>\(F=x^3+y^3-3axy\): \(F_x=3x^2-3ay\), \(F_y=3y^2-3ax\). \(\frac{dy}{dx}=-\frac{x^2-ay}{y^2-ax}=\frac{ay-x^2}{y^2-ax}\).</p></details></div>
+<div class="ex"><p><b>Example 6.</b> Approximate \(\sqrt{(3.01)^2+(3.98)^2}\) using the total differential.</p>
+<details><summary>Solution</summary><p>\(f=\sqrt{x^2+y^2}\) at \((3,4)\): \(f=5\), \(f_x=\frac35,f_y=\frac45\). \(dx=0.01,dy=-0.02\): \(df=\frac{3(0.01)+4(-0.02)}5=-0.01\). So \(\approx4.99\) (exact \(4.99004\ldots\)).</p></details></div>
+
+<h2>4. Homogeneous Functions and Euler's Theorem</h2>
+<div class="def">
+<p>\(f(x,y)\) is <b>homogeneous of degree \(n\)</b> if \(f(tx,ty)=t^nf(x,y)\) for all \(t>0\) (in its domain). Equivalently \(f=x^n\phi(y/x)\).</p>
+</div>
+<div class="thm">
+<p><b>Theorem 2 (Euler).</b> If \(f\) is homogeneous of degree \(n\) and differentiable, then \(xf_x+yf_y=nf\). If twice continuously differentiable: \(x^2f_{xx}+2xyf_{xy}+y^2f_{yy}=n(n-1)f\).</p>
+<p><i>Proof.</i> Differentiate \(f(tx,ty)=t^nf(x,y)\) w.r.t. \(t\) and set \(t=1\): \(xf_x+yf_y=nf\). Differentiate once more w.r.t. \(t\): \(x^2f_{xx}(tx,ty)+2xyf_{xy}+y^2f_{yy}=n(n-1)t^{n-2}f\); put \(t=1\). \(\square\) The converse holds as well, and the theorem extends to any number of variables: \(\sum x_if_{x_i}=nf\).</p>
+</div>
+<div class="note"><p><b>Functions of a homogeneous function.</b> If \(f\) is homogeneous of degree \(n\) and \(u=g(f)\), then by the chain rule \(xu_x+yu_y=g'(f)(xf_x+yf_y)=n\,f\,g'(f)\). Use this when \(u\) itself is not homogeneous (Examples 7, 8).</p></div>
+<div class="ex"><p><b>Example 7.</b> If \(u=\log\dfrac{x^2+y^2}{x+y}\), prove \(xu_x+yu_y=1\) and \(x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=-1\).</p>
+<details><summary>Solution</summary><p>\(e^u=\frac{x^2+y^2}{x+y}\) is homogeneous of degree \(1\). By Euler: \(x(e^u)_x+y(e^u)_y=e^u\Rightarrow e^u(xu_x+yu_y)=e^u\Rightarrow xu_x+yu_y=1\). Differentiate this identity w.r.t. \(x\): \(u_x+xu_{xx}+yu_{xy}=0\); w.r.t. \(y\): \(xu_{xy}+u_y+yu_{yy}=0\). Multiply by \(x\), \(y\) respectively and add: \((xu_x+yu_y)+x^2u_{xx}+2xyu_{xy}+y^2u_{yy}=0\), so the second expression equals \(-1\).</p></details></div>
+<div class="ex"><p><b>Example 8.</b> If \(u=\tan^{-1}\dfrac{x^3+y^3}{x-y}\), show \(xu_x+yu_y=\sin2u\).</p>
+<details><summary>Solution</summary><p>\(v=\tan u=\frac{x^3+y^3}{x-y}\) is homogeneous of degree \(2\): \(xv_x+yv_y=2v\). But \(v_x=\sec^2u\,u_x\), etc. So \(\sec^2u\,(xu_x+yu_y)=2\tan u\Rightarrow xu_x+yu_y=2\sin u\cos u=\sin2u\).</p></details></div>
+<div class="ex"><p><b>Example 9.</b> If \(u=\sin^{-1}\frac xy+\tan^{-1}\frac yx\), find \(xu_x+yu_y\).</p>
+<details><summary>Solution</summary><p>Both terms are homogeneous of degree \(0\), hence so is \(u\): \(xu_x+yu_y=0\cdot u=0\).</p></details></div>
+
+<h2>5. Jacobians</h2>
+<div class="def">
+<p>For \(u=u(x,y),v=v(x,y)\): \(J=\dfrac{\partial(u,v)}{\partial(x,y)}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}\). Similarly for three functions of three variables. It is the local area/volume scale factor: \(dA_{uv}=|J|\,dA_{xy}\).</p>
+</div>
+<div class="thm">
+<p><b>Theorem 3.</b> (i) \(\dfrac{\partial(u,v)}{\partial(x,y)}\cdot\dfrac{\partial(x,y)}{\partial(u,v)}=1\). (ii) Chain rule: if \(u,v\) depend on \(r,s\), which depend on \(x,y\): \(\frac{\partial(u,v)}{\partial(x,y)}=\frac{\partial(u,v)}{\partial(r,s)}\frac{\partial(r,s)}{\partial(x,y)}\). (iii) <b>Functional dependence:</b> \(u,v\) (differentiable) are functionally dependent (\(\Phi(u,v)=0\)) iff \(J\equiv0\) on an open set (for \(C^1\) functions with \(\nabla\)-rank conditions); \(J\ne0\) allows local inversion.</p>
+<p><i>Proof of (i),(ii).</i> The matrix of partial derivatives of the composite is the product of the matrices of partial derivatives (chain rule), and determinants multiply. Taking the composite \((x,y)\to(u,v)\to(x,y)\), the identity map, gives matrix \(I\), determinant 1. \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 10.</b> Jacobians: polar \(x=r\cos\theta,y=r\sin\theta\); \(x=u(1-v),y=uv\); spherical \(x=r\sin\theta\cos\phi,y=r\sin\theta\sin\phi,z=r\cos\theta\).</p>
+<details><summary>Solution</summary><p>Polar: \(\begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix}=r\). Second: \(\begin{vmatrix}1-v&-u\\v&u\end{vmatrix}=u(1-v)+uv=u\). Spherical: expanding the \(3\times3\) determinant along the \(z\)-row \((\cos\theta,-r\sin\theta,0)\): \(\frac{\partial(x,y,z)}{\partial(r,\theta,\phi)}=r^2\sin\theta\).</p></details></div>
+<div class="ex"><p><b>Example 11.</b> Show \(u=x+y+z\), \(v=x^2+y^2+z^2\), \(w=xy+yz+zx\) are functionally dependent.</p>
+<details><summary>Solution</summary><p>\(\frac{\partial(u,v,w)}{\partial(x,y,z)}=\begin{vmatrix}1&1&1\\2x&2y&2z\\y+z&z+x&x+y\end{vmatrix}\). The identity \(u^2=v+2w\) already shows dependence. In the determinant, \(R_3=u\,R_1-\tfrac12R_2\) since \(y+z=u-x\), \(z+x=u-y\), \(x+y=u-z\). Hence \(J=0\).</p></details></div>
+<div class="ex"><p><b>Example 12.</b> Show \(u=\dfrac{x+y}{1-xy}\), \(v=\tan^{-1}x+\tan^{-1}y\) are functionally dependent.</p>
+<details><summary>Solution</summary><p>\(u_x=\frac{(1-xy)+y(x+y)}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2}\), \(u_y=\frac{1+x^2}{(1-xy)^2}\); \(v_x=\frac1{1+x^2}\), \(v_y=\frac1{1+y^2}\). \(J=u_xv_y-u_yv_x=\frac1{(1-xy)^2}-\frac1{(1-xy)^2}=0\). Indeed \(u=\tan v\).</p></details></div>
+
+<h2>6. Taylor's Theorem in Two Variables</h2>
+<div class="thm">
+<p>If \(f\) has continuous partials up to order \(n+1\) near \((a,b)\), then
+\[f(a+h,b+k)=\sum_{m=0}^{n}\frac1{m!}\Big(h\partial_x+k\partial_y\Big)^mf(a,b)+R_{n+1},\quad R_{n+1}=\frac1{(n+1)!}\big(h\partial_x+k\partial_y\big)^{n+1}f(a+\theta h,b+\theta k).\]
+So \(f(a+h,b+k)=f+(hf_x+kf_y)+\frac12(h^2f_{xx}+2hkf_{xy}+k^2f_{yy})+\cdots\) evaluated at \((a,b)\).</p>
+<p><i>Proof.</i> Let \(g(t)=f(a+th,b+tk)\). By the chain rule \(g^{(m)}(t)=(h\partial_x+k\partial_y)^mf(a+th,b+tk)\). Apply the one-variable Maclaurin formula with Lagrange remainder to \(g\) at \(t=1\). \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 13.</b> Expand \(e^x\cos y\) about \((0,0)\) to second degree.</p>
+<details><summary>Solution</summary><p>\(f=1\), \(f_x=e^x\cos y=1\), \(f_y=-e^x\sin y=0\), \(f_{xx}=1\), \(f_{xy}=-e^x\sin y=0\), \(f_{yy}=-e^x\cos y=-1\). So \(e^x\cos y\approx1+x+\frac12(x^2-y^2)\).</p></details></div>
+
+<h2>7. Maxima and Minima of \(f(x,y)\)</h2>
+<div class="thm">
+<p><b>Necessary:</b> at an interior local extremum with existing partials, \(f_x=f_y=0\) (stationary point).<br>
+<b>Sufficient (second-derivative test).</b> At a stationary point let \(r=f_{xx},s=f_{xy},t=f_{yy}\) and \(D=rt-s^2\).
+<ul><li>\(D>0,r>0\): local minimum. \(D>0,r<0\): local maximum.</li>
+<li>\(D<0\): saddle point (no extremum).</li>
+<li>\(D=0\): inconclusive; examine directly.</li></ul></p>
+<p><i>Proof.</i> By Taylor, \(f(a+h,b+k)-f(a,b)=\frac12(rh^2+2shk+tk^2)+o(h^2+k^2)\). The quadratic form is positive definite iff \(r>0,rt-s^2>0\) (complete the square: \(r(h+\frac srk)^2+\frac{D}rk^2\)); negative definite iff \(r<0,D>0\); indefinite if \(D<0\) (takes both signs, so a saddle). The \(o(\cdot)\) term cannot change sign of a definite form near the point. \(\square\)</p></div>
+<div class="ex"><p><b>Example 14.</b> Extrema of \(f=x^3+y^3-3axy\) (\(a>0\)).</p>
+<details><summary>Solution</summary><p>\(f_x=3x^2-3ay=0\), \(f_y=3y^2-3ax=0\) \(\Rightarrow\) \((0,0)\) and \((a,a)\). \(r=6x,s=-3a,t=6y\). At \((0,0)\): \(D=0-9a^2<0\): saddle. At \((a,a)\): \(D=36a^2-9a^2=27a^2>0\), \(r=6a>0\): minimum, \(f=-a^3\).</p></details></div>
+<div class="ex"><p><b>Example 15.</b> Examine \(f=x^4+y^4-2x^2+4xy-2y^2\).</p>
+<details><summary>Solution</summary><p>\(f_x=4x^3-4x+4y\), \(f_y=4y^3+4x-4y\). Adding: \(x^3+y^3=0\Rightarrow y=-x\). Then \(4x^3-8x=0\Rightarrow x=0,\pm\sqrt2\). Points \((0,0),(\sqrt2,-\sqrt2),(-\sqrt2,\sqrt2)\). \(r=12x^2-4\), \(s=4\), \(t=12y^2-4\). At \((\pm\sqrt2,\mp\sqrt2)\): \(r=t=20\), \(D=400-16>0\): minima, \(f=4+4-4-8-4=-8\). At \((0,0)\): \(D=16-16=0\), inconclusive. Along \(y=x\): \(f=2x^4>0\); along \(y=-x\): \(f=2x^4-8x^2<0\) for small \(x\neq0\). Both signs near origin: no extremum (saddle-like).</p></details></div>
+<div class="ex"><p><b>Example 16.</b> Extrema of \(f=xy(a-x-y)\), \(a>0\).</p>
+<details><summary>Solution</summary><p>\(f_x=y(a-2x-y)\), \(f_y=x(a-x-2y)\). Stationary: \((0,0),(a,0),(0,a)\) and \((\frac a3,\frac a3)\). \(r=-2y,s=a-2x-2y,t=-2x\). At \((\frac a3,\frac a3)\): \(r=t=-\frac{2a}3\), \(s=-\frac a3\), \(D=\frac{4a^2}9-\frac{a^2}9=\frac{a^2}3>0\), \(r<0\): maximum \(\frac{a^3}{27}\). At \((0,0)\): \(D=-a^2<0\); at \((a,0)\): \(r=0,s=-a\): \(D=-a^2<0\); \((0,a)\) similarly saddle.</p></details></div>
+
+<h2>8. Lagrange Multipliers</h2>
+<div class="thm">
+<p><b>Theorem 4.</b> Let \(f,g\) be \(C^1\) and \(\nabla g\ne0\) on \(\{g=0\}\). If \(f\) restricted to \(\{g=0\}\) has a local extremum at \(P\), then \(\nabla f(P)=\lambda\nabla g(P)\) for some \(\lambda\). With several constraints \(g_1=\dots=g_m=0\) (independent gradients): \(\nabla f=\sum\lambda_i\nabla g_i\). Equivalently, \(P\) is a stationary point of \(L=f-\lambda g\) (or \(f+\lambda g\)) with respect to all variables and \(\lambda\).</p>
+<p><i>Proof (idea).</i> Parametrise the constraint curve near \(P\) by \(\gamma(t)\) with \(\gamma(0)=P\). \(f\circ\gamma\) has a local extremum at \(0\), so \(0=\frac d{dt}f(\gamma(t))=\nabla f\cdot\gamma'(0)\). Thus \(\nabla f\perp\) every tangent direction. The tangent space is \(\nabla g^\perp\), so \(\nabla f\parallel\nabla g\). \(\square\)</p>
+</div>
+<div class="note"><p><b>Method.</b> Form \(L=f-\lambda g\) (and \(-\mu h\) for a second constraint). Solve \(L_x=L_y=L_z=0\) with the constraint(s). Eliminate \(\lambda\) (multiply by \(x,y,z\) and add often helps). Decide max/min by the nature of the problem (compact constraint set \(\Rightarrow\) extrema exist) or by the bordered Hessian.</p></div>
+<div class="ex"><p><b>Example 17.</b> Maximise \(x^2y^3z^4\) subject to \(2x+3y+4z=a\) (positive \(x,y,z\)).</p>
+<details><summary>Solution</summary><p>Maximise \(\ln\) of it: \(F=2\ln x+3\ln y+4\ln z-\lambda(2x+3y+4z-a)\). \(\frac2x=2\lambda,\frac3y=3\lambda,\frac4z=4\lambda\Rightarrow x=y=z=\frac1\lambda=t\). Constraint: \(9t=a\), \(t=\frac a9\). Maximum \(=t^9=\big(\frac a9\big)^9\). It is a maximum because the product vanishes on the boundary of the (compact) simplex.</p></details></div>
+<div class="ex"><p><b>Example 18.</b> Maximum volume of a rectangular box inscribed in \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\).</p>
+<details><summary>Solution</summary><p>Volume \(V=8xyz\) (\(x,y,z>0\)). \(L=xyz-\lambda\big(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}-1\big)\). \(yz=\frac{2\lambda x}{a^2}\), etc. Multiply by \(x,y,z\): \(xyz=\frac{2\lambda x^2}{a^2}=\frac{2\lambda y^2}{b^2}=\frac{2\lambda z^2}{c^2}\), so \(\frac{x^2}{a^2}=\frac{y^2}{b^2}=\frac{z^2}{c^2}=\frac13\). \(x=\frac a{\sqrt3}\), etc. \(V_{\max}=\frac{8abc}{3\sqrt3}\).</p></details></div>
+<div class="ex"><p><b>Example 19.</b> Distance from the origin to the plane \(ax+by+cz=d\).</p>
+<details><summary>Solution</summary><p>Minimise \(x^2+y^2+z^2\): \(2x=\lambda a\), \(2y=\lambda b\), \(2z=\lambda c\). Substituting into the constraint: \(\frac\lambda2(a^2+b^2+c^2)=d\), \(\lambda=\frac{2d}{a^2+b^2+c^2}\). Then \(x^2+y^2+z^2=\frac{\lambda^2}{4}(a^2+b^2+c^2)=\frac{d^2}{a^2+b^2+c^2}\). Distance \(\frac{|d|}{\sqrt{a^2+b^2+c^2}}\).</p></details></div>
+<div class="ex"><p><b>Example 20.</b> Minimise \(x^2+y^2+z^2\) subject to \(x+y+z=3\) and \(x+2y+3z=6\) (two constraints).</p>
+<details><summary>Solution</summary><p>\(2x=\lambda+\mu,\ 2y=\lambda+2\mu,\ 2z=\lambda+3\mu\). Note \(x,y,z\) are in arithmetic progression, \(x=y-\frac\mu2,z=y+\frac\mu2\). Constraint 1: \(3y=3\Rightarrow y=1\). Constraint 2: \(x+2y+3z=(y-\frac\mu2)+2y+3(y+\frac\mu2)=6y+\mu=6\Rightarrow\mu=0\). So \(x=y=z=1\), minimum \(3\).</p></details></div>
+
+<h2>9. Common Mistakes and Tricks</h2>
+<ul>
+<li>Limit non-existence: try \(y=mx\) and \(y=x^2\); existence: polar form \(x=r\cos\theta,y=r\sin\theta\) and bound \(|f|\le g(r)\to0\). Straight-line paths alone cannot prove existence (e.g. \(\frac{x^2y}{x^4+y^2}\) tends to \(0\) along all lines but to \(\frac12\) along \(y=x^2\)).</li>
+<li>Existence of partial derivatives \(\not\Rightarrow\) continuity/differentiability. Check \(\frac{f(h,k)-f_xh-f_yk}{\sqrt{h^2+k^2}}\to0\).</li>
+<li>Mixed partials are equal under continuity of \(f_{xy}\) (or \(f_{yx}\)); otherwise compute from the definition at the point.</li>
+<li>Euler: verify homogeneity first (check \(f(tx,ty)\)). For \(u=g(f)\), apply Euler to \(f\) then adjust.</li>
+<li>The second-derivative test fails when \(D=0\); do not conclude.</li>
+<li>Lagrange: when the constraint set is not compact, justify why the critical value is the max/min; solutions with a coordinate zero can be missed if you divide by that variable.</li>
+<li>For the Jacobian, order matters in sign: \(\frac{\partial(u,v)}{\partial(x,y)}=-\frac{\partial(v,u)}{\partial(x,y)}\); integrals use \(|J|\).</li>
+</ul>
+
+<h2>10. Summary / Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>\(df=f_xdx+f_ydy\); \(\frac{dy}{dx}=-\frac{F_x}{F_y}\).</li>
+<li>Euler: \(xf_x+yf_y=nf\); \(x^2f_{xx}+2xyf_{xy}+y^2f_{yy}=n(n-1)f\).</li>
+<li>\(\frac{\partial(u,v)}{\partial(x,y)}\frac{\partial(x,y)}{\partial(u,v)}=1\); polar \(J=r\); spherical \(J=r^2\sin\theta\); \(J=0\iff\) dependence.</li>
+<li>Extrema: \(f_x=f_y=0\); \(rt-s^2>0\) with \(r>0\) min, \(r<0\) max; \(<0\) saddle.</li>
+<li>Lagrange: \(\nabla f=\lambda\nabla g\), \(g=0\).</li>
+</ul>
+</div>
+
+<h2>11. Practice Problems</h2>
+<ol>
+<li>Show \(\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}\) does not exist.<details><summary>Answer</summary>Along \(y=mx\): \(\frac{1-m^2}{1+m^2}\), path dependent.</details></li>
+<li>Show \(u=\ln(x^2+y^2)\) satisfies \(u_{xx}+u_{yy}=0\) (\((x,y)\ne0\)).<details><summary>Answer</summary>\(u_x=\frac{2x}{x^2+y^2}\), \(u_{xx}=\frac{2(y^2-x^2)}{(x^2+y^2)^2}\); \(u_{yy}=\frac{2(x^2-y^2)}{(x^2+y^2)^2}\). Sum \(0\).</details></li>
+<li>If \(u=\dfrac{x^2y^2}{x+y}\), find \(xu_x+yu_y\).<details><summary>Answer</summary>Degree \(3\): \(3u\).</details></li>
+<li>Jacobian \(\frac{\partial(u,v)}{\partial(x,y)}\) for \(u=x^2-y^2,v=2xy\).<details><summary>Answer</summary>\(\begin{vmatrix}2x&-2y\\2y&2x\end{vmatrix}=4(x^2+y^2)\).</details></li>
+<li>\(u=\frac xy\), \(v=x+y\): find \(\frac{\partial(u,v)}{\partial(x,y)}\).<details><summary>Answer</summary>\(\frac1y\cdot1-\big(-\frac x{y^2}\big)\cdot1=\frac{x+y}{y^2}\).</details></li>
+<li>Show \(u=x+y+z\), \(v=xy+yz+zx\), \(w=x^2+y^2+z^2\) are dependent; find the relation.<details><summary>Answer</summary>\(w=u^2-2v\).</details></li>
+<li>Find the minimum of \(f=x^2+y^2+6x+12\).<details><summary>Answer</summary>\(f=(x+3)^2+y^2+3\): min \(3\) at \((-3,0)\) (\(D=4>0\), \(r=2>0\)).</details></li>
+<li>Show that \(f(x,y)=xy(a-x-y)\) has max \(\frac{a^3}{27}\) (Example 16) and find where it is attained if \(a<0\).<details><summary>Answer</summary>At \((\frac a3,\frac a3)\): \(r=-\frac{2a}3>0\) when \(a<0\): it is a minimum with value \(\frac{a^3}{27}\).</details></li>
+<li>Minimise \(x^2+y^2+z^2\) subject to \(x+y+z=3\).<details><summary>Answer</summary>\((1,1,1)\), value \(3\).</details></li>
+<li>Maximise \(xy\) subject to \(x+y=10\).<details><summary>Answer</summary>\(y=x\Rightarrow(5,5)\), \(25\).</details></li>
+<li>Find \(\frac{dy}{dx}\) for \(x^y=y^x\).<details><summary>Answer</summary>\(F=y\ln x-x\ln y\): \(F_x=\frac yx-\ln y\), \(F_y=\ln x-\frac xy\); \(\frac{dy}{dx}=-\frac{y/x-\ln y}{\ln x-x/y}=\frac{y(x\ln y-y)}{x(y\ln x-x)}\).</details></li>
+<li>Expand \(e^x\sin y\) to second degree about \((0,0)\).<details><summary>Answer</summary>\(y+xy\).</details></li>
+<li>Estimate \((1.02)^{3.01}\).<details><summary>Answer</summary>\(f=x^y\) at \((1,3)\): \(f_x=yx^{y-1}=3\), \(f_y=x^y\ln x=0\): \(1+3(0.02)=1.06\).</details></li>
+<li>Show \(f(x,y)=|xy|^{1/2}\) is not differentiable at the origin though \(f_x=f_y=0\) there.<details><summary>Answer</summary>\(f(h,h)/\sqrt{2h^2}=\frac{|h|}{\sqrt2|h|}=\frac1{\sqrt2}\not\to0\).</details></li>
+</ol>
+
+<h2>12. UPSC-Style (PYQ-type) Questions</h2>
+<p><i>Written in the style of past Paper I questions; not reproductions and no year is claimed.</i></p>
+<div class="ex"><p><b>Q1.</b> Define \(f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}\) for \((x,y)\ne(0,0)\), \(f(0,0)=0\). Show that \(f_{xy}(0,0)\ne f_{yx}(0,0)\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 3: \(f_{xy}(0,0)=-1\), \(f_{yx}(0,0)=1\).</p></details></div>
+<div class="ex"><p><b>Q2.</b> If \(u=\tan^{-1}\frac{x^3+y^3}{x-y}\), prove \(xu_x+yu_y=\sin2u\), and find \(x^2u_{xx}+2xyu_{xy}+y^2u_{yy}\). (12 marks)</p>
+<details><summary>Solution</summary><p>First part: Example 8. For the second, differentiate \(xu_x+yu_y=\sin2u\) w.r.t. \(x\) and \(y\), multiply by \(x,y\), add (as in Example 7): \((xu_x+yu_y)+Q=2\cos2u\,(xu_x+yu_y)\) where \(Q\) is the required quantity. So \(Q=\sin2u(2\cos2u-1)=\sin4u-\sin2u\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Show \(u=\frac{x+y}{1-xy}\), \(v=\tan^{-1}x+\tan^{-1}y\) are functionally dependent and find the relation. (8 marks)</p>
+<details><summary>Solution</summary><p>Example 12: \(J=0\), \(u=\tan v\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Find the extrema of \(x^3+y^3-3axy\) and of \(x^4+y^4-2x^2+4xy-2y^2\). (15 marks)</p>
+<details><summary>Solution</summary><p>Examples 14 and 15.</p></details></div>
+<div class="ex"><p><b>Q5.</b> Using Lagrange's method find the maximum volume of a rectangular parallelepiped inscribed in the ellipsoid \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\). (12 marks)</p>
+<details><summary>Solution</summary><p>Example 18: \(\frac{8abc}{3\sqrt3}\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> If \(z=f(x,y)\), \(x=e^u+e^{-v}\), \(y=e^{-u}-e^v\), show that \(z_u-z_v=xz_x-yz_y\). (8 marks)</p>
+<details><summary>Solution</summary><p>\(x_u=e^u,x_v=-e^{-v},y_u=-e^{-u},y_v=-e^v\). \(z_u=e^uz_x-e^{-u}z_y\); \(z_v=-e^{-v}z_x-e^vz_y\). Subtract: \(z_u-z_v=(e^u+e^{-v})z_x-(e^{-u}-e^v)z_y=xz_x-yz_y\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="10-asymptotes-curve-tracing.html">&larr; Previous: 10. Asymptotes, curve tracing</a> | <a href="index.html">Index</a> | <a href="12-riemann-integration.html">Next: 12. Riemann integration &rarr;</a></p>
+</body></html>

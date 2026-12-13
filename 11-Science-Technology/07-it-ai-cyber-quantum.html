@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IT, AI, Cyber, Quantum and Emerging Technologies</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<p><a href="index.html">&larr; Science and Technology index</a></p>
+<h1>7. IT, AI, Cybersecurity, Blockchain, Quantum, 5G/6G, Nanotechnology and Robotics</h1>
+<div class="box"><b>Syllabus coverage.</b><br>
+<b>Prelims:</b> Internet and web basics, cloud, IoT, big data; AI, machine learning, deep learning, generative AI, LLMs; IndiaAI Mission; blockchain, cryptocurrency, CBDC; cyber attacks (malware, ransomware, phishing, DDoS, zero-day); IT Act 2000, DPDP Act 2023, CERT-In, NCIIPC; 5G/6G; quantum computing, QKD, National Quantum Mission; nanotechnology; robotics and drones; semiconductors; supercomputers; Digital India stack (UPI, Aadhaar, ONDC).<br>
+<b>Mains GS3:</b> Awareness in IT, computers, robotics, nano-technology; challenges to internal security through communication networks; role of media and social networking sites; basics of cyber security; money-laundering and its prevention; cybercrime. Also GS2 (e-governance), GS4 (ethics of technology, AI bias, privacy).<br>
+<b>Tamil Nadu angle:</b> Chennai as electronics and IT hub (Sriperumbudur, Oragadam: Foxconn, Dell, Nokia earlier, Samsung, Saint-Gobain); Tidel Park, Siruseri SIPCOT IT Park; Tamil Nadu Semiconductor Mission 2030 (verify); Coimbatore, Hosur; IIT Madras (Shakti RISC-V processor, National Quantum Mission communication hub, Centre for Responsible AI, Tamil-language AI, 5Gi testbed and 5Gi standard); Zoho (Tenkasi, Chennai); Bhashini and Tamil NLP; Tamil Nadu Fibernet; TN Data Centre Policy; Kalaignar Centre of Innovation; Naan Mudhalvan skilling programme; TN AI Mission (verify); Kerala-TN submarine cable landing at Chennai (Chennai is among India's major cable landing stations).<br>
+<b>Time-sensitive note:</b> numbers, rules and company announcements are fast-changing; <i>verify latest</i>.</div>
+
+<h2>Part A &ndash; Detailed Notes</h2>
+<h3>1. First principles: bits, networks, and why digital works</h3>
+<ul>
+<li><b>Bit and information.</b> Everything digital is binary: a bit is 0 or 1. n bits represent 2<sup>n</sup> states (8 bits = 256 values = 1 byte). Shannon (1948): information content of an event with probability p is &minus;log<sub>2</sub>p bits; a fair coin toss = 1 bit. Compression exploits redundancy; encryption hides content. <b>Hash function</b>: maps any data to a fixed-length fingerprint (SHA-256 gives 256 bits); changing one bit of input changes about half of the output bits (avalanche).</li>
+<li><b>Internet architecture:</b> a network of networks using TCP/IP packet switching; data is cut into packets, routed independently, reassembled. IP address (IPv4 = 32 bits about 4.3 billion addresses, exhausted; IPv6 = 128 bits, 2<sup>128</sup> about 3.4&times;10<sup>38</sup>); DNS maps names to IP; HTTP/HTTPS (TLS encryption); Web is a service on the internet (WWW, Tim Berners-Lee at CERN 1989). India: about 950 million internet subscribers, about 1.2 billion mobile connections (verify); one of the world's cheapest mobile data prices; submarine cable landing stations at Mumbai, Chennai, Kochi, Thiruvananthapuram, Tuticorin and others; National Internet Exchange of India (NIXI); .in registry; ICANN.</li>
+<li><b>Cloud computing:</b> on-demand computing (IaaS, PaaS, SaaS); public, private, hybrid; MeghRaj (GI Cloud) in India; data localisation debates. <b>Edge computing</b> processes data near the source. <b>IoT:</b> sensors and devices connected for data and control. <b>Big data:</b> volume, velocity, variety (3 Vs). <b>Digital twin</b>: virtual model of a physical system.</li>
+<li><b>Moore's law</b>: transistor count doubles about every two years (empirical, slowing; modern chips have 3&ndash;5 nm node names and billions of transistors). Limits: heat, quantum tunnelling, cost; solutions: chiplets, 3D stacking, new materials (GaN, SiC), specialised accelerators (GPU, TPU), and quantum computing. <b>Semiconductor</b>: Si with doped regions (n/p) that make diodes and transistors; fabrication on wafers by photolithography; EUV lithography monopoly of ASML (Netherlands); TSMC (Taiwan) fabricates about 90% of the most advanced chips: a geopolitical choke point.</li>
+</ul>
+<h3>2. Digital India ecosystem: the Indian stack</h3>
+<table>
+<tr><th>Element</th><th>Details</th></tr>
+<tr><td>Digital India (2015)</td><td>Pillars: broadband highways, universal phone access, public internet access, e-governance, e-Kranti, information for all, electronics manufacturing, IT for jobs, early harvest. BharatNet: optical fibre to all gram panchayats (Amended BharatNet Programme about Rs 1.39 lakh crore, 2023; verify).</td></tr>
+<tr><td>Aadhaar (2009 UIDAI; Aadhaar Act 2016)</td><td>12-digit biometric ID; Supreme Court (<i>K.S. Puttaswamy (Aadhaar)</i>, Sept 2018) upheld for welfare, struck down s.57 (use by private firms) and linking to bank accounts/mobile; right to privacy (Puttaswamy I, Aug 2017: fundamental right under Art 21).</td></tr>
+<tr><td>UPI (NPCI, 2016)</td><td>Real-time interoperable payment; about 17&ndash;20 billion transactions per month (2025; verify); about 49% of world real-time payments; international linkage (Singapore PayNow, UAE, France, Sri Lanka, Nepal, Bhutan, Mauritius). RuPay; Bharat BillPay; ONDC (Open Network for Digital Commerce).</td></tr>
+<tr><td>DPI (Digital Public Infrastructure)</td><td>Open, interoperable public rails: identity (Aadhaar), payments (UPI), data empowerment (Account Aggregator, DEPA), DigiLocker, CoWIN, GeM, e-Sanjeevani, FASTag, Bhashini (language AI), ONDC, UMANG. India championed DPI at G20 2023 (New Delhi Declaration; Global Digital Public Infrastructure Repository; Social Impact Fund). Benefits: inclusion, cost reduction, scale; risks: exclusion due to authentication failures, data security, vendor dependence.</td></tr>
+<tr><td>Skilling</td><td>Skill India; Digital Literacy Mission (PMGDISHA); Future Skills PRIME; Naan Mudhalvan (TN)</td></tr>
+</table>
+<h3>3. Artificial Intelligence</h3>
+<div class="def"><b>AI.</b> Systems that perform tasks associated with human intelligence: perception, language, reasoning, decision-making. <b>Machine learning (ML)</b> learns patterns from data instead of fixed rules; <b>deep learning</b> uses multi-layer neural networks; <b>generative AI</b> produces text, images, code, audio; <b>Large Language Model (LLM)</b> is a very large neural network (transformer architecture, 2017) trained to predict the next token on huge text corpora.</div>
+<ul>
+<li><b>The maths in one paragraph.</b> A neuron computes y = f(w&middot;x + b). Training adjusts weights w to minimise a loss L(w), by <b>gradient descent</b>: w &larr; w &minus; &eta; &nabla;L (&eta; = learning rate), with gradients computed by backpropagation (chain rule). Linear regression minimises the sum of squared errors, solved by normal equations; classification uses logistic/softmax functions that convert scores into probabilities. Attention computes softmax(QK<sup>T</sup>/&radic;d)V to weight relevant tokens. Risks of statistics: <b>overfitting</b> (model memorises training data), <b>bias</b> from skewed data, <b>hallucination</b> (fluent falsehood) because the objective is plausibility, not truth. Compute scales with parameters &times; data; hence GPUs and data centres (energy and water cost).</li>
+<li><b>Types of learning:</b> supervised (labelled data), unsupervised (patterns/clusters), reinforcement (reward signal; AlphaGo, RLHF). <b>Narrow AI</b> (all today), <b>AGI</b> (human-level generality, hypothetical), <b>ASI</b>. Explainable AI (XAI), federated learning (data stays local), differential privacy, synthetic data, small language models, open-weight vs closed models, multimodal and agentic AI (verify trends).</li>
+<li><b>Applications in India:</b> agriculture (crop advisory, Kisan e-Mitra, AI chatbot for PM-Kisan), healthcare (diabetic retinopathy screening, TB X-ray reading, e-Sanjeevani), education (Bhashini, AI tutors), justice (SUPACE in Supreme Court, SUVAS translation of judgments), governance (Aadhaar fraud detection, GST analytics), weather (Mausam Mission, AI nowcasts), finance (credit scoring), defence (ISR, drone swarms), language (Bhashini and AI4Bharat; BharatGen; Sarvam; Krutrim; Tamil LLM efforts). 
+</li>
+<li><b>Nobel recognition (indicator of the field's weight):</b> Physics 2024 to John Hopfield and Geoffrey Hinton for foundational discoveries in artificial neural networks; Chemistry 2024 (half to Demis Hassabis and John Jumper for AlphaFold protein structure prediction; half to David Baker for computational protein design). Turing Award etc.</li>
+</ul>
+<h3>4. India's AI governance and policy</h3>
+<table>
+<tr><th>Instrument</th><th>Key points</th></tr>
+<tr><td>National Strategy for AI (NITI Aayog, 2018) #AIforAll</td><td>Focus sectors: health, agriculture, education, smart cities, mobility. Responsible AI principles (2021).</td></tr>
+<tr><td><b>IndiaAI Mission</b> (approved March 2024)</td><td>Outlay about Rs 10,372 crore over 5 years; seven pillars: compute capacity (national GPU cluster; initial target 10,000 GPUs, now crossing 34,000 GPUs in empanelled capacity; verify), IndiaAI Innovation Centre (indigenous foundation models), <b>AIKosh</b> datasets platform, application development, FutureSkills, start-up financing, safe and trusted AI (IndiaAI Safety Institute; hub and spoke). Foundation models selected include Sarvam and others (verify). Implemented by IndiaAI (Digital India Corporation business division) under MeitY.</td></tr>
+<tr><td>AI Governance Guidelines (MeitY, Nov 2025; verify)</td><td>Principle-based, innovation-first approach without a separate AI law for now; risk-based, uses existing laws (IT Act, DPDP Act); institutions such as an AI Governance Group and AI Safety Institute (verify).</td></tr>
+<tr><td>India AI Impact Summit</td><td>Hosted in New Delhi, February 2026 (verify outcomes), with themes of people, planet and progress; follows Bletchley (UK 2023), Seoul (2024), Paris (Feb 2025).</td></tr>
+<tr><td>Global</td><td><b>EU AI Act</b> (in force Aug 2024; risk tiers: unacceptable, high, limited, minimal; phased application 2025&ndash;27; fines up to 7% of turnover or EUR 35 million); US Executive Orders (fluctuating); China's generative AI measures (2023); <b>Bletchley Declaration</b> (Nov 2023); UN General Assembly AI resolution (March 2024); Council of Europe Framework Convention on AI (2024); <b>GPAI</b> (Global Partnership on AI; India was Lead Chair 2024; New Delhi Declaration 2023; merged with OECD AI work); UN Global Digital Compact (Sept 2024); UNESCO Recommendation on the Ethics of AI (2021).</td></tr>
+</table>
+<ul>
+<li><b>Issues:</b> deepfakes and misinformation (election integrity; IT Rules 2021 due diligence; draft amendments on synthetic media labelling, 2025; verify), algorithmic bias (caste, gender, language), privacy and data protection, copyright (training on copyrighted data; ANI v OpenAI case in Delhi High Court; DPIIT working paper on AI and copyright, 2025; verify), liability for AI harms, job displacement (IT and BPO; about 5.4 million IT workforce in India; reskilling), concentration of compute and data, environmental footprint, military AI and lethal autonomous weapons, AI in courts and welfare (automated decisions need due process), digital divide and language inclusion (22 scheduled languages; Bhashini).</li>
+</ul>
+<h3>5. Cyber security and cybercrime</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Malware</td><td>Malicious software: virus (attaches to files), worm (self-propagating), Trojan (disguised), spyware, adware, rootkit, logic bomb, keylogger</td></tr>
+<tr><td>Ransomware</td><td>Encrypts data and demands payment (WannaCry 2017 exploited EternalBlue; AIIMS Delhi attack Nov 2022; Colonial Pipeline 2021)</td></tr>
+<tr><td>Phishing / vishing / smishing / spear phishing</td><td>Social-engineering through email/call/SMS; "digital arrest" scams (impersonating police/CBI to extort; 2024&ndash;25; Supreme Court took notice, verify)</td></tr>
+<tr><td>DDoS</td><td>Distributed Denial of Service: flooding a server with traffic from a botnet</td></tr>
+<tr><td>Zero-day</td><td>Vulnerability unknown to the vendor; no patch yet</td></tr>
+<tr><td>APT</td><td>Advanced Persistent Threat: long-term, state-linked intrusion (e.g., attacks on Indian power grid, Kudankulam malware (2019, Dtrack; NPCIL confirmed infection of administrative network), Mumbai blackout allegations 2020)</td></tr>
+<tr><td>Supply chain attack</td><td>Compromising software or hardware vendor (SolarWinds 2020)</td></tr>
+<tr><td>Man-in-the-middle, SQL injection, XSS, credential stuffing, cryptojacking, juice jacking, SIM swap, deepfake fraud, honey trap, logic bomb, steganography</td><td>Technique list; know one-line definitions</td></tr>
+<tr><td>Stuxnet</td><td>Worm (2010) sabotaged Iran's Natanz centrifuges; showed cyber-physical attack feasibility</td></tr>
+<tr><td>Pegasus</td><td>Spyware by NSO Group; Supreme Court technical committee 2021 (no conclusive finding; some phones with malware)</td></tr>
+<tr><td>Dark web, Tor, VPN, cryptocurrency mixers</td><td>Anonymising tools; legitimate privacy uses and criminal markets</td></tr>
+</table>
+<ul>
+<li><b>Legal framework:</b> <b>Information Technology Act, 2000</b> (amended 2008): legal recognition of electronic records and digital signatures; s.43 (damage to computer systems: compensation), s.66 (computer related offences), s.66C identity theft, s.66D cheating by personation, s.66E privacy violation, s.66F cyber terrorism (life imprisonment), s.67 obscenity, s.69 interception and decryption (government), s.69A blocking (upheld in <i>Shreya Singhal v Union of India</i>, 2015, which struck down s.66A as violating Art 19(1)(a)), s.70 protected systems, s.70A NCIIPC, s.70B CERT-In, s.79 intermediary safe harbour (conditional). IT (Intermediary Guidelines and Digital Media Ethics Code) Rules 2021 (significant social media intermediaries, traceability controversy for WhatsApp, grievance officers, 36-hour takedown). Bharatiya Nyaya Sanhita 2023 also covers cyber-enabled fraud; Bharatiya Sakshya Adhiniyam 2023 on electronic evidence.</li>
+<li><b>Institutions:</b> <b>CERT-In</b> (Indian Computer Emergency Response Team; nodal agency; April 2022 directions: report incidents within 6 hours; maintain logs for 180 days; synchronise clocks to NIC/NPL); <b>NCIIPC</b> (National Critical Information Infrastructure Protection Centre; under NTRO; protects sectors like power, banking, telecom, transport, government, strategic enterprises); <b>I4C</b> (Indian Cyber Crime Coordination Centre, MHA, 2018; National Cyber Crime Reporting Portal cybercrime.gov.in and helpline <b>1930</b>; Samanvaya platform; Sahyog portal for takedown notices; CFCFRMS: Citizen Financial Cyber Fraud Reporting and Management System); <b>National Cyber Security Coordinator</b> (NSCS under NSA); <b>Defence Cyber Agency</b> (2019); <b>CSIRT-Fin</b>; <b>Sanchar Saathi</b> (DoT; CEIR for stolen phones, Chakshu for fraud reporting); National Cyber Security Policy 2013 (replacement strategy long pending; verify); Cyber Surakshit Bharat (MeitY); Cyber Swachhta Kendra (botnet cleaning); Digital Personal Data Protection Rules 2025 (notified Nov 2025; phased; verify).</li>
+<li><b>International:</b> Budapest Convention 2001 (India not a signatory, citing sovereignty concerns); UN Convention against Cybercrime adopted Dec 2024, opened for signature in Hanoi Oct 2025 (verify India's status); UN GGE and OEWG norms; Tallinn Manual (non-binding); Quad cyber initiatives; India-US critical and emerging technologies (iCET, renamed TRUST in 2025; verify).</li>
+<li><b>Encryption debate:</b> lawful interception vs end-to-end encryption; message traceability (WhatsApp challenged Rule 4(2)); balance between security and privacy per Puttaswamy proportionality test (legality, legitimate aim, proportionality).</li>
+</ul>
+<h3>6. Data protection: the DPDP Act, 2023</h3>
+<ul>
+<li>Passed August 2023; applies to digital personal data processed in India (and outside if offering goods/services to Indians). Principles: consent that is free, specific, informed, unconditional, unambiguous; notice in English or any of 22 languages; purpose limitation; data minimisation; accuracy; storage limitation; security safeguards; breach notification. <b>Data Principal</b> (individual) rights: access, correction, erasure, grievance redressal, nominate another person. <b>Data Fiduciary</b> (entity), <b>Significant Data Fiduciary</b> (extra duties: DPO, audit, DPIA). <b>Data Protection Board of India</b> (adjudicatory; digital office). Penalties up to Rs 250 crore for security failure. Children (under 18): verifiable parental consent; no tracking or targeted ads. Exemptions for State processing for sovereignty, security, public order (broad). Cross-border transfer allowed except to notified countries (negative list). Amendment to RTI Act s.8(1)(j) controversial (personal information exemption widened). Rules notified Nov 2025 with phased implementation up to 18 months (verify).</li>
+<li><b>Link to Puttaswamy (2017):</b> privacy as fundamental right; Srikrishna Committee 2018; Joint Parliamentary Committee 2021; 2022 Bill withdrawn; Act 2023. Debates on government exemptions, lack of right to data portability and right to be forgotten limited (only erasure), and independence of the Board.</li>
+</ul>
+<h3>7. Blockchain, crypto and digital currency</h3>
+<ul>
+<li><b>Blockchain:</b> a distributed ledger where transactions are grouped in blocks; each block contains the hash of the previous block, so tampering with one block changes all later hashes (immutability). <b>Consensus</b> mechanisms: Proof of Work (Bitcoin; miners solve hash puzzles; high energy; difficulty such that on average one block per 10 minutes), Proof of Stake (Ethereum since Sept 2022 &ldquo;Merge&rdquo;; cuts energy use by about 99%), others. Public (permissionless) vs private (permissioned). <b>Smart contracts</b> are self-executing code on chains. Applications: land records (Andhra Pradesh, Telangana pilots), supply chains, certificates (NPCI, universities), cross-border payments, trade finance. Limits: scalability, privacy, governance, energy, legal ambiguity ("code is law" vs courts).</li>
+<li><b>Cryptocurrency in India:</b> not legal tender; not banned. Supreme Court (<i>Internet and Mobile Association of India v RBI</i>, March 2020) quashed RBI's April 2018 banking ban. Finance Act 2022: <b>30% tax</b> on gains from Virtual Digital Assets (no set-off of losses), <b>1% TDS</b> on transfers above thresholds (s.194S). Crypto entities were brought under PMLA (March 2023) as reporting entities; FIU-IND registration requirements. India's G20 push for global crypto framework (IMF-FSB synthesis paper). Risks: money laundering, terror financing, scams, price volatility, capital flight. 
+</li>
+<li><b>CBDC:</b> <b>e-Rupee</b> (RBI; wholesale pilot Nov 2022; retail pilot Dec 2022; offline and programmability features tested). Token-based vs account-based; designed to complement cash and UPI; privacy and bank disintermediation concerns; RBI Payment Systems Vision 2025.</li>
+<li><b>Other:</b> NFT, Web3, DeFi. Metaverse: immersive shared virtual worlds using AR/VR/XR (augmented overlays digital on real; virtual replaces environment); Apple Vision, Meta Quest; use in training, medicine; privacy and addiction issues.</li>
+</ul>
+<h3>8. Communication technology: 5G, 6G, spectrum</h3>
+<ul>
+<li><b>Generations:</b> 1G analogue voice; 2G digital voice (GSM) and SMS; 3G mobile data; 4G LTE (all-IP broadband); 5G (eMBB enhanced mobile broadband, URLLC ultra-reliable low latency about 1 ms, mMTC massive machine-type communication); 6G (expected about 2030; terahertz, AI-native networks, integrated sensing and communication, non-terrestrial networks).</li>
+<li><b>Physics:</b> bandwidth and Shannon capacity C = B log<sub>2</sub>(1 + S/N). Higher frequency bands (mmWave 24&ndash;47 GHz) give larger B (very high speeds) but short range and poor penetration (path loss grows with frequency); low bands (700 MHz) have long range; mid-band (3.3&ndash;3.67 GHz) is the 5G sweet spot. Beamforming and massive MIMO use many antennas; <b>network slicing</b> carves virtual networks. <b>NSA</b> (non-standalone: 5G radio on 4G core) vs <b>SA</b> (standalone 5G core). <b>Open RAN</b> disaggregates radio hardware and software to reduce vendor lock-in.</li>
+<li><b>India:</b> 5G launched 1 Oct 2022 at India Mobile Congress; Spectrum auction July 2022 (about Rs 1.5 lakh crore; bands 600 MHz to 26 GHz; Jio, Airtel, Vodafone Idea, Adani Data Networks for captive networks); Jio uses SA; Airtel NSA-initially. Over 4.5 lakh 5G sites, more than 99% districts covered (verify). Indigenous <b>5Gi</b> standard (IIT Madras with IIT Bombay/Kanpur; adopted by ITU as a 3GPP-compatible variant for rural coverage, 2021). <b>Bharat 6G Vision</b> (March 2023; Bharat 6G Alliance; aim: 10% of global 6G patents by 2030). BSNL's indigenous 4G stack (TCS, C-DoT, Tejas Networks; launched 2025; verify). <b>Telecommunications Act 2023</b> (replaced the Indian Telegraph Act 1885 and Wireless Telegraphy Act 1933; administrative assignment of spectrum for satcom and other uses, user protection, right of way, interception provisions, Digital Bharat Nidhi replacing USOF). TRAI regulates tariff; DoT licenses; TEC standards. Satcom: GMPCS licences; spectrum allocation for Starlink, OneWeb, Jio-SES (verify).</li>
+<li><b>Health and safety concerns:</b> non-ionising radiation; WHO/ICNIRP limits; India adopted stricter limits (1/10th of ICNIRP) in 2008. <b>Trusted sources:</b> concerns about Huawei and ZTE exclusion (India's Trusted Telecom Portal; National Security Directive on Telecom Sector 2021).</li>
+</ul>
+<h3>9. Quantum technology</h3>
+<div class="def"><b>Qubit.</b> The quantum analogue of a bit, in a state &alpha;|0&rang; + &beta;|1&rang; with |&alpha;|<sup>2</sup> + |&beta;|<sup>2</sup> = 1 (superposition). n qubits can hold a superposition of 2<sup>n</sup> basis states; 300 qubits correspond to more states than atoms in the visible universe, though measurement yields only n classical bits. <b>Entanglement</b>: correlations between qubits stronger than any classical correlation (Bell's theorem). <b>Decoherence</b>: loss of quantum information through interaction with environment; hence cryogenic temperatures (about 15 millikelvin for superconducting qubits; dilution refrigerators).</div>
+<ul>
+<li><b>Hardware routes:</b> superconducting circuits (IBM, Google, Indian efforts at TIFR), trapped ions (IonQ), photonic (PsiQuantum, China's Jiuzhang), neutral atoms, spin qubits in silicon, topological (Microsoft; contested). Google's Willow chip (Dec 2024) demonstrated below-threshold error correction. Quantum supremacy/advantage claims: Google Sycamore 2019; China's Zuchongzhi. Noisy Intermediate-Scale Quantum (NISQ) era; <b>fault-tolerant</b> quantum computers need thousands of physical qubits for each logical qubit.</li>
+<li><b>Algorithms:</b> <b>Shor's algorithm</b> factors large integers in polynomial time, breaking RSA and elliptic-curve cryptography (security of RSA rests on difficulty of factoring); <b>Grover's algorithm</b> gives quadratic speed-up for search (halving symmetric key strength; AES-256 remains OK). Applications: drug and materials simulation, optimisation (logistics), financial modelling. <b>Harvest now, decrypt later</b> threat drives migration to <b>post-quantum cryptography</b> (NIST standards 2024: ML-KEM (Kyber), ML-DSA (Dilithium), SLH-DSA (SPHINCS+)).</li>
+<li><b>Quantum communication:</b> <b>QKD</b> (Quantum Key Distribution; BB84 protocol): eavesdropping disturbs quantum states and is detectable (no-cloning theorem). China's Micius satellite (2016) and Beijing-Shanghai 2,000 km backbone. India: ISRO demonstrated free-space QKD over 300 m (2021); DRDO-IIT Delhi entanglement-based free-space QKD over 1 km (2022); C-DOT, TIFR; SETS Chennai (Society for Electronic Transactions and Security) works on quantum-safe communication and post-quantum cryptography.</li>
+<li><b>National Quantum Mission (NQM):</b> approved 19 April 2023; outlay Rs 6,003.65 crore for 2023-24 to 2030-31 (8 years) under DST; goals: develop intermediate-scale quantum computers with 50&ndash;1,000 physical qubits in 8 years on superconducting and photonic platforms; satellite-based secure quantum communications between ground stations over 2,000 km within India and long-distance links with other countries; inter-city QKD over 2,000 km; multi-node quantum networks with quantum memories; magnetometers and atomic clocks for precision timing and navigation; design and synthesis of quantum materials. Four <b>Thematic Hubs (T-Hubs)</b> at premier institutions: quantum computing (IISc Bengaluru with IISER Pune etc.), quantum communication (IIT Madras with C-DOT, supported by SETS; Tamil Nadu), quantum sensing and metrology (IIT Bombay), quantum materials and devices (IIT Delhi). Hubs announced in Sept 2024. Amaravati Quantum Valley (Andhra Pradesh; IBM Quantum System Two; TCS; L&amp;T; verify progress). QpiAI (Bengaluru; 25-qubit Indus, April 2025; verify).</li>
+<li><b>Nobel:</b> Physics 2022 (Aspect, Clauser, Zeilinger: entanglement experiments); Physics 2025 awarded to John Clarke, Michel Devoret and John Martinis for macroscopic quantum tunnelling and energy quantisation in an electric circuit (verify); International Year of Quantum Science and Technology 2025 (UN). Quantum is also a strategic technology: US export controls; China leadership in quantum communication; EU Quantum Flagship.</li>
+</ul>
+<h3>10. Nanotechnology, advanced materials and robotics</h3>
+<ul>
+<li><b>Nanotechnology:</b> engineering at 1&ndash;100 nm (1 nm = 10<sup>&minus;9</sup> m; a hair is about 80,000 nm wide). At this scale surface-area-to-volume ratio (3/r for a sphere) increases sharply and quantum effects appear (colour changes with size). <b>Materials:</b> fullerenes (C60), carbon nanotubes (stronger than steel in tensile strength at about a sixth of the weight), <b>graphene</b> (one-atom-thick carbon sheet; Nobel 2010 Geim and Novoselov), quantum dots (Nobel Chemistry 2023: Bawendi, Brus, Ekimov; used in QLED displays), nanoparticles of silver and titanium dioxide (antimicrobial, sunscreens), nanocomposites, nanomedicine (targeted drug delivery, liposomes), nano-fertilisers (IFFCO Nano Urea (liquid, 2021) and Nano DAP; efficacy debates), water purification (membranes, nano-silver), electronics (FinFET, nano-wires), sensors. <b>Risks:</b> nanotoxicity (inhalation, bioaccumulation), environmental persistence, regulatory gaps; ethical concerns of equity and surveillance. <b>India:</b> Nano Mission (DST, 2007; Rs 1,000 crore), INST Mohali, Centre for Nano and Soft Matter Sciences Bengaluru, Nano Science Parks; Bhabha Atomic Research Centre; Indian nanotech publication share high (third in publications; verify). <b>Applications to know:</b> self-cleaning glass (TiO<sub>2</sub>), drug-eluting stents, carbon-nanotube ropes.</li>
+<li><b>Robotics:</b> sense-think-act systems. Industrial robots (India's robot density about 7 per 10,000 workers vs about 470 in South Korea; verify); service and medical robots (surgical da Vinci; SSI Mantra indigenous surgical robot), exoskeletons, <b>cobots</b>, humanoids (Vyommitra for Gaganyaan; Sophia; Mitra), military (DRDO Daksh bomb disposal, Muntra), agriculture robots, delivery drones. Asimov's three laws (fiction). <b>Drones:</b> Drone Rules 2021 (liberalised; Digital Sky platform; green/yellow/red zones; no permit for nano drones below 250 g in some conditions); PLI for drones and components (Rs 120 crore, 2021); import ban on foreign drones (Feb 2022); Kisan drones subsidy; Namo Drone Didi (Rs 1,261 crore; 15,000 women SHGs; 2024&ndash;26); Drone Shakti; SVAMITVA drone mapping; Medicine from the Sky; Operation Sindoor-era counter-drone push (verify). <b>3D printing/additive manufacturing</b>: National Strategy on Additive Manufacturing 2022; used by Agnikul, in construction (IIT Madras-based Tvasta built the first 3D printed house in India, Chennai 2020; verify). <b>AR/VR, IoT, digital twins, edge, autonomous vehicles</b>.</li>
+</ul>
+<h3>11. Semiconductors and computing hardware</h3>
+<ul>
+<li><b>India Semiconductor Mission (ISM)</b>, Dec 2021, Rs 76,000 crore under the Programme for Development of Semiconductors and Display Ecosystem; fiscal support of 50% of project cost for fabs and ATMP/OSAT (pari passu), Design Linked Incentive (DLI) scheme, Semicon India Future Design. Approved projects (verify): Tata Electronics-PSMC fab at Dholera, Gujarat (about Rs 91,000 crore; 28&ndash;110 nm; 50,000 wafers per month); Micron ATMP at Sanand (Gujarat); Tata Semiconductor Assembly and Test (TSAT) at Jagiroad, Assam; CG Power-Renesas-Stars at Sanand; Kaynes at Sanand; HCL-Foxconn (Jewar, UP; display driver chips, 2025). First Made-in-India chips reported in 2025 (Vikram 3201 processor by ISRO SCL; verify). ISM 2.0 is anticipated (verify). Semiconductor Laboratory (SCL), Mohali (ISRO) modernisation. <b>Design</b>: India supplies about 20% of world's chip design engineers; <b>SHAKTI</b> RISC-V processors (IIT Madras), <b>VEGA</b> (C-DAC), <b>DHRUV64</b>; RISC-V open instruction set avoids licensing fees (strategic).</li>
+<li><b>Electronics manufacturing:</b> mobile phone production (about $50 billion+; India second-largest mobile producer; Tamil Nadu a leading electronics exporting state, Foxconn Sriperumbudur, Pegatron, Tata Electronics Hosur); PLI for large-scale electronics; Electronics Component Manufacturing Scheme (2025; Rs 22,919 crore; verify); Modified Special Incentive Package; National Policy on Electronics 2019.</li>
+<li><b>Supercomputing:</b> National Supercomputing Mission (2015; C-DAC and IISc; target 70 supercomputers); PARAM Siddhi-AI, Param Pravega (IISc), Pratyush and Mihir (IITM Pune and NCMRWF for weather), Arka and Arunika (2025, verify). Global ranking: no Indian machine in the top 100 recently (verify).</li>
+</ul>
+<h3>12. Challenges and way forward</h3>
+<ul>
+<li>Skill gaps (AI talent, semiconductor engineers), research funding (GERD about 0.65% of GDP), data access and quality, compute scarcity and import dependence for GPUs, language diversity, cyber capacity (few trained cyber professionals; about 1 million shortage; verify), regulatory coordination (MeitY, DoT, RBI, SEBI), digital divide (gender, rural), job displacement, deepfake harms, balance of innovation and rights.</li>
+<li>Way forward: build open indigenous foundation models and small, efficient domain models for Indian languages; compute public goods for universities; national cyber strategy and mandatory breach reporting for critical sectors; post-quantum migration roadmap by 2030 for critical systems; ethical AI audits for high-risk uses (health, credit, welfare, policing); light-touch but adaptive regulation; semiconductor ecosystem (materials, gases, equipment); strengthen DPDP Board independence; digital literacy and cyber hygiene campaigns.</li>
+</ul>
+
+<h2>Part B &ndash; Prelims Focus</h2>
+<h3>Quick facts and trap statements</h3>
+<ul>
+<li>IT Act 2000; s.66A struck down 2015 (Shreya Singhal); s.69A blocking upheld; s.70A NCIIPC; s.70B CERT-In; 66F cyber terrorism.</li>
+<li>CERT-In under MeitY; NCIIPC under NTRO (PMO/NSA domain); I4C under MHA; helpline 1930; Sanchar Saathi under DoT.</li>
+<li>DPDP Act 2023 is not yet a full right to be forgotten; it has a right to erasure. Data Protection Board is not a regulator with rule-making; it adjudicates. Penalty ceiling Rs 250 crore.</li>
+<li>India has no dedicated AI law (as of latest known; verify); EU AI Act is the first comprehensive law, risk-based.</li>
+<li>IndiaAI Mission is under MeitY, about Rs 10,372 crore; NITI Aayog authored the 2018 AI strategy.</li>
+<li>5G launched 1 October 2022. 5Gi is an indigenous variant. Bharat 6G Vision: March 2023.</li>
+<li>National Quantum Mission: 2023, Rs 6,003.65 crore, DST; four T-Hubs; 2,000 km quantum communication goal; 50&ndash;1000 qubits in 8 years. Not ISRO's.</li>
+<li>QKD detects eavesdropping; it does not encrypt data with quantum computing; it distributes keys.</li>
+<li>Bitcoin uses PoW; Ethereum PoS since 2022. Crypto is taxed in India (30% + 1% TDS) but not legal tender.</li>
+<li>e-Rupee is RBI's CBDC, not a cryptocurrency (centralised).</li>
+<li>Budapest Convention: India is not a party.</li>
+<li>Nano: 1&ndash;100 nm; Nano Mission 2007 by DST; Nano urea by IFFCO.</li>
+<li>Drone Rules 2021 replaced UAS Rules 2021 (March) and the 2018 CAR; Digital Sky.</li>
+<li>Graphene: one atom thick, Nobel 2010; fullerene C60 Nobel Chemistry 1996; quantum dots Chemistry 2023.</li>
+<li>Zero-day = vulnerability unknown to vendor. Ransomware = encryption for ransom. Worm self-replicates; virus needs host.</li>
+</ul>
+<h3>Prelims MCQs</h3>
+
+<p><b>Q1.</b> Which section of the Information Technology Act, 2000 was struck down by the Supreme Court in 2015?<br>(a) Section 69A (b) Section 66A (c) Section 79 (d) Section 66F</p>
+<details><summary>Answer</summary><b>(b)</b>. <i>Shreya Singhal v Union of India</i>: vague and violates freedom of speech. Section 69A was upheld.</details>
+
+<p><b>Q2.</b> CERT-In 2022 directions require service providers to:<br>(a) report cyber incidents within 6 hours and maintain logs for 180 days<br>(b) report within 6 days and maintain logs for 60 days<br>(c) share encryption keys with CERT-In<br>(d) store all data only in India for 5 years</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q3.</b> Consider the following regarding the National Quantum Mission:<br>1. Its outlay is about Rs 6,000 crore over eight years.<br>2. It aims at intermediate-scale quantum computers with 50&ndash;1000 physical qubits.<br>3. It is implemented by ISRO alone.<br>(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3</p>
+<details><summary>Answer</summary><b>(a)</b>. DST nodal; hubs in IISc, IIT Madras, IIT Bombay, IIT Delhi.</details>
+
+<p><b>Q4.</b> Shor's algorithm threatens:<br>(a) RSA and elliptic curve public-key cryptography<br>(b) one-time pads<br>(c) AES-256 directly<br>(d) hashing alone</p>
+<details><summary>Answer</summary><b>(a)</b>. Symmetric ciphers are weakened only quadratically by Grover.</details>
+
+<p><b>Q5.</b> Quantum Key Distribution relies on the principle that:<br>(a) measuring a quantum state disturbs it, so eavesdropping is detectable<br>(b) qubits travel faster than light<br>(c) classical keys can be cloned perfectly<br>(d) it uses factoring</p>
+<details><summary>Answer</summary><b>(a)</b>. No-cloning theorem.</details>
+
+<p><b>Q6.</b> Which of the following best describes "hallucination" in generative AI?<br>(a) Generation of plausible-sounding but factually incorrect output<br>(b) Hardware overheating<br>(c) Model encryption<br>(d) Data compression</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q7.</b> Which of the following is true of the EU AI Act?<br>(a) It is the first comprehensive legal framework on AI, classifying systems by risk<br>(b) It bans all AI<br>(c) It is a non-binding UN code<br>(d) It applies only within India</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q8.</b> The "Bletchley Declaration" (2023) was adopted at:<br>(a) AI Safety Summit in the UK (b) G20 Delhi (c) UNGA New York (d) BRICS Johannesburg</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q9.</b> In the Proof of Work blockchain:<br>(a) validators are chosen by the amount of cryptocurrency staked<br>(b) miners compete to find a hash below a target to add a block<br>(c) no consensus is needed<br>(d) blocks are not linked</p>
+<details><summary>Answer</summary><b>(b)</b>.</details>
+
+<p><b>Q10.</b> Which of the following statements about crypto in India is correct?<br>(a) Crypto assets are legal tender<br>(b) Gains from virtual digital assets are taxed at 30% with TDS of 1% on transfers<br>(c) Crypto is entirely banned by statute<br>(d) RBI issues private cryptocurrencies</p>
+<details><summary>Answer</summary><b>(b)</b>. Finance Act 2022; check later changes (verify).</details>
+
+<p><b>Q11.</b> 5Gi technology refers to:<br>(a) an indigenous 5G standard developed by IIT Madras and others, accepted by ITU<br>(b) Jio's brand<br>(c) a satellite internet<br>(d) 5G on 700 MHz only</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q12.</b> Which feature of 5G allows operators to create multiple virtual networks on shared physical infrastructure?<br>(a) Network slicing (b) Roaming (c) Multiplexing only (d) Beamsteering only</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q13.</b> The Digital Personal Data Protection Act 2023 provides for:<br>1. Data Protection Board of India<br>2. Penalties up to Rs 250 crore<br>3. Verifiable parental consent for processing children's data<br>(a) 1 and 2 only (b) 2 and 3 only (c) 1 and 3 only (d) 1, 2 and 3</p>
+<details><summary>Answer</summary><b>(d)</b>.</details>
+
+<p><b>Q14.</b> Which one of the following institutions is the nodal agency for the protection of critical information infrastructure in India?<br>(a) CERT-In (b) NCIIPC (c) I4C (d) NASSCOM</p>
+<details><summary>Answer</summary><b>(b)</b>. Under NTRO, s.70A.</details>
+
+<p><b>Q15.</b> A "zero-day" vulnerability is:<br>(a) a flaw unknown to the software vendor and with no patch available<br>(b) a virus that erases data in a day<br>(c) a DDoS attack lasting 24 hours<br>(d) a phishing email on the first day of the month</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q16.</b> The India Semiconductor Mission is under:<br>(a) the Ministry of Electronics and Information Technology (b) Ministry of Commerce (c) DRDO (d) Ministry of Heavy Industries</p>
+<details><summary>Answer</summary><b>(a)</b>. Rs 76,000 crore, Dec 2021.</details>
+
+<p><b>Q17.</b> Which Indian processor family is based on the open RISC-V ISA developed at IIT Madras?<br>(a) SHAKTI (b) VIKRAM only (c) ARM Cortex (d) Intel 8086</p>
+<details><summary>Answer</summary><b>(a)</b>. Also C-DAC's VEGA is RISC-V.</details>
+
+<p><b>Q18.</b> "Digital arrest" refers to:<br>(a) a cyber fraud in which criminals impersonate law enforcement and coerce victims on video calls to transfer money<br>(b) a legal procedure under CrPC<br>(c) an e-court arrest warrant<br>(d) house arrest with GPS</p>
+<details><summary>Answer</summary><b>(a)</b>. No such legal procedure exists.</details>
+
+<p><b>Q19.</b> Which of the following is a feature of the UPI system?<br>(a) interoperability of bank accounts via virtual payment addresses on NPCI's platform<br>(b) uses blockchain to settle<br>(c) is operated by RBI directly<br>(d) works only with credit cards</p>
+<details><summary>Answer</summary><b>(a)</b>. NPCI operates; UPI is not blockchain-based.</details>
+
+<p><b>Q20.</b> The Nobel Prize in Physics 2024 recognised foundational work on:<br>(a) artificial neural networks (Hopfield and Hinton) (b) quantum dots (c) graphene (d) gravitational waves</p>
+<details><summary>Answer</summary><b>(a)</b>.</details>
+
+<p><b>Q21.</b> The term "nano" refers to a scale of:<br>(a) 10<sup>&minus;6</sup> m (b) 10<sup>&minus;9</sup> m (c) 10<sup>&minus;12</sup> m (d) 10<sup>&minus;3</sup> m</p>
+<details><summary>Answer</summary><b>(b)</b>.</details>
+
+<p><b>Q22.</b> With 10 bits, the number of distinct values that can be represented is:<br>(a) 100 (b) 512 (c) 1024 (d) 2048</p>
+<details><summary>Answer</summary><b>(c)</b>. 2<sup>10</sup>.</details>
+
+<p><b>Q23.</b> Which of the following is NOT a technique used in cyber attacks?<br>(a) SQL injection (b) Phishing (c) Honey-potting by defenders as a trap (d) Credential stuffing</p>
+<details><summary>Answer</summary><b>(c)</b>. A honeypot is a defensive decoy system; "honey trap" is a different social-engineering tactic.</details>
+
+<p><b>Q24.</b> The Telecommunications Act 2023:<br>(a) replaces the Indian Telegraph Act 1885 and enables administrative allocation of spectrum for specified uses including satellite services<br>(b) bans foreign investment in telecom<br>(c) abolishes TRAI<br>(d) governs only broadcasting</p>
+<details><summary>Answer</summary><b>(a)</b>. Verify rules notified.</details>
+
+<h2>Part C &ndash; Mains Focus</h2>
+<h3>Themes and dimensions</h3>
+<ul>
+<li><b>Economic:</b> IT-BPM sector (about 7% of GDP; about 5.4 million workforce), start-ups, DPI as growth driver, semiconductors, compute; job displacement vs productivity; gig economy.</li>
+<li><b>Security:</b> cyber warfare, critical infrastructure (power, banking, health), data sovereignty, supply-chain trust (Chinese equipment), social media-driven radicalisation, deepfakes; terror financing via crypto; interception and encryption; quantum threat to cryptography.</li>
+<li><b>Ethical:</b> privacy vs surveillance; bias and fairness; accountability and transparency (explainability); autonomy and consent; deception (deepfakes); human oversight in welfare and justice; environmental cost; digital exclusion; AI and dignity of labour; children's online safety.</li>
+<li><b>Governance and federalism:</b> multiple regulators; state IT policies (Tamil Nadu: Semiconductor Mission, AI hub); RTI vs privacy; e-governance and last-mile delivery.</li>
+<li><b>International:</b> technology as geopolitics (chip export controls, TSMC, Quad); India as a voice of Global South on DPI and AI at G20; standards (3GPP, ITU); data flows; Budapest vs UN convention.</li>
+</ul>
+<h3>Mains questions with outlines</h3>
+<ol>
+<li><b>Discuss India's approach to AI governance. Is a light-touch approach adequate? (GS3, 250 words)</b><details><summary>Outline</summary>IndiaAI Mission pillars; 2018 strategy; absence of AI law; use of IT Act and DPDP; guidelines; compare EU, US, China; risk areas (deepfakes, bias, copyright, liability); recommend risk-tiered obligations in high-risk sectors, audit, AI safety institute, sandboxes, grievance mechanism; innovation-rights balance.</details></li>
+<li><b>Examine the opportunities and challenges of Generative AI for Indian governance and education. (GS3/GS2, 15 marks)</b><details><summary>Outline</summary>Use cases (Bhashini translation, SUPACE, tutoring, citizen helplines); challenges (hallucination, bias, privacy, digital divide, plagiarism, job impact); safeguards (human in the loop, data protection, language equity, capacity building).</details></li>
+<li><b>Cyber threats to critical infrastructure: assess India's preparedness. (GS3, 250 words)</b><details><summary>Outline</summary>Examples: AIIMS 2022 ransomware, Kudankulam malware, power grid probes; institutions (NCIIPC, CERT-In, NCSC, DCA); gaps: absent national cyber strategy update, skills, supply-chain trust, private-sector reporting, fragmentation, MSME hygiene; remedies: sectoral CERTs, mandatory audits, red teaming, indigenisation (OS, chips), international cooperation, cyber insurance.</details></li>
+<li><b>Evaluate the DPDP Act 2023 against the Puttaswamy privacy framework. (GS2/3, 250 words)</b><details><summary>Outline</summary>Strengths: consent, rights, Board, penalties, children. Weaknesses: broad State exemptions (s.17), RTI amendment, limited independence of Board, absence of data portability and right to be forgotten, no regulation of surveillance, notified-country transfer model. Test: legality, necessity, proportionality. Suggestions: narrow exemptions, oversight, independent appointments.</details></li>
+<li><b>What is quantum computing? How does it impact cryptography and national security? What is India doing? (GS3, 250 words)</b><details><summary>Outline</summary>Qubit, superposition, entanglement; Shor and RSA; harvest now decrypt later; PQC migration; QKD; NQM details; hubs; challenges (decoherence, talent, fabrication); global race; recommendations.</details></li>
+<li><b>Digital Public Infrastructure is India's soft power. Discuss with opportunities and risks. (GS2/3, 250 words)</b><details><summary>Outline</summary>Aadhaar, UPI, CoWIN, ONDC, DigiLocker; G20 DPI repository; exports to Singapore, UAE, Sri Lanka; benefits; risks: exclusion, security, data misuse, concentration, interoperability, fiscal costs; governance safeguards.</details></li>
+<li><b>Blockchain and cryptocurrencies: opportunities and regulatory dilemmas. (GS3, 15 marks)</b><details><summary>Outline</summary>Technology; uses beyond crypto; risks (AML, terror finance, volatility); India's mixed stance (tax but no law); CBDC option; G20 framework; recommended comprehensive regulation, consumer protection, tax clarity.</details></li>
+<li><b>Semiconductors are the new oil. Evaluate India's semiconductor strategy. (GS3, 250 words)</b><details><summary>Outline</summary>Strategic importance; Taiwan concentration; ISM incentives; fabs and OSATs; ecosystem gaps (water, power, materials, talent, equipment); design strengths; partnerships with US, Japan, Taiwan; Tamil Nadu and Gujarat; realistic timeline.</details></li>
+<li><b>Deepfakes and misinformation: discuss the legal, technological and societal responses. (GS3/GS4, 150 words)</b><details><summary>Outline</summary>Harms (elections, women, fraud); IT Rules; platform liability; watermarking/labelling; detection; media literacy; free speech limits; global approaches.</details></li>
+<li><b>5G and 6G: strategic and developmental implications for India. (GS3)</b><details><summary>Outline</summary>Speed, latency, IoT, industry 4.0; rural 5Gi; spectrum pricing; telecom finances; trusted vendors; 6G alliance, patents, standards; health concerns; satcom.</details></li>
+</ol>
+<h3>Model Answer 1 (150 words)</h3>
+<p><b>Q. Deepfakes and misinformation: discuss the legal, technological and societal responses.</b></p>
+<div class="box">Deepfakes are AI-generated synthetic media that convincingly imitate real persons. They threaten electoral integrity, women's dignity (non-consensual imagery), financial fraud (voice-cloned scams) and public order. <b>Legal:</b> existing provisions under the IT Act (ss.66C, 66D, 66E, 67), BNS on forgery and defamation, IT Rules 2021 (due diligence, quick takedown) and proposed labelling norms for synthetic content; courts have granted personality-rights injunctions. The DPDP Act offers consent-based protection. <b>Technological:</b> watermarking and content provenance (C2PA), detection models, platform moderation and authentication of official content. <b>Societal:</b> media and digital literacy, fact-checking networks, accountability of political parties, and quick grievance redress (1930 helpline). Challenges include detection lag, free-speech concerns and cross-border platforms. A calibrated approach combining labelling mandates, platform duty of care, penal deterrence and public awareness is needed, without over-censorship.</div>
+<h3>Model Answer 2 (250 words)</h3>
+<p><b>Q. What is quantum computing? How does it impact cryptography and national security? What is India doing?</b></p>
+<div class="box"><b>Introduction.</b> Quantum computers use qubits that exist in superposition and become entangled, so n qubits can manipulate 2<sup>n</sup> amplitudes at once. For particular problems they offer large speed-ups over classical machines.<br>
+<b>Impact on cryptography.</b> Public-key systems (RSA, ECC) rely on difficulty of factoring or discrete logarithms; Shor's algorithm solves these in polynomial time on a sufficiently large fault-tolerant machine. Grover's algorithm only halves symmetric key strength, so AES-256 stays secure. Adversaries may <i>harvest now, decrypt later</i> encrypted government, banking and defence traffic, making migration to post-quantum cryptography urgent.<br>
+<b>National security.</b> Quantum sensing (gyroscopes, magnetometers) can improve navigation without GPS and detect submarines; quantum communication offers eavesdropping-detectable links; simulations speed materials and drug discovery; strategic dependence on others can create vulnerabilities.<br>
+<b>India's efforts.</b> The National Quantum Mission (2023; about Rs 6,003 crore to 2030-31) targets 50&ndash;1000 qubit systems, 2,000 km satellite-based and fibre quantum communication, sensing and materials, via four hubs at IISc, IIT Madras, IIT Bombay and IIT Delhi. DRDO-IIT Delhi and ISRO have demonstrated free-space QKD; state initiatives such as Amaravati Quantum Valley support industry.<br>
+<b>Challenges.</b> Decoherence and error correction, cryogenic fabrication, talent, funding scale versus the US and China.<br>
+<b>Way forward.</b> Adopt NIST-type PQC standards in critical systems by 2030, build foundry capacity, industry-academia partnerships and export-control awareness.<br>
+<b>Conclusion.</b> Quantum is both a disruptive threat and a strategic opportunity; preparedness must precede capability.</div>
+
+<h3>Keywords for answers</h3>
+<p>Digital public infrastructure &middot; interoperability &middot; algorithmic bias &middot; explainability &middot; human-in-the-loop &middot; data sovereignty &middot; proportionality test &middot; critical information infrastructure &middot; zero trust &middot; post-quantum cryptography &middot; harvest now decrypt later &middot; compute divide &middot; open-source models &middot; risk-based regulation &middot; sandbox &middot; chokepoint &middot; fabless design &middot; trusted telecom &middot; digital exclusion &middot; Aadhaar &middot; UPI &middot; Bhashini &middot; privacy by design.</p>
+
+<h2>Part D &ndash; Revision Sheet</h2>
+<div class="box">
+<ul>
+<li>Maths: n bits = 2<sup>n</sup> values; Shannon C = B log<sub>2</sub>(1+S/N); gradient descent w &larr; w &minus; &eta;&nabla;L; RSA hardness = factoring, broken by Shor; hash = fixed-length fingerprint.</li>
+<li>AI: IndiaAI Mission (March 2024; about Rs 10,372 crore; compute, AIKosh, foundation models, safety institute); NITI 2018; AI Impact Summit Feb 2026 (verify); EU AI Act risk tiers; Bletchley 2023; GPAI.</li>
+<li>Cyber: IT Act 2000 (66A struck 2015; 69A; 70A; 70B; 66F); CERT-In (6 hrs, 180 days logs); NCIIPC (NTRO); I4C (1930); Sanchar Saathi; DPDP Act 2023 (Board, Rs 250 crore, children); Puttaswamy 2017; Budapest Convention not signed.</li>
+<li>Blockchain: hash-linked blocks; PoW vs PoS; crypto tax 30% + 1% TDS; e-Rupee pilots Dec 2022.</li>
+<li>Telecom: 5G on 1 Oct 2022; 5Gi; Bharat 6G Vision 2023; Telecom Act 2023; satcom spectrum administrative allocation.</li>
+<li>Quantum: qubit, superposition, entanglement, decoherence; Shor/Grover; QKD; PQC (NIST 2024); NQM (19 Apr 2023; Rs 6,003.65 crore; 4 T-hubs; IIT Madras for communication).</li>
+<li>Nano: 1&ndash;100 nm; Nano Mission 2007; graphene; nano urea. Robotics and drones: Drone Rules 2021; PLI; Namo Drone Didi; Vyommitra.</li>
+<li>Semiconductors: ISM Rs 76,000 crore; Tata-PSMC Dholera; Micron Sanand; SHAKTI RISC-V; National Supercomputing Mission.</li>
+<li>Tamil Nadu: Chennai electronics and IT hubs, IIT Madras 5Gi/Shakti/quantum, Naan Mudhalvan, SETS, Zoho.</li>
+<li>Verify latest: AI guidelines, DPDP Rules phases, GPU numbers, fab progress, crypto rules, UN cybercrime convention status.</li>
+</ul></div>
+
+<p>&larr; <a href="06-defence-nuclear.html">Previous: Defence and Nuclear</a> | <a href="08-ipr-sci-policy.html">Next: IPR and Science Policy &rarr;</a></p>
+</body></html>

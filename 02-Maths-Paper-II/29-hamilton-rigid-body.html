@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29. Hamilton's Equations, Moments of Inertia and Rigid Body Motion</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>29. Hamilton's Equations, Moments of Inertia and Rigid Body Motion</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Variational principle (Hamilton's principle) and the Euler-Lagrange equation; Legendre transformation; Hamiltonian and Hamilton's canonical equations; cyclic coordinates and conservation; Poisson brackets (basic); moment and product of inertia; parallel and perpendicular axis theorems; principal axes and momental ellipsoid; standard moments of inertia; angular momentum and kinetic energy of a rigid body; motion about a fixed axis (compound pendulum); motion of a rigid body in two dimensions (rolling, sliding ladder, pulleys with inertia).</p>
+<p><b>Prerequisites:</b> Chapter 28 (Lagrange's equations, generalized momentum), single and double integrals, integration by parts, basic vector algebra.</p>
+<p><b>UPSC question style:</b> (i) "Derive Hamilton's equations / write the Hamiltonian of a given system and obtain the equations of motion" (10-15 marks); (ii) calculate the moment of inertia of a standard body (ellipse, sphere, cone, triangle) and use parallel/perpendicular axis theorems; (iii) a two-dimensional rigid-body problem solved by Lagrange's equations or by \(I\ddot\theta=\)torque; (iv) a variational question (Euler's equation for a functional, shortest path, brachistochrone).</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Lagrange's equations are \(n\) second-order ODEs. Hamilton's formulation trades them for \(2n\) first-order equations in the <i>phase space</i> \((q,p)\), treating coordinates and momenta symmetrically. This is the language of statistical mechanics and quantum theory, makes conservation laws transparent, and the variational principle behind both formulations says nature extremises the action. The second half of the chapter supplies the data needed to write \(T\) for solid bodies: the moment of inertia, which plays for rotation the role mass plays for translation.</p>
+
+<h2>2. Calculus of Variations and Hamilton's Principle</h2>
+<div class="def"><p>For a function \(q(t)\) on \([t_1,t_2]\) the <b>action</b> is \(S[q]=\displaystyle\int_{t_1}^{t_2}L(q,\dot q,t)\,dt\). <b>Hamilton's principle</b>: of all paths with the same end-points \(q(t_1),q(t_2)\) the actual motion of a holonomic system with potential forces makes \(S\) stationary: \(\delta S=0\).</p></div>
+
+<div class="thm"><p><b>Theorem (Euler-Lagrange equation).</b> If \(q(t)\) makes \(S=\int_{t_1}^{t_2}L(q,\dot q,t)\,dt\) stationary among smooth curves with fixed end-points, then
+\[\frac{d}{dt}\frac{\partial L}{\partial\dot q}-\frac{\partial L}{\partial q}=0.\]
+(For \(n\) coordinates, one such equation for each \(q_j\).)</p>
+<p><b>Proof.</b> Take any smooth \(\eta(t)\) with \(\eta(t_1)=\eta(t_2)=0\) and consider \(q_\varepsilon=q+\varepsilon\eta\). Then \(\phi(\varepsilon)=S[q_\varepsilon]\) has a stationary point at \(\varepsilon=0\):
+\[0=\phi'(0)=\int_{t_1}^{t_2}\Big(\frac{\partial L}{\partial q}\eta+\frac{\partial L}{\partial\dot q}\dot\eta\Big)dt=\Big[\frac{\partial L}{\partial\dot q}\eta\Big]_{t_1}^{t_2}+\int_{t_1}^{t_2}\Big(\frac{\partial L}{\partial q}-\frac{d}{dt}\frac{\partial L}{\partial\dot q}\Big)\eta\,dt.\]
+The boundary term vanishes since \(\eta=0\) at both ends. The integral vanishes for every such \(\eta\); by the fundamental lemma of the calculus of variations (if \(\int g\eta=0\) for all such \(\eta\) and \(g\) is continuous, then \(g\equiv0\); otherwise choose \(\eta=g\,(t-t_1)^2(t-t_2)^2\) to get \(\int g^2(\cdot)^2>0\)) the bracket is identically 0. &#9632;</p></div>
+
+<div class="note"><p>The same equation for a general functional \(J=\int_a^bF(x,y,y')dx\) is \(\dfrac{d}{dx}F_{y'}-F_y=0\). <b>Special cases:</b> (i) \(F\) independent of \(y\): \(F_{y'}=\) const. (ii) \(F\) independent of \(x\) (Beltrami identity): \(F-y'F_{y'}=\) const. This is the analogue of the energy integral.</p></div>
+
+<div class="ex"><p><b>Example 1.</b> Show that the shortest path between two points in a plane is a straight line.</p>
+<details><summary>Solution</summary>
+<p>\(J=\int\sqrt{1+y'^2}\,dx\), \(F=\sqrt{1+y'^2}\) independent of \(y\), so \(F_{y'}=\dfrac{y'}{\sqrt{1+y'^2}}=c\), whence \(y'\) is constant and \(y=mx+b\). &#9632;</p></details></div>
+
+<div class="ex"><p><b>Example 2 (brachistochrone).</b> A bead slides from rest from \(O\) down a smooth curve under gravity. Find the curve of quickest descent to a given point.</p>
+<details><summary>Solution</summary>
+<p>Take \(y\) downward from \(O\). Speed \(v=\sqrt{2gy}\); time \(J=\int\dfrac{\sqrt{1+y'^2}}{\sqrt{2gy}}dx\). \(F\) has no explicit \(x\): \(F-y'F_{y'}=\dfrac{1}{\sqrt{2gy}\sqrt{1+y'^2}}=\) const, so \(y(1+y'^2)=2R\) (a constant). Put \(y'=\cot(\psi/2)\): \(y=2R\sin^2(\psi/2)=R(1-\cos\psi)\), and \(dx=\dfrac{dy}{y'}=R(1-\cos\psi)\,d\psi\), so \(x=R(\psi-\sin\psi)\). This is a cycloid through \(O\) with cusp at \(O\).</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Find the extremal of \(\int_0^1(y'^2+12xy)\,dx\) with \(y(0)=0,y(1)=1\).</p>
+<details><summary>Solution</summary>
+<p>\(F_y=12x\), \(F_{y'}=2y'\). Euler: \(2y''=12x\Rightarrow y''=6x\Rightarrow y=x^3+c_1x+c_2\). \(y(0)=0\Rightarrow c_2=0\); \(y(1)=1\Rightarrow c_1=0\). So \(y=x^3\).</p></details></div>
+
+<h2>3. Hamilton's Canonical Equations</h2>
+<div class="def"><p>Let \(p_j=\partial L/\partial\dot q_j\) (generalized momenta). If the matrix \(\partial^2L/\partial\dot q_j\partial\dot q_k\) is non-singular (true for \(L=T-V\), where it is the positive definite matrix \((a_{jk})\)), the relations can be inverted: \(\dot q_j=\dot q_j(q,p,t)\). The <b>Hamiltonian</b> is the Legendre transform
+\[H(q,p,t)=\sum_jp_j\dot q_j-L,\]
+expressed as a function of \((q,p,t)\).</p></div>
+
+<div class="thm"><p><b>Theorem (Hamilton's equations).</b> For a holonomic system obeying Lagrange's equations,
+\[\dot q_j=\frac{\partial H}{\partial p_j},\qquad\dot p_j=-\frac{\partial H}{\partial q_j},\qquad\frac{\partial H}{\partial t}=-\frac{\partial L}{\partial t}.\]
+Moreover \(\dfrac{dH}{dt}=\dfrac{\partial H}{\partial t}\).</p>
+<p><b>Proof.</b> Take the total differential of \(H=\sum p_j\dot q_j-L(q,\dot q,t)\):
+\[dH=\sum_j(\dot q_j\,dp_j+p_j\,d\dot q_j)-\sum_j\Big(\frac{\partial L}{\partial q_j}dq_j+\frac{\partial L}{\partial\dot q_j}d\dot q_j\Big)-\frac{\partial L}{\partial t}dt.\]
+Since \(p_j=\partial L/\partial\dot q_j\), the \(d\dot q_j\) terms cancel. Lagrange's equation says \(\partial L/\partial q_j=\dot p_j\). So \(dH=\sum_j(\dot q_j\,dp_j-\dot p_j\,dq_j)-\dfrac{\partial L}{\partial t}dt\). But \(H=H(q,p,t)\) means \(dH=\sum(\frac{\partial H}{\partial q_j}dq_j+\frac{\partial H}{\partial p_j}dp_j)+\frac{\partial H}{\partial t}dt\). Comparing coefficients of the independent differentials gives the three relations. Finally \(\dfrac{dH}{dt}=\sum(\frac{\partial H}{\partial q_j}\dot q_j+\frac{\partial H}{\partial p_j}\dot p_j)+\frac{\partial H}{\partial t}=\sum(-\dot p_j\dot q_j+\dot q_j\dot p_j)+\frac{\partial H}{\partial t}=\frac{\partial H}{\partial t}\). &#9632;</p></div>
+
+<div class="thm"><p><b>Corollaries.</b> (a) If \(H\) has no explicit \(t\), \(H\) is constant. (b) If, in addition, constraints are scleronomic and \(V\) is velocity-independent, \(H=T+V\) (shown in Chapter 28: \(\sum p_j\dot q_j=2T\)). (c) If \(q_k\) does not occur in \(H\) (cyclic), \(\dot p_k=0\) so \(p_k\) is constant.</p></div>
+
+<div class="note"><p><b>Recipe for the Hamiltonian.</b> (1) Write \(L\). (2) Compute \(p_j=\partial L/\partial\dot q_j\). (3) Solve for \(\dot q_j\) in terms of \(p\). (4) Substitute into \(H=\sum p_j\dot q_j-L\) <i>so that no \(\dot q\) remains</i>. For \(T=\tfrac12\sum a_{jk}\dot q_j\dot q_k\): \(H=\tfrac12\sum(a^{-1})_{jk}p_jp_k+V\). (5) Write the \(2n\) equations.</p></div>
+
+<h3>Poisson brackets (basics)</h3>
+<div class="def"><p>For functions \(F,G\) of \((q,p,t)\): \(\{F,G\}=\sum_j\Big(\dfrac{\partial F}{\partial q_j}\dfrac{\partial G}{\partial p_j}-\dfrac{\partial F}{\partial p_j}\dfrac{\partial G}{\partial q_j}\Big)\). Then \(\{q_j,p_k\}=\delta_{jk}\), \(\{q_j,q_k\}=\{p_j,p_k\}=0\).</p></div>
+<div class="thm"><p><b>Theorem.</b> Along motion, \(\dfrac{dF}{dt}=\{F,H\}+\dfrac{\partial F}{\partial t}\). Hence \(F\) (without explicit \(t\)) is conserved iff \(\{F,H\}=0\); also \(\dot q_j=\{q_j,H\}\), \(\dot p_j=\{p_j,H\}\).</p>
+<p><b>Proof.</b> \(\dfrac{dF}{dt}=\sum(\frac{\partial F}{\partial q_j}\dot q_j+\frac{\partial F}{\partial p_j}\dot p_j)+\frac{\partial F}{\partial t}=\sum(\frac{\partial F}{\partial q_j}\frac{\partial H}{\partial p_j}-\frac{\partial F}{\partial p_j}\frac{\partial H}{\partial q_j})+\frac{\partial F}{\partial t}\). &#9632;</p></div>
+
+<h2>4. Solved Examples: Hamiltonians</h2>
+
+<div class="ex"><p><b>Example 4 (harmonic oscillator).</b> Write \(H\) and solve Hamilton's equations for \(L=\tfrac12m\dot x^2-\tfrac12kx^2\).</p>
+<details><summary>Solution</summary>
+<p>\(p=m\dot x\), \(\dot x=p/m\). \(H=p\dot x-L=\dfrac{p^2}{m}-\dfrac{p^2}{2m}+\dfrac12kx^2=\dfrac{p^2}{2m}+\dfrac12kx^2\). Equations: \(\dot x=p/m\), \(\dot p=-kx\). Eliminating \(p\): \(\ddot x=-\frac kmx\), \(x=A\cos(\omega t+\delta)\), \(\omega=\sqrt{k/m}\). The phase-space orbits \(\dfrac{p^2}{2mE}+\dfrac{x^2}{2E/k}=1\) are ellipses.</p></details></div>
+
+<div class="ex"><p><b>Example 5 (particle in polar coordinates, central force).</b> Obtain \(H\) and the equations for \(L=\tfrac12m(\dot r^2+r^2\dot\theta^2)-V(r)\).</p>
+<details><summary>Solution</summary>
+<p>\(p_r=m\dot r\), \(p_\theta=mr^2\dot\theta\). \(H=\dfrac{p_r^2}{2m}+\dfrac{p_\theta^2}{2mr^2}+V(r)\). Equations: \(\dot r=p_r/m\); \(\dot\theta=p_\theta/(mr^2)\); \(\dot p_r=\dfrac{p_\theta^2}{mr^3}-V'(r)\); \(\dot p_\theta=-\partial H/\partial\theta=0\). So \(p_\theta=\) const, \(H=E\) const.</p></details></div>
+
+<div class="ex"><p><b>Example 6 (spherical pendulum).</b> Obtain \(H\) and Hamilton's equations.</p>
+<details><summary>Solution</summary>
+<p>\(L=\tfrac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+mgl\cos\theta\). \(p_\theta=ml^2\dot\theta\), \(p_\phi=ml^2\sin^2\theta\,\dot\phi\).
+\[H=\frac{p_\theta^2}{2ml^2}+\frac{p_\phi^2}{2ml^2\sin^2\theta}-mgl\cos\theta.\]
+\(\dot\theta=\dfrac{p_\theta}{ml^2}\), \(\dot\phi=\dfrac{p_\phi}{ml^2\sin^2\theta}\), \(\dot p_\theta=\dfrac{p_\phi^2\cos\theta}{ml^2\sin^3\theta}-mgl\sin\theta\), \(\dot p_\phi=0\).</p></details></div>
+
+<div class="ex"><p><b>Example 7 (bead on a rotating hoop).</b> Find \(H\) for \(L=\tfrac12ma^2(\dot\theta^2+\omega^2\sin^2\theta)+mga\cos\theta\). Is \(H=T+V\)? Is \(H\) conserved?</p>
+<details><summary>Solution</summary>
+<p>\(p=ma^2\dot\theta\). \(H=p\dot\theta-L=\dfrac{p^2}{2ma^2}-\tfrac12ma^2\omega^2\sin^2\theta-mga\cos\theta\). Since \(\partial H/\partial t=0\), \(H\) is conserved. But \(T+V=\dfrac{p^2}{2ma^2}+\tfrac12ma^2\omega^2\sin^2\theta-mga\cos\theta\ne H\) because the constraint is time-dependent (rheonomic), so \(H\ne E\). The equations: \(\dot\theta=\dfrac p{ma^2}\), \(\dot p=ma^2\omega^2\sin\theta\cos\theta-mga\sin\theta\).</p></details></div>
+
+<div class="ex"><p><b>Example 8 (Atwood's machine).</b> Find \(H\) and \(\ddot x\).</p>
+<details><summary>Solution</summary>
+<p>\(L=\tfrac12(m_1+m_2)\dot x^2+(m_1-m_2)gx\). \(p=(m_1+m_2)\dot x\). \(H=\dfrac{p^2}{2(m_1+m_2)}-(m_1-m_2)gx\). \(\dot x=\dfrac p{m_1+m_2}\), \(\dot p=(m_1-m_2)g\) so \(\ddot x=\dfrac{m_1-m_2}{m_1+m_2}g\).</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> A particle of mass \(m\) moves in the \((x,y)\) plane with \(H=\dfrac{p_x^2+p_y^2}{2m}+\tfrac12k(x^2+y^2)\), show that \(J=xp_y-yp_x\) is conserved using Poisson brackets, and verify with a direct calculation.</p>
+<details><summary>Solution</summary>
+<p>\(\{J,H\}=\dfrac{\partial J}{\partial x}\dfrac{\partial H}{\partial p_x}+\dfrac{\partial J}{\partial y}\dfrac{\partial H}{\partial p_y}-\dfrac{\partial J}{\partial p_x}\dfrac{\partial H}{\partial x}-\dfrac{\partial J}{\partial p_y}\dfrac{\partial H}{\partial y}=p_y\frac{p_x}m+(-p_x)\frac{p_y}m-(-y)(kx)-x(ky)=0\). Direct: \(\dot J=\dot xp_y+x\dot p_y-\dot yp_x-y\dot p_x=\frac{p_xp_y}m-kxy-\frac{p_yp_x}m+kyx=0\). &#10003; Rotational symmetry of \(H\) gives conservation of angular momentum.</p></details></div>
+
+<div class="ex"><p><b>Example 10 (obtain \(H\) when \(T\) has cross-terms).</b> For the small-oscillation double pendulum \(L=ml^2(\dot\theta_1^2+\tfrac12\dot\theta_2^2+\dot\theta_1\dot\theta_2)-\tfrac12mgl(2\theta_1^2+\theta_2^2)\), find \(H\).</p>
+<details><summary>Solution</summary>
+<p>\(T=\tfrac12\dot{\mathbf q}^TM\dot{\mathbf q}\) with \(M=ml^2\begin{pmatrix}2&1\\1&1\end{pmatrix}\). \(p=M\dot q\), \(H=\tfrac12p^TM^{-1}p+V\). \(M^{-1}=\dfrac1{ml^2}\begin{pmatrix}1&-1\\-1&2\end{pmatrix}\) (\(\det\) of \(\begin{pmatrix}2&1\\1&1\end{pmatrix}\) is 1). Hence
+\[H=\frac{p_1^2-2p_1p_2+2p_2^2}{2ml^2}+\tfrac12mgl(2\theta_1^2+\theta_2^2).\]
+Check: \(p_1=ml^2(2\dot\theta_1+\dot\theta_2)\), \(p_2=ml^2(\dot\theta_1+\dot\theta_2)\): \(p_1-p_2=ml^2\dot\theta_1\), \(2p_2-p_1=ml^2\dot\theta_2\); \(\dot\theta_1=\partial H/\partial p_1=(p_1-p_2)/ml^2\) &#10003;, \(\dot\theta_2=\partial H/\partial p_2=(2p_2-p_1)/ml^2\) &#10003;.</p></details></div>
+
+<div class="ex"><p><b>Example 11 (a rolling cylinder, Hamiltonian form).</b> Write \(H\) for the cylinder of Chapter 28, Example 9, and solve.</p>
+<details><summary>Solution</summary>
+<p>\(L=\tfrac34m\dot x^2+mgx\sin\alpha\). \(p=\tfrac32m\dot x\). \(H=\dfrac{p^2}{3m}-mgx\sin\alpha\). \(\dot x=\dfrac{2p}{3m}\), \(\dot p=mg\sin\alpha\). So \(p=mg\sin\alpha\,t\) (starting from rest), \(\dot x=\tfrac23g\sin\alpha\,t\): acceleration \(\tfrac23g\sin\alpha\).</p></details></div>
+
+<h2>5. Moment of Inertia</h2>
+<div class="def"><p>For particles \(m_i\) at perpendicular distances \(r_i\) from a line \(\ell\), the <b>moment of inertia</b> about \(\ell\) is \(I=\sum m_ir_i^2\) (continuous body: \(I=\int r^2\,dm\)). The <b>radius of gyration</b> \(k\) is defined by \(I=Mk^2\). The <b>product of inertia</b> in the \(xy\)-plane is \(\sum m_ix_iy_i\). With axes \(x,y,z\): \(A=\sum m(y^2+z^2)\), \(B=\sum m(z^2+x^2)\), \(C=\sum m(x^2+y^2)\), \(D=\sum myz\), \(E=\sum mzx\), \(F=\sum mxy\).</p></div>
+
+<div class="thm"><p><b>Theorem (parallel axes).</b> If \(I_G\) is the moment of inertia about an axis through the centre of mass \(G\) and \(I\) about a parallel axis at distance \(d\), then \(I=I_G+Md^2\).</p>
+<p><b>Proof.</b> Take \(G\) as origin, axis through \(G\) along \(z\), and the parallel axis through \((a,b)\), \(d^2=a^2+b^2\). \(I=\sum m[(x-a)^2+(y-b)^2]=\sum m(x^2+y^2)-2a\sum mx-2b\sum my+(a^2+b^2)\sum m\). As \(G\) is the origin, \(\sum mx=\sum my=0\), so \(I=I_G+Md^2\). &#9632;</p></div>
+
+<div class="thm"><p><b>Theorem (perpendicular axes, plane lamina).</b> For a lamina in the \(xy\)-plane, \(I_z=I_x+I_y\).</p>
+<p><b>Proof.</b> For a point \((x,y,0)\): distance squared from \(z\)-axis \(=x^2+y^2\); from \(x\)-axis \(=y^2\); from \(y\)-axis \(=x^2\). Sum with weights \(m\). &#9632;</p></div>
+
+<div class="thm"><p><b>Theorem (moment about an arbitrary axis).</b> About a line through the origin with direction cosines \((l,m,n)\),
+\[I=Al^2+Bm^2+Cn^2-2Dmn-2Enl-2Flm.\]
+</p><p><b>Proof.</b> The square of the distance of \((x,y,z)\) from the line is \(r^2-(lx+my+nz)^2=(x^2+y^2+z^2)(l^2+m^2+n^2)-(lx+my+nz)^2=(y^2+z^2)l^2+(z^2+x^2)m^2+(x^2+y^2)n^2-2yz\,mn-2zx\,nl-2xy\,lm\). Multiply by mass and sum. &#9632;</p></div>
+
+<div class="def"><p><b>Principal axes.</b> At a point \(O\), the axes for which \(D=E=F=0\) (the inertia matrix is diagonal) are the <i>principal axes</i>; \(A,B,C\) are then the <i>principal moments</i> (they are the eigenvalues of the inertia matrix). Any body has at least three mutually perpendicular principal axes at any point; an axis of symmetry is principal. The <b>momental ellipsoid</b> at \(O\) is \(Ax^2+By^2+Cz^2-2Dyz-2Ezx-2Fxy=1\); the radius vector in direction \((l,m,n)\) has length \(1/\sqrt I\). (It is an ellipsoid since \(I>0\) for every direction.)</p></div>
+
+<h3>Standard results</h3>
+<table>
+<tr><th>Body (mass \(M\))</th><th>Axis</th><th>\(I\)</th></tr>
+<tr><td>Thin uniform rod, length \(l\)</td><td>perpendicular, through centre / through end</td><td>\(\frac{Ml^2}{12}\) / \(\frac{Ml^2}{3}\)</td></tr>
+<tr><td>Rectangular lamina \(a\times b\)</td><td>through centre, parallel to side \(b\) (so \(\perp\) to side \(a\))</td><td>\(\frac{Ma^2}{12}\)</td></tr>
+<tr><td>Rectangular lamina \(a\times b\)</td><td>perpendicular to plane through centre</td><td>\(\frac{M(a^2+b^2)}{12}\)</td></tr>
+<tr><td>Circular ring, radius \(a\)</td><td>axis \(\perp\) plane / diameter</td><td>\(Ma^2\) / \(\tfrac12Ma^2\)</td></tr>
+<tr><td>Circular disc, radius \(a\)</td><td>axis \(\perp\) plane / diameter</td><td>\(\tfrac12Ma^2\) / \(\tfrac14Ma^2\)</td></tr>
+<tr><td>Elliptic lamina, semi-axes \(a,b\)</td><td>major axis / minor axis / \(\perp\) plane</td><td>\(\frac{Mb^2}4\) / \(\frac{Ma^2}4\) / \(\frac{M(a^2+b^2)}4\)</td></tr>
+<tr><td>Solid sphere, radius \(a\)</td><td>diameter</td><td>\(\tfrac25Ma^2\)</td></tr>
+<tr><td>Hollow sphere (thin shell)</td><td>diameter</td><td>\(\tfrac23Ma^2\)</td></tr>
+<tr><td>Solid cylinder, radius \(a\), length \(h\)</td><td>own axis / transverse through centre</td><td>\(\tfrac12Ma^2\) / \(M(\frac{a^2}4+\frac{h^2}{12})\)</td></tr>
+<tr><td>Solid cone, base radius \(a\)</td><td>axis</td><td>\(\tfrac3{10}Ma^2\)</td></tr>
+<tr><td>Rectangular block \(2a,2b,2c\)</td><td>axis through centre parallel to the edge \(2c\)</td><td>\(\frac{M(a^2+b^2)}{3}\)</td></tr>
+</table>
+
+<div class="ex"><p><b>Example 12.</b> Derive the moment of inertia of a uniform rod about a perpendicular axis through its end and through its centre.</p>
+<details><summary>Solution</summary>
+<p>Mass per unit length \(\rho=M/l\). About the end: \(I=\int_0^l\rho x^2dx=\rho l^3/3=Ml^2/3\). About the centre: \(\int_{-l/2}^{l/2}\rho x^2dx=\rho\cdot\frac{2}{3}\frac{l^3}8=\frac{Ml^2}{12}\). Check by parallel axes: \(\frac{Ml^2}{12}+M(l/2)^2=\frac{Ml^2}3\). &#10003;</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Show that the moment of inertia of a uniform solid sphere about a diameter is \(\tfrac25Ma^2\).</p>
+<details><summary>Solution</summary>
+<p>Slice into discs perpendicular to the axis at height \(x\), radius \(\sqrt{a^2-x^2}\), thickness \(dx\), mass \(dm=\rho\pi(a^2-x^2)dx\). The disc's moment about the axis is \(\tfrac12dm\,(a^2-x^2)\). So
+\[I=\tfrac12\rho\pi\int_{-a}^a(a^2-x^2)^2dx=\tfrac12\rho\pi\cdot\tfrac{16}{15}a^5=\tfrac{8}{15}\pi\rho a^5.\]
+With \(M=\tfrac43\pi\rho a^3\): \(I=\tfrac25Ma^2\). (The integral: \(\int_{-a}^a(a^4-2a^2x^2+x^4)dx=2a^5-\tfrac43a^5+\tfrac25a^5=\tfrac{16}{15}a^5\).)</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Find the moment of inertia of a uniform elliptic lamina \(x^2/a^2+y^2/b^2\le1\) about its major axis and about the axis perpendicular to its plane through the centre.</p>
+<details><summary>Solution</summary>
+<p>Surface density \(\sigma=M/(\pi ab)\). Put \(x=ar\cos t,\ y=br\sin t\), \(dA=ab\,r\,dr\,dt\). \(I_x=\sigma\iint y^2dA=\sigma ab^3\int_0^1r^3dr\int_0^{2\pi}\sin^2t\,dt=\sigma ab^3\cdot\tfrac14\cdot\pi=\dfrac{M}{\pi ab}\cdot\dfrac{\pi ab^3}4=\dfrac{Mb^2}4\). Similarly \(I_y=\dfrac{Ma^2}4\). Perpendicular axes: \(I_z=\dfrac{M(a^2+b^2)}4\).</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> A uniform cube of mass \(M\) and edge \(a\): find the moment of inertia about a diagonal. Is the answer different for other axes through the centre?</p>
+<details><summary>Solution</summary>
+<p>About an axis through the centre parallel to an edge, treat as 3D block with \(a=b=c=a/2\) in the table: \(\frac{M(a^2/4+a^2/4)}{3}=\frac{Ma^2}6\). By symmetry \(A=B=C=\tfrac{Ma^2}6\), and the products vanish (\(\sum mxy=0\) by symmetry about the \(x\)-planes). So \(I=Al^2+Bm^2+Cn^2=\tfrac{Ma^2}6(l^2+m^2+n^2)=\tfrac{Ma^2}6\) for <i>every</i> axis through the centre, including a diagonal. The momental ellipsoid is a sphere.</p></details></div>
+
+<div class="ex"><p><b>Example 16.</b> A uniform square lamina of side \(a\), mass \(M\). Find the moment of inertia about (i) a diagonal; (ii) the in-plane line through a vertex parallel to the other diagonal.</p>
+<details><summary>Solution</summary>
+<p>Centre: \(I_z=\dfrac{M(a^2+a^2)}{12}=\dfrac{Ma^2}6\). The two diagonals are in-plane perpendicular axes of equal moment (symmetry), so by the perpendicular-axis theorem \(2I_d=\dfrac{Ma^2}6\), \(I_d=\dfrac{Ma^2}{12}\). (ii) The line through a vertex parallel to the other diagonal is at distance \(d=a/\sqrt2\) from the diagonal (half the diagonal length is \(a/\sqrt2\)). Parallel axes: \(I=\dfrac{Ma^2}{12}+M\dfrac{a^2}2=\dfrac{7Ma^2}{12}\).</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> Principal axes: a body has \(A=B=C=I_0\) about axes \(x,y,z\) and \(F=\sum mxy=\tfrac{I_0}2\), others zero. Find the principal moments.</p>
+<details><summary>Solution</summary>
+<p>The inertia matrix is \(\begin{pmatrix}I_0&-F&0\\-F&I_0&0\\0&0&I_0\end{pmatrix}\) (off-diagonal entries are minus the products). Eigenvalues: \(I_0\) (about \(z\)), and \(I_0\pm F\), since \(\begin{pmatrix}I_0&-F\\-F&I_0\end{pmatrix}(1,\pm1)^T=(I_0\mp F)(1,\pm1)^T\). So principal moments \(\tfrac12I_0\) along \((1,1,0)/\sqrt2\), \(\tfrac32I_0\) along \((1,-1,0)/\sqrt2\), and \(I_0\) along \(z\). (Sum \(=3I_0\) preserved: the trace is invariant.)</p></details></div>
+
+<h2>6. Rigid Body Dynamics (Fixed Axis and Plane Motion)</h2>
+<p>For a rigid body rotating with angular velocity \(\omega\) about a <b>fixed axis</b>, each particle has speed \(r_i\omega\). Thus
+\[T=\tfrac12I\omega^2,\qquad L_{\rm axis}=I\omega,\qquad I\dot\omega=N\ (\text{torque about axis}).\]
+<div class="thm"></p><p><b>Theorem (plane motion, Koenig).</b> For a body moving parallel to a fixed plane, with centre of mass \(G\) of velocity \(\mathbf v_G\) and angular velocity \(\omega\), 
+\[T=\tfrac12Mv_G^2+\tfrac12I_G\omega^2,\qquad M\mathbf a_G=\mathbf F_{\rm ext},\qquad I_G\dot\omega=N_G.\]
+</p><p><b>Proof.</b> Write \(\mathbf r_i=\mathbf r_G+\boldsymbol\rho_i\) with \(\sum m_i\boldsymbol\rho_i=0\). Then \(T=\tfrac12\sum m_i|\mathbf v_G+\dot{\boldsymbol\rho}_i|^2=\tfrac12Mv_G^2+\mathbf v_G\cdot\frac{d}{dt}\sum m_i\boldsymbol\rho_i+\tfrac12\sum m_i\dot\rho_i^2\); the cross-term is 0; \(|\dot{\boldsymbol\rho}_i|=\rho_i\omega\) for a rigid body (\(\rho_i\) measured from \(G\) in the plane) so the last term is \(\tfrac12I_G\omega^2\). The equations are Newton's second law for the system and the moment equation about \(G\) (angular momentum \(I_G\omega\)). &#9632;</p></div>
+
+<div class="note"><p><b>Two ways to solve plane problems.</b> (a) Newton + torque about \(G\), keeping reactions; (b) pick generalized coordinates, write \(T=\tfrac12Mv_G^2+\tfrac12I_G\omega^2\), \(V\), then Lagrange. Use (b) when reactions are not needed (rolling, smooth constraints); use (a) when asked for a reaction or friction.</p></div>
+
+<h3>Compound pendulum</h3>
+<p>A rigid body of mass \(M\) swings about a fixed horizontal axis at distance \(h\) from \(G\). With \(I_O=M(k^2+h^2)\) (\(k\) the radius of gyration about \(G\)): \(I_O\ddot\theta=-Mgh\sin\theta\), small oscillations period \(T=2\pi\sqrt{\dfrac{k^2+h^2}{gh}}\), equivalent simple pendulum length \(l=h+k^2/h\). Interchangeability: if the axis is moved to a point at distance \(h'=k^2/h\) on the other side (the centre of oscillation), the period is unchanged.</p>
+
+<div class="ex"><p><b>Example 18.</b> A uniform rod of length \(2a\) swings about a horizontal axis through a point at distance \(h\) from its centre. Find \(h\) for the minimum period.</p>
+<details><summary>Solution</summary>
+<p>\(k^2=a^2/3\). \(T^2\propto\dfrac{k^2+h^2}{h}=\dfrac{k^2}h+h\), minimised when \(h=k\): \(h=a/\sqrt3\). Then \(T=2\pi\sqrt{\dfrac{2k}{g}}=2\pi\sqrt{\dfrac{2a}{\sqrt3g}}\).</p></details></div>
+
+<div class="ex"><p><b>Example 19 (Atwood machine with massive pulley).</b> Masses \(m_1>m_2\) hang over a pulley of mass \(M\), radius \(a\) (uniform disc, no slipping of the string). Find the acceleration.</p>
+<details><summary>Solution</summary>
+<p>Let \(x\) be the descent of \(m_1\); pulley turns with \(\dot\psi=\dot x/a\). \(T=\tfrac12(m_1+m_2)\dot x^2+\tfrac12(\tfrac12Ma^2)(\dot x/a)^2=\tfrac12(m_1+m_2+\tfrac12M)\dot x^2\). \(V=-(m_1-m_2)gx\). So
+\[\ddot x=\frac{(m_1-m_2)g}{m_1+m_2+M/2}.\]
+(Compare Chapter 28: \(M\to0\).) Tensions: \(\tau_1=m_1(g-\ddot x)\), \(\tau_2=m_2(g+\ddot x)\); they differ: the pulley's torque equation \((\tau_1-\tau_2)a=\tfrac12Ma^2\cdot\ddot x/a\) gives \(\tau_1-\tau_2=\tfrac12M\ddot x\), which agrees with the result above.</p></details></div>
+
+<div class="ex"><p><b>Example 20 (yo-yo / unwinding cylinder).</b> A uniform cylinder (mass \(m\), radius \(a\)) falls vertically, unwinding a string whose upper end is fixed. Find the acceleration and the tension.</p>
+<details><summary>Solution</summary>
+<p>\(x\) = distance fallen; \(\dot x=a\dot\psi\) (the unwinding point is instantaneously at rest). \(T=\tfrac12m\dot x^2+\tfrac12(\tfrac12ma^2)\dot\psi^2=\tfrac34m\dot x^2\); \(V=-mgx\). \(\tfrac32m\ddot x=mg\Rightarrow\ddot x=\tfrac23g\). Tension: \(mg-\tau=m\ddot x\Rightarrow\tau=\tfrac13mg\).</p></details></div>
+
+<div class="ex"><p><b>Example 21 (ladder sliding against a smooth wall).</b> A uniform rod of length \(2a\) with ends on a smooth vertical wall and smooth floor starts from rest at inclination \(\alpha\) to the vertical. Find the angular velocity, and show it leaves the wall when \(\cos\theta=\tfrac23\cos\alpha\).</p>
+<details><summary>Solution</summary>
+<p>\(\theta\) = angle with the vertical; \(G=(a\sin\theta,a\cos\theta)\) (wall at \(x=0\)). \(v_G^2=a^2\dot\theta^2\), \(I_G=\tfrac13ma^2\). \(T=\tfrac12ma^2\dot\theta^2+\tfrac16ma^2\dot\theta^2=\tfrac23ma^2\dot\theta^2\); \(V=mga\cos\theta\). Energy: \(\tfrac23a\dot\theta^2=g(\cos\alpha-\cos\theta)\), \(\dot\theta^2=\dfrac{3g}{2a}(\cos\alpha-\cos\theta)\). Differentiating: \(\ddot\theta=\dfrac{3g}{4a}\sin\theta\). Wall reaction \(R=m\ddot x_G=ma(\cos\theta\,\ddot\theta-\sin\theta\,\dot\theta^2)=\dfrac{3mg}4\sin\theta(3\cos\theta-2\cos\alpha)\). \(R\ge0\) while \(\cos\theta\ge\tfrac23\cos\alpha\); the rod leaves the wall at \(\cos\theta=\tfrac23\cos\alpha\) (when \(G\) has fallen to two-thirds of its initial height).</p></details></div>
+
+<div class="ex"><p><b>Example 22 (cylinder rolling inside a cylinder).</b> A uniform solid cylinder (mass \(m\), radius \(a\)) rolls without slipping inside a fixed hollow cylinder of radius \(b>a\). Find the small-oscillation period.</p>
+<details><summary>Solution</summary>
+<p>\(\theta\) = angle of the line of centres from the vertical. \(v_G=(b-a)\dot\theta\). Rolling: the contact point is instantaneously at rest, so the (absolute) angular velocity of the cylinder satisfies \(v_G=a\omega\), i.e. \(\omega=(b-a)\dot\theta/a\). \(T=\tfrac12m(b-a)^2\dot\theta^2+\tfrac12\cdot\tfrac12ma^2\cdot\dfrac{(b-a)^2\dot\theta^2}{a^2}=\tfrac34m(b-a)^2\dot\theta^2\). \(V=-mg(b-a)\cos\theta\). \(\tfrac32(b-a)\ddot\theta=-g\sin\theta\). Period \(2\pi\sqrt{\dfrac{3(b-a)}{2g}}\).</p></details></div>
+
+<h3>Euler's dynamical equations (three-dimensional motion about a fixed point)</h3>
+<div class="thm"><p><b>Theorem.</b> Let a rigid body with a fixed point rotate with angular velocity \(\boldsymbol\omega=(\omega_1,\omega_2,\omega_3)\) referred to the principal axes (fixed in the body) with principal moments \(A,B,C\). If \(\mathbf N=(N_1,N_2,N_3)\) is the torque about the fixed point,
+\[A\dot\omega_1-(B-C)\omega_2\omega_3=N_1,\quad B\dot\omega_2-(C-A)\omega_3\omega_1=N_2,\quad C\dot\omega_3-(A-B)\omega_1\omega_2=N_3.\]
+</p><p><b>Proof.</b> Angular momentum is \(\mathbf H=(A\omega_1,B\omega_2,C\omega_3)\) in the body frame. The rate of change in the inertial frame is the rate in the rotating frame plus \(\boldsymbol\omega\times\mathbf H\): \(\mathbf N=\dot{\mathbf H}+\boldsymbol\omega\times\mathbf H\). The first component: \(A\dot\omega_1+\omega_2(C\omega_3)-\omega_3(B\omega_2)=N_1\). The others follow cyclically. &#9632;</p></div>
+<div class="ex"><p><b>Example 23 (torque-free motion).</b> Show that for \(\mathbf N=0\) both \(T=\tfrac12(A\omega_1^2+B\omega_2^2+C\omega_3^2)\) and \(H^2=A^2\omega_1^2+B^2\omega_2^2+C^2\omega_3^2\) are constant. For \(A=B\) solve the motion.</p>
+<details><summary>Solution</summary>
+<p>\(\dot T=A\omega_1\dot\omega_1+B\omega_2\dot\omega_2+C\omega_3\dot\omega_3=(B-C)\omega_1\omega_2\omega_3+(C-A)\omega_1\omega_2\omega_3+(A-B)\omega_1\omega_2\omega_3=0\). Similarly \(\tfrac12\frac{d}{dt}H^2=A\omega_1\cdot A\dot\omega_1+\dots=\omega_1\omega_2\omega_3[A(B-C)+B(C-A)+C(A-B)]=0\). For \(A=B\): third equation gives \(\dot\omega_3=0\), \(\omega_3\) constant. Put \(\Omega=\dfrac{(C-A)\omega_3}{A}\): \(\dot\omega_1=-\Omega\omega_2\), \(\dot\omega_2=\Omega\omega_1\), so \((\omega_1,\omega_2)\) rotates uniformly at rate \(\Omega\) relative to the body: \(\omega_1=\omega_0\cos\Omega t\), \(\omega_2=\omega_0\sin\Omega t\). For the Earth \((C-A)/A\approx1/305\), giving a free wobble (Euler period) of about 305 days (the observed Chandler wobble is about 433 days because the Earth is not rigid).</p></details></div>
+
+<h2>7. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Leaving \(\dot q\) in \(H\).</b> \(H\) must be a function of \(q,p,t\). Always eliminate velocities with \(\dot q=\partial H/\partial p\) <i>before</i> differentiating.</li>
+<li><b>\(H=T+V\) blindly.</b> Valid only when the constraints are scleronomic (Example 7 is the counter-example).</li>
+<li><b>Sign:</b> \(\dot p=-\partial H/\partial q\); a slip here destroys stability results.</li>
+<li><b>Parallel axis theorem needs \(G\).</b> You cannot move between two non-central parallel axes with \(Md^2\) directly: go via \(G\), \(I_2=I_1+M(d_2^2-d_1^2)\).</li>
+<li><b>Perpendicular axis theorem is for laminas only</b> (and axes \(x,y\) in the plane); it does not hold for solids.</li>
+<li><b>Mass or inertia of a ring/hollow vs solid body:</b> sphere \(\tfrac25\) vs \(\tfrac23\); disc \(\tfrac12\) vs ring 1.</li>
+<li><b>Rolling constraints:</b> \(v_G=a\omega\) for rolling on a fixed straight surface; for rolling inside or outside a curved surface use the radius of the path of \(G\), \(b\mp a\), and \(\omega=v_G/a\).</li>
+<li><b>Friction in rolling does no work</b>, so energy methods and Lagrange work; but friction must be found from \(M a_G=F\) if asked.</li>
+<li><b>Trick:</b> dimension check on \(I\): mass \(\times\) length\(^2\). Test the limiting case (e.g. disc to ring).</li>
+<li><b>Trick:</b> by using the plane motion \(T=\tfrac12Mv_G^2+\tfrac12I_G\omega^2\), pure rolling is \(T=\tfrac12(I_G+Ma^2)\omega^2\) (same as rotation about the contact point).</li>
+</ul>
+
+<h2>8. Formula Sheet</h2>
+<table>
+<tr><th>Item</th><th>Formula</th></tr>
+<tr><td>Action, Hamilton's principle</td><td>\(\delta\int_{t_1}^{t_2}L\,dt=0\)</td></tr>
+<tr><td>Euler's equation</td><td>\(\frac{d}{dx}F_{y'}-F_y=0\); Beltrami \(F-y'F_{y'}=c\) if \(F_x=0\)</td></tr>
+<tr><td>Momentum, Hamiltonian</td><td>\(p_j=\partial L/\partial\dot q_j\); \(H=\sum p_j\dot q_j-L\)</td></tr>
+<tr><td>Hamilton's equations</td><td>\(\dot q_j=\partial H/\partial p_j,\ \dot p_j=-\partial H/\partial q_j,\ \partial_tH=-\partial_tL\)</td></tr>
+<tr><td>Time derivative</td><td>\(dF/dt=\{F,H\}+\partial_tF\)</td></tr>
+<tr><td>Parallel axes</td><td>\(I=I_G+Md^2\)</td></tr>
+<tr><td>Perpendicular axes (lamina)</td><td>\(I_z=I_x+I_y\)</td></tr>
+<tr><td>Arbitrary axis</td><td>\(I=Al^2+Bm^2+Cn^2-2Dmn-2Enl-2Flm\)</td></tr>
+<tr><td>Fixed-axis rotation</td><td>\(T=\tfrac12I\omega^2\); \(I\dot\omega=N\)</td></tr>
+<tr><td>Plane motion</td><td>\(T=\tfrac12Mv_G^2+\tfrac12I_G\omega^2\)</td></tr>
+<tr><td>Compound pendulum</td><td>\(T=2\pi\sqrt{(k^2+h^2)/(gh)}\)</td></tr>
+<tr><td>Rolling down incline \(\alpha\) (\(I=\beta Ma^2\))</td><td>\(a=\dfrac{g\sin\alpha}{1+\beta}\): sphere \(\tfrac57\), disc \(\tfrac23\), ring \(\tfrac12\)</td></tr>
+</table>
+
+<h2>9. Practice Problems</h2>
+
+<div class="ex"><p><b>P1.</b> Write the Hamiltonian and Hamilton's equations for a projectile \(L=\tfrac12m(\dot x^2+\dot y^2+\dot z^2)-mgz\).</p>
+<details><summary>Answer</summary><p>\(H=\dfrac{p_x^2+p_y^2+p_z^2}{2m}+mgz\). \(\dot x=p_x/m\) etc.; \(\dot p_x=\dot p_y=0\); \(\dot p_z=-mg\). So \(p_x,p_y\) constant, \(z=z_0+u_zt-\tfrac12gt^2\).</p></details></div>
+
+<div class="ex"><p><b>P2.</b> Find the extremals of \(\int(y'^2-y^2)\,dx\).</p>
+<details><summary>Answer</summary><p>\(F_{y'}=2y'\), \(F_y=-2y\): \(2y''+2y=0\Rightarrow y=A\cos x+B\sin x\).</p></details></div>
+
+<div class="ex"><p><b>P3.</b> Find \(H\) for the simple pendulum and its phase-space equations. Sketch the level curves qualitatively.</p>
+<details><summary>Answer</summary><p>\(H=\dfrac{p^2}{2ml^2}-mgl\cos\theta\); \(\dot\theta=p/ml^2\), \(\dot p=-mgl\sin\theta\). Level curves \(H=E\): closed ovals around \((0,0)\) for \(E<mgl\), the separatrix \(E=mgl\) through \((\pm\pi,0)\), and open wavy curves for \(E>mgl\) (rotation).</p></details></div>
+
+<div class="ex"><p><b>P4.</b> For the oscillator \(H=\frac{p^2}{2m}+\frac12kq^2\) compute \(\{qp,H\}\) and deduce that the time-average kinetic and potential energies over a period are equal.</p>
+<details><summary>Answer</summary><p>\(\{qp,H\}=p\cdot\frac pm-q\cdot kq=\frac{p^2}m-kq^2\). So \(\frac{d}{dt}(qp)=2T-2V\). Averaging over a period (\(qp\) is periodic): \(\langle T\rangle=\langle V\rangle\).</p></details></div>
+
+<div class="ex"><p><b>P5.</b> Moment of inertia of a uniform annular disc (inner radius \(a\), outer \(b\), mass \(M\)) about its axis.</p>
+<details><summary>Answer</summary><p>\(M=\sigma\pi(b^2-a^2)\); \(I=\sigma\int_a^b r^2\,2\pi r\,dr=\tfrac12\sigma\pi(b^4-a^4)=\tfrac12M(a^2+b^2)\).</p></details></div>
+
+<div class="ex"><p><b>P6.</b> Triangular lamina of height \(h\) (base \(b\), mass \(M\)): find \(I\) about the base and about the parallel axis through the centroid.</p>
+<details><summary>Answer</summary><p>Strip at height \(y\): width \(b(1-y/h)\), \(M=\sigma bh/2\). \(I_{\rm base}=\sigma b\int_0^hy^2(1-y/h)dy=\sigma bh^3/12=Mh^2/6\). Centroid at \(h/3\): \(I_G=Mh^2/6-M(h/3)^2=Mh^2/18\).</p></details></div>
+
+<div class="ex"><p><b>P7.</b> Moment of inertia of a uniform solid cone (height \(h\), base radius \(a\)) about its axis.</p>
+<details><summary>Answer</summary><p>Disc at distance \(x\) from the vertex: \(r=ax/h\), \(dm=\rho\pi r^2dx\), \(dI=\tfrac12r^2dm\). \(I=\tfrac12\rho\pi\dfrac{a^4}{h^4}\dfrac{h^5}5=\dfrac{\rho\pi a^4h}{10}\). \(M=\tfrac13\rho\pi a^2h\Rightarrow I=\tfrac3{10}Ma^2\).</p></details></div>
+
+<div class="ex"><p><b>P8.</b> Moment of inertia of a solid sphere about a tangent; of a thin spherical shell about a tangent.</p>
+<details><summary>Answer</summary><p>Solid: \(\tfrac25Ma^2+Ma^2=\tfrac75Ma^2\). Shell: \(\tfrac23Ma^2+Ma^2=\tfrac53Ma^2\).</p></details></div>
+
+<div class="ex"><p><b>P9.</b> A uniform circular disc of radius \(a\) oscillates in its own vertical plane about a horizontal axis through a point of its rim perpendicular to the disc. Find the period for small oscillations and the length of the equivalent simple pendulum.</p>
+<details><summary>Answer</summary><p>\(I_O=\tfrac12Ma^2+Ma^2=\tfrac32Ma^2\), \(h=a\). \(T=2\pi\sqrt{I_O/(Mgh)}=2\pi\sqrt{3a/2g}\); equivalent length \(\tfrac32a\).</p></details></div>
+
+<div class="ex"><p><b>P10.</b> A thin hoop of radius \(a\) rolls without slipping down a plane of inclination \(\alpha\). Find its acceleration and the least coefficient of friction needed.</p>
+<details><summary>Answer</summary><p>\(T=\tfrac12m\dot x^2+\tfrac12ma^2(\dot x/a)^2=m\dot x^2\), \(\ddot x=\tfrac12g\sin\alpha\). Friction: \(mg\sin\alpha-F=m\ddot x\Rightarrow F=\tfrac12mg\sin\alpha\); \(F\le\mu mg\cos\alpha\Rightarrow\mu\ge\tfrac12\tan\alpha\).</p></details></div>
+
+<div class="ex"><p><b>P11.</b> Write \(H\) for a free particle in spherical polar coordinates with \(V=V(r,\theta)\), and identify the conserved momentum.</p>
+<details><summary>Answer</summary><p>\(H=\dfrac{p_r^2}{2m}+\dfrac{p_\theta^2}{2mr^2}+\dfrac{p_\phi^2}{2mr^2\sin^2\theta}+V(r,\theta)\). \(\phi\) is absent, so \(p_\phi=mr^2\sin^2\theta\,\dot\phi\) (angular momentum about the polar axis) is conserved.</p></details></div>
+
+<div class="ex"><p><b>P12.</b> A uniform rod of length \(2a\) stands vertically on a smooth horizontal floor and is slightly disturbed. Find \(\dot\theta^2\) when it makes angle \(\theta\) with the vertical. Describe the path of the centre.</p>
+<details><summary>Answer</summary><p>No horizontal force, so \(G\) falls along a vertical line: \(y=a\cos\theta\). \(\tfrac12ma^2\sin^2\theta\,\dot\theta^2+\tfrac16ma^2\dot\theta^2=mga(1-\cos\theta)\), giving \(\dot\theta^2=\dfrac{6g(1-\cos\theta)}{a(1+3\sin^2\theta)}\).</p></details></div>
+
+<h2>10. UPSC-style Questions with Full Solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> Derive Hamilton's canonical equations. Write the Hamiltonian of a particle of mass \(m\) in spherical polar coordinates moving in a potential \(V(r)\) and deduce its equations of motion. (15 marks)</p>
+<details><summary>Solution</summary>
+<p><i>Derivation:</i> as in Section 3 (Legendre transform; differentials; compare coefficients).</p>
+<p><i>Spherical case.</i> \(L=\tfrac12m(\dot r^2+r^2\dot\theta^2+r^2\sin^2\theta\,\dot\phi^2)-V(r)\); \(p_r=m\dot r\), \(p_\theta=mr^2\dot\theta\), \(p_\phi=mr^2\sin^2\theta\,\dot\phi\).
+\[H=\frac{p_r^2}{2m}+\frac{p_\theta^2}{2mr^2}+\frac{p_\phi^2}{2mr^2\sin^2\theta}+V(r).\]
+Equations: \(\dot r=\dfrac{p_r}m\), \(\dot\theta=\dfrac{p_\theta}{mr^2}\), \(\dot\phi=\dfrac{p_\phi}{mr^2\sin^2\theta}\); \(\dot p_r=\dfrac{p_\theta^2}{mr^3}+\dfrac{p_\phi^2}{mr^3\sin^2\theta}-V'(r)\); \(\dot p_\theta=\dfrac{p_\phi^2\cos\theta}{mr^2\sin^3\theta}\); \(\dot p_\phi=0\). Since \(H\) has no explicit time, \(H=E\) is conserved, and \(p_\phi\) is conserved.</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> State the Euler-Lagrange equation and use it to find the curve that minimises \(J=\int_1^2\dfrac{y'^2}{x^3}\,dx\), \(y(1)=0,\ y(2)=1\). (10 marks)</p>
+<details><summary>Solution</summary>
+<p>Euler-Lagrange: \(\frac{d}{dx}F_{y'}-F_y=0\) (proof in Section 2). Here \(F=y'^2/x^3\) is independent of \(y\), so \(F_{y'}=2y'/x^3=c\), \(y'=\tfrac c2x^3\), \(y=\alpha x^4+\beta\). \(y(1)=0\Rightarrow\beta=-\alpha\); \(y(2)=1\Rightarrow16\alpha-\alpha=1\Rightarrow\alpha=\tfrac1{15}\). Hence \(y=\dfrac{x^4-1}{15}\).</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Find the moment of inertia of a uniform solid right circular cone of mass \(M\), height \(h\), base radius \(a\), about an axis through its vertex perpendicular to its axis. (10 marks)</p>
+<details><summary>Solution</summary>
+<p>Slice by planes perpendicular to the axis at distance \(x\) from the vertex: disc radius \(r=ax/h\), \(dm=\rho\pi r^2dx\). The moment of the disc about a diameter is \(\tfrac14r^2dm\); moving that diameter to the vertex axis (distance \(x\)) adds \(x^2dm\). So
+\[I=\int_0^h\Big(\frac{r^2}4+x^2\Big)\rho\pi\frac{a^2x^2}{h^2}dx=\rho\pi\frac{a^2}{h^2}\Big(\frac{a^2}{4h^2}+1\Big)\frac{h^5}5=\frac{\rho\pi a^2h}5\Big(\frac{a^2}4+h^2\Big).\]
+With \(M=\tfrac13\rho\pi a^2h\): \(I=\dfrac{3M}5\Big(\dfrac{a^2}4+h^2\Big)\).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> A uniform rod of length \(2a\) and mass \(m\) rests inside a smooth fixed hemispherical bowl of radius \(R>a\), its ends touching the bowl in a vertical plane through the axis. Find the period of small oscillations about the equilibrium position. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>The ends lie on a circle of radius \(R\) about the centre \(O\); by symmetry \(G\) is on the perpendicular bisector of the chord, \(OG=d=\sqrt{R^2-a^2}\), and the rod is perpendicular to \(OG\). Let \(\theta\) be the angle of \(OG\) from the downward vertical; then the rod turns through the same angle \(\theta\) and \(G\) moves on a circle of radius \(d\). \(T=\tfrac12md^2\dot\theta^2+\tfrac12\cdot\tfrac13ma^2\dot\theta^2=\tfrac12m(d^2+\tfrac13a^2)\dot\theta^2\); \(V=-mgd\cos\theta\). Lagrange: \(m(d^2+\tfrac13a^2)\ddot\theta=-mgd\sin\theta\). Small \(\theta\): \(\omega^2=\dfrac{gd}{d^2+a^2/3}=\dfrac{g\sqrt{R^2-a^2}}{R^2-\tfrac23a^2}\). Period \(2\pi\sqrt{\dfrac{R^2-\tfrac23a^2}{g\sqrt{R^2-a^2}}}\). (Check: \(a\to0\): \(2\pi\sqrt{R/g}\), a simple pendulum.)</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> A particle of mass \(m\) moves on the smooth inner surface of a vertical cone of half-angle \(\alpha\) (vertex downward). Using \(r\) (distance from axis) and \(\phi\), construct the Hamiltonian and write Hamilton's equations. Deduce the condition for a circular orbit. (15 marks)</p>
+<details><summary>Solution</summary>
+<p>\(z=r\cot\alpha\). \(L=\tfrac12m(\dot r^2\csc^2\alpha+r^2\dot\phi^2)-mgr\cot\alpha\). \(p_r=m\csc^2\alpha\,\dot r\), \(p_\phi=mr^2\dot\phi\).
+\[H=\frac{p_r^2\sin^2\alpha}{2m}+\frac{p_\phi^2}{2mr^2}+mgr\cot\alpha.\]
+\(\dot r=\dfrac{p_r\sin^2\alpha}m\), \(\dot\phi=\dfrac{p_\phi}{mr^2}\), \(\dot p_r=\dfrac{p_\phi^2}{mr^3}-mg\cot\alpha\), \(\dot p_\phi=0\). Circular orbit \(r=r_0\): \(\dot r=0\Rightarrow p_r=0\), \(\dot p_r=0\Rightarrow p_\phi^2=m^2gr_0^3\cot\alpha\), i.e. \(\dot\phi_0^2=g\cot\alpha/r_0\). (Matches Chapter 28, Example 13: with \(p_\phi=mh\).)</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> A uniform solid sphere rolls without slipping down a rough plane inclined at \(\alpha\) to the horizontal. Find its acceleration, the frictional force, and the minimum coefficient of friction required. Compare with a uniform solid cylinder. (10 marks)</p>
+<details><summary>Solution</summary>
+<p>Sphere: \(I=\tfrac25ma^2\), \(T=\tfrac12m\dot x^2+\tfrac12\cdot\tfrac25ma^2(\dot x/a)^2=\tfrac7{10}m\dot x^2\), \(V=-mgx\sin\alpha\). \(\tfrac75m\ddot x=mg\sin\alpha\Rightarrow\ddot x=\tfrac57g\sin\alpha\). Friction \(F\) up the slope: \(mg\sin\alpha-F=m\ddot x\Rightarrow F=\tfrac27mg\sin\alpha\). No slipping needs \(F\le\mu N=\mu mg\cos\alpha\Rightarrow\mu\ge\tfrac27\tan\alpha\).
+Cylinder: \(\ddot x=\tfrac23g\sin\alpha\), \(F=\tfrac13mg\sin\alpha\), \(\mu\ge\tfrac13\tan\alpha\). The sphere accelerates faster and needs less friction. In general with \(I=\beta ma^2\): \(\ddot x=\dfrac{g\sin\alpha}{1+\beta}\), \(F=\dfrac{\beta}{1+\beta}mg\sin\alpha\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="28-generalized-coordinates-lagrange.html">&larr; Previous: 28. Generalized coordinates, Lagrange</a> | <a href="index.html">Index</a> | <a href="30-fluid-kinematics-euler-bernoulli.html">Next: 30. Fluid kinematics, Euler, Bernoulli &rarr;</a></p>
+</body></html>

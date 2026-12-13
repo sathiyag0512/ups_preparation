@@ -1,0 +1,160 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>18. Orthogonal trajectories, higher degree, Clairaut, singular solutions</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>18. Orthogonal trajectories, higher degree, Clairaut, singular solutions</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Orthogonal and oblique trajectories; first order equations of higher degree solvable for $p$, $y$, $x$; Lagrange and Clairaut equations; reduction to Clairaut form; singular solutions, $p$- and $c$-discriminants, envelopes.</p>
+<p><b>Prerequisites:</b> Chapter 17 (first order methods); partial derivatives; basic plane geometry of tangents.</p>
+<p><b>UPSC weightage / style:</b> Almost every year one question (often 8–10 marks) on trajectories or Clairaut/singular solutions; usually "solve and find the singular solution" or "show the family is self-orthogonal". Throughout, $p=\dfrac{dy}{dx}$.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>A one-parameter family of curves $F(x,y,c)=0$ is the general solution of a first order ODE. Geometry asks two inverse questions: which curves cut every member at a fixed angle (trajectories)? and what happens when the ODE is nonlinear in $p$ so that several slopes pass through a point (higher degree, envelopes)? Applications: lines of force vs equipotentials, isotherms vs heat flow, streamlines vs potential lines.</p>
+
+<h2>2. Orthogonal and oblique trajectories</h2>
+<div class='box def'>A curve is an <b>orthogonal trajectory</b> of a family if it cuts every member at right angles. If two curves meet at a point with slopes $m_1,m_2$, orthogonality means $m_1m_2=-1$. Two families are <b>mutually orthogonal</b> if each is the family of orthogonal trajectories of the other; a family which is orthogonal to itself is <b>self-orthogonal</b>.</div>
+<div class='box thm'><b>Procedure (Cartesian).</b> (1) Differentiate $F(x,y,c)=0$ and eliminate $c$ to get $f(x,y,p)=0$. (2) Replace $p$ by $-\dfrac1p$ (i.e. $\dfrac{dy}{dx}\to-\dfrac{dx}{dy}$). (3) Solve the new ODE.
+<p><b>Polar form.</b> If $\psi$ is the angle between the radius vector and the tangent, $\tan\psi=r\dfrac{d\theta}{dr}$. Orthogonality shifts $\psi$ by $\pi/2$, so $\tan\psi\to-\cot\psi$. Thus after eliminating $c$ from $F(r,\theta,c)=0$, replace $\dfrac{dr}{d\theta}$ by $-r^2\dfrac{d\theta}{dr}$ (equivalently $\dfrac1r\dfrac{dr}{d\theta}\to-r\dfrac{d\theta}{dr}$).</p>
+<p><b>Oblique trajectories at angle $\alpha$.</b> If $m$ is the slope of the family and $m'$ that of the trajectory, $\tan\alpha=\dfrac{m'-m}{1+mm'}$; hence replace $p$ by $\dfrac{p-\tan\alpha}{1+p\tan\alpha}$ in the ODE of the family.</p></div>
+
+<div class='box ex'><b>Example 1.</b> Orthogonal trajectories of the parabolas $y^2=4ax$.
+<details><summary>Solution</summary>$2yp=4a=\dfrac{y^2}{x}$ (using $4a=y^2/x$), so $p=\dfrac y{2x}$. Replace $p$ by $-1/p$: $-\dfrac{dx}{dy}=\dfrac y{2x}\Rightarrow \dfrac{dy}{dx}=-\dfrac{2x}{y}$. So $y\,dy=-2x\,dx$, $\dfrac{y^2}2=-x^2+k$: $\ 2x^2+y^2=C$ (ellipses).</details></div>
+<div class='box ex'><b>Example 2.</b> Orthogonal trajectories of the circles $x^2+y^2=2ax$ (centres on $x$-axis, through origin).
+<details><summary>Solution</summary>$2x+2yp=2a=\dfrac{x^2+y^2}x$, so $2yp=\dfrac{y^2-x^2}{x}$, $p=\dfrac{y^2-x^2}{2xy}$. Trajectories: $p=\dfrac{2xy}{x^2-y^2}$. Put $y=vx$: $v+xv'=\dfrac{2v}{1-v^2}$, $xv'=\dfrac{v+v^3}{1-v^2}$. $\displaystyle\int\frac{1-v^2}{v(1+v^2)}dv=\int\Big(\frac1v-\frac{2v}{1+v^2}\Big)dv=\ln x+c$, so $\dfrac{v}{1+v^2}=Cx$, i.e. $\dfrac{xy}{x^2+y^2}=Cx\Rightarrow x^2+y^2=ky$ (circles with centres on the $y$-axis through the origin).</details></div>
+<div class='box ex'><b>Example 3 (polar).</b> Orthogonal trajectories of the cardioids $r=a(1+\cos\theta)$.
+<details><summary>Solution</summary>$\ln r=\ln a+\ln(1+\cos\theta)\Rightarrow\dfrac1r\dfrac{dr}{d\theta}=-\dfrac{\sin\theta}{1+\cos\theta}=-\tan\dfrac\theta2$ ($a$ eliminated). Replace $\dfrac1r\dfrac{dr}{d\theta}\to-r\dfrac{d\theta}{dr}$: $r\dfrac{d\theta}{dr}=\tan\dfrac\theta2\Rightarrow\dfrac{dr}r=\cot\dfrac\theta2d\theta\Rightarrow\ln r=2\ln\sin\dfrac\theta2+c$. So $r=C\sin^2\dfrac\theta2=b(1-\cos\theta)$.</details></div>
+<div class='box ex'><b>Example 4 (polar).</b> Orthogonal trajectories of $r^n=a^n\cos n\theta$.
+<details><summary>Solution</summary>$n\ln r=\ln a^n+\ln\cos n\theta\Rightarrow\dfrac nr r'=-n\tan n\theta\Rightarrow\dfrac1rr'=-\tan n\theta$. Replace: $-r\dfrac{d\theta}{dr}=-\tan n\theta\Rightarrow\dfrac{dr}r=\cot n\theta\,d\theta\Rightarrow n\ln r=\ln\sin n\theta+c$. So $r^n=b^n\sin n\theta$. ($n=1$: circles $r=a\cos\theta$ and $r=b\sin\theta$; $n=2$: lemniscates.)</details></div>
+<div class='box ex'><b>Example 5 (oblique).</b> Trajectories cutting the circles $x^2+y^2=a^2$ at $45^\circ$.
+<details><summary>Solution</summary>Family: $p=-x/y$. With $\tan\alpha=1$: $-\dfrac xy=\dfrac{m'-1}{1+m'}$ where $m'$ is the trajectory slope: $-x-xm'=ym'-y\Rightarrow m'=\dfrac{y-x}{y+x}$. $y=vx$: $xv'=\dfrac{v-1}{v+1}-v=-\dfrac{1+v^2}{1+v}$. $\int\dfrac{1+v}{1+v^2}dv=-\ln x+c\Rightarrow\tan^{-1}v+\tfrac12\ln(1+v^2)+\ln x=c$, i.e. $\tan^{-1}\dfrac yx+\tfrac12\ln(x^2+y^2)=c$; in polar form $\theta+\ln r=c$ (logarithmic spirals).</details></div>
+
+<div class='box thm'><b>Theorem (confocal conics are self-orthogonal).</b> The family $\dfrac{x^2}{a^2+\lambda}+\dfrac{y^2}{b^2+\lambda}=1$ ($\lambda$ parameter, $a,b$ fixed) is self-orthogonal.
+<p><i>Proof.</i> Put $A=a^2+\lambda$, $B=b^2+\lambda$. Then $\dfrac{x^2}A+\dfrac{y^2}B=1$ and, differentiating, $\dfrac xA+\dfrac{yp}B=0$. The second gives $B=-\dfrac{yp}{x}A$. Substituting: $\dfrac{x^2}A-\dfrac{xy}{pA}=1$, so $A=\dfrac{x(xp-y)}p$ and then $B=-\dfrac{yp}xA=-y(xp-y)$. Then $A-B=a^2-b^2$ yields
+$$\frac{x(xp-y)}p+y(xp-y)=a^2-b^2\iff(xp-y)(x+yp)=(a^2-b^2)\,p.$$
+Replace $p$ by $-1/p$: $(x(-\tfrac1p)-y)(x-\tfrac yp)=-\dfrac{(x+yp)(xp-y)}{p^2}$ and RHS $-\dfrac{a^2-b^2}p$; multiplying by $-p^2$ returns the same equation. Hence the ODE is unchanged, i.e. the family is self-orthogonal. $\blacksquare$</p></div>
+
+<h2>3. Equations of first order and higher degree</h2>
+<p>Write $F(x,y,p)=0$ of degree $n$ in $p$.</p>
+<h3>3.1 Solvable for $p$ (factorisable)</h3>
+<p>If $F=(p-f_1)(p-f_2)\cdots(p-f_n)=0$, solve each $p=f_i(x,y)$, getting $\phi_i(x,y,c)=0$; the general solution is the product $\phi_1\phi_2\cdots\phi_n=0$ (same $c$ in each).</p>
+<div class='box ex'><b>Example 6.</b> Solve $x^2p^2+xyp-6y^2=0$.
+<details><summary>Solution</summary>$(xp+3y)(xp-2y)=0$. $xp=-3y\Rightarrow yx^3=c$; $xp=2y\Rightarrow y=cx^2$. Solution: $(x^3y-c)(y-cx^2)=0$.</details></div>
+<div class='box ex'><b>Example 7.</b> Solve $p^2-(e^x+e^{-x})p+1=0$.
+<details><summary>Solution</summary>$(p-e^x)(p-e^{-x})=0$ (sum $e^x+e^{-x}$, product 1). $y=e^x+c$ or $y=-e^{-x}+c$: $(y-e^x-c)(y+e^{-x}-c)=0$.</details></div>
+<div class='box ex'><b>Example 8.</b> Solve $p^2+2py\cot x=y^2$.
+<details><summary>Solution</summary>$p=y(-\cot x\pm\mathrm{cosec}\,x)$. (+): $p=y\dfrac{1-\cos x}{\sin x}=y\tan\dfrac x2$, so $\ln y=-2\ln\cos\dfrac x2+c$, i.e. $y\cos^2\dfrac x2=c$, i.e. $y(1+\cos x)=C$. (−): $p=-y\dfrac{1+\cos x}{\sin x}=-y\cot\dfrac x2$, $\ln y=-2\ln\sin\dfrac x2+c$, i.e. $y(1-\cos x)=C$. Solution: $[y(1+\cos x)-c][y(1-\cos x)-c]=0$.</details></div>
+
+<h3>3.2 Equations solvable for $y$: $y=f(x,p)$</h3>
+<p>Differentiate w.r.t. $x$: $p=f_x+f_p\dfrac{dp}{dx}$, an equation in $x,p$. Solve it to $\phi(x,p,c)=0$; the solution is $\{\phi(x,p,c)=0,\ y=f(x,p)\}$ with $p$ eliminated if possible (else parametric).</p>
+<div class='box ex'><b>Example 9.</b> Solve $y=2px-p^2$.
+<details><summary>Solution</summary>$p=2p+2x\dfrac{dp}{dx}-2p\dfrac{dp}{dx}$, so $-p=2(x-p)\dfrac{dp}{dx}$. Treat $x$ as function of $p$: $\dfrac{dx}{dp}=-\dfrac{2(x-p)}p\Rightarrow\dfrac{dx}{dp}+\dfrac2px=2$. IF $p^2$: $xp^2=\dfrac23p^3+c$, $x=\dfrac{2p}3+\dfrac c{p^2}$. Then $y=2px-p^2=\dfrac{p^2}3+\dfrac{2c}p$. (Check: $dx/dp=\frac23-\frac{2c}{p^3}$, $dy/dp=\frac{2p}3-\frac{2c}{p^2}=p\,dx/dp$ ✓.) The solution is this parametric family.</details></div>
+
+<h3>3.3 Equations solvable for $x$: $x=f(y,p)$</h3>
+<p>Differentiate w.r.t. $y$: $\dfrac1p=f_y+f_p\dfrac{dp}{dy}$; solve in $y,p$ and combine with $x=f(y,p)$.</p>
+<div class='box ex'><b>Example 10.</b> Solve $x=y+\ln p$.
+<details><summary>Solution</summary>$\dfrac1p=1+\dfrac1p\dfrac{dp}{dy}\Rightarrow 1=p+\dfrac{dp}{dy}\Rightarrow\dfrac{dp}{dy}=1-p\Rightarrow\dfrac{dp}{1-p}=dy\Rightarrow-\ln|1-p|=y+c\Rightarrow p=1-Ce^{-y}$. Then $x=y+\ln(1-Ce^{-y})$, i.e. $e^{x}=e^{y}-C$, i.e. $e^y=e^x+C$. (Check: $p=e^{x-y}$ gives $\ln p=x-y$ ✓.)</details></div>
+
+<h3>3.4 Lagrange's equation</h3>
+<div class='box def'>$y=x\varphi(p)+\psi(p)$. Differentiating: $p=\varphi+\big(x\varphi'+\psi'\big)\dfrac{dp}{dx}$, i.e. $\dfrac{dx}{dp}-\dfrac{\varphi'(p)}{p-\varphi(p)}x=\dfrac{\psi'(p)}{p-\varphi(p)}$, linear in $x$ as a function of $p$. Solve it; the solution is parametric, together with $y=x\varphi+\psi$. Also, if $p-\varphi(p)=0$ has a root $p=a$, then $y=ax+\psi(a)$ is a solution (singular, as $dp/dx=0$ was divided out).</div>
+<div class='box ex'><b>Example 11.</b> Solve $y=x(1+p)+p^2$.
+<details><summary>Solution</summary>$p=1+p+(x+2p)p'\Rightarrow-1=(x+2p)\dfrac{dp}{dx}\Rightarrow\dfrac{dx}{dp}+x=-2p$. IF $e^p$: $xe^p=-2(p-1)e^p+c$, so $x=2-2p+ce^{-p}$, $y=(1+p)x+p^2$. (Check: $dx/dp=-2-ce^{-p}$; $dy/dp=x+(1+p)\frac{dx}{dp}+2p=2-2p+ce^{-p}-2-ce^{-p}-2p-pce^{-p}+2p=-2p-pce^{-p}=p\,dx/dp$ ✓.)</details></div>
+
+<h3>3.5 Clairaut's equation</h3>
+<div class='box def'>$y=px+f(p)$.</div>
+<div class='box thm'><b>Theorem.</b> The general solution of Clairaut's equation is $y=cx+f(c)$ (replace $p$ by $c$). In addition, eliminating $p$ between $y=px+f(p)$ and $x+f'(p)=0$ gives the <b>singular solution</b> (envelope of the lines).
+<p><i>Proof.</i> Differentiate: $p=p+x\dfrac{dp}{dx}+f'(p)\dfrac{dp}{dx}$, i.e. $\dfrac{dp}{dx}\big(x+f'(p)\big)=0$. If $dp/dx=0$ then $p=c$ and $y=cx+f(c)$. Otherwise $x+f'(p)=0$; together with the equation, this defines a curve (provided $f''\neq0$) which satisfies the ODE and is not a member of the family: the envelope of $y=cx+f(c)$, since the envelope condition $\partial_c(cx+f(c)-y)=x+f'(c)=0$ coincides. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 12.</b> Solve $y=px+p^2$ and find the singular solution.
+<details><summary>Solution</summary>General: $y=cx+c^2$. Singular: $x+2p=0$, $p=-x/2$, $y=-\dfrac{x^2}2+\dfrac{x^2}4=-\dfrac{x^2}4$, i.e. $x^2=-4y$. (Check: $p=-x/2$ and $px+p^2=-x^2/2+x^2/4=-x^2/4$ ✓.)</details></div>
+<div class='box ex'><b>Example 13.</b> Solve $y=px+\sqrt{a^2p^2+b^2}$; find the singular solution.
+<details><summary>Solution</summary>General: $y=cx+\sqrt{a^2c^2+b^2}$, i.e. $(y-cx)^2=a^2c^2+b^2$, or $(x^2-a^2)c^2-2xyc+(y^2-b^2)=0$ (quadratic in $c$). Eliminating $c$ via the $c$-discriminant $B^2-4AC=0$: $x^2y^2-(x^2-a^2)(y^2-b^2)=0\Rightarrow b^2x^2+a^2y^2=a^2b^2$, i.e. $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$ (ellipse; the lines are its tangents).</details></div>
+<div class='box ex'><b>Example 14.</b> Solve $y=px+\dfrac ap$.
+<details><summary>Solution</summary>General $y=cx+\dfrac ac$. Singular: $x-\dfrac a{p^2}=0\Rightarrow p^2=\dfrac ax$; $y=px+\dfrac ap=\dfrac ap+\dfrac ap=\dfrac{2a}p$, so $y^2=\dfrac{4a^2}{p^2}=4ax$. Singular solution: $y^2=4ax$.</details></div>
+
+<h3>3.6 Equations reducible to Clairaut</h3>
+<div class='box ex'><b>Example 15.</b> Solve $e^{3x}(p-1)+p^3e^{2y}=0$ using $X=e^x$, $Y=e^y$.
+<details><summary>Solution</summary>$P=\dfrac{dY}{dX}=\dfrac{e^yp}{e^x}$, so $p=Pe^{x-y}$. Then $e^{3x}(Pe^{x-y}-1)+P^3e^{3x-3y}e^{2y}=0$; divide by $e^{3x-y}\cdot$: $Pe^{x}-e^y+P^3=0$, i.e. $Y=PX+P^3$ (Clairaut). General: $e^y=ce^x+c^3$. Singular: $X+3P^2=0$ has no real solution for $X=e^x>0$, so no real singular solution.</details></div>
+<div class='box ex'><b>Example 16.</b> Solve $(px-y)(py+x)=h^2p$ using $X=x^2$, $Y=y^2$.
+<details><summary>Solution</summary>$P=\dfrac{dY}{dX}=\dfrac{yp}x$, so $p=\dfrac{Px}y$. Expand: $p^2xy+p(x^2-y^2)-xy=h^2p$. Divide by $xy$ and substitute $p=Px/y$: $\dfrac{P^2x^2}{y^2}+\dfrac{P(x^2-y^2)}{y^2}-1=\dfrac{h^2P}{y^2}$. Multiply by $y^2$: $P^2X+P(X-Y)-Y=h^2P$, i.e. $Y(P+1)=PX(P+1)-h^2P$, so $Y=PX-\dfrac{h^2P}{P+1}$ (Clairaut). General: $y^2=cx^2-\dfrac{h^2c}{c+1}$.</details></div>
+
+<h2>4. Singular solutions and envelopes</h2>
+<div class='box def'>A <b>singular solution</b> of $F(x,y,p)=0$ is a solution not contained in the general solution $\phi(x,y,c)=0$ for any value of $c$; geometrically, the <b>envelope</b> of the family (a curve touching every member, each member touching it).</div>
+<div class='box thm'><b>Envelope theorem.</b> The envelope of $f(x,y,c)=0$ is found by eliminating $c$ between $f=0$ and $\dfrac{\partial f}{\partial c}=0$ (the <b>$c$-discriminant</b>). It satisfies the same differential equation.
+<p><i>Proof.</i> Let the envelope be $x=x(c)$, $y=y(c)$ with $f(x(c),y(c),c)=0$ for all $c$. Differentiate: $f_xx'+f_yy'+f_c=0$. Since the envelope touches the member $c$ at $(x(c),y(c))$, its tangent $(x',y')$ is perpendicular to $\nabla f=(f_x,f_y)$, i.e. $f_xx'+f_yy'=0$. Hence $f_c=0$. Conversely the points with $f=f_c=0$ lie on the envelope (or other loci, below). At each point of the envelope the tangent coincides with that of a member, so $(x,y,p)$ is the same as for that member, which satisfies $F(x,y,p)=0$. $\blacksquare$</p></div>
+<div class='box thm'><b>Discriminants.</b> The <b>$p$-discriminant</b> is obtained by eliminating $p$ between $F=0$ and $\partial F/\partial p=0$; the <b>$c$-discriminant</b> by eliminating $c$ between $\phi=0$ and $\partial\phi/\partial c=0$. Each contains the envelope $E$ (once) and in addition:
+<table>
+<tr><th></th><th>Envelope $E$</th><th>Cusp-locus $C$</th><th>Tac-locus $T$</th><th>Node-locus $N$</th></tr>
+<tr><td>$p$-discriminant</td><td>once</td><td>once</td><td>twice</td><td>–</td></tr>
+<tr><td>$c$-discriminant</td><td>once</td><td>thrice</td><td>–</td><td>twice</td></tr>
+</table>
+Only $E$ satisfies the ODE and is the singular solution. Procedure: find both discriminants, take a factor common to both, and check by substituting it into the original ODE (it must satisfy it and not belong to the general solution).</div>
+<div class='box ex'><b>Example 17.</b> Find the general and singular solutions of $p^2=4y$.
+<details><summary>Solution</summary>$p=\pm2\sqrt y$, $\dfrac{dy}{2\sqrt y}=\pm dx\Rightarrow\sqrt y=\pm x+c$, i.e. $y=(x+c)^2$. $c$-discriminant: $\partial_c: 2(x+c)=0\Rightarrow y=0$. $p$-discriminant: $\partial_p:2p=0\Rightarrow p=0,\ y=0$. $y=0$ satisfies the ODE ($p=0$) and is not obtained for any finite $c$: singular solution $y=0$, the envelope of the parabolas $y=(x+c)^2$.</details></div>
+<div class='box ex'><b>Example 18.</b> Envelope of $\dfrac xa+\dfrac yb=1$ with $ab=k^2$.
+<details><summary>Solution</summary>$f=\dfrac xa+\dfrac{ay}{k^2}-1$; $f_a=-\dfrac x{a^2}+\dfrac y{k^2}=0\Rightarrow a^2=\dfrac{xk^2}y$. Substituting back, $f=0\Rightarrow\dfrac{2\sqrt{xy}}k=1$, i.e. $xy=\dfrac{k^2}4$ (rectangular hyperbola).</details></div>
+
+<h2>5. Common mistakes</h2>
+<ul class='box note'>
+<li>In polar orthogonal trajectories, replacing $\dfrac{dr}{d\theta}$ by $-\dfrac{dr}{d\theta}$ or by $-\dfrac{d\theta}{dr}$ – correct is $-r^2\dfrac{d\theta}{dr}$. Always eliminate the constant <i>before</i> the replacement.</li>
+<li>Forgetting that the factored general solution is the <i>product</i> $\phi_1\phi_2=0$ with the <i>same</i> $c$.</li>
+<li>For Clairaut, writing the singular solution without checking it; it should be derived from $x+f'(p)=0$ and verified. Not every discriminant factor is a solution (tac/cusp/node loci are not).</li>
+<li>In equations solvable for $y$, dropping the root $dp/dx=0$ or dividing by $x-p$ without checking.</li>
+<li>Lagrange's equation: when $p=\varphi(p)$ has a root $a$, the line $y=ax+\psi(a)$ is an extra (singular) solution.</li>
+</ul>
+
+<h2>6. Summary</h2>
+<ul>
+<li>OT: eliminate $c$, replace $p\to-1/p$ (Cartesian) or $\dfrac1r\dfrac{dr}{d\theta}\to-r\dfrac{d\theta}{dr}$ (polar). Oblique: $p\to\dfrac{p-\tan\alpha}{1+p\tan\alpha}$.</li>
+<li>Solvable for $p$: factorise. For $y$: differentiate wrt $x$. For $x$: differentiate wrt $y$.</li>
+<li>Clairaut $y=px+f(p)$: general $y=cx+f(c)$; singular from $x+f'(p)=0$. Lagrange $y=x\varphi(p)+\psi(p)$: linear in $x(p)$.</li>
+<li>Singular solution: $p$- and $c$-discriminants, check the factor in the ODE. $E$ once in each; $C$: 1 and 3; $T$: 2 and –; $N$: – and 2.</li>
+</ul>
+
+<h2>7. Practice problems</h2>
+<ol>
+<li>Find the orthogonal trajectories of $y=cx^2$.
+<details><summary>Answer</summary>$p=2y/x$; trajectories $p=-\dfrac x{2y}\Rightarrow2y\,dy=-x\,dx\Rightarrow x^2+2y^2=k$.</details></li>
+<li>Find the orthogonal trajectories of $xy=c$.
+<details><summary>Answer</summary>$p=-y/x$; trajectory $p=x/y\Rightarrow y^2-x^2=k$.</details></li>
+<li>Find the orthogonal trajectories of $r=a\cos\theta$.
+<details><summary>Answer</summary>$\dfrac1rr'=-\tan\theta\to r\dfrac{d\theta}{dr}=\tan\theta\Rightarrow\dfrac{dr}r=\cot\theta\,d\theta\Rightarrow r=b\sin\theta$.</details></li>
+<li>Show that the parabolas $y^2=4a(x+a)$ are self-orthogonal.
+<details><summary>Answer</summary>$2yp=4a$, $a=\dfrac{yp}2$; $y^2=2yp\big(x+\tfrac{yp}2\big)=2xyp+y^2p^2$. Replace $p\to-1/p$ and multiply by $p^2$: $y^2p^2=-2xyp+y^2$, i.e. $y^2=y^2p^2+2xyp$: identical.</details></li>
+<li>Solve $p^2-7p+12=0$.
+<details><summary>Answer</summary>$(p-3)(p-4)=0$: $(y-3x-c)(y-4x-c)=0$.</details></li>
+<li>Solve $xyp^2+(x+y)p+1=0$.
+<details><summary>Answer</summary>Check factorisation $(xp+1)(yp+1)=xyp^2+(x+y)p+1$ ✓. $xp=-1\Rightarrow y=-\ln x+c$; $yp=-1\Rightarrow y^2/2=-x+c$, i.e. $y^2+2x=c$. Solution: $(y+\ln x-c)(y^2+2x-c)=0$.</details></li>
+<li>Find the Clairaut general and singular solution of $y=px+\dfrac1p$.
+<details><summary>Answer</summary>$y=cx+\dfrac1c$; singular $y^2=4x$.</details></li>
+<li>Solve $y=px+\sqrt{1+p^2}$ and find the singular solution.
+<details><summary>Answer</summary>General: $y=cx+\sqrt{1+c^2}$. $c$-discriminant: $(y-cx)^2=1+c^2\Rightarrow(x^2-1)c^2-2xyc+y^2-1=0$, disc $x^2y^2-(x^2-1)(y^2-1)=x^2+y^2-1=0$. Singular solution: $x^2+y^2=1$ (check: $y=\sqrt{1-x^2}$, $p=-x/y$; $px+\sqrt{1+p^2}=-x^2/y+\sqrt{(y^2+x^2)/y^2}=\dfrac{1-x^2}y=y$ ✓).</details></li>
+<li>For $y=2px-p^2$ (Example 9) find the particular solution with $c=0$.
+<details><summary>Answer</summary>$c=0$: $x=\frac{2p}3$, $y=\frac{p^2}3$, i.e. $y=\dfrac{3x^2}4$ (verified: $p=\frac{3x}2$, $2px-p^2=3x^2-\frac{9x^2}4=\frac{3x^2}4$).</details></li>
+<li>Find the singular solution of $y=px-p^2$.
+<details><summary>Answer</summary>Clairaut with $f=-p^2$: $x-2p=0$, $y=\dfrac{x^2}2-\dfrac{x^2}4=\dfrac{x^2}4$: $x^2=4y$.</details></li>
+<li>Find the envelope of $y=mx+\dfrac am$.
+<details><summary>Answer</summary>$f_m=x-\dfrac a{m^2}=0$, $m^2=a/x$, so $y=mx+\dfrac am=\dfrac{2a}m$ and $y^2=\dfrac{4a^2}{m^2}=4ax$.</details></li>
+<li>Show that the lines $y=cx+\sqrt{1+c^2}$ are tangent to $x^2+y^2=1$.
+<details><summary>Answer</summary>Distance from origin to $cx-y+\sqrt{1+c^2}=0$ is $\dfrac{\sqrt{1+c^2}}{\sqrt{c^2+1}}=1$, so each line is tangent to the unit circle.</details></li>
+<li>Find the oblique trajectories cutting $y=cx$ at $45^\circ$.
+<details><summary>Answer</summary>$p=y/x\to\dfrac yx=\dfrac{m'-1}{1+m'}\Rightarrow m'=\dfrac{x+y}{x-y}$; solution $\tan^{-1}\dfrac yx=\tfrac12\ln(x^2+y^2)+c$ (Chapter 17, Example 4).</details></li>
+</ol>
+
+<h2>8. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions on this topic; not exact reproductions of any year's paper.</p>
+<ol>
+<li>Show that the family of confocal conics $\dfrac{x^2}{a^2+\lambda}+\dfrac{y^2}{b^2+\lambda}=1$ is self-orthogonal.
+<details><summary>Solution</summary>See the Theorem in §2: the eliminated ODE $(xp-y)(x+yp)=(a^2-b^2)p$ is invariant under $p\to-1/p$.</details></li>
+<li>Find the orthogonal trajectories of the family $r^n=a^n\cos n\theta$.
+<details><summary>Solution</summary>Example 4: $r^n=b^n\sin n\theta$.</details></li>
+<li>Solve $y=px+\sqrt{a^2p^2+b^2}$ and obtain the singular solution.
+<details><summary>Solution</summary>Example 13: general $y=cx+\sqrt{a^2c^2+b^2}$; singular $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$.</details></li>
+<li>Solve $p^2+2py\cot x=y^2$.
+<details><summary>Solution</summary>Example 8: $[y(1+\cos x)-c][y(1-\cos x)-c]=0$.</details></li>
+<li>Solve $(px-y)(py+x)=h^2p$ by putting $X=x^2$, $Y=y^2$.
+<details><summary>Solution</summary>Example 16: $y^2=cx^2-\dfrac{h^2c}{c+1}$.</details></li>
+<li>Solve $e^{3x}(p-1)+p^3e^{2y}=0$.
+<details><summary>Solution</summary>Example 15: $e^y=ce^x+c^3$.</details></li>
+<li>Find the general and singular solutions of $y=px+p^2$, and verify that the singular solution is the envelope of the general solution.
+<details><summary>Solution</summary>General $y=cx+c^2$; $\partial_c:x+2c=0\Rightarrow c=-x/2\Rightarrow y=-x^2/2+x^2/4=-x^2/4$. This agrees with the $p$-discriminant elimination (Example 12), and $y=-x^2/4$ satisfies the ODE and is not in the family: singular solution $x^2+4y=0$.</details></li>
+<li>Find the orthogonal trajectories of the cardioids $r=a(1+\cos\theta)$.
+<details><summary>Solution</summary>Example 3: $r=b(1-\cos\theta)$.</details></li>
+</ol>
+
+<div class='nav'><a href='17-first-order-first-degree.html'>← First order, first degree equations, integrating factors</a><a href='19-linear-constant-coefficients.html'>Second-order linear ODE with constant coefficients →</a></div></body></html>

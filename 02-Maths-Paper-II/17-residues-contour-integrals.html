@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17. Residue Theorem and Evaluation of Real Integrals</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>17. Residue Theorem and Evaluation of Real Integrals</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Residue at a singularity; formulae for residues at simple and multiple poles; Cauchy's residue theorem; integrals \(\int_0^{2\pi}R(\cos\theta,\sin\theta)\,d\theta\); improper integrals \(\int_{-\infty}^{\infty}\frac{P}{Q}dx\); Fourier-type integrals and Jordan's lemma; indented contours and principal values; branch-cut (keyhole) integrals; argument principle and Rouch&eacute;'s theorem.</p>
+<p><b>Prerequisites:</b> Chapters 14-16 (analytic functions, Cauchy's theorem and integral formula, Laurent series, classification of singularities).</p>
+<p><b>UPSC question style:</b> Almost every year one 15-20 mark question: "Evaluate by contour integration \(\int_0^\infty\dots\)" (a rational function, a trigonometric-rational integral over \([0,2\pi]\), or a Fourier-type integral with \(\sin\) or \(\cos\)); sometimes a residue computation at a pole of order 2-3, a count of zeros using Rouch&eacute;, or \(\int_0^\infty \frac{\sin x}{x}dx\) by indentation. Marks go for (i) choosing the right contour, (ii) proving the arc contributes zero, (iii) correct residue arithmetic.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Integrals such as \(\int_0^\infty\frac{dx}{1+x^4}\) have no elementary antiderivative that is pleasant to use. Cauchy's theorem says integrals of analytic functions around closed curves vanish; the <i>failure</i> of that, caused by isolated singularities, is measured exactly by one number per singularity, the residue. Closing the real line by a large semicircle turns an improper real integral into a closed contour integral that equals \(2\pi i\) times a finite sum of residues. The whole chapter is the working out of this one idea.</p>
+
+<h2>2. Residues</h2>
+<div class="def">
+<p>Let \(z_0\) be an isolated singularity of \(f\), with Laurent expansion \(f(z)=\sum_{n=-\infty}^{\infty}a_n(z-z_0)^n\) valid in \(0<|z-z_0|<r\). The <b>residue</b> of \(f\) at \(z_0\) is
+\[\operatorname{Res}(f,z_0)=a_{-1}=\frac1{2\pi i}\oint_{|z-z_0|=\rho}f(z)\,dz\quad(0<\rho<r).\]
+</p></div>
+<p>The integral formula follows from term-by-term integration of the Laurent series (uniformly convergent on the circle): \(\oint (z-z_0)^n dz=0\) for \(n\ne-1\) and \(=2\pi i\) for \(n=-1\).</p>
+
+<h3>2.1 Formulae for computing residues</h3>
+<div class="thm">
+<p><b>Theorem 1.</b></p>
+<ol>
+<li>If \(z_0\) is a <b>removable</b> singularity, the residue is \(0\).</li>
+<li>If \(z_0\) is a <b>simple pole</b>: \(\operatorname{Res}(f,z_0)=\lim_{z\to z_0}(z-z_0)f(z)\).</li>
+<li>If \(f=\dfrac{p}{q}\), \(p,q\) analytic at \(z_0\), \(p(z_0)\neq0\), \(q(z_0)=0\), \(q'(z_0)\ne0\) (simple pole), then \(\operatorname{Res}(f,z_0)=\dfrac{p(z_0)}{q'(z_0)}\).</li>
+<li>If \(z_0\) is a <b>pole of order \(m\)</b>: \(\displaystyle\operatorname{Res}(f,z_0)=\frac1{(m-1)!}\lim_{z\to z_0}\frac{d^{m-1}}{dz^{m-1}}\big[(z-z_0)^mf(z)\big].\)</li>
+</ol></div>
+<p><b>Proof.</b> (1) The Laurent series has no negative powers. (2) \(f=\frac{a_{-1}}{z-z_0}+a_0+a_1(z-z_0)+\cdots\); multiply by \((z-z_0)\) and let \(z\to z_0\). (3) \(q(z)=q'(z_0)(z-z_0)+O((z-z_0)^2)\), so \((z-z_0)f(z)=\frac{p(z)(z-z_0)}{q(z)}\to\frac{p(z_0)}{q'(z_0)}\); apply (2). (4) Write \(f=\sum_{n\ge-m}a_n(z-z_0)^n\). Then \(g(z)=(z-z_0)^mf(z)=a_{-m}+a_{-m+1}(z-z_0)+\cdots+a_{-1}(z-z_0)^{m-1}+\cdots\) is analytic at \(z_0\) and by Taylor's formula \(a_{-1}=g^{(m-1)}(z_0)/(m-1)!\). \(\blacksquare\)</p>
+<div class="note"><p><b>Trick.</b> For a pole of high order with a messy \(f\), it is often faster to expand in a Laurent series directly (for instance \(\frac1{\sin z}=\frac1z+\frac z6+\frac{7z^3}{360}+\cdots\)) and read the coefficient of \((z-z_0)^{-1}\). Also, if \(f\) has a pole of order \(m\) but the formula (4) feels heavy, you may use a <i>higher</i> \(m\) than necessary; the result is unchanged.</p></div>
+
+<div class="ex"><p><b>Example 1.</b> Residues of \(f(z)=\dfrac{1}{z^2+1}\).</p>
+<details><summary>Solution</summary><p>Poles \(z=\pm i\), both simple. With \(p=1,q=z^2+1,q'=2z\): \(\operatorname{Res}(f,i)=\frac1{2i}=-\frac i2\), \(\operatorname{Res}(f,-i)=\frac1{-2i}=\frac i2\). They add to \(0\), as they must, since \(f\sim z^{-2}\) at infinity.</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Find the residues of \(f(z)=\dfrac{z}{(z-1)(z-2)}\).</p>
+<details><summary>Solution</summary><p>At \(z=1\): \(\lim(z-1)f=\frac{1}{1-2}=-1\). At \(z=2\): \(\frac{2}{2-1}=2\). Check with partial fractions: \(\frac z{(z-1)(z-2)}=\frac{-1}{z-1}+\frac{2}{z-2}\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Residue of \(f(z)=\dfrac{e^z}{(z-1)^3}\) at \(z=1\).</p>
+<details><summary>Solution</summary><p>Pole of order 3. \(g(z)=e^z\), so \(\operatorname{Res}=\frac1{2!}g''(1)=\frac e2\). (Check by series: \(e^z=e\,e^{z-1}=e(1+(z-1)+\frac{(z-1)^2}2+\cdots)\), so the coefficient of \((z-1)^{-1}\) is \(e/2\).)</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Residue of \(f(z)=\dfrac{1}{z^2\sin z}\) at \(0\) and the residues of \(\csc z\) at \(n\pi\).</p>
+<details><summary>Solution</summary><p>\(\csc z=\frac1z+\frac z6+\cdots\), so \(\frac1{z^2\sin z}=\frac1{z^3}+\frac1{6z}+\cdots\) and the residue at \(0\) is \(\frac16\). For \(\csc z\) at \(z=n\pi\): \(p=1,q=\sin z,q'=\cos n\pi=(-1)^n\); residue \((-1)^n\).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Residues of \(e^{1/z}\), \(z\cos(1/z)\) and \(\dfrac{\sin z}{z^4}\) at \(0\).</p>
+<details><summary>Solution</summary><p>\(e^{1/z}=\sum z^{-n}/n!\): coefficient of \(z^{-1}\) is \(1\). \(z\cos\frac1z=z\left(1-\frac1{2z^2}+\frac1{24z^4}-\cdots\right)=z-\frac1{2z}+\cdots\): residue \(-\frac12\). \(\frac{\sin z}{z^4}=\frac1{z^3}-\frac1{6z}+\cdots\): residue \(-\frac16\). These are essential/pole cases where the series route is the only sensible one.</p></details></div>
+
+<h2>3. The Residue Theorem</h2>
+<div class="thm">
+<p><b>Theorem 2 (Cauchy's residue theorem).</b> Let \(C\) be a positively oriented simple closed contour and \(f\) analytic on and inside \(C\) except at finitely many points \(z_1,\dots,z_n\) inside \(C\). Then
+\[\oint_Cf(z)\,dz=2\pi i\sum_{k=1}^n\operatorname{Res}(f,z_k).\]</p></div>
+<p><b>Proof.</b> Choose radii \(\rho\) so small that the discs \(D_k=\{|z-z_k|\le\rho\}\) are disjoint and inside \(C\). The function \(f\) is analytic in the region \(\Omega\) inside \(C\) and outside all \(D_k\), whose boundary is \(C\) together with the circles \(\gamma_k\) traversed clockwise. Cauchy's theorem for multiply connected domains gives \(\oint_Cf\,dz-\sum_k\oint_{|z-z_k|=\rho}f\,dz=0\) (circles anticlockwise). By the integral formula for the residue, each circle integral is \(2\pi i\operatorname{Res}(f,z_k)\). \(\blacksquare\)</p>
+<div class="ex"><p><b>Example 6.</b> Evaluate \(\displaystyle\oint_{|z|=3}\frac{z+1}{z^2-2z}\,dz\).</p>
+<details><summary>Solution</summary><p>\(z^2-2z=z(z-2)\), simple poles \(0,2\) both inside \(|z|=3\). \(\operatorname{Res}_0=\frac{0+1}{0-2}=-\frac12\); \(\operatorname{Res}_2=\frac{2+1}{2}=\frac32\). Sum \(=1\). Integral \(=2\pi i\).</p></details></div>
+<div class="ex"><p><b>Example 7.</b> Evaluate \(\displaystyle\oint_{|z|=2}\frac{e^{z}}{z^2(z-1)}dz\).</p>
+<details><summary>Solution</summary><p>Pole of order 2 at \(0\), simple pole at \(1\). At \(1\): \(\frac{e}{1}=e\). At \(0\): \(g(z)=\frac{e^z}{z-1}\), \(g'(z)=\frac{e^z(z-1)-e^z}{(z-1)^2}=\frac{e^z(z-2)}{(z-1)^2}\), \(g'(0)=-2\). Sum \(=e-2\). Integral \(=2\pi i(e-2)\).</p></details></div>
+<div class="ex"><p><b>Example 8.</b> Evaluate \(\displaystyle\oint_{|z|=2\pi}\tan z\,dz\).</p>
+<details><summary>Solution</summary><p>Poles of \(\tan z=\sin z/\cos z\) at \(z=\frac\pi2+n\pi\). Those with modulus \(<2\pi\approx6.28\): \(\pm\frac\pi2,\pm\frac{3\pi}2\) (\(\frac{5\pi}2\approx7.85\) is outside). Residue \(=\frac{\sin z}{-\sin z}=-1\) at each (formula (3)). Total \(=2\pi i\cdot(-4)=-8\pi i\).</p></details></div>
+
+<h2>4. Type I: \(\displaystyle\int_0^{2\pi}R(\cos\theta,\sin\theta)\,d\theta\)</h2>
+<div class="thm">
+<p><b>Theorem 3.</b> Let \(R(\cos\theta,\sin\theta)\) be a rational function of \(\cos\theta,\sin\theta\), finite on \([0,2\pi]\). Put \(z=e^{i\theta}\). Then
+\[\cos\theta=\frac{z+z^{-1}}2,\quad\sin\theta=\frac{z-z^{-1}}{2i},\quad d\theta=\frac{dz}{iz},\]
+and \(\displaystyle\int_0^{2\pi}R\,d\theta=\oint_{|z|=1}F(z)\,dz\) with \(F(z)=\frac1{iz}R\!\left(\frac{z+z^{-1}}2,\frac{z-z^{-1}}{2i}\right)\), \(=2\pi i\sum\operatorname{Res}(F)\) over the poles <b>inside the unit circle</b>.</p></div>
+<p><b>Proof.</b> As \(\theta\) runs over \([0,2\pi]\), \(z=e^{i\theta}\) traverses \(|z|=1\) once anticlockwise; substitution in the parametrisation \(\oint f\,dz=\int f(e^{i\theta})ie^{i\theta}d\theta\) gives the identity, and the residue theorem finishes it. \(\blacksquare\)</p>
+<div class="note"><p><b>Trick.</b> When the integrand contains \(\cos n\theta\) with \(n\ge2\), write \(\cos n\theta=\operatorname{Re}e^{in\theta}\) and integrate \(\frac{e^{in\theta}}{\cdots}\); the real part of the answer is the required integral (the denominator must be real). Also, if the integral is over \([0,\pi]\) and the integrand is even in \(\theta\to2\pi-\theta\) (functions of \(\cos\theta\) only), it equals half the integral over \([0,2\pi]\).</p></div>
+
+<div class="ex"><p><b>Example 9.</b> For \(a>b>0\) show \(\displaystyle\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}=\frac{2\pi}{\sqrt{a^2-b^2}}\).</p>
+<details><summary>Solution</summary><p>With \(z=e^{i\theta}\): \(\displaystyle I=\oint\frac{dz}{iz\left(a+\frac b2(z+z^{-1})\right)}=\oint\frac{2\,dz}{i\,(bz^2+2az+b)}=\frac2{ib}\oint\frac{dz}{z^2+\frac{2a}bz+1}.\)
+Roots: \(z_{\pm}=\frac{-a\pm\sqrt{a^2-b^2}}b\). Since \(z_+z_-=1\) and \(|z_-|>1\) (as \(a>b\)), only \(z_+\) is inside, with \(|z_+|<1\). Residue at \(z_+\): \(\frac1{z_+-z_-}=\frac{b}{2\sqrt{a^2-b^2}}\). Hence \(I=\frac{2}{ib}\cdot2\pi i\cdot\frac b{2\sqrt{a^2-b^2}}=\frac{2\pi}{\sqrt{a^2-b^2}}\).</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Evaluate \(\displaystyle\int_0^{2\pi}\frac{d\theta}{5+4\cos\theta}\).</p>
+<details><summary>Solution</summary><p>Example 9 with \(a=5,b=4\): \(\frac{2\pi}{\sqrt{25-16}}=\frac{2\pi}3\). (Directly: \(\frac{1}{iz(5+2z+2/z)}=\frac1{i(2z^2+5z+2)}=\frac1{i(2z+1)(z+2)}\); inside pole \(z=-\frac12\), residue \(\frac1{i\cdot2\cdot\frac32}=\frac1{3i}\); \(2\pi i\cdot\frac1{3i}=\frac{2\pi}3\).)</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Evaluate \(\displaystyle\int_0^{2\pi}\frac{\cos2\theta}{5+4\cos\theta}\,d\theta\).</p>
+<details><summary>Solution</summary><p>Take \(I=\operatorname{Re}\int_0^{2\pi}\frac{e^{2i\theta}}{5+4\cos\theta}d\theta\). With \(z=e^{i\theta}\): \(\oint\frac{z^2}{i(2z+1)(z+2)}\,dz\) (from Example 10, the factor \(\frac1{iz(5+4\cos\theta)}\) becomes \(\frac1{i(2z+1)(z+2)}\), now multiplied by \(z^2\)). Only \(z=-\frac12\) lies inside: residue \(=\frac{1/4}{i\cdot2\cdot\frac32}=\frac1{12i}\). So the integral \(=2\pi i\cdot\frac1{12i}=\frac\pi6\), real, hence \(I=\frac\pi6\). (Numerically \(0.5236\) \(\checkmark\).)</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Show \(\displaystyle\int_0^{2\pi}\frac{d\theta}{(a+b\cos\theta)^2}=\frac{2\pi a}{(a^2-b^2)^{3/2}}\), \(a>b>0\).</p>
+<details><summary>Solution</summary><p>Method: differentiate Example 9 with respect to \(a\) under the integral sign (legitimate as the integrand is smooth in \((a,\theta)\) for \(a>b\)): \(-\int\frac{d\theta}{(a+b\cos\theta)^2}=\frac d{da}\,2\pi(a^2-b^2)^{-1/2}=-2\pi a(a^2-b^2)^{-3/2}\). For \(a=3,b=2\): \(\frac{6\pi}{5^{3/2}}\approx1.686\) (checked numerically).</p></details></div>
+
+<h2>5. Type II: \(\displaystyle\int_{-\infty}^{\infty}\frac{P(x)}{Q(x)}\,dx\)</h2>
+<div class="thm">
+<p><b>Lemma 1 (large arc).</b> Let \(P,Q\) be polynomials with \(\deg Q\ge\deg P+2\), and \(\Gamma_R=\{Re^{i\theta}:0\le\theta\le\pi\}\). Then \(\int_{\Gamma_R}\frac{P(z)}{Q(z)}dz\to0\) as \(R\to\infty\).</p></div>
+<p><b>Proof.</b> Let \(\deg P=m\), \(\deg Q=n\ge m+2\). For large \(|z|=R\), \(|P(z)|\le c_1R^m\) and \(|Q(z)|\ge c_2R^n\) (leading term dominates). By the ML inequality, \(\left|\int_{\Gamma_R}\right|\le\frac{c_1R^m}{c_2R^n}\cdot\pi R=\frac{\pi c_1}{c_2}R^{m+1-n}\le\frac{\pi c_1}{c_2R}\to0.\ \blacksquare\)</p>
+<div class="thm">
+<p><b>Theorem 4.</b> If \(Q\) has no real zeros and \(\deg Q\ge\deg P+2\), then
+\[\int_{-\infty}^{\infty}\frac{P(x)}{Q(x)}dx=2\pi i\sum_{\operatorname{Im}z_k>0}\operatorname{Res}\!\left(\frac PQ,z_k\right).\]</p></div>
+<p><b>Proof.</b> Take the closed contour: segment \([-R,R]\) plus \(\Gamma_R\), with \(R\) so large that all upper-half-plane poles lie inside. By the residue theorem \(\int_{-R}^R+\int_{\Gamma_R}=2\pi i\sum\operatorname{Res}\). Let \(R\to\infty\); the arc term vanishes by Lemma 1, and the improper integral converges since \(|P/Q|=O(x^{-2})\). \(\blacksquare\)</p>
+<div class="note"><p><b>Checklist.</b> (1) Check degree gap \(\ge2\). (2) No poles on the real axis (otherwise indent, Section 7). (3) Use the upper half-plane (or the lower, with a minus sign and clockwise orientation). (4) If the integral needed is over \((0,\infty)\) and the integrand is even, divide by 2; if not even, use a sector or keyhole.</p></div>
+
+<div class="ex"><p><b>Example 13.</b> Evaluate \(\displaystyle\int_{-\infty}^\infty\frac{dx}{(x^2+1)^2}\).</p>
+<details><summary>Solution</summary><p>Upper pole \(z=i\) of order 2: \(g(z)=(z+i)^{-2}\), \(g'(z)=-2(z+i)^{-3}\), \(g'(i)=-2(2i)^{-3}=-2/(-8i)=\frac1{4i}\). Integral \(=2\pi i\cdot\frac1{4i}=\frac\pi2\).</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Evaluate \(\displaystyle\int_0^\infty\frac{dx}{x^4+1}\).</p>
+<details><summary>Solution</summary><p>The integrand is even, so \(I=\frac12\int_{-\infty}^\infty\). Upper poles: \(z_1=e^{i\pi/4},z_2=e^{3i\pi/4}\). Residue \(=\frac1{4z^3}=\frac{z}{4z^4}=-\frac z4\) (as \(z^4=-1\)). Sum \(=-\frac14(e^{i\pi/4}+e^{3i\pi/4})=-\frac14\cdot i\sqrt2\). So \(\int_{-\infty}^\infty=2\pi i\cdot\frac{-i\sqrt2}4=\frac{\pi\sqrt2}2=\frac\pi{\sqrt2}\), and \(I=\frac{\pi}{2\sqrt2}\).</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Evaluate \(\displaystyle\int_0^\infty\frac{x^2\,dx}{(x^2+1)(x^2+4)}\).</p>
+<details><summary>Solution</summary><p>Upper poles \(i,2i\). \(\operatorname{Res}_i=\frac{i^2}{2i(i^2+4)}=\frac{-1}{6i}=\frac i6\). \(\operatorname{Res}_{2i}\): write \(f=\frac{z^2}{(z^2+1)(z-2i)(z+2i)}\), so \(\operatorname{Res}_{2i}=\frac{-4}{(-3)(4i)}=\frac{1}{3i}=-\frac i3\). Sum \(=\frac i6-\frac i3=-\frac i6\). Full-line integral \(=2\pi i\cdot(-\frac i6)=\frac\pi3\). Half: \(\frac\pi6\). (Partial fractions confirm: \(\frac{x^2}{(x^2+1)(x^2+4)}=\frac{4/3}{x^2+4}-\frac{1/3}{x^2+1}\), giving \(\frac43\cdot\frac\pi2-\frac13\pi=\frac\pi3\).)</p></details></div>
+
+<div class="ex"><p><b>Example 16.</b> Evaluate \(\displaystyle\int_{-\infty}^\infty\frac{dx}{x^2+2x+2}\).</p>
+<details><summary>Solution</summary><p>\(x^2+2x+2=(x+1)^2+1\): zeros \(-1\pm i\). Upper pole \(-1+i\), residue \(\frac1{2z+2}=\frac1{2i}\). Integral \(=2\pi i\cdot\frac1{2i}=\pi\).</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> Evaluate \(\displaystyle\int_0^\infty\frac{dx}{1+x^3}\) (non-even integrand: use a sector).</p>
+<details><summary>Solution</summary><p>Integrate \(f(z)=\frac1{1+z^3}\) around the boundary of the sector \(0\le\arg z\le\frac{2\pi}3\), \(|z|\le R\). On the ray \(\arg z=\frac{2\pi}3\), \(z=te^{2\pi i/3}\), \(z^3=t^3\), \(dz=e^{2\pi i/3}dt\), so this ray gives \(-e^{2\pi i/3}I\) (traversed inward). The arc contributes \(O(R\cdot R^{-3})\to0\). The only pole inside is \(z=e^{i\pi/3}\) (\(z^3=-1\); the others are at \(-1\) and \(e^{-i\pi/3}\)), residue \(\frac1{3z^2}=\frac1{3e^{2\pi i/3}}\). Hence \(I(1-e^{2\pi i/3})=\frac{2\pi i}{3e^{2\pi i/3}}\), i.e. \(I=\frac{2\pi i}{3(e^{2\pi i/3}-e^{4\pi i/3})}=\frac{2\pi i}{3\cdot i\sqrt3}=\frac{2\pi}{3\sqrt3}\approx1.2092\).</p></details></div>
+
+<h2>6. Type III: Fourier-type Integrals and Jordan's Lemma</h2>
+<p>For \(\int_{-\infty}^\infty\frac{P(x)}{Q(x)}\cos mx\,dx\) or \(\sin mx\) (\(m>0\)) the factor \(e^{imz}\) decays in the upper half plane, so the degree gap can be relaxed to \(1\).</p>
+<div class="thm">
+<p><b>Lemma 2 (Jordan).</b> Let \(m>0\), \(f\) continuous on \(\Gamma_R\) for large \(R\) with \(M_R=\max_{\Gamma_R}|f|\to0\). Then \(\displaystyle\left|\int_{\Gamma_R}f(z)e^{imz}dz\right|\le\frac{\pi M_R}{m}\to0.\)</p></div>
+<p><b>Proof.</b> On \(z=Re^{i\theta}\): \(|e^{imz}|=e^{-mR\sin\theta}\), \(|dz|=Rd\theta\). So the integral is bounded by \(M_RR\int_0^\pi e^{-mR\sin\theta}d\theta=2M_RR\int_0^{\pi/2}e^{-mR\sin\theta}d\theta\). On \([0,\pi/2]\), \(\sin\theta\ge\frac{2\theta}\pi\) (concavity), so \(\int_0^{\pi/2}e^{-mR\sin\theta}d\theta\le\int_0^{\pi/2}e^{-2mR\theta/\pi}d\theta<\frac\pi{2mR}\). Therefore the bound is \(2M_RR\cdot\frac\pi{2mR}=\frac{\pi M_R}m\). \(\blacksquare\)</p>
+<div class="thm">
+<p><b>Theorem 5.</b> If \(P/Q\) is rational with \(Q\) having no real zeros and \(\deg Q\ge\deg P+1\), then for \(m>0\)
+\[\int_{-\infty}^\infty\frac{P(x)}{Q(x)}e^{imx}dx=2\pi i\sum_{\operatorname{Im}z_k>0}\operatorname{Res}\!\left(\frac{P}{Q}e^{imz},z_k\right),\]
+and the integrals with \(\cos mx\), \(\sin mx\) are the real and imaginary parts when \(P/Q\) is real on the real axis.</p></div>
+<p><b>Proof.</b> Same closed contour as Theorem 4; the arc integral tends to \(0\) by Lemma 2 since \(|P/Q|\le c/R\to0\). \(\blacksquare\)</p>
+<div class="note"><p><b>Common trap.</b> Take real/imaginary parts <i>after</i> evaluating \(\int \frac PQe^{imx}\); never put \(\cos mz\) on the contour (it grows like \(e^{mR}\) in the upper half-plane and the arc does not vanish).</p></div>
+
+<div class="ex"><p><b>Example 18.</b> Show \(\displaystyle\int_{-\infty}^\infty\frac{\cos mx}{x^2+a^2}dx=\frac{\pi e^{-ma}}a\), \(m,a>0\).</p>
+<details><summary>Solution</summary><p>\(f=\frac{e^{imz}}{z^2+a^2}\), upper pole \(ia\), residue \(\frac{e^{-ma}}{2ia}\). Integral \(=2\pi i\cdot\frac{e^{-ma}}{2ia}=\frac{\pi e^{-ma}}a\), real, equal to the \(\cos\) integral; the \(\sin\) integral (odd) is \(0\).</p></details></div>
+
+<div class="ex"><p><b>Example 19.</b> Evaluate \(\displaystyle\int_0^\infty\frac{x\sin x}{x^2+4}dx\): here \(\deg Q-\deg P=1\); use Theorem 5.</p>
+<details><summary>Solution</summary><p>\(\int_{-\infty}^\infty\frac{xe^{ix}}{x^2+4}dx=2\pi i\operatorname{Res}_{2i}=2\pi i\cdot\frac{2ie^{-2}}{4i}=\pi i e^{-2}\). Imaginary part: \(\int_{-\infty}^\infty\frac{x\sin x}{x^2+4}dx=\pi e^{-2}\). The integrand is even so \(\int_0^\infty=\frac\pi{2e^2}\).</p></details></div>
+
+<div class="ex"><p><b>Example 20.</b> Evaluate \(\displaystyle\int_{-\infty}^\infty\frac{\cos x}{(x^2+1)(x^2+4)}dx\).</p>
+<details><summary>Solution</summary><p>Upper poles \(i,2i\) for \(\frac{e^{iz}}{(z^2+1)(z^2+4)}\). \(\operatorname{Res}_i=\frac{e^{-1}}{2i\cdot3}\), \(\operatorname{Res}_{2i}=\frac{e^{-2}}{(-3)(4i)}\). Sum \(=\frac1{6i}\left(e^{-1}-\frac{e^{-2}}2\right)\). Times \(2\pi i\): \(\frac\pi3\left(e^{-1}-\frac{e^{-2}}2\right)\approx0.3144\). (Matches the partial-fraction + Example 18 route.)</p></details></div>
+
+<h2>7. Type IV: Poles on the Real Axis (Indentation) and \(\int_0^\infty\frac{\sin x}x dx\)</h2>
+<div class="def"><p>The <b>Cauchy principal value</b> is \(\mathrm{PV}\!\int_{-\infty}^\infty f=\lim_{\varepsilon\to0,R\to\infty}\left(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\right)f\) (for a pole at \(0\); similarly at any other real point).</p></div>
+<div class="thm">
+<p><b>Lemma 3 (small semicircle).</b> Let \(f\) have a simple pole at \(z_0\) and let \(\gamma_\varepsilon\) be the arc \(z_0+\varepsilon e^{i\theta}\), \(\theta_1\le\theta\le\theta_2\) (anticlockwise). Then \(\lim_{\varepsilon\to0}\int_{\gamma_\varepsilon}f\,dz=i(\theta_2-\theta_1)\operatorname{Res}(f,z_0)\).</p></div>
+<p><b>Proof.</b> \(f(z)=\frac{a}{z-z_0}+g(z)\) with \(g\) analytic, hence bounded by \(K\) near \(z_0\). \(\int_{\gamma_\varepsilon}\frac{a\,dz}{z-z_0}=a\int_{\theta_1}^{\theta_2}i\,d\theta=ia(\theta_2-\theta_1)\), while \(\left|\int_{\gamma_\varepsilon}g\right|\le K\varepsilon(\theta_2-\theta_1)\to0\). \(\blacksquare\)</p>
+
+<div class="ex"><p><b>Example 21.</b> Prove \(\displaystyle\int_0^\infty\frac{\sin x}xdx=\frac\pi2\).</p>
+<details><summary>Solution</summary><p>Let \(f(z)=\frac{e^{iz}}z\). Contour: \([-R,-\varepsilon]\), the small upper semicircle \(\gamma_\varepsilon\) <i>clockwise</i> (denoted \(-\gamma_\varepsilon\)), \([\varepsilon,R]\), and the big arc \(\Gamma_R\) anticlockwise. \(f\) is analytic inside, so the total is \(0\).</p>
+<p>(i) \(\int_{\Gamma_R}\to0\) by Jordan's lemma (\(M_R=1/R\)). (ii) \(\int_{-\gamma_\varepsilon}\to-i\pi\operatorname{Res}(f,0)=-i\pi\). (iii) Hence \(\mathrm{PV}\!\int_{-\infty}^\infty\frac{e^{ix}}xdx=i\pi\). Imaginary parts: \(\int_{-\infty}^\infty\frac{\sin x}xdx=\pi\) (the real part \(\mathrm{PV}\!\int\frac{\cos x}x=0\) since it is odd). By evenness, \(\int_0^\infty\frac{\sin x}{x}dx=\frac\pi2\).</p></details></div>
+
+<div class="ex"><p><b>Example 22.</b> Evaluate \(\displaystyle\int_0^\infty\frac{\sin^2x}{x^2}dx\).</p>
+<details><summary>Solution</summary><p>Take \(f(z)=\frac{1-e^{2iz}}{z^2}\). Near \(0\): \(1-e^{2iz}=-2iz+2z^2+\cdots\), so \(f=\frac{-2i}z+2+\cdots\), a simple pole with residue \(-2i\). Same indented contour: no poles inside, so total \(=0\). Arc: \(|1-e^{2iz}|\le2\) in the upper half plane, so \(|\int_{\Gamma_R}|\le\frac2{R^2}\pi R\to0\). Small semicircle (clockwise): \(-i\pi(-2i)=-2\pi\). Thus \(\int_{|x|>\varepsilon}\frac{1-e^{2ix}}{x^2}dx\to2\pi\). Real parts: \(\int_{-\infty}^\infty\frac{1-\cos2x}{x^2}dx=2\pi\). Since \(1-\cos2x=2\sin^2x\), \(\int_{-\infty}^\infty\frac{\sin^2x}{x^2}dx=\pi\), and \(\int_0^\infty=\frac\pi2\).</p></details></div>
+
+<div class="ex"><p><b>Example 23.</b> Find \(\displaystyle\mathrm{PV}\!\int_{-\infty}^\infty\frac{dx}{x(x^2+1)}\) and \(\displaystyle\mathrm{PV}\!\int_{-\infty}^\infty\frac{\cos x}{x^2-1}\,dx\).</p>
+<details><summary>Solution</summary><p>The first is an odd function: PV \(=0\). Second: \(f=\frac{e^{iz}}{z^2-1}\) has simple poles at \(\pm1\) on the axis, residues \(\frac{e^{i}}2\) and \(-\frac{e^{-i}}2\). Indenting above both poles (clockwise small semicircles) and using that no poles are inside: \(\mathrm{PV}\!\int=i\pi(\operatorname{Res}_1+\operatorname{Res}_{-1})=i\pi\cdot\frac{e^i-e^{-i}}2=i\pi\cdot i\sin1=-\pi\sin1\). Taking real parts (the integral of \(\cos x/(x^2-1)\) is real; \(\sin x/(x^2-1)\) is odd, so the imaginary part is \(0\)): \(\mathrm{PV}\!\int\frac{\cos x}{x^2-1}dx=-\pi\sin1\).</p></details></div>
+
+<h2>8. Type V: Branch Cuts (Keyhole Contour)</h2>
+<div class="thm">
+<p><b>Theorem 6.</b> For \(0<a<1\): \(\displaystyle\int_0^\infty\frac{x^{a-1}}{1+x}dx=\frac\pi{\sin\pi a}\).</p></div>
+<p><b>Proof.</b> Let \(f(z)=\frac{z^{a-1}}{1+z}\) with the branch \(z^{a-1}=e^{(a-1)\log z}\), \(0<\arg z<2\pi\) (cut along the positive real axis). Integrate over the keyhole contour: big circle \(|z|=R\), the upper edge of the cut from \(\varepsilon\) to \(R\), the small circle \(|z|=\varepsilon\) clockwise, and the lower edge from \(R\) to \(\varepsilon\).</p>
+<p>Upper edge: \(\arg z=0\), contributes \(I_{\varepsilon,R}=\int_\varepsilon^R\frac{x^{a-1}}{1+x}dx\). Lower edge: \(z=xe^{2\pi i}\), \(z^{a-1}=x^{a-1}e^{2\pi i(a-1)}=x^{a-1}e^{2\pi ia}\); traversed backwards it contributes \(-e^{2\pi ia}I_{\varepsilon,R}\). Big circle: \(\le\frac{R^{a-1}}{R-1}\cdot2\pi R\sim2\pi R^{a-1}\to0\) because \(a<1\). Small circle: \(\le\frac{\varepsilon^{a-1}}{1-\varepsilon}2\pi\varepsilon\sim2\pi\varepsilon^a\to0\) because \(a>0\). The only pole inside is \(z=-1=e^{i\pi}\), residue \(e^{i\pi(a-1)}=-e^{i\pi a}\). Therefore
+\[(1-e^{2\pi ia})I=-2\pi ie^{i\pi a}\ \Rightarrow\ I=\frac{-2\pi i}{e^{-i\pi a}-e^{i\pi a}}=\frac{-2\pi i}{-2i\sin\pi a}=\frac\pi{\sin\pi a}.\ \blacksquare\]</p>
+<div class="ex"><p><b>Example 24.</b> Deduce \(\displaystyle\int_0^\infty\frac{\sqrt x}{1+x^2}dx=\frac\pi{\sqrt2}\) and \(\displaystyle\int_0^\infty\frac{dx}{1+x^2}\) from Theorem 6.</p>
+<details><summary>Solution</summary><p>Put \(x^2=t\): \(\int_0^\infty\frac{x^{b-1}}{1+x^2}dx=\frac12\int_0^\infty\frac{t^{b/2-1}}{1+t}dt=\frac{\pi}{2\sin(\pi b/2)}\) for \(0<b<2\). For \(b=\frac32\): \(\frac\pi{2\sin(3\pi/4)}=\frac\pi{\sqrt2}\). For \(b=1\): \(\frac\pi2\), the familiar value.</p></details></div>
+
+<h2>9. Argument Principle and Rouch&eacute;'s Theorem</h2>
+<div class="thm">
+<p><b>Theorem 7 (argument principle).</b> Let \(f\) be meromorphic inside and on a simple closed contour \(C\), with no zeros or poles on \(C\). Then \(\dfrac1{2\pi i}\oint_C\dfrac{f'}fdz=N-P\), where \(N,P\) are the numbers of zeros and poles inside \(C\), counted with multiplicity.</p></div>
+<p><b>Proof.</b> Near a zero or pole \(z_0\) of order \(m\), \(f=(z-z_0)^{\pm m}h(z)\) with \(h\) analytic, nonzero. Then \(\frac{f'}f=\frac{\pm m}{z-z_0}+\frac{h'}h\) where \(\frac{h'}{h}\) is analytic. So \(f'/f\) has only simple poles with residue \(+m\) at zeros and \(-m\) at poles, and is analytic elsewhere. The residue theorem gives the claim. \(\blacksquare\)</p>
+<div class="thm">
+<p><b>Theorem 8 (Rouch&eacute;).</b> If \(f,g\) are analytic on and inside \(C\) and \(|g(z)|<|f(z)|\) on \(C\), then \(f\) and \(f+g\) have the same number of zeros inside \(C\).</p></div>
+<p><b>Proof.</b> \(f\ne0\) on \(C\). Let \(h=1+g/f\), so \(f+g=fh\) and \(|h-1|<1\) on \(C\): \(h(C)\) lies in the disc \(|w-1|<1\), which excludes \(0\), and there \(\log w\) has a single-valued analytic branch. Thus \(\oint_C\frac{h'}hdz=\oint_{h(C)}\frac{dw}w=0\). Now \(\frac{(fh)'}{fh}=\frac{f'}f+\frac{h'}h\); integrate and divide by \(2\pi i\): \(N(f+g)=N(f)\) (no poles). \(\blacksquare\)</p>
+<div class="ex"><p><b>Example 25.</b> How many roots of \(z^4-6z+3=0\) lie in \(|z|<1\) and in \(1<|z|<2\)?</p>
+<details><summary>Solution</summary><p>On \(|z|=1\): take \(f=-6z\), \(g=z^4+3\); \(|f|=6>4\ge|g|\). So one root in \(|z|<1\). On \(|z|=2\): \(f=z^4\), \(g=-6z+3\); \(|f|=16>15\ge|g|\). So four roots in \(|z|<2\). Hence \(4-1=3\) roots in \(1<|z|<2\).</p></details></div>
+
+<h2>9A. Further Solved Examples (mixed types)</h2>
+<div class="ex"><p><b>Example 26.</b> Show \(\displaystyle\int_0^{2\pi}\frac{\sin^2\theta}{a+b\cos\theta}d\theta=\frac{2\pi}{b^2}\big(a-\sqrt{a^2-b^2}\big)\) for \(a>b>0\), and evaluate for \(a=5,b=4\).</p>
+<details><summary>Solution</summary><p>Write \(\sin^2\theta=1-\cos^2\theta\) and divide: \(\frac{1-\cos^2\theta}{a+b\cos\theta}\). Polynomial division in \(c=\cos\theta\): \(1-c^2=-\frac1b(bc-a)(\ldots)\), more simply \(1-c^2=\left(-\frac cb+\frac a{b^2}\right)(a+bc)+1-\frac{a^2}{b^2}\). Check: \(\left(-\frac cb+\frac a{b^2}\right)(a+bc)=-\frac{ac}b-c^2+\frac{a^2}{b^2}+\frac{ac}b=-c^2+\frac{a^2}{b^2}\); adding \(1-\frac{a^2}{b^2}\) gives \(1-c^2\). \(\checkmark\) So
+\[\int_0^{2\pi}\frac{\sin^2\theta}{a+b\cos\theta}d\theta=\int_0^{2\pi}\left(\frac a{b^2}-\frac{\cos\theta}b\right)d\theta+\Big(1-\frac{a^2}{b^2}\Big)\frac{2\pi}{\sqrt{a^2-b^2}}=\frac{2\pi a}{b^2}-\frac{2\pi\sqrt{a^2-b^2}}{b^2}.\]
+For \(a=5,b=4\): \(\frac{2\pi}{16}(5-3)=\frac\pi4\) (numerically \(0.7854\)).</p></details></div>
+
+<div class="ex"><p><b>Example 27.</b> \(\displaystyle\int_0^\pi\frac{d\theta}{3+2\cos\theta}\).</p>
+<details><summary>Solution</summary><p>The integrand is symmetric about \(\theta=\pi\) (\(\cos(2\pi-\theta)=\cos\theta\)), so \(\int_0^\pi=\frac12\int_0^{2\pi}=\frac12\cdot\frac{2\pi}{\sqrt{9-4}}=\frac\pi{\sqrt5}\).</p></details></div>
+
+<div class="ex"><p><b>Example 28.</b> \(\displaystyle\int_{-\infty}^\infty\frac{dx}{x^4+5x^2+4}\) and \(\displaystyle\int_0^\infty\frac{dx}{(x^2+1)^2}\).</p>
+<details><summary>Solution</summary><p>\(x^4+5x^2+4=(x^2+1)(x^2+4)\). Upper poles \(i,2i\): \(\operatorname{Res}_i=\frac1{2i\cdot3}\), \(\operatorname{Res}_{2i}=\frac1{(-3)(4i)}\); sum \(=\frac1{6i}-\frac1{12i}=\frac1{12i}\); integral \(=2\pi i\cdot\frac1{12i}=\frac\pi6\). The second is half of Example 13: \(\frac\pi4\).</p></details></div>
+
+<div class="ex"><p><b>Example 29 (sum of all residues).</b> Evaluate \(\displaystyle\oint_{|z|=2}\frac{z^5}{z^6+1}dz\) and \(\displaystyle\oint_{|z|=1}z^2\sin\frac1z\,dz\).</p>
+<details><summary>Solution</summary><p>First: the six poles satisfy \(z^6=-1\), all of modulus \(1<2\). Residue at each: \(\frac{z^5}{6z^5}=\frac16\). Total \(=1\), integral \(=2\pi i\). (Cross-check: \(\frac{z^5}{z^6+1}\sim\frac1z\) at infinity, which gives \(2\pi i\) directly.) Second: \(\sin\frac1z=\frac1z-\frac1{6z^3}+\cdots\); \(z^2\sin\frac1z=z-\frac1{6z}+\cdots\); residue \(-\frac16\) (essential singularity); integral \(=-\frac{\pi i}3\).</p></details></div>
+
+<div class="ex"><p><b>Example 30 (Fresnel integrals).</b> Show \(\displaystyle\int_0^\infty\cos x^2\,dx=\int_0^\infty\sin x^2\,dx=\frac12\sqrt{\frac\pi2}\).</p>
+<details><summary>Solution</summary><p>\(e^{-z^2}\) is entire, so its integral over the boundary of the sector \(0\le\arg z\le\frac\pi4\), \(|z|\le R\) is \(0\). On the arc \(z=Re^{i\theta}\): \(|e^{-z^2}|=e^{-R^2\cos2\theta}\), and \(\cos2\theta\ge1-\frac{4\theta}\pi\) on \([0,\frac\pi4]\) (concavity), so \(\left|\int_{\rm arc}\right|\le R\int_0^{\pi/4}e^{-R^2(1-4\theta/\pi)}d\theta\le R\cdot\frac{\pi}{4R^2}\to0\). On the ray \(z=te^{i\pi/4}\): \(z^2=it^2\), so the ray (traversed inwards) gives \(-e^{i\pi/4}\int_0^Re^{-it^2}dt\). Letting \(R\to\infty\) and using \(\int_0^\infty e^{-x^2}dx=\frac{\sqrt\pi}2\):
+\[\int_0^\infty e^{-it^2}dt=\frac{\sqrt\pi}{2}e^{-i\pi/4}=\frac{\sqrt\pi}{2}\cdot\frac{1-i}{\sqrt2}.\]
+So \(\int_0^\infty\cos t^2dt-i\int_0^\infty\sin t^2dt=\frac12\sqrt{\frac\pi2}(1-i)\); compare real and imaginary parts.</p></details></div>
+
+<div class="ex"><p><b>Example 31 (residue test for a pole's order).</b> Classify the singularity of \(f(z)=\dfrac{1}{z-\sin z}\) at \(0\) and find its residue.</p>
+<details><summary>Solution</summary><p>\(z-\sin z=\frac{z^3}6-\frac{z^5}{120}+\cdots=\frac{z^3}6\left(1-\frac{z^2}{20}+\cdots\right)\). So \(f=\frac6{z^3}\left(1+\frac{z^2}{20}+\cdots\right)=\frac6{z^3}+\frac3{10z}+\cdots\): a pole of order 3 with residue \(\frac3{10}\).</p></details></div>
+
+<h2>9B. Further Results and Examples</h2>
+<div class="thm"><p><b>Theorem 9.</b> For every integer \(n\ge2\): \(\displaystyle\int_0^\infty\frac{dx}{1+x^n}=\frac{\pi/n}{\sin(\pi/n)}\).</p></div>
+<p><b>Proof.</b> Integrate \(f(z)=\frac1{1+z^n}\) over the boundary of the sector \(0\le\arg z\le\frac{2\pi}n\), \(|z|\le R\). The arc contributes \(O(R^{1-n})\to0\). On the ray \(\arg z=\frac{2\pi}n\), \(z=te^{2\pi i/n}\), \(z^n=t^n\), \(dz=e^{2\pi i/n}dt\): the ray (traversed inwards) gives \(-e^{2\pi i/n}I\). The only pole inside the sector is \(z_0=e^{i\pi/n}\) (the other zeros of \(1+z^n\) have arguments \(\frac{(2k+1)\pi}n\), and only \(k=0\) lies in \((0,\frac{2\pi}n)\)); residue \(\frac1{nz_0^{n-1}}=\frac{z_0}{nz_0^n}=-\frac{e^{i\pi/n}}n\). Hence \(I(1-e^{2\pi i/n})=-\frac{2\pi i}ne^{i\pi/n}\), so
+\[I=\frac{-2\pi i\,e^{i\pi/n}}{n(1-e^{2\pi i/n})}=\frac{-2\pi i}{n(e^{-i\pi/n}-e^{i\pi/n})}=\frac{-2\pi i}{n\cdot(-2i\sin\frac\pi n)}=\frac{\pi}{n\sin(\pi/n)}.\ \blacksquare\]
+For \(n=2\): \(\frac\pi2\); \(n=3\): \(\frac{2\pi}{3\sqrt3}\) (Example 17); \(n=4\): \(\frac\pi{2\sqrt2}\) (Example 14); \(n=5\): \(\frac{\pi}{5\sin36^\circ}\approx1.0690\).</p>
+
+<div class="ex"><p><b>Example 32.</b> Show that \(\displaystyle\int_0^\pi\frac{a\,d\theta}{a^2+\sin^2\theta}=\frac\pi{\sqrt{1+a^2}}\) for \(a>0\).</p>
+<details><summary>Solution</summary><p>\(\sin^2\theta=\frac{1-\cos2\theta}2\), so the integrand is \(\frac{a}{a^2+\frac12-\frac12\cos2\theta}\). Put \(\varphi=2\theta\): \(\int_0^\pi=\frac a2\int_0^{2\pi}\frac{d\varphi}{(a^2+\frac12)-\frac12\cos\varphi}\). Apply Example 9 with \(A=a^2+\frac12\), \(B=-\frac12\): \(\frac{2\pi}{\sqrt{A^2-B^2}}=\frac{2\pi}{\sqrt{a^4+a^2}}=\frac{2\pi}{a\sqrt{a^2+1}}\). Thus the integral is \(\frac a2\cdot\frac{2\pi}{a\sqrt{a^2+1}}=\frac\pi{\sqrt{1+a^2}}\). (For \(a=1\): \(\frac\pi{\sqrt2}\), confirmed numerically.)</p></details></div>
+
+<div class="ex"><p><b>Example 33.</b> Show that \(\displaystyle\int_0^\infty\frac{\cos ax-\cos bx}{x^2}dx=\frac{\pi(b-a)}2\) for \(0\le a\le b\).</p>
+<details><summary>Solution</summary><p>Let \(f(z)=\frac{e^{iaz}-e^{ibz}}{z^2}=\frac{i(a-b)}z+\frac{b^2-a^2}{2}+\cdots\), a simple pole at \(0\) with residue \(i(a-b)\). On the indented contour of Example 21 there are no poles inside; on the big arc \(|f|\le\frac2{R^2}\) so the arc integral tends to \(0\) (no Jordan needed). The small semicircle (clockwise) gives \(-i\pi\cdot i(a-b)=\pi(a-b)\). Therefore \(\mathrm{PV}\!\int_{-\infty}^\infty f\,dx=-\pi(a-b)=\pi(b-a)\). Take real parts (the integrand \(\frac{\cos ax-\cos bx}{x^2}\) is even and regular at \(0\)): \(\int_{-\infty}^\infty=\pi(b-a)\), so \(\int_0^\infty=\frac{\pi(b-a)}2\). For \(a=0,b=2\): \(\int_0^\infty\frac{1-\cos2x}{x^2}dx=\pi\) \(\checkmark\).</p></details></div>
+
+<div class="def"><p><b>Residue at infinity.</b> If \(f\) is analytic for \(|z|>R_0\), \(\operatorname{Res}(f,\infty)=-\frac1{2\pi i}\oint_{|z|=R}f\,dz\) (\(R>R_0\), anticlockwise), i.e. minus the coefficient of \(\frac1z\) in the Laurent expansion at \(\infty\). <b>Theorem:</b> if \(f\) has finitely many singularities in the plane, the sum of all its residues, including the one at \(\infty\), is \(0\). (Proof: take \(R\) so large that the circle encloses every finite singularity; the residue theorem gives \(\oint_{|z|=R}f=2\pi i\sum\operatorname{Res}\), and the definition of \(\operatorname{Res}(f,\infty)\) cancels it.)</p></div>
+<div class="ex"><p><b>Example 34.</b> Evaluate \(\displaystyle\oint_{|z|=3}\frac{z^3}{(z-1)(z-2)(z-5)}dz\) using the residue at infinity.</p>
+<details><summary>Solution</summary><p>Inside \(|z|=3\) are the poles \(1,2\); outside, \(z=5\). \(\operatorname{Res}_5=\frac{125}{4\cdot3}=\frac{125}{12}\). At infinity \(f=\frac{z^3}{z^3(1-\frac1z)(1-\frac2z)(1-\frac5z)}=1+\frac8z+\cdots\), so \(\operatorname{Res}(f,\infty)=-8\). Sum of all residues \(=0\): \(\operatorname{Res}_1+\operatorname{Res}_2=-\operatorname{Res}_5-\operatorname{Res}(f,\infty)=-\frac{125}{12}+8=-\frac{29}{12}\). Integral \(=2\pi i\left(-\frac{29}{12}\right)=-\frac{29\pi i}6\). Direct check: \(\operatorname{Res}_1=\frac{1}{(-1)(-4)}=\frac14\), \(\operatorname{Res}_2=\frac{8}{1\cdot(-3)}=-\frac83\); sum \(\frac{3-32}{12}=-\frac{29}{12}\) \(\checkmark\) (numerical contour integration also gives \(-15.18i\)).</p></details></div>
+
+<div class="ex"><p><b>Example 35 (zeros of a polynomial via the argument principle).</b> How many roots of \(z^5-4z+1=0\) lie in \(|z|<1\) and in \(1<|z|<2\)?</p>
+<details><summary>Solution</summary><p>On \(|z|=1\): \(|{-4z}|=4>|z^5+1|\le2\), so (Rouch&eacute;, \(f=-4z\), \(g=z^5+1\)) one root inside \(|z|<1\). On \(|z|=2\): \(|z^5|=32>|{-4z+1}|\le9\): five roots inside \(|z|<2\). Hence four roots in \(1<|z|<2\); none on \(|z|=1\) (there \(|{-4z}|>|z^5+1|\) shows \(f\ne0\)).</p></details></div>
+
+<h2>10. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Wrong poles.</b> Only poles inside the contour count: upper half-plane for Types II-III; <i>inside the unit circle</i> for Type I. Check the modulus of each root (use product of roots \(=1\) as for \(a+b\cos\theta\)).</li>
+<li><b>Skipping the arc estimate.</b> UPSC examiners award a mark for showing \(\int_{\Gamma_R}\to0\) (Lemma 1/Jordan). State the degree condition explicitly.</li>
+<li><b>Forgetting \(\frac12\)</b> when converting \(\int_{-\infty}^\infty\) to \(\int_0^\infty\) for even integrands, or using it for non-even integrands (then use a sector or keyhole).</li>
+<li><b>Jordan with \(\cos\) on the contour.</b> Use \(e^{iz}\), then take real/imaginary parts.</li>
+<li><b>Order of pole.</b> \(\frac{\sin z}{z}\) has no pole at 0 (removable); \(\frac{1}{z-\sin z}\) has a pole of order 3 at \(0\). Verify with the series before choosing a formula.</li>
+<li><b>Branch of \(z^{a-1}\).</b> State the argument range and substitute the correct argument on each edge (\(0\) and \(2\pi\)).</li>
+<li><b>Sum-of-residues check.</b> If \(f(z)=O(|z|^{-2})\) at infinity, the sum of all residues is \(0\) (a quick check of arithmetic).</li>
+<li><b>Principal value.</b> For poles on the axis use \(i\pi\operatorname{Res}\), not \(2\pi i\operatorname{Res}\) (half-circle).</li>
+</ul>
+
+<h2>11. Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>\(\operatorname{Res}=\lim(z-z_0)f\) (simple); \(=\frac{p(z_0)}{q'(z_0)}\) (\(p/q\)); \(=\frac1{(m-1)!}\frac{d^{m-1}}{dz^{m-1}}[(z-z_0)^mf]_{z_0}\) (order \(m\)).</li>
+<li>\(\oint_Cf=2\pi i\sum\operatorname{Res}\).</li>
+<li>Type I: \(z=e^{i\theta}\), \(\cos\theta=\frac{z+1/z}2\), \(\sin\theta=\frac{z-1/z}{2i}\), \(d\theta=\frac{dz}{iz}\); \(\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}=\frac{2\pi}{\sqrt{a^2-b^2}}\); \(\int_0^{2\pi}\frac{d\theta}{(a+b\cos\theta)^2}=\frac{2\pi a}{(a^2-b^2)^{3/2}}\); \(\int_0^{2\pi}\frac{d\theta}{a+b\sin^2\theta}=\frac{2\pi}{\sqrt{a(a+b)}}\).</li>
+<li>Type II: \(\int_{-\infty}^\infty\frac PQ=2\pi i\sum_{\text{UHP}}\operatorname{Res}\), \(\deg Q\ge\deg P+2\).</li>
+<li>Type III: \(\int\frac PQe^{imx}=2\pi i\sum_{\text{UHP}}\operatorname{Res}(\frac PQe^{imz})\), \(\deg Q\ge\deg P+1\), \(m>0\).</li>
+<li>Indentation: simple pole on the axis contributes \(i\pi\operatorname{Res}\) (PV).</li>
+<li>\(\int_0^\infty\frac{\sin x}xdx=\frac\pi2\); \(\int_0^\infty\frac{\sin^2x}{x^2}dx=\frac\pi2\); \(\int_{-\infty}^\infty\frac{\cos mx}{x^2+a^2}dx=\frac{\pi e^{-ma}}a\); \(\int_0^\infty\frac{x^{a-1}}{1+x}dx=\frac\pi{\sin\pi a}\); \(\int_0^\infty\frac{x^2\,dx}{(x^2+a^2)(x^2+b^2)}=\frac\pi{2(a+b)}\).</li>
+<li>Argument principle: \(\frac1{2\pi i}\oint\frac{f'}f=N-P\); Rouch&eacute;: \(|g|<|f|\) on \(C\Rightarrow\) same number of zeros.</li>
+</ul></div>
+
+<h2>12. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Find the residues of \(\dfrac1{z^2(z^2+1)}\) at all its poles.</p><details><summary>Answer</summary><p>\(0\) at \(0\) (derivative of \(\frac1{z^2+1}\) at \(0\) vanishes); \(\frac i2\) at \(i\); \(-\frac i2\) at \(-i\). Sum \(=0\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Evaluate \(\oint_{|z|=2}\frac{dz}{z^4+1}\).</p><details><summary>Answer</summary><p>\(0\). All four poles (modulus 1) are inside; the sum of residues of a function that is \(O(|z|^{-4})\) at infinity is \(0\) (expand the contour to \(|z|=R\to\infty\)).</p></details></div>
+<div class="ex"><p><b>P3.</b> \(\int_0^{2\pi}\frac{d\theta}{3-2\cos\theta}\).</p><details><summary>Answer</summary><p>\(\frac{2\pi}{\sqrt{9-4}}=\frac{2\pi}{\sqrt5}\) (the formula holds with \(b\to-b\) since \(\cos\) shifts by \(\pi\)).</p></details></div>
+<div class="ex"><p><b>P4.</b> \(\int_0^{2\pi}\frac{d\theta}{1+\sin^2\theta}\).</p><details><summary>Answer</summary><p>\(\pi\sqrt2\). Write \(\sin^2\theta=\frac{1-\cos2\theta}2\), integrand \(\frac{2}{3-\cos2\theta}\); with \(\phi=2\theta\) over \([0,4\pi]\) it equals \(2\int_0^{2\pi}\frac{d\phi}{3-\cos\phi}=2\cdot\frac{2\pi}{\sqrt8}=\pi\sqrt2\).</p></details></div>
+<div class="ex"><p><b>P5.</b> \(\int_{-\infty}^\infty\frac{dx}{(x^2+1)^3}\).</p><details><summary>Answer</summary><p>\(\frac{3\pi}8\). Pole of order 3 at \(i\): residue \(\frac12\frac{d^2}{dz^2}(z+i)^{-3}\big|_i=\frac12\cdot12(2i)^{-5}=\frac{6}{32i}=\frac3{16i}\); times \(2\pi i\).</p></details></div>
+<div class="ex"><p><b>P6.</b> \(\int_0^\infty\frac{x^2}{x^4+1}dx\).</p><details><summary>Answer</summary><p>\(\frac\pi{2\sqrt2}\). Residue at \(z\) with \(z^4=-1\): \(\frac{z^2}{4z^3}=\frac1{4z}\); upper poles \(e^{i\pi/4},e^{3i\pi/4}\); sum \(=\frac14(e^{-i\pi/4}+e^{-3i\pi/4})=-\frac{i\sqrt2}{4}\); full-line integral \(\frac{\pi}{\sqrt2}\); halve.</p></details></div>
+<div class="ex"><p><b>P7.</b> \(\int_0^\infty\frac{\cos x}{x^2+1}dx\).</p><details><summary>Answer</summary><p>\(\frac\pi{2e}\).</p></details></div>
+<div class="ex"><p><b>P8.</b> \(\int_0^\infty\frac{\sqrt x}{1+x^2}dx\).</p><details><summary>Answer</summary><p>\(\frac\pi{\sqrt2}\) (Example 24).</p></details></div>
+<div class="ex"><p><b>P9.</b> Number of zeros of \(z^7-5z^3+12\) in \(|z|<1\) and in \(|z|<2\).</p><details><summary>Answer</summary><p>\(0\) and \(7\). On \(|z|=1\): \(12>|z^7-5z^3|\le6\). On \(|z|=2\): \(|z^7|=128>5\cdot8+12=52\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Residue of \(\dfrac{\cot z}{z^2}\) at \(0\) and of \(z\,e^{1/z}\) at \(0\).</p><details><summary>Answer</summary><p>\(\cot z=\frac1z-\frac z3-\frac{z^3}{45}-\cdots\), so \(\frac{\cot z}{z^2}=\frac1{z^3}-\frac1{3z}-\cdots\): residue \(-\frac13\). \(ze^{1/z}=z+1+\frac1{2z}+\cdots\): residue \(\frac12\).</p></details></div>
+<div class="ex"><p><b>P11.</b> \(\oint_{|z|=3}z^3e^{1/z}dz\).</p><details><summary>Answer</summary><p>\(z^3\sum\frac{z^{-n}}{n!}\): coefficient of \(z^{-1}\) at \(n=4\): \(\frac1{24}\). Integral \(=\frac{2\pi i}{24}=\frac{\pi i}{12}\).</p></details></div>
+<div class="ex"><p><b>P12.</b> \(\int_{-\infty}^\infty\frac{dx}{x^2-2x+5}\).</p><details><summary>Answer</summary><p>\(\frac\pi2\) (pole \(1+2i\), residue \(\frac1{4i}\)).</p></details></div>
+<div class="ex"><p><b>P13.</b> \(\int_0^\infty\frac{dx}{(x^2+1)(x^2+9)}\).</p><details><summary>Answer</summary><p>\(\frac\pi{24}\).</p></details></div>
+<div class="ex"><p><b>P14.</b> \(\int_0^\infty\frac{1-\cos x}{x^2}dx\).</p><details><summary>Answer</summary><p>\(\frac\pi2\). Use \(1-\cos x=2\sin^2\frac x2\) and substitute \(x=2u\), reducing to Example 22.</p></details></div>
+<div class="ex"><p><b>P15.</b> \(\int_0^{2\pi}\frac{d\theta}{2+\cos\theta}\).</p><details><summary>Answer</summary><p>\(\frac{2\pi}{\sqrt3}\).</p></details></div>
+
+<h2>13. UPSC-Style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> Evaluate \(\displaystyle\int_0^{2\pi}\frac{\cos3\theta}{5-4\cos\theta}d\theta\). (15 marks)</p>
+<details><summary>Solution</summary><p>Since the denominator is real, \(I=\operatorname{Re}\int_0^{2\pi}\frac{e^{3i\theta}}{5-4\cos\theta}d\theta\). With \(z=e^{i\theta}\): \(5-4\cos\theta=5-2z-\frac2z=-\frac{2z^2-5z+2}z=-\frac{(2z-1)(z-2)}z\). So the integral is \(\oint\frac{z^3}{iz}\cdot\frac{-z}{(2z-1)(z-2)}dz=\oint\frac{-z^3}{i(2z-1)(z-2)}dz\). Inside the unit circle only \(z=\frac12\) (simple pole; \(z=2\) is outside). Residue \(=\frac{-\frac18}{i\cdot2\cdot(\frac12-2)}=\frac{-1/8}{-3i}=\frac1{24i}\). Integral \(=2\pi i\cdot\frac1{24i}=\frac\pi{12}\).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Prove that \(\displaystyle\int_0^\infty\frac{x^2\,dx}{(x^2+a^2)(x^2+b^2)}=\frac{\pi}{2(a+b)}\) for \(a,b>0\), \(a\ne b\). (15 marks)</p>
+<details><summary>Solution</summary><p>Integrand is even and \(\deg Q-\deg P=2\). Upper poles \(ia,ib\). \(\operatorname{Res}_{ia}=\frac{-a^2}{2ia(b^2-a^2)}=\frac{ia}{2(b^2-a^2)}\); \(\operatorname{Res}_{ib}=\frac{-b^2}{2ib(a^2-b^2)}=\frac{-ib}{2(b^2-a^2)}\). Sum \(=\frac{i(a-b)}{2(b^2-a^2)}=\frac{-i}{2(a+b)}\). Full line \(=2\pi i\cdot\frac{-i}{2(a+b)}=\frac\pi{a+b}\). Half of it is the claimed value; arc vanishes by Lemma 1.</p></details></div>
+<div class="ex"><p><b>Q3.</b> Show by contour integration that \(\displaystyle\int_0^\infty\frac{\sin x}xdx=\frac\pi2\). (15 marks)</p>
+<details><summary>Solution</summary><p>Example 21 in full: indented contour for \(e^{iz}/z\), Jordan's lemma for the big arc, Lemma 3 for the small arc (\(-i\pi\)), take imaginary parts.</p></details></div>
+<div class="ex"><p><b>Q4.</b> Evaluate \(\displaystyle\int_{-\infty}^\infty\frac{\sin x}{x^2+4x+5}dx\). (15 marks)</p>
+<details><summary>Solution</summary><p>Zeros of the denominator: \(-2\pm i\). Upper pole \(z_0=-2+i\). \(\operatorname{Res}\frac{e^{iz}}{z^2+4z+5}=\frac{e^{iz_0}}{2z_0+4}=\frac{e^{-2i}e^{-1}}{2i}\). Then \(\int_{-\infty}^\infty\frac{e^{ix}}{x^2+4x+5}dx=2\pi i\cdot\frac{e^{-1}e^{-2i}}{2i}=\pi e^{-1}(\cos2-i\sin2)\). Imaginary part: \(\int\frac{\sin x}{x^2+4x+5}dx=-\frac{\pi\sin2}{e}\approx-1.051\) (real part: \(\frac{\pi\cos2}e\) for the cosine integral). Jordan applies since \(\deg\) gap \(=2\ge1\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Prove \(\displaystyle\int_0^\infty\frac{x^{a-1}}{1+x}dx=\frac\pi{\sin\pi a}\), \(0<a<1\). (20 marks)</p>
+<details><summary>Solution</summary><p>Theorem 6 (keyhole contour with the arc estimates \(\to0\) for \(0<a<1\), pole at \(z=-1=e^{i\pi}\), residue \(-e^{i\pi a}\)).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Using Rouch&eacute;'s theorem, find the number of roots of \(z^4-6z+3=0\) lying in \(|z|<1\) and in \(1<|z|<2\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 25: \(1\) and \(3\).</p></details></div>
+<div class="ex"><p><b>Q7.</b> Evaluate \(\displaystyle\oint_{|z|=2}\frac{e^z}{z^2(z-1)}dz\) and \(\displaystyle\int_0^\infty\frac{\sin^2x}{x^2}dx\). (10+10 marks)</p>
+<details><summary>Solution</summary><p>First: Example 7, \(2\pi i(e-2)\). Second: Example 22, \(\frac\pi2\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="16-series-singularities.html">&larr; Previous: 16. Taylor and Laurent series, singularities</a> | <a href="index.html">Index</a> | <a href="18-conformal-mapping.html">Next: 18. Conformal mapping &rarr;</a></p>
+</body></html>

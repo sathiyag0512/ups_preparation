@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27. Number Systems, Boolean Algebra, Logic Gates, Flowcharts and Algorithms</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>27. Computer Programming Foundations: Number Systems, Boolean Algebra, Logic Gates, Flowcharts and Algorithms</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Binary, octal and hexadecimal systems; conversion to and from decimal; arithmetic and logical operations on binary numbers; complements; representation of unsigned integers, signed integers, reals (floating point), double precision and long integers; elements of a computer system and memory; logic gates and truth tables; Boolean algebra, normal forms (DNF and CNF), simplification (algebraic and Karnaugh map), half and full adders; algorithms and flowcharts for numerical-analysis problems.</p>
+<p><b>Prerequisites:</b> School algebra and the division algorithm; Chapters 25-26 (the numerical methods whose algorithms are drawn as flowcharts here).</p>
+<p><b>UPSC question style:</b> a 10-15 mark question nearly every year: "Convert \((\ldots)_{10}\) to binary/hex and perform ...", "Simplify the Boolean expression ... and draw the circuit", "Express in DNF / CNF", "Draw a flowchart and write an algorithm to find ... (roots of a quadratic, GCD, Newton-Raphson, trapezoidal rule, Fibonacci, sorting)". The marks are for correct logic, clear steps, and a traced example.</p>
+</div>
+
+<h1 style="font-size:1.2em">Part A. Number systems</h1>
+<h2>1. Motivation</h2>
+<p>A digital computer has components with two stable states (voltage high/low), so information is stored as strings of bits \(0,1\). All data - integers, reals, text - must be encoded in binary. Octal (base 8) and hexadecimal (base 16) are compact shorthands for binary because \(8=2^3\) and \(16=2^4\): each octal digit stands for 3 bits and each hex digit for 4 bits.</p>
+
+<h2>2. Positional representation</h2>
+<div class="def"><p>In base (radix) \(b\ge2\) with digits \(0,1,\dots,b-1\) (hex uses \(0\)-\(9\), \(A=10,B=11,C=12,D=13,E=14,F=15\)),
+\[(d_nd_{n-1}\dots d_1d_0\,.\,d_{-1}d_{-2}\dots d_{-m})_b=\sum_{i=-m}^{n}d_ib^i.\]</p></div>
+<div class="thm"><p><b>Theorem 1.</b> Every positive integer \(N\) has a unique base-\(b\) representation \(N=\sum_{i=0}^nd_ib^i\), \(0\le d_i<b\), \(d_n\ne0\), whose digits are the successive remainders obtained by <i>repeated division by \(b\)</i>: \(N=bq_0+d_0,\ q_0=bq_1+d_1,\ \dots\) until the quotient is \(0\).</p></div>
+<p><b>Proof.</b> By the division algorithm \(N=bq_0+d_0\) with \(0\le d_0<b\) uniquely. Apply the same to \(q_0<N\), and so on; the quotients strictly decrease to \(0\) after finitely many steps (\(n+1\) divisions). Substituting back, \(N=d_0+b(d_1+b(d_2+\cdots))=\sum d_ib^i\) (Horner form). Uniqueness: if \(\sum d_ib^i=\sum e_ib^i\), reducing mod \(b\) gives \(d_0=e_0\); subtract, divide by \(b\) and repeat. \(\square\)</p>
+<div class="thm"><p><b>Theorem 2 (fractions).</b> A fraction \(0<F<1\) is converted to base \(b\) by <i>repeated multiplication by \(b\)</i>: the integer parts of \(bF,\ b F_1,\ \ldots\) (with \(F_1=\{bF\}\) the fractional part) are the digits \(d_{-1},d_{-2},\dots\). The expansion terminates iff \(F=\frac pq\) in lowest terms and every prime factor of \(q\) divides \(b\).</p></div>
+<p><b>Proof.</b> If \(F=\sum_{i\ge1}d_{-i}b^{-i}\) then \(bF=d_{-1}+\sum_{i\ge2}d_{-i}b^{-i+1}\), where the second part lies in \([0,1)\); so \(d_{-1}=\lfloor bF\rfloor\) and the process repeats on the fractional part. If \(F=\frac p{q}\) terminates after \(m\) digits, \(b^mF\) is an integer, so \(q\mid b^m\), i.e. every prime of \(q\) divides \(b\); conversely if \(q\mid b^m\) then \(F=\frac{p(b^m/q)}{b^m}\) has a finite expansion. \(\square\)</p>
+<p>Consequently \(0.1_{10}=\frac1{10}\) has no finite binary expansion (\(5\nmid2^m\)): \(0.1_{10}=0.0\overline{0011}_2\). This is the origin of round-off in floating-point arithmetic.</p>
+
+<div class="ex"><p><b>Example 1.</b> Convert \(156_{10}\) to binary, octal and hexadecimal.</p>
+<details><summary>Solution</summary><p>Binary: \(156=2\cdot78+0;\ 78=2\cdot39+0;\ 39=2\cdot19+1;\ 19=2\cdot9+1;\ 9=2\cdot4+1;\ 4=2\cdot2+0;\ 2=2\cdot1+0;\ 1=2\cdot0+1\). Reading remainders upward: \(10011100_2\). Octal: group bits in threes from the right: \(010\,011\,100=234_8\) (check \(2\cdot64+3\cdot8+4=156\)). Hex: groups of four: \(1001\,1100=9C_{16}\) (\(9\cdot16+12=156\)).</p></details></div>
+<div class="ex"><p><b>Example 2 (fractions).</b> Convert \(0.6875_{10}\) and \(0.1_{10}\) to binary; \(13.625_{10}\) to binary.</p>
+<details><summary>Solution</summary><p>\(0.6875\times2=1.375\to1\); \(0.375\times2=0.75\to0\); \(0.75\times2=1.5\to1\); \(0.5\times2=1.0\to1\). So \(0.6875_{10}=0.1011_2\) (check \(\frac12+\frac18+\frac1{16}=0.6875\)). \(0.1\times2=0.2\to0\), \(0.4\to0\), \(0.8\to0\), \(1.6\to1\), \(1.2\to1\), \(0.4\to0\) (repeats): \(0.0001100110011\ldots_2=0.0\overline{0011}_2\). \(13.625=1101.101_2\): integer part \(13=8+4+1\), fraction \(0.625=\frac12+\frac18\).</p></details></div>
+<div class="ex"><p><b>Example 3 (to decimal).</b> Convert \(1101.101_2\), \(745_8\) and \(3AF.C_{16}\) to decimal and the last to binary.</p>
+<details><summary>Solution</summary><p>\(1101.101_2=8+4+1+\frac12+\frac18=13.625\). \(745_8=7\cdot64+4\cdot8+5=485\). \(3AF.C_{16}=3\cdot256+10\cdot16+15+\frac{12}{16}=768+160+15+0.75=943.75\). In binary: \(3=0011,A=1010,F=1111,C=1100\): \(1110101111.11_2\) (leading zeros dropped, trailing zeros of the fraction dropped).</p></details></div>
+<div class="ex"><p><b>Example 4 (other bases).</b> Convert \(100_{10}\) to base 5, and \(1011_2\) to base 4 directly.</p>
+<details><summary>Solution</summary><p>\(100=5\cdot20+0,\ 20=5\cdot4+0,\ 4=5\cdot0+4\): \(400_5\) (\(4\cdot25=100\)). Base 4 groups two bits: \(10\,11\to2,3\): \(23_4\) (\(2\cdot4+3=11=1011_2\)).</p></details></div>
+
+<h2>3. Binary arithmetic and complements</h2>
+<p>Binary addition: \(0+0=0,\ 0+1=1,\ 1+1=10\) (carry 1), \(1+1+1=11\). Subtraction: \(0-1\) borrows. Multiplication is shift-and-add; division is shift-and-subtract. Logical operations act bit-wise: AND, OR, XOR, NOT.</p>
+<div class="ex"><p><b>Example 5.</b> Compute \(1011_2+0110_2\), \(1101_2-0101_2\) and \(101_2\times11_2\).</p>
+<details><summary>Solution</summary><p>\(1011+0110=10001\) (\(11+6=17\)). \(1101-0101=1000\) (\(13-5=8\)). \(101\times11=101+1010=1111\) (\(5\times3=15\)).</p></details></div>
+<div class="def"><p>For a base-\(b\) number \(N\) with \(n\) digits: the <b>\((b-1)\)'s complement</b> is \((b^n-1)-N\) (replace each digit \(d\) by \(b-1-d\); for binary, flip all bits = <b>1's complement</b>); the <b>\(b\)'s complement</b> is \(b^n-N\) = (\(b-1\))'s complement \(+1\) (for binary, <b>2's complement</b>).</p></div>
+<div class="thm"><p><b>Theorem 3 (subtraction by complement).</b> For \(n\)-digit base-\(b\) numbers \(M,N\): \(M-N=M+(b^n-N)-b^n\). If \(M\ge N\) the sum \(M+(b^n-N)\) has a carry out of the \(n\)-th place, which is discarded, and the remaining \(n\) digits are \(M-N\). If \(M<N\) there is no carry; the result is the \(b\)'s complement of \(N-M\) and is negative.</p></div>
+<p><b>Proof.</b> Algebra: \(M+(b^n-N)=b^n+(M-N)\). If \(M-N\ge0\) this is \(\ge b^n\) and the \(b^n\) term is the discarded carry. If \(M-N<0\), \(b^n+(M-N)=b^n-(N-M)\) is the \(b\)'s complement of \(N-M\), with no carry (value \(<b^n\)). \(\square\)</p>
+<div class="ex"><p><b>Example 6.</b> (a) Compute \(7392-4586\) by 10's complement. (b) Compute \(1101_2-0101_2\) and \(0101_2-1101_2\) by 2's complement (4 bits).</p>
+<details><summary>Solution</summary><p>(a) 10's complement of 4586 is \(10^4-4586=5414\). \(7392+5414=12806\): discard the carry: \(2806\) ✓ (\(7392-4586=2806\)).<br>
+(b) 2's complement of \(0101\): flip \(\to1010\), add 1 \(\to1011\). \(1101+1011=11000\): discard carry \(\to1000_2=8\) ✓. For \(0101-1101\): 2's complement of \(1101\): flip \(\to0010\), \(+1\to0011\). \(0101+0011=1000\); no carry, so negative, magnitude is the 2's complement of \(1000\): flip \(0111\), \(+1\to1000\): result \(-1000_2=-8\) ✓.</p></details></div>
+
+<h2>4. Representation of integers and reals</h2>
+<div class="def"><p><b>Unsigned</b> \(n\)-bit integers: range \(0\) to \(2^n-1\). <b>Signed</b> integers: (i) <i>sign-magnitude</i> (leading bit \(=\) sign): range \(-(2^{n-1}-1)\) to \(2^{n-1}-1\), two zeros; (ii) <i>1's complement</i>: two zeros; (iii) <i>2's complement</i> (universal in hardware): a negative number \(-x\) is stored as \(2^n-x\), range \(-2^{n-1}\) to \(2^{n-1}-1\), single zero, addition and subtraction use the same adder. <b>Long integers</b> use more bits (32, 64, ...). <b>Overflow</b> in 2's complement addition occurs iff the two operands have the same sign and the result has the opposite sign.</p></div>
+<div class="thm"><p><b>Theorem 4.</b> In \(n\)-bit 2's complement, the bit string \(a_{n-1}a_{n-2}\dots a_0\) represents \(-a_{n-1}2^{n-1}+\sum_{i=0}^{n-2}a_i2^i\). Negation is obtained by flipping all bits and adding 1.</p></div>
+<p><b>Proof.</b> For \(a_{n-1}=1\) the stored pattern, read as unsigned, is \(U=2^{n-1}+\sum_{i<n-1}a_i2^i\), and we defined it to be \(-x\) with \(U=2^n-x\), so \(-x=U-2^n=-2^{n-1}+\sum_{i<n-1}a_i2^i\). Negation: for \(x\) with bits \(a_i\), flipped pattern \(\bar x=(2^n-1)-x\) (each bit \(1-a_i\)); adding 1 gives \(2^n-x\), the pattern of \(-x\). \(\square\)</p>
+<div class="ex"><p><b>Example 7.</b> Write \(-45\) in 8-bit 2's complement; decode \(11010011\). State the range of 8-bit and 16-bit signed integers.</p>
+<details><summary>Solution</summary><p>\(45=00101101\); flip: \(11010010\); \(+1\): \(11010011\). Decode: \(-128+64+16+2+1=-45\) ✓. Ranges: \(-128\) to \(127\) (8-bit), \(-32768\) to \(32767\) (16-bit). Adding \(01111111\) (127) and \(00000001\) gives \(10000000=-128\): overflow (two positives gave a negative).</p></details></div>
+<div class="def"><p><b>Floating point (reals).</b> A real number is stored as \(\pm m\times\beta^e\) with a normalised mantissa \(m\) (\(1\le m<\beta\) or \(\frac1\beta\le m<1\)) and integer exponent \(e\). <b>IEEE 754 single precision</b> (32 bits): 1 sign bit, 8 exponent bits (stored as \(e+127\), "biased"), 23 fraction bits; value \((-1)^s(1.f)_2\times2^{E-127}\), about 7 decimal digits. <b>Double precision</b> (64 bits): 1, 11 (bias 1023), 52 bits; about 15-16 decimal digits, range about \(10^{\pm308}\). <b>Machine epsilon</b> \(\varepsilon\): smallest \(\varepsilon\) with \(1+\varepsilon>1\) in the arithmetic: \(2^{-23}\approx1.2\times10^{-7}\) (single), \(2^{-52}\approx2.2\times10^{-16}\) (double).</p></div>
+<div class="ex"><p><b>Example 8.</b> Represent \(12.375\) in IEEE single precision.</p>
+<details><summary>Solution</summary><p>\(12.375=1100.011_2=1.100011_2\times2^3\). Sign \(0\). Exponent \(3+127=130=10000010_2\). Fraction (drop leading 1): \(10001100\ldots0\) (23 bits). Bit string: \(0\ 10000010\ 10001100000000000000000\) \(=0100\,0001\,0100\,0110\,0000\ldots=41460000_{16}\).</p></details></div>
+<div class="note"><p><b>Consequences of finite precision.</b> (1) Most decimal fractions (e.g. \(0.1\)) are not exactly representable; sums such as \(0.1+0.2\ne0.3\) exactly. (2) Floating-point addition is not associative: \((a+b)+c\ne a+(b+c)\) in general (e.g. adding a tiny number to a huge one loses it). (3) Subtracting nearly equal numbers causes <i>catastrophic cancellation</i>. (4) Integer overflow wraps around; real overflow gives \(\infty\); underflow gives 0 or denormals. These are why error analysis (Chapters 25-26) matters.</p></div>
+<div class="def"><p><b>Codes.</b> <b>BCD</b>: each decimal digit coded by 4 bits (\(729\to0111\ 0010\ 1001\)). <b>Gray code</b>: consecutive values differ in exactly one bit; \(g=b\oplus(b\gg1)\); 3-bit sequence \(000,001,011,010,110,111,101,100\). <b>ASCII</b>: 7-bit code for characters (\(A=65=1000001_2\)). <b>Parity bit</b>: an extra bit making the number of 1's even (detects single-bit errors).</p></div>
+
+<h2>5. Elements of a computer system and memory</h2>
+<p>A computer consists of: <b>CPU</b> (arithmetic-logic unit, control unit, registers), <b>main memory</b> (RAM, volatile; ROM, non-volatile), <b>secondary storage</b> (disk, flash), and <b>input/output devices</b>, connected by buses. Memory is organised into cells (bytes of 8 bits) each with an <i>address</i>; a memory of \(k\)-bit addresses holds \(2^k\) cells (\(2^{10}=1\)K, \(2^{20}=1\)M, \(2^{30}=1\)G). A <b>word</b> is the unit the CPU processes at once (32 or 64 bits). A program is stored in memory as binary instructions (stored-program concept). Compilers translate high-level languages (Fortran, C) to machine code; the algorithm and flowchart are language independent.</p>
+<div class="ex"><p><b>Example 9.</b> How many distinct values, and what is the largest unsigned value, can a 12-bit register hold? How many address bits are needed for a 64 KB memory?</p>
+<details><summary>Solution</summary><p>\(2^{12}=4096\) values, maximum \(4095=\text{FFF}_{16}\). \(64\text{ KB}=2^{16}\) bytes, so 16 address bits.</p></details></div>
+
+<h1 style="font-size:1.2em">Part B. Boolean algebra and logic gates</h1>
+<h2>6. Motivation and definitions</h2>
+<p>Switching circuits have two states, so their behaviour is described by variables taking values in \(\{0,1\}\). George Boole's algebra of logic provides the calculus for analysing and simplifying such circuits; simpler expressions mean fewer gates.</p>
+<div class="def"><p>A <b>Boolean algebra</b> is a set \(B\) with two binary operations \(+\) (OR) and \(\cdot\) (AND), a unary operation \('\) (NOT), and distinguished elements \(0,1\), satisfying for all \(x,y,z\in B\):
+<ol>
+<li>Commutative: \(x+y=y+x,\ xy=yx\).</li>
+<li>Distributive (both ways): \(x(y+z)=xy+xz,\ x+yz=(x+y)(x+z)\).</li>
+<li>Identity: \(x+0=x,\ x\cdot1=x\).</li>
+<li>Complement: \(x+x'=1,\ x\,x'=0\).</li>
+</ol>
+The two-element algebra \(\{0,1\}\) with \(0+0=0,\ 0+1=1+1=1,\ 0\cdot0=0\cdot1=0,\ 1\cdot1=1,\ 0'=1,\ 1'=0\) is the <b>switching algebra</b> used for circuits. (The power set \(\mathcal P(S)\) with \(\cup,\cap\), complement, \(\emptyset,S\) is another example.)</p></div>
+<p><b>Duality principle.</b> Interchanging \(+\leftrightarrow\cdot\) and \(0\leftrightarrow1\) in any axiom gives another axiom; hence every theorem has a dual theorem obtained by the same interchange.</p>
+
+<div class="thm"><p><b>Theorem 5 (basic laws).</b> In any Boolean algebra:
+<ul>
+<li>Idempotent: \(x+x=x,\ xx=x\). Null: \(x+1=1,\ x\cdot0=0\).</li>
+<li>Involution: \((x')'=x\). Uniqueness of complement.</li>
+<li>Absorption: \(x+xy=x,\ x(x+y)=x\). Also \(x+x'y=x+y\), \(x(x'+y)=xy\).</li>
+<li>Associative: \((x+y)+z=x+(y+z)\), same for \(\cdot\).</li>
+<li><b>De Morgan:</b> \((x+y)'=x'y'\), \((xy)'=x'+y'\).</li>
+<li>Consensus: \(xy+x'z+yz=xy+x'z\); dual \((x+y)(x'+z)(y+z)=(x+y)(x'+z)\).</li>
+</ul></p></div>
+<p><b>Proofs.</b> Idempotent: \(x+x=(x+x)\cdot1=(x+x)(x+x')=x+xx'=x+0=x\) (distributive, complement, identity). Null: \(x+1=x+(x+x')=(x+x)+x'=x+x'=1\). Absorption: \(x+xy=x\cdot1+xy=x(1+y)=x\cdot1=x\). \(x+x'y=(x+x')(x+y)=1\cdot(x+y)=x+y\).<br>
+Uniqueness of complement: if \(x+a=1,\ xa=0\) and \(x+b=1,\ xb=0\) then \(a=a(x+b)=ab\) (using \(ax=0\)) and similarly \(b=b(x+a)=ab\), so \(a=b\). <i>De Morgan:</i> show \(x'y'\) is the complement of \(x+y\): \((x+y)+x'y'=(x+y+x')(x+y+y')=1\cdot1=1\) and \((x+y)x'y'=xx'y'+yx'y'=0+0=0\). By uniqueness \((x+y)'=x'y'\); the second law is its dual. <i>Consensus:</i> \(yz=yz(x+x')=xyz+x'yz\), and \(xyz\) is absorbed in \(xy\), \(x'yz\) in \(x'z\); hence \(xy+x'z+yz=xy+x'z\). \(\square\)</p>
+<p>In the switching algebra every identity can also be verified by a <b>truth table</b> (all \(2^n\) input combinations). De Morgan for two variables: \(x=0,y=0\): \((0+0)'=1=1\cdot1\); \(x=0,y=1\): \((1)'=0=1\cdot0\); and so on.</p>
+
+<h2>7. Logic gates and truth tables</h2>
+<table>
+<tr><th>Gate</th><th>Expression</th><th>(0,0)</th><th>(0,1)</th><th>(1,0)</th><th>(1,1)</th></tr>
+<tr><td>AND</td><td>\(xy\)</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>OR</td><td>\(x+y\)</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>NOT (input \(x\))</td><td>\(x'\)</td><td colspan="2">\(0\to1\)</td><td colspan="2">\(1\to0\)</td></tr>
+<tr><td>NAND</td><td>\((xy)'\)</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>NOR</td><td>\((x+y)'\)</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>XOR</td><td>\(x\oplus y=xy'+x'y\)</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>XNOR</td><td>\((x\oplus y)'=xy+x'y'\)</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+</table>
+<div class="thm"><p><b>Theorem 6 (universality).</b> NAND alone (and NOR alone) suffices to realise any Boolean function.</p></div>
+<p><b>Proof.</b> With \(x\uparrow y=(xy)'\): NOT: \(x'=x\uparrow x\). AND: \(xy=(x\uparrow y)\uparrow(x\uparrow y)\) (NOT of NAND). OR: \(x+y=(x'y')'=(x\uparrow x)\uparrow(y\uparrow y)\) (De Morgan). Since AND, OR, NOT suffice (Theorem 7), so does NAND. For NOR \(x\downarrow y=(x+y)'\): NOT \(=x\downarrow x\), OR \(=(x\downarrow y)\downarrow(x\downarrow y)\), AND \(=(x\downarrow x)\downarrow(y\downarrow y)\). \(\square\)</p>
+
+<h2>8. Normal forms</h2>
+<div class="def"><p>A <b>literal</b> is a variable or its complement. A <b>minterm</b> of \(n\) variables is a product of \(n\) literals, each variable appearing once; it equals 1 for exactly one input combination. Label by \(m_i\), \(i\) the decimal value of the binary input (e.g. for \((x,y,z)\), \(m_5=xy'z\)). A <b>maxterm</b> is a sum of \(n\) literals; \(M_i\) is 0 on exactly one input (\(M_5=x'+y+z'\)); \(M_i=m_i'\). <b>Disjunctive normal form (DNF, canonical SOP):</b> sum of minterms. <b>Conjunctive normal form (CNF, canonical POS):</b> product of maxterms.</p></div>
+<div class="thm"><p><b>Theorem 7 (existence and uniqueness of normal forms).</b> Every Boolean function \(f:\{0,1\}^n\to\{0,1\}\) has exactly one canonical DNF \(f=\sum_{f(i)=1}m_i\) and exactly one canonical CNF \(f=\prod_{f(i)=0}M_i\). Hence there are \(2^{2^n}\) Boolean functions of \(n\) variables, and \(\{\text{AND},\text{OR},\text{NOT}\}\) is functionally complete.</p></div>
+<p><b>Proof.</b> (DNF) Induction via Shannon's expansion \(f(x_1,\dots,x_n)=x_1f(1,x_2,\dots)+x_1'f(0,x_2,\dots)\) (check by cases \(x_1=0,1\)); expanding successively in all variables gives \(f=\sum_{a\in\{0,1\}^n}f(a)\,m_a\), where \(m_a\) is 1 only at \(a\); terms with \(f(a)=0\) vanish. Uniqueness: two sums of minterms that agree as functions contain the same minterms, since each minterm is 1 at a different single point. (CNF) Apply the DNF result to \(f'\) and use De Morgan: \(f=(f')'=\big(\sum_{f(i)=0}m_i\big)'=\prod_{f(i)=0}m_i'=\prod M_i\). Counting: a function is determined by its \(2^n\) values. \(\square\)</p>
+<div class="ex"><p><b>Example 10.</b> Find the DNF and CNF of \(f(x,y,z)=(x+y')(y+z)\).</p>
+<details><summary>Solution</summary><p>Truth table: \(f=1\) at \(xyz=001,101,110,111\) (indices 1, 5, 6, 7) and \(0\) at \(000,010,011,100\) (indices 0, 2, 3, 4). Check, e.g., \(001\): \((0+1)(0+1)=1\); \(100\): \((1+1)(0+0)=0\).<br>
+DNF: \(f=m_1+m_5+m_6+m_7=x'y'z+xy'z+xyz'+xyz\).<br>
+CNF: \(f=M_0M_2M_3M_4=(x+y+z)(x+y'+z)(x+y'+z')(x'+y+z)\).<br>
+Algebraic check: \((x+y')(y+z)=xy+xz+y'y+y'z=xy+xz+y'z\), covering \(\{6,7\},\{5,7\},\{1,5\}\) = \(\{1,5,6,7\}\) ✓.</p></details></div>
+
+<h2>9. Simplification</h2>
+<h3>9.1 Algebraic</h3>
+<div class="ex"><p><b>Example 11.</b> Simplify (a) \(AB+A'C+BC\); (b) \(A+A'B+A'B'C\); (c) \(F=ABC+AB'C+A'BC+ABC'\).</p>
+<details><summary>Solution</summary><p>(a) Consensus: \(AB+A'C\). (b) \(A+A'B=A+B\), so \(F=(A+B)+A'B'C\). Since \(A'B'=(A+B)'\), this is \(x+x'C\) with \(x=A+B\), which equals \(x+C\). Hence \(F=A+B+C\). (c) \(ABC+AB'C=AC\); \(ABC+A'BC=BC\); \(ABC+ABC'=AB\) (reusing \(ABC\), allowed by idempotence): \(F=AC+BC+AB\), the majority function.</p></details></div>
+<h3>9.2 Karnaugh maps</h3>
+<p>A Karnaugh map arranges the \(2^n\) minterms in a grid in Gray-code order so that physically adjacent cells (including wrap-around) differ in exactly one variable. Rules: (i) circle groups of \(1,2,4,8,\ldots\) ones (rectangles, wrap-around allowed), as large as possible; (ii) a group of \(2^k\) cells eliminates \(k\) variables (those that change inside the group); (iii) cover all ones with the fewest, largest groups (overlap allowed); (iv) <i>don't-care</i> cells (\(d\)) may be used in groups if helpful but need not be covered; (v) for POS, group the zeros and complement. Correctness rests on the identity \(xy+xy'=x\) (adjacent minterms combine).</p>
+<div class="ex"><p><b>Example 12 (4 variables).</b> Simplify \(F(A,B,C,D)=\sum m(0,1,2,5,8,9,10)\).</p>
+<details><summary>Solution</summary><p>Minterms in binary: 0=0000, 1=0001, 2=0010, 5=0101, 8=1000, 9=1001, 10=1010.<br>
+Quad \(\{0,2,8,10\}\): \(B=0,D=0\): \(B'D'\). Quad \(\{0,1,8,9\}\): \(B=0,C=0\): \(B'C'\). Pair \(\{1,5\}\): \(A=0,C=0,D=1\): \(A'C'D\). All seven minterms covered.
+\[F=B'D'+B'C'+A'C'D.\]
+Verified by evaluating this expression on all 16 inputs: it is 1 exactly on \(\{0,1,2,5,8,9,10\}\).</p></details></div>
+<div class="ex"><p><b>Example 13 (3 variables).</b> Simplify \(F(A,B,C)=\sum m(1,3,5,6,7)\).</p>
+<details><summary>Solution</summary><p>Quad \(\{1,3,5,7\}\): \(C=1\), so \(C\). Pair \(\{6,7\}\): \(A=B=1\): \(AB\). \(F=C+AB\) (matches the DNF verification: \(m_1,m_3,m_5,m_7\) have \(C=1\); \(m_6=ABC'\) and \(m_7\) have \(AB=1\)).</p></details></div>
+<div class="ex"><p><b>Example 14 (don't cares).</b> \(F(A,B,C,D)=\sum m(1,3,7,11,15)+d(0,2,5)\).</p>
+<details><summary>Solution</summary><p>Quad \(\{3,7,11,15\}\): \(C=1,D=1\): \(CD\). Quad \(\{0,1,2,3\}\) (uses don't-cares 0, 2): \(A=0,B=0\): \(A'B'\). Minterm 5 is not needed. \(F=A'B'+CD\). It is 1 on \(\{0,1,2,3,7,11,15\}\), covering all required minterms and not touching any required zero (\(4,6,8,9,10,12,13,14\)).</p></details></div>
+<div class="ex"><p><b>Example 15 (POS).</b> \(F(A,B,C,D)=\prod M(0,1,4,5)\) (zeros at 0, 1, 4, 5, ones elsewhere).</p>
+<details><summary>Solution</summary><p>The zeros \(0000,0001,0100,0101\) form the quad \(A=0,C=0\): \(F'=A'C'\). So \(F=(A'C')'=A+C\). Check: \(F=0\) iff \(A=0\) and \(C=0\), i.e. minterm indices 0, 1, 4, 5 ✓.</p></details></div>
+
+<h2>10. Adders and standard circuits</h2>
+<div class="thm"><p><b>Theorem 8 (adders).</b> <b>Half adder:</b> inputs \(A,B\); \(\text{Sum}=A\oplus B\), \(\text{Carry}=AB\). <b>Full adder:</b> inputs \(A,B,C_{in}\); \(\text{Sum}=A\oplus B\oplus C_{in}\), \(C_{out}=AB+C_{in}(A\oplus B)\). Thus \(A+B+C_{in}=\text{Sum}+2C_{out}\).</p></div>
+<p><b>Proof.</b> The truth table of the full adder:</p>
+<table><tr><th>\(A\)</th><th>\(B\)</th><th>\(C_{in}\)</th><th>Sum</th><th>\(C_{out}\)</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>
+<p>Sum is 1 exactly when an odd number of inputs are 1, i.e. \(A\oplus B\oplus C_{in}\). \(C_{out}=1\) when at least two inputs are 1: the minterms \(\{3,5,6,7\}\) give by the K-map \(AB+BC_{in}+AC_{in}\), and algebraically \(AB+C_{in}(A\oplus B)=AB+C_{in}(AB'+A'B)=AB+AB'C_{in}+A'BC_{in}\), which equals \(AB+AC_{in}+BC_{in}\) (since \(AB\,C_{in}\) is absorbed into \(AB\)). A half adder is the case \(C_{in}=0\). An \(n\)-bit ripple-carry adder chains \(n\) full adders, the carry-out of stage \(i\) feeding stage \(i+1\); a full adder uses 2 half adders and an OR gate. \(\square\)</p>
+<div class="ex"><p><b>Example 16 (XOR from NAND).</b> Realise \(A\oplus B\) with four NAND gates.</p>
+<details><summary>Solution</summary><p>Let \(N=(AB)'\). Then \(P=(A\cdot N)'=(A(A'+B'))'=(AB')'\) and \(Q=(B\cdot N)'=(A'B)'\). Output \((P\cdot Q)'=P'+Q'=AB'+A'B=A\oplus B\). Gates: \(N,P,Q\), output: four NANDs.</p></details></div>
+<div class="ex"><p><b>Example 17 (design).</b> A committee of three decides by majority vote. Design the logic.</p>
+<details><summary>Solution</summary><p>Output 1 when at least two of \(A,B,C\) are 1: minterms \(3,5,6,7\): \(F=A'BC+AB'C+ABC'+ABC=AB+BC+CA\) (as in Example 11(c)). Circuit: three AND gates and one 3-input OR gate; or in NAND-NAND form \(F=((AB)'(BC)'(CA)')'\): four NAND gates (three 2-input, one 3-input).</p></details></div>
+<div class="ex"><p><b>Example 18 (equivalence).</b> Prove \(A\oplus B\oplus A=B\) and \((A\oplus B)'=A\oplus B'\).</p>
+<details><summary>Solution</summary><p>\(\oplus\) is associative and commutative with \(A\oplus A=0,\ A\oplus0=A\) (check on the truth table): \(A\oplus B\oplus A=(A\oplus A)\oplus B=0\oplus B=B\). Second: \(A\oplus B'=AB+A'B'\) (since \(A\oplus B'=A(B')'+A'B'=AB+A'B'\)) \(=(A\oplus B)'\) ✓ (XNOR).</p></details></div>
+
+<h1 style="font-size:1.2em">Part C. Algorithms and flowcharts</h1>
+<h2>11. Algorithms and flowcharts</h2>
+<div class="def"><p>An <b>algorithm</b> is a finite sequence of well-defined, effectively executable steps that transforms input into output and terminates. Required properties: <i>input</i> (zero or more), <i>output</i> (at least one), <i>definiteness</i> (each step unambiguous), <i>finiteness</i> (terminates), <i>effectiveness</i> (each step elementary). A <b>flowchart</b> is a diagram of the algorithm using standard symbols: <b>oval</b> (START/STOP), <b>parallelogram</b> (input/output), <b>rectangle</b> (processing/assignment), <b>diamond</b> (decision with Yes/No exits), <b>arrows</b> (flow), <b>circle</b> (connector). The three basic structures are <b>sequence</b>, <b>selection</b> (if-else) and <b>iteration</b> (loops: while/for). Correctness of a loop is argued with a <b>loop invariant</b> (a statement true before and after each pass) and termination with a quantity that strictly decreases.</p></div>
+
+<h3>A1. Largest of three numbers</h3>
+<pre>
+START -> READ a, b, c -> max = a
+      -> [b > max ?] -yes-> max = b
+      -> [c > max ?] -yes-> max = c
+      -> PRINT max -> STOP
+</pre>
+<h3>A2. Roots of \(ax^2+bx+c=0\)</h3>
+<pre>
+START
+ READ a, b, c
+ IF a = 0 THEN  (linear: IF b = 0 print "no equation / degenerate"
+                 ELSE x = -c/b, print x)  STOP
+ D = b*b - 4*a*c
+ IF D > 0   : x1 = (-b + sqrt(D))/(2a), x2 = (-b - sqrt(D))/(2a)   print "real, distinct"
+ IF D = 0   : x1 = x2 = -b/(2a)                                   print "real, equal"
+ IF D < 0   : re = -b/(2a), im = sqrt(-D)/(2a)                    print re +/- i*im
+STOP
+</pre>
+<div class="note"><p>Numerical care: when \(b^2\gg4ac\) the formula \(\frac{-b+\sqrt D}{2a}\) suffers cancellation for the small root. Better: compute \(q=-\frac12(b+\operatorname{sgn}(b)\sqrt D)\), \(x_1=q/a\), \(x_2=c/q\) (product of roots \(=c/a\)).</p></div>
+<h3>A3. Euclid's algorithm for \(\gcd(a,b)\)</h3>
+<pre>
+READ a, b            (a, b positive integers)
+WHILE b != 0:
+     r = a mod b
+     a = b
+     b = r
+PRINT a              (this is gcd)
+</pre>
+<p><b>Correctness.</b> Invariant: \(\gcd(a,b)\) is unchanged by \((a,b)\to(b,a\bmod b)\). Proof: write \(a=qb+r\). Any common divisor of \(a,b\) divides \(r=a-qb\); any common divisor of \(b,r\) divides \(a=qb+r\). So the sets of common divisors coincide. Termination: \(0\le r<b\), so \(b\) strictly decreases through non-negative integers. When \(b=0\), \(\gcd(a,0)=a\). \(\blacksquare\) <b>Trace</b> for \((252,105)\): \((252,105)\to(105,42)\to(42,21)\to(21,0)\): gcd \(=21\). The number of steps is \(O(\log\min(a,b))\) (every two steps at least halve \(b\)). \(\operatorname{lcm}=ab/\gcd\).</p>
+<h3>A4. Primality test</h3>
+<pre>
+READ n (n >= 2);  prime = TRUE;  d = 2
+WHILE d*d <= n AND prime:
+     IF n mod d = 0 THEN prime = FALSE
+     d = d + 1
+PRINT prime
+</pre>
+<p>Justification: if \(n=uv\) with \(1<u\le v\) then \(u\le\sqrt n\); so testing divisors up to \(\sqrt n\) suffices. \(n=97\): \(d=2,\dots,9\), none divides: prime. \(n=91\): \(d=7\) divides: \(91=7\cdot13\).</p>
+<h3>A5. Series sum, e.g. \(e^x\approx\sum_{k=0}^{N}\frac{x^k}{k!}\)</h3>
+<pre>
+READ x, eps
+term = 1; sum = 1; k = 0
+REPEAT
+     k = k + 1
+     term = term * x / k            (uses  t_k = t_(k-1) * x / k : no factorials, no powers)
+     sum = sum + term
+UNTIL |term| < eps
+PRINT sum
+</pre>
+<p>Recurrence for terms avoids computing \(k!\) and \(x^k\) separately (efficiency and no overflow). For \(x=1\), eps \(=10^{-6}\): 10 terms give \(2.7182818\).</p>
+<h3>A6. Newton's method for \(\sqrt N\) (Chapter 25)</h3>
+<pre>
+READ N, x0, eps                       (x0 > 0)
+REPEAT
+     x1 = (x0 + N/x0)/2
+     d = |x1 - x0|;  x0 = x1
+UNTIL d < eps
+PRINT x1
+</pre>
+<p>Trace, \(N=10,\ x_0=3\): \(x_1=3.166667\), \(x_2=3.162281\), \(x_3=3.162278\) (\(\sqrt{10}=3.162278\)); stop when \(|x_{k+1}-x_k|<10^{-5}\).</p>
+<h3>A7. Bisection method (Chapter 25)</h3>
+<pre>
+READ a, b, eps                         (f(a)*f(b) < 0)
+WHILE (b - a) > eps:
+     c = (a + b)/2
+     IF f(a)*f(c) <= 0 THEN b = c ELSE a = c
+PRINT (a + b)/2
+</pre>
+<p>Loop invariant: \(f(a)f(b)\le0\) and the root lies in \([a,b]\); the interval halves each pass, so the loop runs \(\lceil\log_2\frac{b-a}{\varepsilon}\rceil\) times.</p>
+<h3>A8. Trapezoidal and Simpson's rules (Chapter 26)</h3>
+<pre>
+READ a, b, n (even for Simpson)
+h = (b - a)/n
+T = f(a) + f(b)          S = f(a) + f(b)
+FOR i = 1 TO n-1:
+     x = a + i*h
+     T = T + 2*f(x)
+     IF i is odd  THEN S = S + 4*f(x)  ELSE S = S + 2*f(x)
+T = T*h/2;   S = S*h/3
+PRINT T, S
+</pre>
+<h3>A9. Bubble sort</h3>
+<pre>
+READ n, A[1..n]
+FOR pass = 1 TO n-1:
+     FOR i = 1 TO n-pass:
+          IF A[i] > A[i+1] THEN swap A[i], A[i+1]
+PRINT A
+</pre>
+<p>After pass \(p\) the \(p\) largest elements are in their final places (invariant). Trace on \(5,1,4,2,8\): pass 1: \(1,4,2,5,8\); pass 2: \(1,2,4,5,8\); passes 3, 4 make no change. Number of comparisons \(\frac{n(n-1)}2\): \(O(n^2)\).</p>
+<h3>A10. Binary search in a sorted array</h3>
+<pre>
+READ n, A[1..n] (sorted), key
+low = 1; high = n; found = FALSE
+WHILE low <= high AND NOT found:
+     mid = floor((low + high)/2)
+     IF A[mid] = key THEN found = TRUE
+     ELSE IF A[mid] < key THEN low = mid + 1 ELSE high = mid - 1
+PRINT found, mid
+</pre>
+<p>Each comparison at least halves the candidate range, so at most \(\lfloor\log_2n\rfloor+1\) comparisons are required (\(\le10\) for \(n=1000\)), versus \(n\) for linear search.</p>
+<h3>A11. Horner's scheme</h3>
+<pre>
+READ n, a[n], a[n-1], ..., a[0], x
+p = a[n]
+FOR k = n-1 DOWN TO 0:  p = p*x + a[k]
+PRINT p
+</pre>
+<p>Evaluates \(a_nx^n+\dots+a_0\) with \(n\) multiplications and \(n\) additions (naive evaluation needs \(\frac{n(n+1)}2\) multiplications). For \(2x^3-6x^2+2x-1\) at \(x=3\): \(p=2;\ 2\cdot3-6=0;\ 0\cdot3+2=2;\ 2\cdot3-1=5\) and indeed \(54-54+6-1=5\). Horner's table also gives the quotient on division by \((x-3)\): \(2x^2+0x+2\), remainder 5.</p>
+<h3>A12. Decimal to base \(b\)</h3>
+<pre>
+READ N, b;  i = 0
+WHILE N > 0:  d[i] = N mod b;  N = floor(N/b);  i = i + 1
+PRINT d[i-1], ..., d[0]
+</pre>
+<p>Direct implementation of Theorem 1.</p>
+<h3>A13. Fibonacci numbers and factorial</h3>
+<pre>
+READ n
+a = 0; b = 1
+FOR k = 1 TO n:  t = a + b; a = b; b = t       (a holds F_n at the end)
+PRINT a
+</pre>
+<p>\(F_0..F_9=0,1,1,2,3,5,8,13,21,34\). Factorial: <code>f = 1; FOR k = 2 TO n: f = f*k</code>.</p>
+
+<div class="ex"><p><b>Example 19 (flowchart question).</b> Draw a flowchart and write an algorithm to find the real root of \(f(x)=0\) by Newton-Raphson correct to \(\varepsilon\).</p>
+<details><summary>Solution</summary><p><b>Algorithm.</b> 1. START. 2. READ \(x_0\), \(\varepsilon\), maximum iterations \(K\). 3. Set \(k=0\). 4. Compute \(f_0=f(x_0)\), \(f'_0=f'(x_0)\). 5. If \(f'_0=0\) print "derivative vanishes" and STOP. 6. \(x_1=x_0-f_0/f_0'\). 7. If \(|x_1-x_0|<\varepsilon\): print \(x_1\), STOP. 8. \(k=k+1\); if \(k\ge K\): print "no convergence", STOP. 9. \(x_0=x_1\); go to 4.<br>
+Flowchart: START \(\to\) parallelogram READ \(x_0,\varepsilon,K\) \(\to\) rectangle \(k\gets0\) \(\to\) rectangle compute \(f,f'\) \(\to\) diamond \(f'=0?\) (Yes \(\to\) print, STOP) \(\to\) rectangle \(x_1\gets x_0-f/f'\) \(\to\) diamond \(|x_1-x_0|<\varepsilon\)? (Yes \(\to\) print \(x_1\), STOP) \(\to\) rectangle \(k\gets k+1\) \(\to\) diamond \(k\ge K\)? (Yes \(\to\) print message, STOP; No \(\to\) rectangle \(x_0\gets x_1\), loop back to "compute \(f,f'\)").<br>
+Trace for \(f=x^2-2\), \(x_0=1\), \(\varepsilon=10^{-4}\): \(1.5,\ 1.416667,\ 1.414216,\ 1.414214\); stops when \(|1.414214-1.414216|<10^{-4}\).</p></details></div>
+<div class="ex"><p><b>Example 20.</b> Write an algorithm for Gauss-Seidel iteration for \(A\mathbf x=\mathbf b\) (Chapter 26), with a convergence test.</p>
+<details><summary>Solution</summary><p>READ \(n,A,\mathbf b,\mathbf x^{(0)},\varepsilon,K\). For \(k=1\) to \(K\): set \(\text{err}=0\); for \(i=1\) to \(n\): \(s=b_i-\sum_{j\ne i}a_{ij}x_j\) (using current stored values: newest for \(j<i\), previous for \(j>i\)); \(x_{\rm new}=s/a_{ii}\); \(\text{err}=\max(\text{err},|x_{\rm new}-x_i|)\); \(x_i=x_{\rm new}\). If \(\text{err}<\varepsilon\): print \(\mathbf x\) and STOP. After the loop print "no convergence". (Single array \(x\) updated in place gives Seidel; using a second array for the new values gives Jacobi.)</p></details></div>
+
+<h2>12. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li>Conversion of fractions: integer part by repeated <i>division</i> (read remainders bottom-up), fractional part by repeated <i>multiplication</i> (read integer parts top-down). Mixing the reading order reverses digits.</li>
+<li>Group bits starting at the <i>binary point</i>: integer part from the right, fractional part from the left, padding with zeros.</li>
+<li>Complement subtraction: discard the carry only when it occurs; if none, the answer is negative and in complemented form. Fix the number of digits \(n\) first.</li>
+<li>Two's complement: \(-x=\bar x+1\), range asymmetric (\(-2^{n-1}\) has no positive counterpart).</li>
+<li>Boolean: \((A+B)'\ne A'+B'\); \(A+BC\ne(A+B)C\). Apply De Morgan correctly (change operation, complement each term).</li>
+<li>K-map: label rows/columns in Gray order (00, 01, 11, 10), group sizes powers of 2, use wrap-around, prefer the largest groups, and check that every 1 is covered. POS: group 0's then complement the variables in the groups.</li>
+<li>When asked for DNF/CNF "canonical", every term must contain all variables.</li>
+<li>Flowcharts: one START, at least one STOP; every decision diamond has two labelled exits; loops must have an exit condition that eventually becomes true (finiteness); show initialisation of counters/sums.</li>
+<li>Always give a small <i>trace table</i> for the algorithm to demonstrate correctness; mention the stopping criterion (absolute/relative error, max iterations) for numerical algorithms.</li>
+</ul></div>
+
+<h2>13. Formula and summary sheet</h2>
+<div class="box"><ul>
+<li>\((d_n\dots d_0.d_{-1}\dots)_b=\sum d_ib^i\). Integer \(\to\) base \(b\): repeated division; fraction: repeated multiplication. Binary-octal-hex: 3 or 4 bit groups. \(2^{10}=1024\).</li>
+<li>\(b\)'s complement \(=b^n-N\); \((b-1)\)'s complement \(=b^n-1-N\); 2's complement of \(x\): flip bits \(+1\). \(n\)-bit signed range \(-2^{n-1}\ldots2^{n-1}-1\); unsigned \(0\ldots2^n-1\).</li>
+<li>IEEE single: \(1+8+23\) bits, bias 127; double: \(1+11+52\), bias 1023; \(\varepsilon_{\rm single}=2^{-23}\), \(\varepsilon_{\rm double}=2^{-52}\).</li>
+<li>Boolean laws: \(x+xy=x\), \(x+x'y=x+y\), \((x+y)'=x'y'\), \((xy)'=x'+y'\), \(xy+x'z+yz=xy+x'z\), \(x\oplus y=xy'+x'y\).</li>
+<li>DNF \(=\sum m_i\) (where \(f=1\)); CNF \(=\prod M_i\) (where \(f=0\)); \(M_i=m_i'\); number of functions \(2^{2^n}\).</li>
+<li>Half adder: \(S=A\oplus B,\ C=AB\). Full adder: \(S=A\oplus B\oplus C_{in}\), \(C_{out}=AB+C_{in}(A\oplus B)\). NAND/NOR universal.</li>
+<li>Algorithms: Euclid \(\gcd(a,b)=\gcd(b,a\bmod b)\); primality up to \(\sqrt n\); bubble sort \(O(n^2)\); binary search \(O(\log n)\); Horner \(n\) multiplications.</li>
+</ul></div>
+
+<h2>14. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> Convert \(2024_{10}\) to binary, octal, hexadecimal.</p><details><summary>Answer</summary><p>\(2024=11111101000_2=3750_8=7E8_{16}\) (check: \(7\cdot256+14\cdot16+8=1792+224+8=2024\)).</p></details></div>
+<div class="ex"><p><b>P2.</b> Convert \(0.8125_{10}\) to binary and \(0.1011_2\) to decimal.</p><details><summary>Answer</summary><p>\(0.8125\times2=1.625\to1;\ 0.625\times2=1.25\to1;\ 0.25\times2=0.5\to0;\ 0.5\times2=1.0\to1\): \(0.1101_2\). \(0.1011_2=\frac12+\frac18+\frac1{16}=0.6875\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Convert \(\text{BEAD}_{16}\) to binary and octal.</p><details><summary>Answer</summary><p>\(B=1011,E=1110,A=1010,D=1101\): \(1011\,1110\,1010\,1101_2\). Regroup in threes: \(1\,011\,111\,010\,101\,101\to137255_8\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Compute \(110101_2+101111_2\) and \(110101_2-101111_2\) in decimal check.</p><details><summary>Answer</summary><p>\(53+47=100=1100100_2\); \(53-47=6=110_2\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Represent \(-18\) in 8-bit 2's complement and compute \(23-18\) in this system.</p><details><summary>Answer</summary><p>\(18=00010010\to\)flip \(11101101\to+1\ 11101110\). \(23=00010111\). Sum \(=00010111+11101110=1\,00000101\); drop the carry: \(00000101=5\) ✓.</p></details></div>
+<div class="ex"><p><b>P6.</b> Represent \(-6.25\) in IEEE single precision.</p><details><summary>Answer</summary><p>\(6.25=110.01_2=1.1001_2\times2^2\). Sign 1, exponent \(2+127=129=10000001\), fraction \(1001000\ldots\). Bits: \(1\,10000001\,10010000000000000000000=\text{C0C80000}_{16}\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Prove \((AB)'=A'+B'\) by the uniqueness of complements.</p><details><summary>Answer</summary><p>Dual of the proof in Theorem 5: \(AB+(A'+B')=(A+A'+B')(B+A'+B')=1\) and \(AB(A'+B')=ABA'+ABB'=0\). Hence \(A'+B'\) is the complement of \(AB\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Simplify \(F=A'B'C'+A'BC'+AB'C'+ABC'\) and \(G=(A+B)(A+B')\).</p><details><summary>Answer</summary><p>\(F=C'(A'B'+A'B+AB'+AB)=C'\). \(G=A+BB'=A\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Obtain the DNF of \(x\to y\) (implication) and of \(x\oplus y\).</p><details><summary>Answer</summary><p>\(x\to y=x'+y=x'y'+x'y+xy\) (minterms 0, 1, 3). \(x\oplus y=x'y+xy'\).</p></details></div>
+<div class="ex"><p><b>P10.</b> K-map: simplify \(F(A,B,C,D)=\sum m(0,2,5,7,8,10,13,15)\).</p><details><summary>Answer</summary><p>Quad \(\{0,2,8,10\}=B'D'\); quad \(\{5,7,13,15\}=BD\). \(F=B'D'+BD=(B\oplus D)'\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Design a circuit with output 1 iff an odd number of three inputs are 1 (parity generator); express it using XOR gates.</p><details><summary>Answer</summary><p>Minterms \(1,2,4,7\): \(F=A\oplus B\oplus C\) (equal to the Sum of the full adder); two XOR gates.</p></details></div>
+<div class="ex"><p><b>P12.</b> Show that NOR is universal by building AND from NOR gates.</p><details><summary>Answer</summary><p>\(xy=(x'+y')'=(x\downarrow x)\downarrow(y\downarrow y)\): three NOR gates.</p></details></div>
+<div class="ex"><p><b>P13.</b> Trace Euclid's algorithm for \(\gcd(1071,462)\).</p><details><summary>Answer</summary><p>\(1071=2\cdot462+147;\ 462=3\cdot147+21;\ 147=7\cdot21+0\). gcd \(=21\).</p></details></div>
+<div class="ex"><p><b>P14.</b> Write an algorithm (and trace for \(n=5\)) for \(S=\sum_{k=1}^n\frac1{k^2}\).</p><details><summary>Answer</summary><p>\(S=0\); FOR \(k=1\) TO \(n\): \(S=S+1/k^2\); PRINT \(S\). For \(n=5\): \(1+0.25+0.111111+0.0625+0.04=1.463611\).</p></details></div>
+<div class="ex"><p><b>P15.</b> How many bits are needed to store the integers \(0,\dots,999\)? How many BCD bits?</p><details><summary>Answer</summary><p>\(2^{10}=1024\ge1000\): 10 bits. BCD: 3 digits \(\times\) 4 \(=12\) bits.</p></details></div>
+
+<h2>15. PYQ-style questions with full solutions</h2>
+<div class="ex"><p><b>Q1.</b> Convert \((1234.5)_{10}\) to octal and hexadecimal, and verify by converting the hexadecimal result back to decimal. (10 marks)</p>
+<details><summary>Solution</summary><p>Integer part: \(1234=8\cdot154+2;\ 154=8\cdot19+2;\ 19=8\cdot2+3;\ 2=8\cdot0+2\): \(2322_8\). Hex: \(1234=16\cdot77+2;\ 77=16\cdot4+13;\ 4\): \(4D2_{16}\). Fraction \(0.5\): octal \(0.5\times8=4.0\to4\): \(0.4_8\); hex \(0.5\times16=8\to8\): \(0.8_{16}\). So \(1234.5_{10}=2322.4_8=4D2.8_{16}\). Check: \(4\cdot256+13\cdot16+2+\frac8{16}=1024+208+2+0.5=1234.5\) ✓.</p></details></div>
+<div class="ex"><p><b>Q2.</b> Simplify \(F(A,B,C,D)=\sum m(0,1,2,3,6,7,8,9,13,15)\) using a Karnaugh map and draw the logic circuit using AND-OR-NOT gates. (15 marks)</p>
+<details><summary>Solution</summary><p>Binary: 0=0000, 1=0001, 2=0010, 3=0011, 6=0110, 7=0111, 8=1000, 9=1001, 13=1101, 15=1111.<br>
+Quad \(\{0,1,2,3\}\): \(A=0,B=0\Rightarrow A'B'\). Pair \(\{6,7\}\) joins with \(\{2,3\}\) to form quad \(\{2,3,6,7\}\): \(A=0,C=1\Rightarrow A'C\). Pair \(\{0,1\}\) with \(\{8,9\}\): quad \(\{0,1,8,9\}\): \(B=0,C=0\Rightarrow B'C'\). Pair \(\{13,15\}\): \(A=1,B=1,D=1\Rightarrow ABD\).<br>
+Covering all ten minterms: \(A'B'\) covers 0,1,2,3; \(A'C\) covers 2,3,6,7; \(B'C'\) covers 0,1,8,9; \(ABD\) covers 13,15. Minimal: 6, 7 only in \(A'C\); 8, 9 only in \(B'C'\); 13, 15 only in \(ABD\). So \(A'B'\) is redundant (0,1 covered by \(B'C'\), 2,3 by \(A'C\)):
+\[F=A'C+B'C'+ABD.\]
+Check: \(A'C\) \(=\{2,3,6,7\}\), \(B'C'=\{0,1,8,9\}\), \(ABD=\{13,15\}\): union \(=\{0,1,2,3,6,7,8,9,13,15\}\) ✓. Circuit: NOT gates for \(A,B,C\); AND gates \(A'C\), \(B'C'\), \(ABD\) (3-input); a 3-input OR gate.</p></details></div>
+<div class="ex"><p><b>Q3.</b> Prove that every Boolean function can be expressed using only NAND gates, and realise \(F=AB+CD\) with NAND gates only. (10 marks)</p>
+<details><summary>Solution</summary><p>Universality: Theorem 6 (with Theorem 7). \(F=AB+CD=\big((AB)'(CD)'\big)'\) by De Morgan: three 2-input NAND gates: \(P=(AB)'\), \(Q=(CD)'\), \(F=(PQ)'\) (NAND-NAND form of a two-level AND-OR).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Express \(f(x,y,z)=(x+y)(x'+z)\) in DNF and in CNF. Hence simplify. (10 marks)</p>
+<details><summary>Solution</summary><p>Truth table: \(f=1\) iff \((x+y)=1\) and \((x'+z)=1\). Cases: \(x=0\): need \(y=1\), any \(z\): \(010,011\) (indices 2, 3). \(x=1\): need \(z=1\), any \(y\): \(101,111\) (5, 7). DNF \(=m_2+m_3+m_5+m_7=x'yz'+x'yz+xy'z+xyz\). CNF: zeros at 0, 1, 4, 6: \((x+y+z)(x+y+z')(x'+y+z)(x'+y'+z)\). Simplify: \(m_2+m_3=x'y\); \(m_5+m_7=xz\): \(f=x'y+xz\) (consistent with the consensus form: \((x+y)(x'+z)=xz+x'y+yz=xz+x'y\)).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Write an algorithm and draw a flowchart to evaluate \(\int_a^bf(x)dx\) by Simpson's \(\frac13\) rule using \(n\) subintervals, rejecting odd \(n\). Test it on \(\int_0^1x^2dx\) with \(n=2\). (15 marks)</p>
+<details><summary>Solution</summary><p><b>Algorithm:</b> 1. READ \(a,b,n\). 2. If \(n\) is odd (\(n\bmod2\ne0\)) print "n must be even" and STOP. 3. \(h=(b-a)/n\). 4. \(S=f(a)+f(b)\). 5. For \(i=1,\dots,n-1\): \(x=a+ih\); if \(i\) odd \(S=S+4f(x)\) else \(S=S+2f(x)\). 6. \(S=S\,h/3\). 7. PRINT \(S\). 8. STOP.<br>
+Flowchart: START \(\to\) READ \(a,b,n\) \(\to\) diamond "\(n\) even?" (No \(\to\) print message \(\to\) STOP) \(\to\) \(h\gets(b-a)/n\) \(\to\) \(S\gets f(a)+f(b)\), \(i\gets1\) \(\to\) diamond "\(i\le n-1\)?" (Yes \(\to\) \(x\gets a+ih\) \(\to\) diamond "\(i\) odd?" (Yes \(S\gets S+4f(x)\); No \(S\gets S+2f(x)\)) \(\to\) \(i\gets i+1\) \(\to\) back to the loop test; No \(\to\) \(S\gets Sh/3\) \(\to\) PRINT \(S\) \(\to\) STOP).<br>
+Test: \(a=0,b=1,n=2\): \(h=0.5\); \(S=0+1=1\); \(i=1\): \(x=0.5\), odd: \(S=1+4(0.25)=2\); end: \(S=2\cdot0.5/3=\frac13\) ✓ (exact, since Simpson integrates quadratics exactly).</p></details></div>
+<div class="ex"><p><b>Q6.</b> (a) What is the largest and smallest 16-bit signed integer in 2's complement? (b) Why can \(0.1\) not be stored exactly in binary floating point? (c) Show that \(\gcd\) algorithm terminates. (10 marks)</p>
+<details><summary>Solution</summary><p>(a) \(-32768\) to \(32767\) (\(-2^{15}\) to \(2^{15}-1\)). (b) \(0.1=\frac1{10}=\frac1{2\cdot5}\) has the prime factor 5 in the denominator, which does not divide the base 2; by Theorem 2 the binary expansion \(0.0\overline{0011}\) is non-terminating, so a finite mantissa must round it: in IEEE double, \(0.1\) is stored as \(1.999999999999a_{16}\times2^{-4}\approx0.1000000000000000055\), hence \(0.1+0.2\ne0.3\) exactly. (c) In Euclid's algorithm the second argument takes values \(b_0>b_1>b_2>\dots\ge0\), a strictly decreasing sequence of non-negative integers (because \(0\le a\bmod b<b\)), so it reaches 0 after at most \(b_0\) steps (in fact \(O(\log b_0)\)).</p></details></div>
+
+<hr>
+<p class="nav"><a href="26-numerical-integration-ode.html">&larr; Previous: 26. Numerical integration and ODE</a> | <a href="index.html">Index</a> | <a href="28-generalized-coordinates-lagrange.html">Next: 28. Generalized coordinates and Lagrange &rarr;</a></p>
+</body></html>

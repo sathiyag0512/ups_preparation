@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09. Indeterminate Forms, Maxima and Minima</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>09. Indeterminate Forms, Maxima and Minima</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Indeterminate forms \(\frac00,\frac\infty\infty,0\cdot\infty,\infty-\infty,1^\infty,0^0,\infty^0\); L'Hopital's rule; evaluation by series; local and global extrema of functions of one variable; first, second and higher-order derivative tests; geometric/applied optimisation.</p>
+<p><b>Prerequisites:</b> Chapter 08 (continuity, Cauchy MVT, Taylor's theorem), standard derivatives and series.</p>
+<p><b>UPSC weightage / style:</b> Almost every year has a limit-evaluation part (5-10 marks) in Paper I, often with an unknown constant ("find \(a,b\) such that the limit equals..."), and a maxima-minima problem (find extrema of a given function or an applied optimisation, 8-10 marks). Series expansion is the fastest and safest tool.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Quotients like \(\frac{\sin x}x\) at \(0\) have no meaning by substitution, yet a limit exists and is the derivative in disguise. L'Hopital's rule and Taylor series give systematic ways to resolve such forms. The same Taylor machinery decides whether a stationary point is a maximum, minimum or neither.</p>
+
+<h2>2. Indeterminate Forms</h2>
+<div class="def">
+<p>If \(f(x)\to0,g(x)\to0\) as \(x\to a\), the quotient \(f/g\) is of the form \(\frac00\) and its limit (if any) cannot be read from the limits of \(f,g\). Likewise \(\frac\infty\infty\). The forms \(0\cdot\infty\), \(\infty-\infty\), \(1^\infty\), \(0^0\), \(\infty^0\) are reduced to \(\frac00\) or \(\frac\infty\infty\) by algebra or logarithms.</p>
+</div>
+
+<div class="thm">
+<p><b>Theorem 1 (L'Hopital, \(\frac00\)).</b> Let \(f,g\) be differentiable near \(a\) (except possibly at \(a\)), \(g'\ne0\) near \(a\), \(f(x),g(x)\to0\) as \(x\to a\), and \(\lim_{x\to a}\frac{f'(x)}{g'(x)}=L\) (finite or \(\pm\infty\)). Then \(\lim_{x\to a}\frac{f(x)}{g(x)}=L\).</p>
+<p><i>Proof.</i> Define \(f(a)=g(a)=0\); both are then continuous at \(a\). For \(x>a\) close to \(a\), Cauchy's MVT on \([a,x]\) gives \(c_x\in(a,x)\) with \(\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(c_x)}{g'(c_x)}\). As \(x\to a^+\), \(c_x\to a^+\), so the right side tends to \(L\). The left side is similar. \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Theorem 2 (\(\frac\infty\infty\)).</b> If \(|f|,|g|\to\infty\) as \(x\to a\) (or \(x\to\infty\)) and \(f'/g'\to L\), then \(f/g\to L\). (Proof sketch for \(x\to\infty\): given \(\varepsilon\), pick \(x_0\) with \(|f'/g'-L|<\varepsilon\) beyond \(x_0\); Cauchy on \([x_0,x]\): \(\frac{f(x)-f(x_0)}{g(x)-g(x_0)}\) lies within \(\varepsilon\) of \(L\); write \(\frac{f(x)}{g(x)}=\frac{f(x)-f(x_0)}{g(x)-g(x_0)}\cdot\frac{1-f(x_0)/f(x)}{1-g(x_0)/g(x)}\) and let \(x\to\infty\) so the second factor \(\to1\).)</p>
+</div>
+
+<h3>Reductions</h3>
+<table border="1" cellpadding="4">
+<tr><th>Form</th><th>Technique</th></tr>
+<tr><td>\(0\cdot\infty\)</td><td>\(fg=\frac{f}{1/g}\) (choose the one that gives easier derivatives)</td></tr>
+<tr><td>\(\infty-\infty\)</td><td>Common denominator, rationalise, or factor out the dominant term</td></tr>
+<tr><td>\(1^\infty,0^0,\infty^0\)</td><td>\(y=f^g\Rightarrow\ln y=g\ln f\) (a \(0\cdot\infty\) form); then \(y=e^{\lim g\ln f}\)</td></tr>
+<tr><td>\(1^\infty\) shortcut</td><td>If \(f\to1,g\to\infty\): \(\lim f^g=e^{\lim g(f-1)}\)</td></tr>
+</table>
+<p><i>Why the \(1^\infty\) shortcut works:</i> \(\ln f=\ln(1+(f-1))\sim f-1\) as \(f\to1\).</p>
+
+<div class="note">
+<p><b>Best practice:</b> With Taylor series each indeterminate form becomes a comparison of leading terms - no repeated differentiation and no risk of the rule failing. Standard expansions near 0: \(\sin x=x-\frac{x^3}6+\frac{x^5}{120}\), \(\cos x=1-\frac{x^2}2+\frac{x^4}{24}\), \(\tan x=x+\frac{x^3}3+\frac{2x^5}{15}\), \(e^x=1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}\), \(\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3\), \(\tan^{-1}x=x-\frac{x^3}3+\frac{x^5}5\), \(\sin^{-1}x=x+\frac{x^3}6+\frac{3x^5}{40}\).</p>
+</div>
+
+<h2>3. Worked Examples: Limits</h2>
+
+<div class="ex"><p><b>Example 1.</b> \(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}\).</p>
+<details><summary>Solution</summary><p>Form \(\frac00\). L'Hopital: \(\frac{e^x-1}{2x}\), still \(\frac00\); again: \(\frac{e^x}{2}\to\frac12\). (Series: \(e^x-1-x=\frac{x^2}2+\dots\).)</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> \(\displaystyle\lim_{x\to0^+}x\ln x\) and \(\displaystyle\lim_{x\to\infty}\frac{x^n}{e^x}\).</p>
+<details><summary>Solution</summary><p>\(x\ln x=\frac{\ln x}{1/x}\) is \(\frac{-\infty}{\infty}\); derivatives: \(\frac{1/x}{-1/x^2}=-x\to0\). So limit \(0\). For \(\frac{x^n}{e^x}\) apply L'Hopital \(n\) times: \(\frac{n!}{e^x}\to0\). Thus exponential beats every polynomial; logarithm is beaten by every positive power.</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> \(\displaystyle\lim_{x\to0}\Big(\frac1x-\frac1{\sin x}\Big)\).</p>
+<details><summary>Solution</summary><p>\(=\frac{\sin x-x}{x\sin x}=\frac{-x^3/6+\dots}{x^2+\dots}=-\frac x6+\dots\to0\).</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> \(\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}\).</p>
+<details><summary>Solution</summary><p>Form \(1^\infty\). \(\ln\cos x=\ln(1-\frac{x^2}2+\dots)=-\frac{x^2}2+O(x^4)\). So \(\frac1{x^2}\ln\cos x\to-\frac12\) and the limit is \(e^{-1/2}\).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> \(\displaystyle\lim_{x\to0}\Big(\frac{\sin x}x\Big)^{1/x^2}\).</p>
+<details><summary>Solution</summary><p>\(\frac{\sin x}x=1-\frac{x^2}6+\dots\), \(\ln\) of it \(=-\frac{x^2}6+\dots\). Limit \(e^{-1/6}\).</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> \(\displaystyle\lim_{x\to0^+}x^x\) and \(\displaystyle\lim_{x\to0^+}(\tfrac1x)^{\tan x}\).</p>
+<details><summary>Solution</summary><p>\(x^x=e^{x\ln x}\to e^0=1\) (Example 2). \((1/x)^{\tan x}=e^{-\tan x\ln x}\); \(\tan x\ln x\sim x\ln x\to0\); limit \(1\).</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> \(\displaystyle\lim_{x\to0}\Big(\frac{a^x+b^x}2\Big)^{1/x}\), \(a,b>0\).</p>
+<details><summary>Solution</summary><p>\(a^x=1+x\ln a+\dots\), so \(\frac{a^x+b^x}2-1=\frac x2(\ln a+\ln b)+O(x^2)\). By the \(1^\infty\) shortcut: exponent \(\to\frac{\ln a+\ln b}2\); limit \(=\sqrt{ab}\).</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> \(\displaystyle\lim_{x\to\pi/2^-}(\tan x)^{\cos x}\).</p>
+<details><summary>Solution</summary><p>Form \(\infty^0\). Put \(t=\frac\pi2-x\to0^+\): \(\tan x=\cot t\sim\frac1t\), \(\cos x=\sin t\sim t\). \(\ln y=\sin t\cdot\ln\cot t\sim -t\ln t\to0\). Limit \(=1\).</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> \(\displaystyle\lim_{x\to0}\Big(\frac1{x^2}-\cot^2x\Big)\).</p>
+<details><summary>Solution</summary><p>\(=\frac{\sin^2x-x^2\cos^2x}{x^2\sin^2x}\). \(\sin^2x=\frac{1-\cos2x}2=x^2-\frac{x^4}3+\frac{2x^6}{45}-\dots\); \(x^2\cos^2x=x^2\cdot\frac{1+\cos2x}2=x^2(1-x^2+\frac{x^4}3-\dots)\). Numerator \(=(-\frac13+1)x^4+O(x^6)=\frac23x^4\). Denominator \(\sim x^4\). Limit \(=\frac23\).</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> \(\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}\).</p>
+<details><summary>Solution</summary><p>Numerator: \(2(x+\frac{x^3}6+\dots)-2x=\frac{x^3}3+\dots\). Denominator: \(\frac{x^3}6-\dots\). Limit \(=\frac{1/3}{1/6}=2\).</p></details></div>
+
+<div class="ex"><p><b>Example 11 (determining constants).</b> Find \(a,b\) such that \(\displaystyle\lim_{x\to0}\frac{x(1+a\cos x)-b\sin x}{x^3}=1\).</p>
+<details><summary>Solution</summary><p>Numerator \(=x+ax-\frac{a x^3}2+\frac{a x^5}{24}-bx+\frac{bx^3}6-\dots=(1+a-b)x+\Big(\frac b6-\frac a2\Big)x^3+O(x^5)\). For a finite limit the coefficient of \(x\) must vanish: \(b=1+a\). Then limit \(=\frac b6-\frac a2=1\): \(\frac{1+a}6-\frac a2=1\Rightarrow1+a-3a=6\Rightarrow a=-\frac52,\ b=-\frac32\).</p></details></div>
+
+<div class="ex"><p><b>Example 12 (L'Hopital can fail).</b> Evaluate \(\displaystyle\lim_{x\to\infty}\frac{x+\sin x}{x}\) and show L'Hopital is inapplicable.</p>
+<details><summary>Solution</summary><p>\(1+\frac{\sin x}x\to1\) since \(|\sin x|\le1\). The derivative quotient is \(1+\cos x\), which oscillates and has no limit, so the hypothesis "\(f'/g'\) has a limit" fails. The rule is a sufficient, not necessary, condition.</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> \(\displaystyle\lim_{x\to0}\frac{\tan x-x}{x-\sin x}\).</p>
+<details><summary>Solution</summary><p>\(\tan x-x=\frac{x^3}3+\dots\); \(x-\sin x=\frac{x^3}6-\dots\). Limit \(=2\).</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> \(\displaystyle\lim_{x\to1}\Big(\frac{x}{x-1}-\frac1{\ln x}\Big)\).</p>
+<details><summary>Solution</summary><p>Put \(x=1+t\): \(\frac{1+t}{t}-\frac1{\ln(1+t)}\). \(\ln(1+t)=t-\frac{t^2}2+\frac{t^3}3-\dots\), so \(\frac1{\ln(1+t)}=\frac1t\Big(1-\frac t2+\frac{t^2}3\Big)^{-1}=\frac1t\Big(1+\frac t2+\Big(\frac{1}{4}-\frac13\Big)t^2+\dots\Big)=\frac1t+\frac12-\frac t{12}+\dots\). Then expression \(=\frac1t+1-\frac1t-\frac12+\frac t{12}\to\frac12\).</p></details></div>
+
+<h2>4. Maxima and Minima</h2>
+<div class="def">
+<p>\(f\) has a <b>local (relative) maximum</b> at \(c\) if \(f(x)\le f(c)\) for all \(x\) in some neighbourhood of \(c\); local minimum similarly with \(\ge\). Strict versions use \(<,>\) for \(x\ne c\). <b>Global (absolute)</b> extrema hold on the whole domain. A <b>critical point</b> is \(c\) with \(f'(c)=0\) (stationary) or \(f'(c)\) not existing.</p>
+</div>
+<div class="thm">
+<p><b>Theorem 3 (Fermat).</b> If \(f\) has a local extremum at an interior point \(c\) and \(f'(c)\) exists, then \(f'(c)=0\). (Proof: as in Rolle's theorem, one-sided difference quotients have opposite signs.)</p>
+</div>
+<div class="thm">
+<p><b>Theorem 4 (First derivative test).</b> Let \(f\) be continuous at \(c\) and differentiable near \(c\). If \(f'\) changes sign from \(+\) to \(-\) at \(c\), local maximum; \(-\) to \(+\), local minimum; no change, no extremum.</p>
+<p><i>Proof.</i> If \(f'>0\) on \((c-\eta,c)\), \(f\) is increasing there (LMVT), so \(f(x)<f(c)\) for \(x<c\); if \(f'<0\) on \((c,c+\eta)\), \(f\) decreases there, so \(f(x)<f(c)\) for \(x>c\). \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Theorem 5 (nth derivative test).</b> Let \(f'(c)=\dots=f^{(n-1)}(c)=0\) and \(f^{(n)}(c)\ne0\) (with \(f^{(n)}\) continuous at \(c\)). If \(n\) is even: \(f^{(n)}(c)>0\Rightarrow\) minimum, \(<0\Rightarrow\) maximum. If \(n\) is odd: no extremum (inflection-type point). In particular \(n=2\): \(f'(c)=0,f''(c)>0\Rightarrow\) min.</p>
+<p><i>Proof.</i> By Taylor, \(f(c+h)-f(c)=\frac{h^n}{n!}f^{(n)}(c+\theta h)\). By continuity \(f^{(n)}(c+\theta h)\) has the sign of \(f^{(n)}(c)\) for small \(|h|\). If \(n\) is even, \(h^n>0\), so \(f(c+h)-f(c)\) has a fixed sign on both sides; if \(n\) is odd, \(h^n\) changes sign with \(h\), so the difference changes sign. \(\square\)</p>
+</div>
+<div class="note">
+<p><b>Global extrema on \([a,b]\).</b> A continuous function attains its max/min (Chapter 08). Compare \(f\) at all critical points inside and at the endpoints. For unbounded or open domains, examine limits at the boundary and use monotonicity/convexity.</p>
+</div>
+
+<h2>5. Worked Examples: Extrema</h2>
+
+<div class="ex"><p><b>Example 15.</b> Find the extrema of \(f(x)=2x^3-9x^2+12x+6\).</p>
+<details><summary>Solution</summary><p>\(f'=6x^2-18x+12=6(x-1)(x-2)\). \(f''=12x-18\). At \(x=1\): \(f''=-6<0\): local max \(f(1)=2-9+12+6=11\). At \(x=2\): \(f''=6>0\): local min \(f(2)=16-36+24+6=10\). (Not global: \(f\to\pm\infty\).)</p></details></div>
+
+<div class="ex"><p><b>Example 16.</b> Examine \(f(x)=x^5-5x^4+5x^3-1\).</p>
+<details><summary>Solution</summary><p>\(f'=5x^4-20x^3+15x^2=5x^2(x-1)(x-3)\). Critical points \(0,1,3\). \(f''=20x^3-60x^2+30x\): \(f''(1)=-10<0\): max, \(f(1)=0\). \(f''(3)=540-540+90=90>0\): min, \(f(3)=243-405+135-1=-28\). At \(0\): \(f''(0)=0\); \(f'''=60x^2-120x+30\), \(f'''(0)=30\ne0\), odd order: no extremum (also \(f'\) does not change sign at 0 since \(x^2\ge0\) and \((x-1)(x-3)>0\) near 0).</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> Find the max and min of \(\sin x+\cos x\) on \([0,2\pi]\).</p>
+<details><summary>Solution</summary><p>\(f=\sqrt2\sin(x+\frac\pi4)\). \(f'=\cos x-\sin x=0\Rightarrow x=\frac\pi4,\frac{5\pi}4\). \(f(\frac\pi4)=\sqrt2\) (max), \(f(\frac{5\pi}4)=-\sqrt2\) (min). Endpoints give \(1\).</p></details></div>
+
+<div class="ex"><p><b>Example 18.</b> Find the extrema of \(f(x)=x^x\), \(x>0\).</p>
+<details><summary>Solution</summary><p>\(\ln f=x\ln x\), \(\frac{f'}f=\ln x+1\), so \(f'=x^x(\ln x+1)\), zero at \(x=\frac1e\). Sign: negative before, positive after: minimum \(f(1/e)=e^{-1/e}\approx0.692\). Also \(f\to1\) as \(x\to0^+\), so this is the global min.</p></details></div>
+
+<div class="ex"><p><b>Example 19.</b> Maximise \(f(x)=\sin x(1+\cos x)\) on \([0,\pi]\).</p>
+<details><summary>Solution</summary><p>\(f'=\cos x(1+\cos x)-\sin^2x=\cos x+\cos2x=2\cos^2x+\cos x-1=(2\cos x-1)(\cos x+1)\). Zeros: \(\cos x=\frac12\Rightarrow x=\frac\pi3\) (and \(x=\pi\), endpoint). \(f(\frac\pi3)=\frac{\sqrt3}2\cdot\frac32=\frac{3\sqrt3}4\), larger than endpoint values \(f(0)=f(\pi)=0\). Max \(=\frac{3\sqrt3}4\).</p></details></div>
+
+<div class="ex"><p><b>Example 20.</b> Prove \(e^\pi>\pi^e\).</p>
+<details><summary>Solution</summary><p>Let \(h(x)=\frac{\ln x}x\), \(h'=\frac{1-\ln x}{x^2}\): increasing on \((0,e)\), decreasing on \((e,\infty)\), global max at \(x=e\) with \(h(e)=\frac1e\). Since \(\pi\ne e\), \(h(\pi)<h(e)\): \(\frac{\ln\pi}\pi<\frac1e\Rightarrow e\ln\pi<\pi\Rightarrow\pi^e<e^\pi\).</p></details></div>
+
+<div class="ex"><p><b>Example 21.</b> From a square sheet of side \(a\) equal squares of side \(x\) are cut from the corners to make an open box. Maximise the volume.</p>
+<details><summary>Solution</summary><p>\(V=x(a-2x)^2\), \(0<x<\frac a2\). \(V'=(a-2x)^2-4x(a-2x)=(a-2x)(a-6x)\). Root in the range: \(x=\frac a6\). Sign test: \(V'>0\) for \(x<\frac a6\), \(<0\) after: maximum. \(V_{\max}=\frac a6\cdot\frac{4a^2}9=\frac{2a^3}{27}\).</p></details></div>
+
+<div class="ex"><p><b>Example 22.</b> Find the right circular cylinder of maximum volume inscribed in a sphere of radius \(R\).</p>
+<details><summary>Solution</summary><p>Height \(h\), radius \(r\): \(r^2=R^2-\frac{h^2}4\). \(V=\pi h\Big(R^2-\frac{h^2}4\Big)\). \(\frac{dV}{dh}=\pi\Big(R^2-\frac{3h^2}4\Big)=0\Rightarrow h=\frac{2R}{\sqrt3}\); \(\frac{d^2V}{dh^2}=-\frac{3\pi h}2<0\): max. \(r^2=\frac{2R^2}3\), \(V=\pi\cdot\frac{2R^2}3\cdot\frac{2R}{\sqrt3}=\frac{4\pi R^3}{3\sqrt3}\).</p></details></div>
+
+<div class="ex"><p><b>Example 23.</b> Cone of maximum volume inscribed in a sphere of radius \(R\).</p>
+<details><summary>Solution</summary><p>Height \(h\) (apex at top of sphere): base radius satisfies \(r^2=h(2R-h)\) (intersecting chords). \(V=\frac\pi3h^2(2R-h)\). \(\frac{dV}{dh}=\frac\pi3(4Rh-3h^2)=0\Rightarrow h=\frac{4R}3\). Second derivative \(\frac\pi3(4R-6h)=\frac\pi3(4R-8R)<0\): max. \(V=\frac\pi3\cdot\frac{16R^2}9\cdot\frac{2R}3=\frac{32\pi R^3}{81}\).</p></details></div>
+
+<div class="ex"><p><b>Example 24.</b> Show \(a\sin x+b\cos x\) has maximum \(\sqrt{a^2+b^2}\).</p>
+<details><summary>Solution</summary><p>\(f'=a\cos x-b\sin x=0\Rightarrow\tan x=\frac ab\). At such \(x\), \(\sin x=\pm\frac a{\sqrt{a^2+b^2}}\), \(\cos x=\pm\frac b{\sqrt{a^2+b^2}}\) (same sign), giving \(f=\pm\sqrt{a^2+b^2}\). Max \(=+\sqrt{a^2+b^2}\), min \(=-\sqrt{a^2+b^2}\).</p></details></div>
+
+<div class="ex"><p><b>Example 25.</b> A wire of length \(L\) is cut into two pieces; one is bent into a square and the other into a circle. Minimise the total area.</p>
+<details><summary>Solution</summary><p>Square side \(s\), circle radius \(r\): \(4s+2\pi r=L\), \(A=s^2+\pi r^2\), with \(s=\frac{L-2\pi r}4\). \(\frac{dA}{dr}=2s\cdot\Big(-\frac\pi2\Big)+2\pi r=\pi(2r-s)=0\Rightarrow s=2r\). \(\frac{d^2A}{dr^2}=\pi\Big(2+\frac\pi2\Big)>0\): min. Then \(8r+2\pi r=L\Rightarrow r=\frac L{2(4+\pi)}\), \(A_{\min}=(4+\pi)r^2=\frac{L^2}{4(4+\pi)}\).</p></details></div>
+
+<h2>6. Common Mistakes and Tricks</h2>
+<ul>
+<li>Check the form first: applying L'Hopital to a non-indeterminate expression gives wrong answers (e.g. \(\frac{x+1}{x}\) at \(0\)).</li>
+<li>L'Hopital differentiates numerator and denominator <i>separately</i>, not the quotient.</li>
+<li>If the derivative quotient has no limit, the rule is silent (Example 12). Cancel/simplify before differentiating; often a standard limit (\(\frac{\sin x}x\to1\), \(\frac{e^x-1}x\to1\), \((1+x)^{1/x}\to e\)) suffices.</li>
+<li>In Taylor-series evaluation, expand to the first order at which the numerator and denominator are both non-zero; keep the same order in both.</li>
+<li>Do not forget \(\infty-\infty\) is not automatically \(0\).</li>
+<li>\(f'(c)=0\) is necessary, not sufficient (\(x^3\)). \(f''(c)=0\) is inconclusive (\(x^3\) no extremum, \(x^4\) min): go to higher derivative or sign test.</li>
+<li>Extrema can occur where \(f'\) does not exist (\(|x|\) at 0) and at endpoints.</li>
+<li>For applied problems, justify that the single critical point gives the max/min (sign of \(f'\), or boundary values).</li>
+<li>Maximising \(V\) is equivalent to maximising \(V^2\) or \(\ln V\) if \(V>0\): simplifies differentiation.</li>
+</ul>
+
+<h2>7. Summary / Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>\(\frac00,\frac\infty\infty\): \(\lim\frac fg=\lim\frac{f'}{g'}\) if the latter exists.</li>
+<li>\(1^\infty\): \(\lim f^g=e^{\lim g(f-1)}\). \(0^0,\infty^0\): take \(\ln\).</li>
+<li>Standard limits: \(\frac{\sin x}x,\frac{\tan x}x,\frac{e^x-1}x,\frac{\ln(1+x)}x\to1\); \(\frac{1-\cos x}{x^2}\to\frac12\); \((1+\frac1x)^x\to e\); \(x^n/e^x\to0\); \(x\ln x\to0\); \(x^x\to1\).</li>
+<li>Extrema: \(f'(c)=0\); \(f''(c)>0\) min, \(<0\) max; first non-zero derivative of even order decides; odd order means no extremum.</li>
+<li>Closed interval: compare critical values and endpoints.</li>
+</ul>
+</div>
+
+<h2>8. Practice Problems</h2>
+<ol>
+<li>\(\lim_{x\to0}\frac{\sin x-x\cos x}{x^3}\).<details><summary>Answer</summary>\(\sin x-x\cos x=(x-\frac{x^3}6)-(x-\frac{x^3}2)=\frac{x^3}3\); limit \(\frac13\).</details></li>
+<li>\(\lim_{x\to0}\frac{\ln(1+x)-x+\frac{x^2}2}{x^3}\).<details><summary>Answer</summary>\(\frac13\).</details></li>
+<li>\(\lim_{x\to\infty}x\big(\sqrt{x^2+1}-x\big)\).<details><summary>Answer</summary>\(\frac{x}{\sqrt{x^2+1}+x}\to\frac12\).</details></li>
+<li>\(\lim_{x\to0}(1+\sin x)^{\cot x}\).<details><summary>Answer</summary>Exponent \(\cot x\cdot\sin x=\cos x\to1\): \(e\).</details></li>
+<li>\(\lim_{x\to\infty}\big(1+\frac a x\big)^{bx}\).<details><summary>Answer</summary>\(e^{ab}\).</details></li>
+<li>\(\lim_{x\to0}\frac{x-\tan^{-1}x}{x^3}\).<details><summary>Answer</summary>\(\frac13\).</details></li>
+<li>\(\lim_{x\to0^+}(\sin x)^{\tan x}\).<details><summary>Answer</summary>\(\tan x\ln\sin x\sim x\ln x\to0\): limit \(1\).</details></li>
+<li>\(\lim_{x\to0}\frac{\sin^{-1}x-x}{x^3}\).<details><summary>Answer</summary>\(\frac16\).</details></li>
+<li>Find extrema of \(f=x^3-3x^2-9x+5\).<details><summary>Answer</summary>\(f'=3(x-3)(x+1)\); \(x=-1\) max \(f=10\); \(x=3\) min \(f=-22\).</details></li>
+<li>Find extrema of \(f=x^4-4x^3\).<details><summary>Answer</summary>\(f'=4x^2(x-3)\); \(x=3\) min \(-27\); \(x=0\) not an extremum (\(f'\) keeps sign).</details></li>
+<li>Maximise \(\frac{\ln x}x\) over \(x>0\).<details><summary>Answer</summary>At \(x=e\), value \(\frac1e\).</details></li>
+<li>Rectangle of maximum area inscribed in a circle of radius \(R\).<details><summary>Answer</summary>Square, side \(\sqrt2R\), area \(2R^2\) (area \(=2R^2\sin2\theta\)).</details></li>
+<li>Show that \(x+\frac1x\ge2\) for \(x>0\) using calculus.<details><summary>Answer</summary>\(f'=1-\frac1{x^2}\), min at \(x=1\), \(f(1)=2\).</details></li>
+<li>Show that \(f(x)=x^2\) has the minimum on \([-1,2]\) at \(0\), maximum \(4\) at the endpoint \(2\).<details><summary>Answer</summary>\(f'=2x=0\) at \(0\) (value 0); endpoint values \(1,4\).</details></li>
+</ol>
+
+<h2>9. UPSC-Style (PYQ-type) Questions</h2>
+<p><i>Written in the style of past Paper I questions; not reproductions and no year is claimed.</i></p>
+
+<div class="ex"><p><b>Q1.</b> Evaluate \(\displaystyle\lim_{x\to0}\Big(\frac{\tan x}x\Big)^{1/x^2}\). (8 marks)</p>
+<details><summary>Solution</summary><p>\(\frac{\tan x}x=1+\frac{x^2}3+O(x^4)\); \(\ln(\cdot)=\frac{x^2}3+O(x^4)\). Exponent: \(\frac1{x^2}\ln(\cdot)\to\frac13\). Answer \(e^{1/3}\).</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> Find constants \(a,b,c\) such that \(\displaystyle\lim_{x\to0}\frac{a e^x-b\cos x+c e^{-x}}{x\sin x}=2\)(determine all three). (10 marks)</p>
+<details><summary>Solution</summary><p>Numerator \(=(a-b+c)+(a-c)x+\frac{a+b+c}2x^2+O(x^3)\); denominator \(\sim x^2\). Finiteness forces \(a-b+c=0\) and \(a-c=0\); the limit is then \(\frac{a+b+c}2=2\). From \(a=c\), \(b=2a\): \(4a=4\Rightarrow a=1,b=2,c=1\). Check: \(e^x+e^{-x}-2\cos x=2x^2+O(x^6)\), so the limit is \(2\).</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Find the maximum and minimum values of \(f(x)=x^5-5x^4+5x^3-1\) and discuss the behaviour at \(x=0\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 16: local max \(0\) at \(x=1\); local min \(-28\) at \(x=3\); at \(x=0\), \(f'(0)=f''(0)=0\), \(f'''(0)=30\ne0\), so no extremum (point of inflexion).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Show that, of all right circular cones of given slant height \(l\), the one with maximum volume has semi-vertical angle \(\tan^{-1}\sqrt2\). (10 marks)</p>
+<details><summary>Solution</summary><p>Let semi-vertical angle \(\alpha\): \(r=l\sin\alpha\), \(h=l\cos\alpha\). \(V=\frac\pi3l^3\sin^2\alpha\cos\alpha\). Let \(u=\sin^2\alpha\cos\alpha\); \(\frac{du}{d\alpha}=2\sin\alpha\cos^2\alpha-\sin^3\alpha=\sin\alpha(2\cos^2\alpha-\sin^2\alpha)=0\Rightarrow\tan^2\alpha=2\). For \(0<\alpha<\frac\pi2\), \(u'>0\) when \(\tan^2\alpha<2\) and \(<0\) after, so maximum at \(\alpha=\tan^{-1}\sqrt2\). (\(\cos\alpha=\frac1{\sqrt3}\), \(V_{\max}=\frac{2\pi l^3}{9\sqrt3}\).)</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> Evaluate \(\displaystyle\lim_{x\to0}\frac{e^x\sin x-x-x^2}{x^3}\) and \(\displaystyle\lim_{x\to0^+}\Big(\frac1x\Big)^{\sin x}\). (10 marks)</p>
+<details><summary>Solution</summary><p>\(e^x\sin x=x+x^2+\frac{x^3}3+O(x^4)\) (product: \(x\) from \(x\cdot1\); \(x^2\) from \(x\cdot x\); \(x^3\): \(x\cdot\frac{x^2}2-\frac{x^3}6=\frac{x^3}3\)). Limit \(\frac13\). Second: \(\exp(-\sin x\ln x)\), \(\sin x\ln x\to0\): limit \(1\).</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Prove that L'Hopital's rule for the form \(\frac00\) holds when \(f,g\) are differentiable near \(a\) with \(g'\ne0\); then evaluate \(\displaystyle\lim_{x\to\infty}\Big(\frac{\pi}2-\tan^{-1}x\Big)^{1/\ln x}\). (12 marks)</p>
+<details><summary>Solution</summary><p>Proof: Theorem 1. Limit: \(\frac\pi2-\tan^{-1}x=\tan^{-1}\frac1x\sim\frac1x\) for \(x>0\). \(\ln y=\frac{\ln(\tan^{-1}(1/x))}{\ln x}\sim\frac{-\ln x}{\ln x}\to-1\) (since \(\ln\tan^{-1}\frac1x=-\ln x+\ln\frac{\tan^{-1}(1/x)}{1/x}\) and the last term \(\to0\)). Answer \(e^{-1}\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="08-limits-continuity-differentiability.html">&larr; Previous: 08. Limits, continuity, differentiability</a> | <a href="index.html">Index</a> | <a href="10-asymptotes-curve-tracing.html">Next: 10. Asymptotes, curvature, curve tracing &rarr;</a></p>
+</body></html>

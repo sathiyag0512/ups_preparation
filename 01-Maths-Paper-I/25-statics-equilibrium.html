@@ -1,0 +1,161 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>25. Equilibrium, friction, catenary, virtual work, stability, 3-D forces</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>25. Equilibrium, friction, catenary, virtual work, stability, 3-D forces</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Equilibrium of coplanar forces (Lami, Varignon, couples); friction (limiting equilibrium, ladders, least forces); the common catenary; principle of virtual work; stability of equilibrium; reduction of a system of forces in three dimensions (resultant, central axis, wrench) and conditions of equilibrium.</p>
+<p><b>Prerequisites:</b> Vector algebra (Chapter 26 for cross products), trigonometry, calculus; hyperbolic functions.</p>
+<p><b>UPSC weightage / style:</b> A 10–15 mark Statics question appears almost every year: ladder with friction, catenary properties, virtual work for a framework, stability of a body on a curved surface, or reduction of forces in space to a wrench. Diagrams matter; so does choosing a sensible point for moments.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Statics asks when a body stays at rest: forces must balance and torques must balance. Friction, flexible strings (catenary) and constraints (virtual work) enrich the problem. Potential energy decides whether the equilibrium is stable.</p>
+
+<h2>2. Equilibrium of coplanar forces</h2>
+<div class='box def'>A <b>force</b> is a vector with a line of action. The <b>moment</b> of $\mathbf F$ about $O$ is $\mathbf r\times\mathbf F$ ($=Fd$ in the plane). A <b>couple</b> is a pair of equal and opposite parallel forces; its moment is $Fd$, independent of the point about which it is taken.</div>
+<div class='box thm'><b>Theorem 1 (conditions for equilibrium of a rigid body in a plane).</b> $\sum F_x=0$, $\sum F_y=0$, $\sum M_O=0$ (any one point $O$). Equivalent: moments about three non-collinear points vanish.</div>
+<div class='box thm'><b>Theorem 2 (Varignon).</b> The moment of the resultant about any point equals the sum of the moments of the forces about that point. (Immediate from $\mathbf r\times\sum\mathbf F_i=\sum\mathbf r_i\times\mathbf F_i$ for forces through a common point; extended by transmissibility.)</div>
+<div class='box thm'><b>Theorem 3 (Lami).</b> If three concurrent coplanar forces $P,Q,R$ are in equilibrium, then $\dfrac P{\sin\alpha}=\dfrac Q{\sin\beta}=\dfrac R{\sin\gamma}$ where $\alpha,\beta,\gamma$ are the angles between $(Q,R)$, $(R,P)$, $(P,Q)$ respectively.
+<p><i>Proof.</i> The forces form a closed triangle (triangle of forces) with sides $P,Q,R$ whose interior angles are $\pi-\alpha$ (opposite $P$), $\pi-\beta$, $\pi-\gamma$. By the sine rule, $\dfrac P{\sin(\pi-\alpha)}=\dots$, and $\sin(\pi-\alpha)=\sin\alpha$. $\blacksquare$</p></div>
+<div class='box thm'><b>Theorem 4 (three-force theorem).</b> A rigid body in equilibrium under three non-parallel coplanar forces has their lines of action concurrent. (Take moments about the intersection of two lines; the third force must also have zero moment, so its line passes through that point.)</div>
+<div class='box ex'><b>Example 1.</b> A weight $W$ is hung from the junction of two strings inclined at $30^\circ$ and $60^\circ$ to the horizontal on opposite sides. Find the tensions.
+<details><summary>Solution</summary>$T_1\cos30^\circ=T_2\cos60^\circ$ and $T_1\sin30^\circ+T_2\sin60^\circ=W$. $T_2=\sqrt3T_1$; $T_1\big(\tfrac12+\tfrac32\big)=W$: $T_1=\dfrac W2$, $T_2=\dfrac{\sqrt3W}2$. (Lami: the strings are at $90^\circ$; $\dfrac{T_1}{\sin150^\circ}=\dfrac{T_2}{\sin120^\circ}=\dfrac W{\sin90^\circ}$ ✓.)</details></div>
+<div class='box ex'><b>Example 2.</b> Three forces $P=10$, $Q$, $R$ act on a particle in equilibrium; $P\perp Q$ and the angle between $Q$ and $R$ is $150^\circ$. Find $Q,R$.
+<details><summary>Solution</summary>Angle between $P,R$ is $360^\circ-90^\circ-150^\circ=120^\circ$. Lami: $\dfrac{10}{\sin150^\circ}=\dfrac Q{\sin120^\circ}=\dfrac R{\sin90^\circ}=20$. $Q=10\sqrt3$, $R=20$ ($R^2=P^2+Q^2=400$ ✓).</details></div>
+
+<h2>3. Friction</h2>
+<div class='box def'><b>Laws of friction.</b> (i) Friction opposes the tendency to slide and is self-adjusting up to a maximum. (ii) <b>Limiting friction</b> $F_{\max}=\mu R$ ($R$ = normal reaction, $\mu$ = coefficient of friction). (iii) For motion, kinetic friction $\mu_kR$ opposes velocity. <b>Angle of friction</b> $\lambda=\tan^{-1}\mu$: the angle between the total reaction (normal + friction) and the normal in limiting equilibrium. The <b>cone of friction</b> is the cone of semi-vertical angle $\lambda$ about the normal; equilibrium requires the total reaction to lie within it ($F\le\mu R$).</div>
+<div class='box thm'><b>Rough inclined plane.</b> A particle of weight $W$ on a plane of inclination $\alpha$ is in equilibrium iff $\alpha\le\lambda$ ($W\sin\alpha\le\mu W\cos\alpha$). With a horizontal force $H$ pushing it into the plane the equilibrium range is $W\tan(\alpha-\lambda)\le H\le W\tan(\alpha+\lambda)$ (lower bound $0$ if $\alpha\le\lambda$).
+<p><i>Proof (upper bound).</i> About to move up: $H\cos\alpha=W\sin\alpha+\mu R$, $R=W\cos\alpha+H\sin\alpha$. So $H(\cos\alpha-\mu\sin\alpha)=W(\sin\alpha+\mu\cos\alpha)$; dividing by $\cos\lambda$ with $\mu=\tan\lambda$: $H\cos(\alpha+\lambda)=W\sin(\alpha+\lambda)$. Lower bound: reverse the sign of $\mu$. $\blacksquare$</p></div>
+<div class='box thm'><b>Least force.</b> To pull a weight $W$ up a rough plane (inclination $\alpha$) by a force $P$ at angle $\theta$ above the plane: $P=\dfrac{W\sin(\alpha+\lambda)}{\cos(\theta-\lambda)}$, least when $\theta=\lambda$: $P_{\min}=W\sin(\alpha+\lambda)$. On a horizontal plane ($\alpha=0$): $P_{\min}=W\sin\lambda=\dfrac{\mu W}{\sqrt{1+\mu^2}}$.
+<p><i>Proof.</i> $P\cos\theta=W\sin\alpha+\mu(W\cos\alpha-P\sin\theta)$, so $P(\cos\theta+\mu\sin\theta)=W(\sin\alpha+\mu\cos\alpha)$; multiply by $\cos\lambda$: $P\cos(\theta-\lambda)=W\sin(\alpha+\lambda)$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 3.</b> $W=100$ N, $\alpha=30^\circ$, $\mu=\dfrac1{\sqrt3}$. Least force to haul it up.
+<details><summary>Solution</summary>$\lambda=30^\circ$. $P_{\min}=100\sin60^\circ=50\sqrt3\approx86.6$ N, directed $30^\circ$ above the plane.</details></div>
+
+<h3>3.1 Ladder problems</h3>
+<div class='box ex'><b>Example 4 (smooth wall).</b> A uniform ladder of weight $W$ and length $2a$ rests with its foot on rough ground ($\mu$) and its top against a smooth wall, inclined at $\theta$ to the horizontal. Find the least $\theta$ for equilibrium.
+<details><summary>Solution</summary>Vertical: $R=W$. Horizontal: $F=S$. Moments about the foot: $S\cdot2a\sin\theta=W\cdot a\cos\theta\Rightarrow S=\dfrac W2\cot\theta$. Need $F\le\mu R$: $\dfrac W2\cot\theta\le\mu W\Rightarrow\tan\theta\ge\dfrac1{2\mu}$. For $\mu=0.4$: $\tan\theta\ge1.25$, $\theta\ge51.3^\circ$.</details></div>
+<div class='box ex'><b>Example 5 (rough wall).</b> The wall is also rough with coefficient $\mu'$. Show that in limiting equilibrium $\tan\theta=\dfrac{1-\mu\mu'}{2\mu}$.
+<details><summary>Solution</summary>Ground: $R$ up, friction $\mu R$ towards the wall. Wall: $S$ horizontal (away from wall), friction $\mu'S$ upwards. Horizontal: $\mu R=S$. Vertical: $R+\mu'S=W$, so $R=\dfrac W{1+\mu\mu'}$, $S=\dfrac{\mu W}{1+\mu\mu'}$. Moments about the foot: $W a\cos\theta=S\cdot2a\sin\theta+\mu'S\cdot2a\cos\theta$. Hence $\cos\theta(1+\mu\mu')=2\mu\sin\theta+2\mu\mu'\cos\theta$, i.e. $\cos\theta(1-\mu\mu')=2\mu\sin\theta$. For $\mu=\tfrac12,\mu'=\tfrac13$: $\tan\theta=\dfrac{5/6}1=\dfrac56$.</details></div>
+<div class='box ex'><b>Example 6 (man on the ladder).</b> In Example 4 a man of weight $W'$ stands at distance $x$ from the foot. Find the greatest $x$.
+<details><summary>Solution</summary>$R=W+W'$, $S=F\le\mu(W+W')$. Moments about the foot: $S\cdot2a\sin\theta=(Wa+W'x)\cos\theta$, so $x=\dfrac{2aS\tan\theta-Wa}{W'}$. Maximum at $S=\mu(W+W')$: $x_{\max}=\dfrac{a[2\mu(W+W')\tan\theta-W]}{W'}$.</details></div>
+
+<h2>4. The common catenary</h2>
+<div class='box def'>A uniform, perfectly flexible, inextensible chain of weight $w$ per unit length hanging freely under gravity takes the shape of a <b>catenary</b>.</div>
+<div class='box thm'><b>Theorem 5.</b> Let $A$ be the lowest point, $P(x,y)$ a point with arc $AP=s$ and tangent angle $\psi$ with the horizontal; $H=wc$ the tension at $A$. Then
+<ol>
+<li>$T\cos\psi=wc$, $T\sin\psi=ws$; so $s=c\tan\psi$.</li>
+<li>$y=c\cosh\dfrac xc$ (origin $O$ at depth $c$ below $A$), $s=c\sinh\dfrac xc$.</li>
+<li>$y^2=c^2+s^2$ and $T=wy$.</li>
+<li>$x=c\ln\dfrac{y+s}c=c\ln(\sec\psi+\tan\psi)$, $y=c\sec\psi$.</li>
+</ol>
+<p><i>Proof.</i> Equilibrium of arc $AP$ under tension $H$ (horizontal) at $A$, tension $T$ at $P$ along the tangent, and weight $ws$: horizontally $T\cos\psi=H$; vertically $T\sin\psi=ws$. Dividing: $\tan\psi=\dfrac{ws}H=\dfrac sc$ with $c=H/w$. Then $\dfrac{dy}{dx}=\tan\psi=\dfrac sc$ and $\dfrac{ds}{dx}=\sec\psi=\sqrt{1+\dfrac{s^2}{c^2}}$, so $\dfrac{dx}c=\dfrac{ds/c}{\sqrt{1+s^2/c^2}}$, giving $\dfrac xc=\sinh^{-1}\dfrac sc$, $s=c\sinh\dfrac xc$ (as $s=0$ at $x=0$). Then $\dfrac{dy}{dx}=\sinh\dfrac xc$, $y=c\cosh\dfrac xc$ (the constant is the choice of $O$). Hence $y^2-s^2=c^2$. $T=H\sec\psi=wc\sqrt{1+s^2/c^2}=w\sqrt{c^2+s^2}=wy$. (4): $y+s=ce^{x/c}$. $\blacksquare$</p></div>
+<div class='box thm'><b>Corollaries.</b> (a) For two points at heights $y_1,y_2$: $T_1-T_2=w(y_1-y_2)$. (b) If the support is $h$ above the lowest point and the arc from the lowest point is $s$: $y=c+h$ and $s^2=h^2+2ch$. (c) Symmetric chain of total length $2l$ with supports at the same level $2d$ apart: $l=c\sinh\dfrac dc$, sag $h=c\big(\cosh\dfrac dc-1\big)$. For small sag $2l\approx2d+\dfrac{4h^2}{3d}$ (parabola approximation). (d) The maximum tension is at the highest support: $T_{\max}=w(c+h)$.</div>
+<div class='box ex'><b>Example 7.</b> A support is $1$ m above the lowest point and the arc length from the lowest point is $5$ m. Find $c$, the horizontal distance, the tension at the support (weight $w$/m).
+<details><summary>Solution</summary>$s^2=h^2+2ch$: $25=1+2c\Rightarrow c=12$. $y=13$. $x=c\ln\dfrac{y+s}c=12\ln\dfrac{18}{12}=12\ln1.5\approx4.87$ m. $T=wy=13w$ (tension at lowest point $12w$).</details></div>
+<div class='box ex'><b>Example 8.</b> The ends of a chain at the same level are inclined at $45^\circ$ to the horizontal. Find span, sag and length in terms of $c$.
+<details><summary>Solution</summary>$s=c\tan45^\circ=c$ per half; half-span $x=c\ln(\sec45^\circ+\tan45^\circ)=c\ln(1+\sqrt2)\approx0.8814c$; span $\approx1.763c$. Sag $=y-c=c(\sec45^\circ-1)=(\sqrt2-1)c\approx0.414c$; total length $2s=2c$.</details></div>
+<div class='box ex'><b>Example 9.</b> Vertical distance from the lowest point is $9$ m and arc length $15$ m: find $c$.
+<details><summary>Solution</summary>$c=\dfrac{s^2-h^2}{2h}=\dfrac{225-81}{18}=8$ m (check $y=17$, $c^2+s^2=64+225=289=17^2$ ✓).</details></div>
+
+<h2>5. Principle of virtual work</h2>
+<div class='box thm'><b>Principle.</b> A system of rigid bodies with smooth (workless) constraints, acted on by applied forces $\mathbf F_i$ at points $\mathbf r_i$, is in equilibrium iff the total virtual work $\sum\mathbf F_i\cdot\delta\mathbf r_i=0$ for every virtual displacement consistent with the constraints. (Necessity: each particle is in equilibrium under applied force $\mathbf F_i$ plus constraint force $\mathbf R_i$, $\mathbf F_i+\mathbf R_i=0$, so $\sum(\mathbf F_i+\mathbf R_i)\cdot\delta\mathbf r_i=0$; constraint forces do no work in virtual displacements, so $\sum\mathbf F_i\cdot\delta\mathbf r_i=0$. Sufficiency is by the converse argument on the sign of work.) With a potential: $\delta V=0$.</div>
+<p><b>Method.</b> (1) Choose a single coordinate (angle/length) to describe the configuration. (2) Write coordinates of the points of application. (3) Vary, compute $\sum F\,\delta s$; unknown internal forces (tension of a string, thrust of a rod) are made to do work by "releasing" the member and treating its length as a variable.</p>
+<div class='box ex'><b>Example 10 (ladder).</b> A uniform ladder $AB$ of weight $W$, length $2a$ rests with $A$ on a smooth floor and $B$ against a smooth wall; a string joins $A$ to the foot $O$ of the wall. Find the tension $T$ at inclination $\theta$ to the floor.
+<details><summary>Solution</summary>$x=2a\cos\theta$ ($A$'s distance from the wall), $y=2a\sin\theta$ ($B$'s height). Centre of gravity height $\tfrac y2$. $T$ acts on $A$ towards $O$: work $-T\,\delta x$. Weight: $-W\delta\big(\tfrac y2\big)$. Using $x\,\delta x+y\,\delta y=0$ ($x^2+y^2=4a^2$): $\delta y=-\dfrac xy\delta x$. Total: $-T\delta x+\dfrac W2\dfrac xy\delta x=0\Rightarrow T=\dfrac W2\dfrac xy=\dfrac W2\cot\theta$ (agrees with Example 4).</details></div>
+<div class='box ex'><b>Example 11 (rhombus).</b> Four light rods of length $l$ form a rhombus $ABCD$, smoothly jointed, suspended from $A$; a weight $W$ hangs from $C$; a light rod $BD$ keeps $\angle BAD=2\alpha$. Find the thrust $S$ in $BD$.
+<details><summary>Solution</summary>Depth of $C$: $y=2l\cos\alpha$; $BD=2l\sin\alpha$. Work by $W$: $W\delta y=-2lW\sin\alpha\,\delta\alpha$. The strut pushes $B,D$ apart with force $S$: work $S\,\delta(BD)=2lS\cos\alpha\,\delta\alpha$. Equilibrium: $-2lW\sin\alpha+2lS\cos\alpha=0$, so $S=W\tan\alpha$. (Check via joints: each rod through $C$ has tension $\dfrac W{2\cos\alpha}$, and at $B$: $S=2t\sin\alpha=W\tan\alpha$ ✓.)</details></div>
+
+<h2>6. Stability of equilibrium</h2>
+<div class='box thm'><b>Theorem 6.</b> For a conservative system with one degree of freedom $q$ and potential energy $V(q)$: equilibrium iff $V'(q_0)=0$; it is <b>stable</b> if $V''(q_0)>0$ ($V$ minimum), <b>unstable</b> if $V''(q_0)<0$, and if $V''=0$ look at the first non-vanishing derivative: even order with positive sign gives stable, odd order is unstable; neutral if $V$ is constant. (Reason: a displaced system with $V>V_0$ has a restoring force $-V'$ opposite to the displacement.)</div>
+<div class='box thm'><b>Body rocking on a fixed surface.</b> A body bounded by a spherical surface of radius $r$ rests on a fixed sphere of radius $R$ (or a plane, $R=\infty$), centre of gravity $G$ at height $h$ above the point of contact (rough enough to prevent slipping). Equilibrium is stable iff $h<\dfrac{rR}{R+r}$ (equivalently $\dfrac1h>\dfrac1r+\dfrac1R$); on a plane: $h<r$.
+<p><i>Proof.</i> Let the line of centres turn through $\phi$ from the vertical; the body rotates through $\theta=\phi\dfrac{R+r}r$ (rolling). Height of body's centre $C$: $(R+r)\cos\phi$; $G$ is $r-h$ below $C$ along the body's axis (tilted by $\theta$): height of $G=(R+r)\cos\phi-(r-h)\cos\theta$. Expanding: $\dfrac V{mg}\approx\text{const}+\phi^2\Big[-\dfrac{R+r}2+\dfrac{(r-h)(R+r)^2}{2r^2}\Big]$. Stable iff $\dfrac{(r-h)(R+r)}{r^2}>1$, i.e. $rR>h(R+r)$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 12.</b> A solid hemisphere (radius $a$, $G$ at $\tfrac{3a}8$ from the centre of the plane face) rests with its curved surface on (i) a horizontal plane, (ii) the top of a fixed sphere of radius $R$. Discuss stability.
+<details><summary>Solution</summary>$h=a-\tfrac{3a}8=\tfrac{5a}8$ above contact; $r=a$. (i) $h<a$: stable. (ii) Stable iff $\dfrac{5a}8<\dfrac{aR}{R+a}\Leftrightarrow5R+5a<8R\Leftrightarrow R>\dfrac{5a}3$.</details></div>
+<div class='box ex'><b>Example 13.</b> $V=x^3-3x$. Find equilibria and their stability.
+<details><summary>Solution</summary>$V'=3x^2-3=0\Rightarrow x=\pm1$; $V''=6x$: $x=1$ stable, $x=-1$ unstable.</details></div>
+
+<h2>7. Forces in three dimensions</h2>
+<div class='box def'>For forces $\mathbf F_i$ acting at $\mathbf r_i$: <b>resultant</b> $\mathbf R=\sum\mathbf F_i$ (independent of the base point); <b>moment about $O$</b> $\mathbf G=\sum\mathbf r_i\times\mathbf F_i$. About another point $O'$ with position $\mathbf a$: $\mathbf G'=\mathbf G-\mathbf a\times\mathbf R$.</div>
+<div class='box thm'><b>Theorem 7 (reduction).</b> (i) $\mathbf G\cdot\mathbf R$ is independent of the base point. (ii) If $\mathbf R\neq0$, the system is equivalent to a single force $\mathbf R$ along the <b>central axis</b> (through $\mathbf r_0=\dfrac{\mathbf R\times\mathbf G}{R^2}$, direction $\mathbf R$) together with a couple of moment $\dfrac{\mathbf G\cdot\mathbf R}{R^2}\mathbf R$ about that axis: a <b>wrench</b> of <b>pitch</b> $p=\dfrac{\mathbf G\cdot\mathbf R}{R^2}$. (iii) If $\mathbf R=0$ the system is a couple $\mathbf G$ (independent of the base point). (iv) If $\mathbf R\ne 0$ and $\mathbf G\cdot\mathbf R=0$ the system reduces to a single force.
+<p><i>Proof.</i> (i) $\mathbf G'\cdot\mathbf R=\mathbf G\cdot\mathbf R-(\mathbf a\times\mathbf R)\cdot\mathbf R=\mathbf G\cdot\mathbf R$. (ii) Moment about the point $\mathbf r_0$: $\mathbf G_0=\mathbf G-\mathbf r_0\times\mathbf R=\mathbf G-\dfrac{(\mathbf R\times\mathbf G)\times\mathbf R}{R^2}=\mathbf G-\dfrac{R^2\mathbf G-(\mathbf R\cdot\mathbf G)\mathbf R}{R^2}=\dfrac{\mathbf G\cdot\mathbf R}{R^2}\mathbf R$, parallel to $\mathbf R$; this is the minimum-magnitude moment. Points on the line through $\mathbf r_0$ along $\mathbf R$ give the same moment. $\blacksquare$</p></div>
+<div class='box thm'><b>Equilibrium in 3-D.</b> $\mathbf R=0$ and $\mathbf G=0$: six scalar equations ($\sum F_x=\sum F_y=\sum F_z=0$ and the three moments about axes).</div>
+<div class='box ex'><b>Example 14.</b> Unit forces $\mathbf F_1=(1,0,0)$ through $(0,1,0)$, $\mathbf F_2=(0,1,0)$ through $(0,0,1)$, $\mathbf F_3=(0,0,1)$ through $(1,0,0)$. Reduce to a wrench.
+<details><summary>Solution</summary>$\mathbf R=(1,1,1)$. $\mathbf G=(0,1,0)\times(1,0,0)+(0,0,1)\times(0,1,0)+(1,0,0)\times(0,0,1)=(0,0,-1)+(-1,0,0)+(0,-1,0)=(-1,-1,-1)$. $\mathbf G\cdot\mathbf R=-3$, $R^2=3$: pitch $p=-1$; $\mathbf R\times\mathbf G=0$, so the central axis passes through the origin along $(1,1,1)$. The system is a wrench: force $(1,1,1)$ plus a couple $(-1,-1,-1)$ about the same line (left-handed).</details></div>
+<div class='box ex'><b>Example 15 (couple in space).</b> $\mathbf F_1=(0,0,2)$ at $(1,0,0)$ and $\mathbf F_2=(0,0,-2)$ at $(0,1,0)$.
+<details><summary>Solution</summary>$\mathbf R=0$. $\mathbf G=(1,0,0)\times(0,0,2)+(0,1,0)\times(0,0,-2)=(0,-2,0)+(-2,0,0)=(-2,-2,0)$: a couple of magnitude $2\sqrt2$.</details></div>
+<div class='box ex'><b>Example 16.</b> A uniform square plate of weight $W$ lies horizontal supported at vertices $A,B,C$ by vertical reactions. Find them.
+<details><summary>Solution</summary>$A(0,0),B(2a,0),C(2a,2a)$, $G(a,a)$. Moments about $AB$ ($y$-coordinate): $R_C\cdot2a=W\cdot a\Rightarrow R_C=\tfrac W2$. About $AD$ ($x$-coordinate): $R_B\cdot2a+R_C\cdot2a=Wa\Rightarrow R_B=0$. $R_A=W-R_C-R_B=\tfrac W2$.</details></div>
+
+<h2>8. Common mistakes</h2>
+<ul class='box note'>
+<li>Assuming friction is always $\mu R$: it equals $\mu R$ only in limiting equilibrium; otherwise $F\le\mu R$ and $F$ is found from equilibrium.</li>
+<li>Wrong direction of friction: it opposes the <i>tendency</i> to slide; the ladder's foot tends to slip away from the wall.</li>
+<li>With a rough wall forgetting the vertical friction $\mu'S$ in the vertical balance.</li>
+<li>Catenary: confusing the parameter $c$ with the sag; $y$ is measured from the directrix level $c$ below the vertex, not from the vertex.</li>
+<li>Virtual work: including reactions of smooth constraints or forgetting the work of internal forces of an added string/strut; errors in the sign of $\delta$ of a variable that decreases.</li>
+<li>Stability: using $V''>0$ for stable only; forgetting $V''=0$ case, or using height of $G$ instead of potential energy of the whole system.</li>
+<li>3-D: moment of force about a point is $\mathbf r\times\mathbf F$ (order matters); the pitch sign.</li>
+</ul>
+
+<h2>9. Summary / formula sheet</h2>
+<ul>
+<li>Equilibrium: $\sum\mathbf F=0$, $\sum\mathbf M=0$. Lami: $\dfrac P{\sin\alpha}=\dfrac Q{\sin\beta}=\dfrac R{\sin\gamma}$.</li>
+<li>Friction: $F\le\mu R$; $\mu=\tan\lambda$. Least force: $W\sin(\alpha+\lambda)$ at $\theta=\lambda$. Ladder (smooth wall): $\tan\theta\ge\dfrac1{2\mu}$; both rough: $\tan\theta=\dfrac{1-\mu\mu'}{2\mu}$.</li>
+<li>Catenary: $y=c\cosh\dfrac xc$, $s=c\sinh\dfrac xc=c\tan\psi$, $y^2=c^2+s^2$, $T=wy$, $T\cos\psi=wc$, $x=c\ln(\sec\psi+\tan\psi)$.</li>
+<li>Virtual work: $\sum\mathbf F\cdot\delta\mathbf r=0$.</li>
+<li>Stability: $V'=0$; $V''>0$ stable. Rocking body: $h<\dfrac{rR}{R+r}$.</li>
+<li>3-D: $\mathbf R=\sum\mathbf F$, $\mathbf G=\sum\mathbf r\times\mathbf F$, pitch $\dfrac{\mathbf G\cdot\mathbf R}{R^2}$, central axis through $\dfrac{\mathbf R\times\mathbf G}{R^2}$.</li>
+</ul>
+
+<h2>10. Practice problems</h2>
+<ol>
+<li>A weight $W$ hangs from two strings inclined at $45^\circ$ to the horizontal on opposite sides. Find the tensions.
+<details><summary>Answer</summary>Symmetry: $2T\sin45^\circ=W$, $T=\dfrac W{\sqrt2}$ each.</details></li>
+<li>Does a block slide on a plane of inclination $30^\circ$ with $\mu=0.5$? Find its acceleration.
+<details><summary>Answer</summary>$\tan30^\circ=0.577>0.5$: slides. $a=g(\sin30^\circ-0.5\cos30^\circ)=g(0.5-0.433)\approx0.067g$.</details></li>
+<li>For $\alpha=30^\circ$, $\mu=\dfrac1{\sqrt3}$, find the range of horizontal force $H$ for equilibrium.
+<details><summary>Answer</summary>$\lambda=30^\circ$: $W\tan0\le H\le W\tan60^\circ$, i.e. $0\le H\le\sqrt3W$.</details></li>
+<li>Ladder, $\mu=0.4$ on smooth wall: least inclination?
+<details><summary>Answer</summary>$\tan\theta=1.25$, $\theta\approx51.3^\circ$.</details></li>
+<li>Ladder with $\mu=\tfrac12$ (ground), $\mu'=\tfrac13$ (wall): limiting inclination?
+<details><summary>Answer</summary>$\tan\theta=\dfrac{1-1/6}{2\cdot1/2}=\dfrac56$, $\theta\approx39.8^\circ$.</details></li>
+<li>Least force to drag a $100$ N weight on a horizontal floor with $\mu=0.75$, and its direction.
+<details><summary>Answer</summary>$P_{\min}=\dfrac{0.75\times100}{\sqrt{1+0.5625}}=\dfrac{75}{1.25}=60$ N, at $\tan\theta=0.75$ above horizontal ($\approx36.9^\circ$).</details></li>
+<li>The vertical distance from the lowest point to a point on a catenary is $9$ m and the arc length is $15$ m. Find $c$.
+<details><summary>Answer</summary>$c=\dfrac{225-81}{18}=8$ m.</details></li>
+<li>For a catenary with $c=4$, find $s$ and $y$ at $x=4\ln2$.
+<details><summary>Answer</summary>$s=4\sinh(\ln2)=4\cdot\tfrac34=3$; $y=4\cosh(\ln2)=4\cdot\tfrac54=5$ ($3^2+4^2=5^2$ ✓).</details></li>
+<li>Prove $T_1-T_2=w(y_1-y_2)$ for a catenary.
+<details><summary>Answer</summary>$T=wy$ at each point.</details></li>
+<li>By virtual work show the string tension in Example 10 is $\dfrac W2\cot\theta$.
+<details><summary>Answer</summary>Example 10.</details></li>
+<li>A solid hemisphere rests with curved surface on a fixed sphere of radius $R$. Find the condition for stability.
+<details><summary>Answer</summary>$R>\dfrac{5a}3$.</details></li>
+<li>For $V(x)=x^4-2x^2$, find equilibria and stability.
+<details><summary>Answer</summary>$V'=4x^3-4x=0$: $x=0,\pm1$. $V''=12x^2-4$: $x=0$: $-4$ unstable; $x=\pm1$: $8>0$ stable.</details></li>
+<li>Reduce $\mathbf F_1=(1,0,0)$ at $(0,1,0)$, $\mathbf F_2=(0,1,0)$ at $(0,0,1)$, $\mathbf F_3=(0,0,1)$ at $(1,0,0)$: pitch?
+<details><summary>Answer</summary>$-1$ (Example 14).</details></li>
+<li>Show that three coplanar forces in equilibrium on a rigid body are concurrent or parallel.
+<details><summary>Answer</summary>Theorem 4: moments about the intersection of two lines force the third to pass through it; if two are parallel the third must be parallel too (resultant must vanish).</details></li>
+</ol>
+
+<h2>11. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>A uniform ladder rests with its lower end on rough ground (coefficient $\mu$) and its upper end against a rough wall (coefficient $\mu'$). Show that in limiting equilibrium the inclination $\theta$ to the horizontal satisfies $\tan\theta=\dfrac{1-\mu\mu'}{2\mu}$.
+<details><summary>Solution</summary>Example 5.</details></li>
+<li>Derive the Cartesian equation of the common catenary and show that the tension at any point is $wy$.
+<details><summary>Solution</summary>Theorem 5.</details></li>
+<li>Prove that for a chain of weight $w$ per unit length hanging in a catenary, with a support at height $h$ above the lowest point and arc length $s$ from the lowest point, $s^2=h^2+2ch$; find the tension at the support.
+<details><summary>Solution</summary>$y=c+h$, $y^2=c^2+s^2\Rightarrow s^2=h^2+2ch$; $T=w(c+h)$.</details></li>
+<li>Using the principle of virtual work, find the thrust in the strut $BD$ of a rhombus $ABCD$ of light rods suspended from $A$, carrying a weight $W$ at $C$.
+<details><summary>Solution</summary>Example 11: $S=W\tan\alpha$ where $2\alpha=\angle BAD$.</details></li>
+<li>A solid hemisphere rests with its spherical surface on a fixed sphere of radius $R$. Prove that the equilibrium is stable if $R>\dfrac{5a}3$ ($a$ = radius of hemisphere).
+<details><summary>Solution</summary>Example 12 with the rocking-body theorem.</details></li>
+<li>Three forces $(1,0,0)$ through $(0,1,0)$, $(0,1,0)$ through $(0,0,1)$ and $(0,0,1)$ through $(1,0,0)$ act on a rigid body. Reduce the system to a wrench and find its pitch and central axis.
+<details><summary>Solution</summary>Example 14: wrench along the line through $O$ with direction $(1,1,1)$, pitch $-1$.</details></li>
+<li>A particle of weight $W$ rests on a rough plane inclined at $\alpha$ to the horizontal (angle of friction $\lambda>\alpha$). Find the least force that will move the particle up the plane and its direction.
+<details><summary>Solution</summary>$P=\dfrac{W\sin(\alpha+\lambda)}{\cos(\theta-\lambda)}$, minimum $W\sin(\alpha+\lambda)$ when $\theta=\lambda$ (inclined at $\lambda$ above the plane).</details></li>
+<li>Prove Lami's theorem and use it to find the tensions in two strings making $60^\circ$ and $30^\circ$ with the vertical supporting a weight $W$.
+<details><summary>Solution</summary>Theorem 3. Let $T_1$ be the tension in the string at $60^\circ$ to the vertical and $T_2$ in the string at $30^\circ$; the strings are at $90^\circ$ to each other. The angle between $T_2$ and $W$ is $180^\circ-30^\circ=150^\circ$, and between $T_1$ and $W$ is $180^\circ-60^\circ=120^\circ$. Lami: $\dfrac{T_1}{\sin150^\circ}=\dfrac{T_2}{\sin120^\circ}=\dfrac W{\sin90^\circ}$, so $T_1=\dfrac W2$, $T_2=\dfrac{\sqrt3W}2$. (Check: horizontal $\tfrac W2\sin60^\circ=\tfrac{\sqrt3W}2\sin30^\circ$ ✓; vertical $\tfrac W2\cos60^\circ+\tfrac{\sqrt3W}2\cos30^\circ=\tfrac W4+\tfrac{3W}4=W$ ✓.)</details></li>
+</ol>
+
+<div class='nav'><a href='24-central-forces-planetary-motion.html'>← Central forces, planetary motion, Kepler's laws</a><a href='26-vector-algebra-differentiation.html'>Vector algebra, triple products, differentiation of vectors →</a></div></body></html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24. Wave, Heat and Laplace Equations: Separation of Variables</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>24. Wave, Heat and Laplace Equations: Separation of Variables, Uniqueness</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> One-dimensional wave equation (vibrating string), d'Alembert's solution; one-dimensional heat equation; two-dimensional Laplace equation in Cartesian and polar coordinates; method of separation of variables; Fourier series solutions; boundary and initial conditions; steady-state and transient parts; uniqueness (energy method) and maximum principle.</p>
+<p><b>Prerequisites:</b> Chapter 23 (classification of second-order PDE, canonical form, d'Alembert); Fourier sine/cosine series (Chapter 11 of this paper); second-order linear ODE with constant coefficients and Euler (Cauchy) equation.</p>
+<p><b>UPSC question style:</b> "Solve \(u_t=ku_{xx}\) with \(u(0,t)=u(L,t)=0,\ u(x,0)=f(x)\)", "A string of length \(L\) is plucked/struck ... find the displacement", "Find the solution of Laplace's equation in a rectangle/disc with given boundary data", and shorter proofs: uniqueness of the Dirichlet problem, energy conservation, maximum principle. The question is mostly mechanical once the three-step recipe (separate, solve eigenproblem, superpose and match Fourier coefficients) is memorised.</p>
+</div>
+
+<h2>1. Motivation and the three model equations</h2>
+<p><b>Wave equation.</b> A perfectly flexible string of constant line density \(\rho\) under constant tension \(T\) stretched along the \(x\)-axis performs small transverse vibrations \(u(x,t)\). Newton's law for the element \([x,x+dx]\) gives \(\rho\,dx\,u_{tt}=T\,(u_x(x+dx)-u_x(x))\), so
+\[u_{tt}=c^2u_{xx},\qquad c^2=T/\rho.\]
+<b>Heat equation.</b> In a thin insulated rod with temperature \(u(x,t)\), Fourier's law (flux \(=-Ku_x\)) and conservation of heat (\(\rho s\,u_t=-\partial_x\text{flux}\)) give
+\[u_t=k\,u_{xx},\qquad k=K/(\rho s)\ \text{(diffusivity)}.\]
+<b>Laplace equation.</b> Steady temperature in a plane region, electrostatic potential in a charge-free region, or the velocity potential of an irrotational incompressible flow satisfy
+\[u_{xx}+u_{yy}=0.\]
+By Chapter 23 these are hyperbolic, parabolic, elliptic respectively. The method of <b>separation of variables</b> solves all three on regions that are coordinate rectangles (in Cartesian or polar coordinates), because the PDE and boundary conditions then split into ODE eigenvalue problems.</p>
+
+<h2>2. Boundary and initial conditions; well-posedness</h2>
+<div class="def"><p><b>Boundary conditions (BC)</b> on \(x=0\) or \(x=L\):
+<ul>
+<li>Dirichlet: \(u=\) given (string clamped; end held at fixed temperature).</li>
+<li>Neumann: \(u_x=\) given (insulated end for the rod: zero heat flux, \(u_x=0\); free end of a string).</li>
+<li>Robin (mixed): \(\alpha u+\beta u_x=\) given (radiation).</li>
+</ul>
+<b>Initial conditions (IC):</b> wave equation needs \(u(x,0)\) and \(u_t(x,0)\); heat equation needs \(u(x,0)\) only; Laplace equation has no time and needs BC on the whole boundary. A problem is <b>well posed</b> if a solution exists, is unique and depends continuously on the data. The hyperbolic and parabolic problems above and the Dirichlet problem for Laplace are well posed (uniqueness is proved in Section 9).</p></div>
+
+<h2>3. The method of separation of variables</h2>
+<p>Look for solutions of the form \(u(x,t)=X(x)T(t)\) (or \(X(x)Y(y)\)). For the wave equation: \(XT''=c^2X''T\), so \(\dfrac{T''}{c^2T}=\dfrac{X''}X\). The left side depends on \(t\) only, the right on \(x\) only, so both equal a constant, written \(-\lambda\):
+\[X''+\lambda X=0,\qquad T''+\lambda c^2T=0.\]
+Because the PDE is linear and homogeneous, linear combinations (superpositions) of such product solutions are again solutions; the coefficients are chosen by the initial data.</p>
+
+<div class="thm"><p><b>Theorem 1 (Dirichlet eigenvalue problem).</b> The boundary value problem \(X''+\lambda X=0,\ X(0)=X(L)=0\) has non-trivial solutions only for \(\lambda=\lambda_n=\left(\dfrac{n\pi}L\right)^2\), \(n=1,2,3,\dots\), with \(X_n(x)=\sin\dfrac{n\pi x}L\) (up to a constant multiple).</p></div>
+<p><b>Proof.</b> Suppose \(X\not\equiv0\) is a real solution. Multiply by \(X\) and integrate: \(\int_0^LXX''dx=[XX']_0^L-\int_0^LX'^2dx=-\int_0^LX'^2dx\), hence \(\lambda\int_0^LX^2=\int_0^LX'^2\ge0\), so \(\lambda\ge0\). If \(\lambda=0\), \(X=a+bx\) and the BC give \(X\equiv0\). So \(\lambda=\mu^2>0\), \(X=a\cos\mu x+b\sin\mu x\); \(X(0)=0\Rightarrow a=0\); \(X(L)=b\sin\mu L=0\Rightarrow\mu L=n\pi\) (as \(b\ne0\)). Complex \(\lambda\) is excluded in the same way, since for complex solutions \(\lambda\int|X|^2=\int|X'|^2\ge0\) shows \(\lambda\) is real. \(\square\)</p>
+<p>Likewise: Neumann \(X'(0)=X'(L)=0\) gives \(\lambda_n=(n\pi/L)^2,\ X_n=\cos(n\pi x/L)\), \(n=0,1,2,\dots\) (here \(\lambda=0\), \(X=1\) is allowed). Mixed \(X(0)=0,X'(L)=0\) gives \(\lambda_n=\big((2n-1)\pi/2L\big)^2\), \(X_n=\sin\frac{(2n-1)\pi x}{2L}\). Periodic condition on \([-\pi,\pi]\): \(1,\cos nx,\sin nx\).</p>
+
+<div class="thm"><p><b>Theorem 2 (orthogonality).</b> \(\displaystyle\int_0^L\sin\frac{m\pi x}L\sin\frac{n\pi x}L\,dx=\begin{cases}0&m\ne n\\ L/2&m=n\end{cases}\), and similarly for cosines (with \(L\) instead of \(L/2\) for \(m=n=0\)).</p></div>
+<p><b>Proof.</b> \(\sin a\sin b=\tfrac12[\cos(a-b)-\cos(a+b)]\). For \(m\neq n\), \(\int_0^L\cos\frac{(m\mp n)\pi x}L=\frac{L}{(m\mp n)\pi}\sin((m\mp n)\pi)=0\). For \(m=n\): \(\tfrac12\int_0^L(1-\cos\frac{2n\pi x}L)dx=\frac L2\). \(\square\)</p>
+<p><b>Consequence (Fourier sine coefficients).</b> If \(f(x)=\sum_{n\ge1}b_n\sin\frac{n\pi x}L\) (uniformly convergent, or \(f\) piecewise smooth), multiplying by \(\sin\frac{m\pi x}L\) and integrating term by term gives \(b_m=\dfrac2L\int_0^Lf(x)\sin\dfrac{m\pi x}L\,dx\). Similarly for the cosine series \(f=\frac{a_0}2+\sum a_n\cos\frac{n\pi x}L\): \(a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\,dx\), \(n\ge0\).</p>
+
+<h2>4. The vibrating string</h2>
+<div class="thm"><p><b>Theorem 3.</b> The problem
+\[u_{tt}=c^2u_{xx},\quad u(0,t)=u(L,t)=0,\quad u(x,0)=\varphi(x),\ u_t(x,0)=\psi(x)\]
+(\(\varphi,\psi\) with \(\varphi(0)=\varphi(L)=0\), smooth enough) has the solution
+\[u(x,t)=\sum_{n=1}^\infty\Big(a_n\cos\frac{n\pi ct}L+b_n\sin\frac{n\pi ct}L\Big)\sin\frac{n\pi x}L,\]
+\[a_n=\frac2L\int_0^L\varphi(x)\sin\frac{n\pi x}L\,dx,\qquad b_n=\frac2{n\pi c}\int_0^L\psi(x)\sin\frac{n\pi x}L\,dx.\]</p></div>
+<p><b>Proof.</b> Separation gives \(X''+\lambda X=0\) with the Dirichlet BC, hence (Theorem 1) \(\lambda_n=(n\pi/L)^2\), \(X_n=\sin\frac{n\pi x}L\). Then \(T''+\left(\frac{n\pi c}L\right)^2T=0\), \(T_n=a_n\cos\frac{n\pi ct}L+b_n\sin\frac{n\pi ct}L\). Each \(X_nT_n\) satisfies PDE and BC; so does the series (superposition). At \(t=0\): \(u(x,0)=\sum a_n\sin\frac{n\pi x}L=\varphi\), and \(u_t(x,0)=\sum b_n\frac{n\pi c}L\sin\frac{n\pi x}L=\psi\). By the Fourier-coefficient formula, \(a_n=\frac2L\int\varphi\sin\), \(b_n\frac{n\pi c}L=\frac2L\int\psi\sin\), which gives the stated \(b_n\). \(\square\)</p>
+<div class="note"><p>Each term is a <i>standing wave</i> \(\sin\frac{n\pi x}L\cos\frac{n\pi c(t-t_0)}L\) with frequency \(\omega_n=\frac{n\pi c}L\); \(n=1\) is the fundamental, \(n\ge2\) overtones. Since \(\sin A\cos B=\tfrac12[\sin(A+B)+\sin(A-B)]\), each standing wave is a sum of a right-moving and a left-moving wave, consistent with d'Alembert's formula.</p></div>
+
+<div class="ex"><p><b>Example 1 (initial shape, zero velocity).</b> A string of length \(\pi\) with \(c=1\), fixed at both ends, is released from rest from the shape \(u(x,0)=\sin x+\tfrac12\sin3x\). Find \(u(x,t)\).</p>
+<details><summary>Solution</summary><p>\(\psi=0\Rightarrow b_n=0\). \(\varphi\) is already a sine series: \(a_1=1,\ a_3=\tfrac12\), others 0 (orthogonality). Hence
+\[u=\sin x\cos t+\tfrac12\sin3x\cos3t.\]
+Check: \(u_{tt}=-\sin x\cos t-\tfrac92\sin3x\cos3t=u_{xx}\) ✓, \(u(0,t)=u(\pi,t)=0\) ✓.</p></details></div>
+
+<div class="ex"><p><b>Example 2 (plucked string).</b> A string of length \(L\) with fixed ends is pulled aside at the midpoint to height \(h\) (triangular shape) and released from rest. Find the motion.</p>
+<details><summary>Solution</summary><p>\(\varphi(x)=\dfrac{2hx}L\) for \(0\le x\le\frac L2\) and \(\dfrac{2h(L-x)}L\) for \(\frac L2\le x\le L\). \(b_n=0\). With \(k=n\pi/L\), \(a_n=\frac2L\int_0^L\varphi\sin kx\,dx=\frac4L\int_0^{L/2}\frac{2hx}L\sin kx\,dx\) for odd \(n\) (for even \(n\) the symmetry of \(\varphi\) about \(L/2\) against the antisymmetry of \(\sin kx\) gives 0). Using \(\int_0^{L/2}x\sin kx\,dx=-\frac{L}{2k}\cos\frac{n\pi}2+\frac1{k^2}\sin\frac{n\pi}2=\frac{L^2\sin(n\pi/2)}{n^2\pi^2}\) for odd \(n\):
+\[a_n=\frac{8h}{L^2}\cdot\frac{L^2\sin(n\pi/2)}{n^2\pi^2}=\frac{8h}{\pi^2}\frac{\sin(n\pi/2)}{n^2}.\]
+Therefore
+\[u(x,t)=\frac{8h}{\pi^2}\sum_{n\ \mathrm{odd}}\frac{(-1)^{(n-1)/2}}{n^2}\sin\frac{n\pi x}L\cos\frac{n\pi ct}L.\]
+(Check at \(t=0,\ x=L/2\): \(\frac{8h}{\pi^2}\sum_{n\text{ odd}}\frac1{n^2}=\frac{8h}{\pi^2}\cdot\frac{\pi^2}8=h\) ✓.)</p></details></div>
+
+<div class="ex"><p><b>Example 3 (struck string).</b> \(L=\pi,\ c=1\); \(u(x,0)=0\), \(u_t(x,0)=x(\pi-x)\), ends fixed. Find \(u\).</p>
+<details><summary>Solution</summary><p>\(a_n=0\). \(b_n=\dfrac2{n\pi}\int_0^\pi x(\pi-x)\sin nx\,dx\). Integrate by parts twice: \(\int_0^\pi x(\pi-x)\sin nx\,dx=\dfrac{2(1-(-1)^n)}{n^3}\). So \(b_n=\dfrac{4(1-(-1)^n)}{\pi n^4}\), i.e. \(\dfrac8{\pi n^4}\) for odd \(n\), 0 for even. Hence
+\[u=\frac8\pi\sum_{n\ \mathrm{odd}}\frac{\sin nt\,\sin nx}{n^4}.\]
+(Numerical check of the integral for \(n=1\): \(\int_0^\pi x(\pi-x)\sin x\,dx=4=2\cdot2/1\) ✓.)</p></details></div>
+
+<div class="ex"><p><b>Example 4 (general; UPSC type).</b> Solve \(u_{tt}=c^2u_{xx}\), \(0<x<L\), with \(u(0,t)=u(L,t)=0\), \(u(x,0)=x(L-x)\), \(u_t(x,0)=0\).</p>
+<details><summary>Solution</summary><p>\(a_n=\frac2L\int_0^Lx(L-x)\sin\frac{n\pi x}Ldx\). \(\int_0^Lx(L-x)\sin kx\,dx=\frac{2(1-\cos kL)}{k^3}\) with \(k=n\pi/L\) (integrate by parts twice; boundary terms: \([-x(L-x)\cos kx/k]_0^L=0\), then \(\frac1k\int(L-2x)\cos kx=\frac1{k}\left\{[(L-2x)\sin kx/k]_0^L+\frac2k\int\sin kx\right\}=\frac2{k^2}\cdot\frac{1-\cos kL}{k}\)). So \(a_n=\dfrac2L\cdot\dfrac{2L^3(1-(-1)^n)}{n^3\pi^3}=\dfrac{4L^2(1-(-1)^n)}{n^3\pi^3}\), i.e. \(\dfrac{8L^2}{n^3\pi^3}\) for odd \(n\). 
+\[u=\frac{8L^2}{\pi^3}\sum_{n\ \mathrm{odd}}\frac1{n^3}\sin\frac{n\pi x}L\cos\frac{n\pi ct}L.\]
+Check at \(t=0,\ x=L/2\): \(\frac{8L^2}{\pi^3}\sum_{\text{odd}}\frac{(-1)^{(n-1)/2}}{n^3}=\frac{8L^2}{\pi^3}\cdot\frac{\pi^3}{32}=\frac{L^2}4\) ✓ \(=x(L-x)\) at \(L/2\).</p></details></div>
+
+<h2>5. The heat equation</h2>
+<div class="thm"><p><b>Theorem 4.</b> The problem \(u_t=ku_{xx}\) (\(0<x<L,\ t>0\)), \(u(0,t)=u(L,t)=0\), \(u(x,0)=f(x)\) has the solution
+\[u(x,t)=\sum_{n=1}^\infty b_n\,e^{-k(n\pi/L)^2t}\sin\frac{n\pi x}L,\qquad b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}L\,dx.\]
+If instead the ends are insulated (\(u_x(0,t)=u_x(L,t)=0\)):
+\[u=\frac{a_0}2+\sum_{n=1}^\infty a_ne^{-k(n\pi/L)^2t}\cos\frac{n\pi x}L,\qquad a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\,dx\ (n\ge0).\]</p></div>
+<p><b>Proof.</b> \(u=XT\): \(\dfrac{T'}{kT}=\dfrac{X''}X=-\lambda\). Dirichlet eigenproblem (Theorem 1) gives \(\lambda_n,X_n\); \(T'+k\lambda_nT=0\Rightarrow T_n=e^{-k\lambda_nt}\). Superpose, impose \(u(x,0)=f\), and use Theorem 2. For the Neumann problem the eigenfunctions are \(\cos\frac{n\pi x}L\) including the constant \(n=0\). \(\square\)</p>
+<div class="note"><p>Every Fourier mode decays exponentially, higher modes faster (rate \(\propto n^2\)); thus \(u\) becomes smooth for \(t>0\) and \(u\to0\) (Dirichlet) or \(u\to\) the mean of \(f\) (Neumann) as \(t\to\infty\). Contrast with the wave equation where modes oscillate forever.</p></div>
+
+<div class="ex"><p><b>Example 5.</b> \(u_t=u_{xx}\), \(0<x<\pi\), \(u(0,t)=u(\pi,t)=0\), \(u(x,0)=x(\pi-x)\). Find \(u\).</p>
+<details><summary>Solution</summary><p>\(b_n=\frac2\pi\int_0^\pi x(\pi-x)\sin nx\,dx=\frac2\pi\cdot\frac{2(1-(-1)^n)}{n^3}=\frac{4(1-(-1)^n)}{\pi n^3}\); so \(b_n=\frac8{\pi n^3}\) (odd), 0 (even).
+\[u=\frac8\pi\sum_{n\ \mathrm{odd}}\frac{e^{-n^2t}}{n^3}\sin nx.\]
+Check: \(t=0\), \(x=\pi/2\): \(\frac8\pi\sum_{\rm odd}\frac{(-1)^{(n-1)/2}}{n^3}=\frac8\pi\cdot\frac{\pi^3}{32}=\frac{\pi^2}4\) ✓.</p></details></div>
+
+<div class="ex"><p><b>Example 6 (insulated ends).</b> \(u_t=u_{xx}\), \(0<x<\pi\), \(u_x(0,t)=u_x(\pi,t)=0\), \(u(x,0)=x\). Find \(u\).</p>
+<details><summary>Solution</summary><p>\(a_0=\frac2\pi\int_0^\pi x\,dx=\pi\); \(a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac2\pi\cdot\frac{(-1)^n-1}{n^2}\), i.e. \(-\frac4{\pi n^2}\) for odd \(n\), 0 for even \(n\ge2\).
+\[u=\frac\pi2-\frac4\pi\sum_{n\ \mathrm{odd}}\frac{e^{-n^2t}}{n^2}\cos nx.\]
+As \(t\to\infty\), \(u\to\pi/2\), the average of \(x\) over \((0,\pi)\): total heat is conserved because no heat escapes.</p></details></div>
+
+<div class="ex"><p><b>Example 7 (non-zero end temperatures; steady state + transient).</b> \(u_t=ku_{xx}\), \(u(0,t)=T_1,\ u(L,t)=T_2,\ u(x,0)=f(x)\). Solve.</p>
+<details><summary>Solution</summary><p>Write \(u=v(x)+w(x,t)\) with the steady state \(v''=0\), \(v(0)=T_1,v(L)=T_2\): \(v=T_1+(T_2-T_1)x/L\). Then \(w\) satisfies \(w_t=kw_{xx}\), \(w(0,t)=w(L,t)=0\), \(w(x,0)=f(x)-v(x)\) (homogeneous BC). By Theorem 4,
+\[u=T_1+\frac{(T_2-T_1)x}L+\sum_{n\ge1}b_ne^{-k(n\pi/L)^2t}\sin\frac{n\pi x}L,\quad b_n=\frac2L\int_0^L[f-v]\sin\frac{n\pi x}L\,dx.\]
+For \(f\equiv0,\ T_1=0,\ T_2=T\): \(b_n=-\frac2L\int_0^L\frac{Tx}L\sin\frac{n\pi x}L=-\frac{2T}{L^2}\cdot\frac{-L^2\cos n\pi}{n\pi}=\frac{2T(-1)^n}{n\pi}\), so \(u=\frac{Tx}L+\frac{2T}\pi\sum\frac{(-1)^n}ne^{-k(n\pi/L)^2t}\sin\frac{n\pi x}L\). (Check at \(t=0\): the Fourier sine series of \(-Tx/L\) ✓.)</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> A bar of length \(L\) has its ends at \(0^\circ\) and initial temperature \(f(x)=\sin\frac{\pi x}L+3\sin\frac{4\pi x}L\). Find \(u\).</p>
+<details><summary>Solution</summary><p>By orthogonality \(b_1=1,\ b_4=3\): \(u=e^{-k\pi^2t/L^2}\sin\frac{\pi x}L+3e^{-16k\pi^2t/L^2}\sin\frac{4\pi x}L\).</p></details></div>
+
+<h2>6. Laplace's equation in a rectangle</h2>
+<div class="thm"><p><b>Theorem 5.</b> The Dirichlet problem \(u_{xx}+u_{yy}=0\) in \(0<x<a,\ 0<y<b\), with \(u=0\) on \(x=0,\ x=a,\ y=0\) and \(u(x,b)=f(x)\), has the solution
+\[u(x,y)=\sum_{n=1}^\infty B_n\sin\frac{n\pi x}a\,\sinh\frac{n\pi y}a,\qquad B_n=\frac{2}{a\sinh(n\pi b/a)}\int_0^af(x)\sin\frac{n\pi x}a\,dx.\]</p></div>
+<p><b>Proof.</b> \(u=X(x)Y(y)\): \(X''/X=-Y''/Y=-\lambda\). \(X''+\lambda X=0,\ X(0)=X(a)=0\) gives \(\lambda_n=(n\pi/a)^2,\ X_n=\sin\frac{n\pi x}a\). Then \(Y''-\lambda_nY=0\), \(Y=c_1\cosh\frac{n\pi y}a+c_2\sinh\frac{n\pi y}a\), and \(Y(0)=0\Rightarrow c_1=0\). Superposing, \(u(x,b)=\sum B_n\sinh\frac{n\pi b}a\sin\frac{n\pi x}a=f(x)\), whence \(B_n\sinh\frac{n\pi b}a=\frac2a\int_0^af\sin\frac{n\pi x}a\). \(\square\)</p>
+<div class="note"><p>For data on all four sides, solve four problems, each with data on one side and zero on the other three, and add (superposition). For data on the side \(y=0\) instead of \(y=b\) use \(\sinh\frac{n\pi(b-y)}a\); for data on \(x=a\) interchange the roles of \(x\) and \(y\). Never use \(\sin\) in the direction where the BC are non-zero: the direction with two homogeneous BC carries the sine/cosine eigenfunctions.</p></div>
+
+<div class="ex"><p><b>Example 9.</b> Solve \(u_{xx}+u_{yy}=0\) in \(0<x<\pi,\ 0<y<1\), \(u=0\) on \(x=0,\ x=\pi,\ y=0\); \(u(x,1)=x(\pi-x)\).</p>
+<details><summary>Solution</summary><p>\(a=\pi,\ b=1\): \(B_n\sinh n=\frac2\pi\int_0^\pi x(\pi-x)\sin nx\,dx=\frac{4(1-(-1)^n)}{\pi n^3}\), so \(B_n=\dfrac{8}{\pi n^3\sinh n}\) (odd \(n\)).
+\[u=\frac8\pi\sum_{n\ \mathrm{odd}}\frac{\sinh ny\,\sin nx}{n^3\sinh n}.\]
+At \(y=1\) it reduces to the sine series of \(x(\pi-x)\) (Example 5).</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Solve \(u_{xx}+u_{yy}=0\) in \(0<x<a,\ 0<y<b\), \(u=0\) on \(x=0,x=a,y=b\) and \(u(x,0)=x\).</p>
+<details><summary>Solution</summary><p>Now the non-zero data are at \(y=0\), so \(Y(b)=0\): \(Y_n=\sinh\frac{n\pi(b-y)}a\). \(u=\sum A_n\sin\frac{n\pi x}a\sinh\frac{n\pi(b-y)}a\) with \(A_n\sinh\frac{n\pi b}a=\frac2a\int_0^ax\sin\frac{n\pi x}a\,dx=\frac2a\cdot\frac{-a^2(-1)^n}{n\pi}=\frac{2a(-1)^{n+1}}{n\pi}\). Hence
+\[u=\frac{2a}\pi\sum_{n\ge1}\frac{(-1)^{n+1}}n\frac{\sinh\frac{n\pi(b-y)}a}{\sinh\frac{n\pi b}a}\sin\frac{n\pi x}a.\]</p></details></div>
+
+<div class="ex"><p><b>Example 11 (semi-infinite strip).</b> \(u_{xx}+u_{yy}=0\), \(0<x<\pi,\ y>0\), \(u(0,y)=u(\pi,y)=0\), \(u(x,0)=\sin x+3\sin 2x\), \(u\) bounded as \(y\to\infty\).</p>
+<details><summary>Solution</summary><p>\(X_n=\sin nx\), \(Y''=n^2Y\Rightarrow Y=c_1e^{ny}+c_2e^{-ny}\); boundedness forces \(c_1=0\). \(u=\sum b_ne^{-ny}\sin nx\) with \(b_1=1,b_2=3\): \(u=e^{-y}\sin x+3e^{-2y}\sin2x\).</p></details></div>
+
+<h2>7. Laplace's equation in a disc</h2>
+<div class="thm"><p><b>Theorem 6.</b> The interior Dirichlet problem \(u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}=0\) for \(r<a\), \(u(a,\theta)=f(\theta)\) (\(u\) bounded, \(2\pi\)-periodic in \(\theta\)) has the solution
+\[u(r,\theta)=\frac{a_0}2+\sum_{n=1}^\infty\Big(\frac ra\Big)^n(a_n\cos n\theta+b_n\sin n\theta),\]
+\[a_n=\frac1\pi\int_0^{2\pi}f(\varphi)\cos n\varphi\,d\varphi,\quad b_n=\frac1\pi\int_0^{2\pi}f(\varphi)\sin n\varphi\,d\varphi.\]
+Equivalently (Poisson's integral) \(\displaystyle u(r,\theta)=\frac1{2\pi}\int_0^{2\pi}\frac{a^2-r^2}{a^2-2ar\cos(\theta-\varphi)+r^2}f(\varphi)\,d\varphi\); in particular \(u(0)=\frac1{2\pi}\int_0^{2\pi}f\) (mean value property).</p></div>
+<p><b>Proof.</b> \(u=R(r)\Theta(\theta)\): \(\dfrac{r^2R''+rR'}R=-\dfrac{\Theta''}\Theta=\lambda\). Periodicity forces \(\Theta''+\lambda\Theta=0\) to have \(\lambda=n^2\), \(\Theta=\cos n\theta,\sin n\theta\) (\(n=0,1,2,\ldots\)). The radial equation \(r^2R''+rR'-n^2R=0\) is of Euler type: with \(R=r^m\), \(m^2=n^2\), so \(R=c_1r^n+c_2r^{-n}\) for \(n\ge1\), and \(R=c_1+c_2\ln r\) for \(n=0\). Boundedness at \(r=0\) forces \(c_2=0\). Superposing, \(u=\frac{A_0}2+\sum r^n(A_n\cos n\theta+B_n\sin n\theta)\); at \(r=a\) this is the Fourier series of \(f\), giving \(A_na^n=a_n\), \(B_na^n=b_n\).<br>
+Poisson form: substitute the coefficients, interchange sum and integral (uniform convergence for \(r<a\)): \(u=\frac1{2\pi}\int f(\varphi)\big[1+2\sum_{n\ge1}\rho^n\cos n(\theta-\varphi)\big]d\varphi\) with \(\rho=r/a\). Now \(1+2\sum\rho^ne^{in\psi}\) real part: \(1+2\mathrm{Re}\frac{\rho e^{i\psi}}{1-\rho e^{i\psi}}=\mathrm{Re}\frac{1+\rho e^{i\psi}}{1-\rho e^{i\psi}}=\frac{1-\rho^2}{1-2\rho\cos\psi+\rho^2}\). Multiplying numerator and denominator by \(a^2\) gives the kernel. Setting \(r=0\) gives the mean value. \(\square\)</p>
+<p>For the <b>exterior</b> region \(r>a\) (bounded as \(r\to\infty\)) use \(r^{-n}\): \(u=\frac{a_0}2+\sum(a/r)^n(a_n\cos n\theta+b_n\sin n\theta)\). For an <b>annulus</b> \(a<r<b\) keep both \(r^n,r^{-n}\) and \(1,\ln r\).</p>
+
+<div class="ex"><p><b>Example 12.</b> Solve Laplace's equation inside the disc \(r<a\) with \(u(a,\theta)=\cos^2\theta\).</p>
+<details><summary>Solution</summary><p>\(\cos^2\theta=\tfrac12+\tfrac12\cos2\theta\), already a Fourier series: \(a_0=1,\ a_2=\tfrac12\). \(u=\tfrac12+\dfrac{r^2}{2a^2}\cos2\theta=\tfrac12+\dfrac{x^2-y^2}{2a^2}\).</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Inside \(r<a\) with \(u(a,\theta)=\theta\) for \(-\pi<\theta<\pi\). Find \(u\) and a closed form.</p>
+<details><summary>Solution</summary><p>\(f\) is odd: \(a_n=0\), \(b_n=\frac1\pi\int_{-\pi}^\pi\theta\sin n\theta\,d\theta=\frac2\pi\Big[-\frac{\theta\cos n\theta}n+\frac{\sin n\theta}{n^2}\Big]_0^\pi=\frac{2(-1)^{n+1}}n\). So \(u=2\sum\frac{(-1)^{n+1}}n\rho^n\sin n\theta\), \(\rho=r/a\). Since \(\sum\frac{(-1)^{n+1}}n\rho^ne^{in\theta}=\ln(1+\rho e^{i\theta})\), taking imaginary parts:
+\[u=2\arg(1+\rho e^{i\theta})=2\arctan\frac{\rho\sin\theta}{1+\rho\cos\theta}.\]
+As \(\rho\to1\), \(\arg(1+e^{i\theta})=\theta/2\), so \(u\to\theta\) ✓.</p></details></div>
+
+<div class="ex"><p><b>Example 14 (half-disc).</b> Find the bounded solution of \(\Delta u=0\) in \(r<a,\ 0<\theta<\pi\) with \(u=0\) on \(\theta=0,\pi\) and \(u(a,\theta)=\theta(\pi-\theta)\).</p>
+<details><summary>Solution</summary><p>\(\Theta''+\lambda\Theta=0,\ \Theta(0)=\Theta(\pi)=0\Rightarrow\Theta_n=\sin n\theta\), \(R_n=r^n\). \(u=\sum c_n(r/a)^n\sin n\theta\), \(c_n=\frac2\pi\int_0^\pi\theta(\pi-\theta)\sin n\theta\,d\theta=\frac{4(1-(-1)^n)}{\pi n^3}\): 
+\[u=\frac8\pi\sum_{n\ \mathrm{odd}}\frac1{n^3}\Big(\frac ra\Big)^n\sin n\theta.\]</p></details></div>
+
+<div class="ex"><p><b>Example 15 (steady temperature in a semicircular-edge disc; UPSC type).</b> A circular plate of radius \(a\) has its upper half boundary at temperature \(T_0\) and lower half at \(0\). Find the steady temperature and its value at the centre.</p>
+<details><summary>Solution</summary><p>\(f=T_0\) on \((0,\pi)\), \(0\) on \((\pi,2\pi)\). \(a_0=\frac1\pi\int_0^\pi T_0=T_0\); \(a_n=\frac{T_0}\pi\int_0^\pi\cos n\varphi=0\); \(b_n=\frac{T_0}\pi\cdot\frac{1-(-1)^n}n\). So
+\[u=\frac{T_0}2+\frac{2T_0}\pi\sum_{n\ \mathrm{odd}}\frac1n\Big(\frac ra\Big)^n\sin n\theta=\frac{T_0}2+\frac{T_0}\pi\arctan\frac{2ar\sin\theta}{a^2-r^2}.\]
+Centre: \(u(0)=T_0/2\) (the mean of boundary values). The closed form uses \(\sum_{n\text{ odd}}\rho^n\sin n\theta/n=\tfrac12\arctan\frac{2\rho\sin\theta}{1-\rho^2}\) (the imaginary part of \(\tfrac12\ln\frac{1+\rho e^{i\theta}}{1-\rho e^{i\theta}}\)).</p></details></div>
+
+<h2>8. Infinite domains (brief)</h2>
+<p>For the wave equation on \(-\infty<x<\infty\), d'Alembert's formula (Chapter 23, Section 9) \(u=\frac12[\varphi(x+ct)+\varphi(x-ct)]+\frac1{2c}\int_{x-ct}^{x+ct}\psi\) is the solution. For the heat equation on \(-\infty<x<\infty\), \(u(x,0)=f(x)\):
+\[u(x,t)=\frac1{\sqrt{4\pi kt}}\int_{-\infty}^\infty e^{-(x-s)^2/4kt}f(s)\,ds,\]
+which exhibits <i>infinite speed of propagation</i> (a positive \(f\) supported in a tiny interval produces positive temperature everywhere for every \(t>0\)). Example: \(f=e^{-x^2}\Rightarrow u=\dfrac{1}{\sqrt{1+4kt}}e^{-x^2/(1+4kt)}\) (convolution of two Gaussians: variances add).</p>
+
+<h2>9. Uniqueness, energy and maximum principle (proofs)</h2>
+<div class="thm"><p><b>Theorem 7 (uniqueness for the Dirichlet problem).</b> Let \(D\) be a bounded region with piecewise smooth boundary \(\partial D\). If \(u_1,u_2\in C^2(D)\cap C^1(\bar D)\) both satisfy \(\Delta u=0\) in \(D\) and \(u=g\) on \(\partial D\), then \(u_1=u_2\).</p></div>
+<p><b>Proof.</b> Put \(w=u_1-u_2\): \(\Delta w=0\) in \(D\), \(w=0\) on \(\partial D\). By Green's first identity (divergence theorem applied to \(w\nabla w\)): \(\int_D|\nabla w|^2+w\Delta w\,dA=\oint_{\partial D}w\frac{\partial w}{\partial n}ds\). The right side is \(0\) (\(w=0\)), \(\Delta w=0\), so \(\int_D|\nabla w|^2dA=0\); the integrand is continuous and non-negative, hence \(\nabla w\equiv0\), \(w\) is constant on the (connected) \(D\), and the boundary value 0 gives \(w\equiv0\). \(\square\) (The same proof works for Neumann data up to an additive constant.)</p>
+
+<div class="thm"><p><b>Theorem 8 (uniqueness for the heat equation).</b> The problem \(u_t=ku_{xx}\) on \((0,L)\times(0,T]\), with \(u(x,0)=f\), and \(u(0,t),u(L,t)\) given (Dirichlet; or Neumann data) has at most one solution.</p></div>
+<p><b>Proof.</b> The difference \(w\) satisfies \(w_t=kw_{xx}\), \(w(x,0)=0\), \(w(0,t)=w(L,t)=0\) (or \(w_x=0\) at the ends). Let \(E(t)=\frac12\int_0^Lw^2dx\ge0\). Then \(E'(t)=\int_0^Lww_t\,dx=k\int_0^Lww_{xx}\,dx=k[ww_x]_0^L-k\int_0^Lw_x^2\,dx=-k\int_0^Lw_x^2dx\le0\). Since \(E(0)=0\) and \(E\ge0\), \(E\equiv0\), so \(w\equiv0\). \(\square\)</p>
+
+<div class="thm"><p><b>Theorem 9 (energy of the vibrating string).</b> If \(u\) solves \(u_{tt}=c^2u_{xx}\) with fixed ends \(u(0,t)=u(L,t)=0\), then \(E(t)=\frac12\int_0^L(u_t^2+c^2u_x^2)\,dx\) is constant. Consequently the initial value problem has at most one solution.</p></div>
+<p><b>Proof.</b> \(E'=\int_0^L(u_tu_{tt}+c^2u_xu_{xt})dx=c^2\int_0^L(u_tu_{xx}+u_xu_{xt})dx=c^2\int_0^L\partial_x(u_tu_x)\,dx=c^2[u_tu_x]_0^L=0\), since \(u_t=0\) at the fixed ends. For uniqueness, the difference \(w\) of two solutions has \(E(0)=0\); since \(E(t)=0\), \(w_t=w_x=0\), so \(w\) is constant, \(=0\) by the BC. \(\square\)</p>
+
+<div class="thm"><p><b>Theorem 10 (weak maximum principle for the heat equation).</b> Let \(u\in C^{2,1}\) satisfy \(u_t=ku_{xx}\) in \(R=[0,L]\times[0,T]\). Then \(\max_Ru\) is attained on the <i>parabolic boundary</i> \(\Gamma=\{t=0\}\cup\{x=0\}\cup\{x=L\}\).</p></div>
+<p><b>Proof.</b> For \(\varepsilon>0\) let \(v=u-\varepsilon t\), so \(v_t-kv_{xx}=-\varepsilon<0\). Suppose \(v\) attains its maximum over \(R\) at \((x_0,t_0)\notin\Gamma\), i.e. \(0<x_0<L,\ 0<t_0\le T\). There \(v_{xx}\le0\) and \(v_t\ge0\) (it is \(=0\) if \(t_0<T\), and \(\ge0\) at \(t_0=T\) as a one-sided derivative), so \(v_t-kv_{xx}\ge0\), contradiction. Hence \(\max_Rv=\max_\Gamma v\), and \(\max_Ru\le\max_Rv+\varepsilon T=\max_\Gamma v+\varepsilon T\le\max_\Gamma u+\varepsilon T\). Let \(\varepsilon\to0\). \(\square\)</p>
+<p>Applying the same to \(-u\) gives the minimum principle. Thus the temperature in a rod never exceeds the larger of the initial maximum and boundary maxima, and the solution depends continuously on the data (sup-norm), which proves stability. The analogue for Laplace's equation: a harmonic function on a bounded region attains its maximum and minimum on the boundary (follows from the mean value property of Theorem 6).</p>
+
+<h2>10. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li>Choose the eigen-direction first: the variable with two homogeneous BC gets \(\sin/\cos\); the other gets \(\sinh/\cosh\) (Laplace) or exponentials/oscillations (heat/wave).</li>
+<li>\(\sin\frac{n\pi x}L\) means \(\frac2L\) in the Fourier coefficient; on \((-\pi,\pi)\) full series it is \(\frac1\pi\). Using the wrong normalising factor is a frequent slip.</li>
+<li>For the wave equation the velocity coefficient has the extra factor: \(b_n=\frac2{n\pi c}\int\psi\sin\); forgetting \(\frac{L}{n\pi c}\) is a classic error.</li>
+<li>Non-homogeneous BC: first subtract the steady state (\(v\)) so that the remainder has zero BC.</li>
+<li>Insulated ends \(\Rightarrow\) cosine series and a constant term \(a_0/2\); the constant is the mean value of \(f\).</li>
+<li>Discard \(r^{-n},\ln r\) inside a disc (unbounded at 0) and \(r^n\) outside (unbounded at \(\infty\)).</li>
+<li>Even/odd harmonics: symmetric data about the midpoint kill the even sine terms (as in the plucked string, Example 2). Check this before integrating.</li>
+<li>Sum checks: put \(t=0\) (or boundary values) in the final answer; also verify at a single point using known sums \(\sum_{\text{odd}}n^{-2}=\pi^2/8,\ \sum_{\text{odd}}(-1)^{(n-1)/2}n^{-3}=\pi^3/32\).</li>
+<li>Do not claim a series solution is valid unless the data are compatible at the corners (e.g. \(\varphi(0)=\varphi(L)=0\) for the Dirichlet string).</li>
+</ul></div>
+
+<h2>11. Formula and summary sheet</h2>
+<div class="box"><ul>
+<li>Wave: \(u_{tt}=c^2u_{xx}\); d'Alembert \(u=\frac12[\varphi(x+ct)+\varphi(x-ct)]+\frac1{2c}\int_{x-ct}^{x+ct}\psi\).</li>
+<li>Fixed ends: \(u=\sum(a_n\cos\frac{n\pi ct}L+b_n\sin\frac{n\pi ct}L)\sin\frac{n\pi x}L\); \(a_n=\frac2L\int\varphi\sin\frac{n\pi x}L\); \(b_n=\frac2{n\pi c}\int\psi\sin\frac{n\pi x}L\).</li>
+<li>Heat, Dirichlet: \(u=\sum b_ne^{-k(n\pi/L)^2t}\sin\frac{n\pi x}L\). Neumann: \(\frac{a_0}2+\sum a_ne^{-k(n\pi/L)^2t}\cos\frac{n\pi x}L\).</li>
+<li>Mixed \(X(0)=0,X'(L)=0\): \(\mu_n=\frac{(2n-1)\pi}{2L}\), \(X_n=\sin\mu_nx\).</li>
+<li>Rectangle: \(\sum B_n\sin\frac{n\pi x}a\sinh\frac{n\pi y}a\), \(B_n=\frac2{a\sinh(n\pi b/a)}\int_0^af\sin\frac{n\pi x}a\).</li>
+<li>Disc: \(\frac{a_0}2+\sum(\frac ra)^n(a_n\cos n\theta+b_n\sin n\theta)\); Poisson kernel \(\frac{a^2-r^2}{a^2-2ar\cos(\theta-\varphi)+r^2}\), \(u(0)=\)mean of \(f\).</li>
+<li>Standard integrals on \((0,\pi)\): \(\int x(\pi-x)\sin nx=\frac{2(1-(-1)^n)}{n^3}\); \(\int x\cos nx=\frac{(-1)^n-1}{n^2}\); \(\int x\sin nx=\frac{-\pi(-1)^n}n\).</li>
+<li>Energy: wave \(\frac12\int(u_t^2+c^2u_x^2)\) conserved; heat \(\frac12\int u^2\) decreasing; Laplace: \(\int|\nabla w|^2=0\).</li>
+</ul></div>
+
+<h2>12. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> \(u_{tt}=u_{xx}\), \(0<x<\pi\), ends fixed, \(u(x,0)=\sin2x\), \(u_t(x,0)=0\).</p><details><summary>Answer</summary><p>\(u=\sin2x\cos2t\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Same equation, \(u(x,0)=0\), \(u_t(x,0)=3\sin2x\).</p><details><summary>Answer</summary><p>\(b_2\cdot2=3\Rightarrow b_2=\frac32\): \(u=\frac32\sin2x\sin2t\).</p></details></div>
+<div class="ex"><p><b>P3.</b> \(u_t=4u_{xx}\), \(0<x<\pi\), \(u(0,t)=u(\pi,t)=0\), \(u(x,0)=\sin3x\).</p><details><summary>Answer</summary><p>\(u=e^{-36t}\sin3x\) (\(k n^2=4\cdot9\)).</p></details></div>
+<div class="ex"><p><b>P4.</b> Rod \(0<x<1\), ends at 0, \(u(x,0)=1\), diffusivity \(k\).</p><details><summary>Answer</summary><p>\(b_n=2\int_0^1\sin n\pi x\,dx=\frac{2(1-(-1)^n)}{n\pi}\); \(u=\frac4\pi\sum_{n\ \rm odd}\frac1ne^{-kn^2\pi^2t}\sin n\pi x\).</p></details></div>
+<div class="ex"><p><b>P5.</b> \(\Delta u=0\) in \(0<x<1,0<y<1\), \(u=0\) on three sides, \(u(x,1)=\sin\pi x\).</p><details><summary>Answer</summary><p>\(u=\dfrac{\sinh\pi y}{\sinh\pi}\sin\pi x\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Interior of \(r<a\), \(u(a,\theta)=\sin^2\theta\).</p><details><summary>Answer</summary><p>\(\sin^2\theta=\tfrac12-\tfrac12\cos2\theta\): \(u=\tfrac12-\dfrac{r^2}{2a^2}\cos2\theta=\tfrac12-\dfrac{x^2-y^2}{2a^2}\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Interior of \(r<a\), \(u(a,\theta)=1+\sin\theta+\cos3\theta\).</p><details><summary>Answer</summary><p>\(u=1+\frac ra\sin\theta+\frac{r^3}{a^3}\cos3\theta\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Show that for the insulated rod (Neumann ends) \(\int_0^Lu\,dx\) is independent of \(t\).</p><details><summary>Answer</summary><p>\(\frac d{dt}\int u=k\int u_{xx}=k[u_x]_0^L=0\).</p></details></div>
+<div class="ex"><p><b>P9.</b> \(u_t=u_{xx}\), \(u(0,t)=20,\ u(L,t)=80\), find the steady-state temperature.</p><details><summary>Answer</summary><p>\(v''=0\): \(v=20+60x/L\).</p></details></div>
+<div class="ex"><p><b>P10.</b> \(u_t=ku_{xx}-\beta u\), \(u(0,t)=u(\pi,t)=0\), \(u(x,0)=\sin x\).</p><details><summary>Answer</summary><p>\(u=e^{-\beta t}v\) gives \(v_t=kv_{xx}\); \(v=e^{-kt}\sin x\). So \(u=e^{-(k+\beta)t}\sin x\).</p></details></div>
+<div class="ex"><p><b>P11.</b> String with free ends, \(u_{tt}=c^2u_{xx}\), \(u_x(0,t)=u_x(\pi,t)=0\), \(u(x,0)=\cos x,\ u_t(x,0)=0\).</p><details><summary>Answer</summary><p>Eigenfunctions \(\cos nx\): \(u=\cos x\cos ct\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Bounded solution of \(\Delta u=0\), \(0<x<\pi,\ y>0\), \(u(0,y)=u(\pi,y)=0\), \(u(x,0)=\sin x+2\sin3x\).</p><details><summary>Answer</summary><p>\(u=e^{-y}\sin x+2e^{-3y}\sin3x\).</p></details></div>
+<div class="ex"><p><b>P13.</b> String \((0,L)\), fixed ends, at rest at \(u=0\), given a uniform velocity \(V\) at \(t=0\) (\(u_t(x,0)=V\)).</p><details><summary>Answer</summary><p>\(b_n=\frac2{n\pi c}V\frac{L(1-(-1)^n)}{n\pi}\). \(u=\dfrac{4VL}{\pi^2c}\sum_{n\ \rm odd}\dfrac1{n^2}\sin\dfrac{n\pi x}L\sin\dfrac{n\pi ct}L\).</p></details></div>
+<div class="ex"><p><b>P14.</b> Find the period of the \(n\)-th mode of a string of length \(L\) and wave speed \(c\).</p><details><summary>Answer</summary><p>\(\omega_n=n\pi c/L\), period \(2\pi/\omega_n=2L/(nc)\); fundamental period \(2L/c\).</p></details></div>
+
+<h2>13. PYQ-style questions with full solutions</h2>
+<div class="ex"><p><b>Q1.</b> Solve \(u_t=ku_{xx}\) on \(0<x<\pi\), \(u(0,t)=u(\pi,t)=0\), \(u(x,0)=\sin^3x\). (10 marks)</p>
+<details><summary>Solution</summary><p>\(\sin^3x=\tfrac14(3\sin x-\sin3x)\) (from \(\sin3x=3\sin x-4\sin^3x\)). By orthogonality \(b_1=\tfrac34,\ b_3=-\tfrac14\):
+\[u=\tfrac34e^{-kt}\sin x-\tfrac14e^{-9kt}\sin3x.\]</p></details></div>
+<div class="ex"><p><b>Q2.</b> A taut string of length \(l\), fixed at ends, is released from rest from the position \(u(x,0)=a\sin^3\frac{\pi x}l\). Find the displacement at time \(t\). (15 marks)</p>
+<details><summary>Solution</summary><p>With \(\theta=\pi x/l\): \(a\sin^3\theta=\frac a4(3\sin\theta-\sin3\theta)\). \(a_1=\frac{3a}4,\ a_3=-\frac a4\), \(b_n=0\):
+\[u=\frac a4\Big[3\sin\frac{\pi x}l\cos\frac{\pi ct}l-\sin\frac{3\pi x}l\cos\frac{3\pi ct}l\Big].\]</p></details></div>
+<div class="ex"><p><b>Q3.</b> Find the potential \(u\) in the rectangle \(0<x<a,\ 0<y<b\) with \(u=0\) on \(x=0,\ x=a,\ y=b\) and \(u(x,0)=\sin\dfrac{\pi x}a\). (10 marks)</p>
+<details><summary>Solution</summary><p>\(u=\sum A_n\sin\frac{n\pi x}a\sinh\frac{n\pi(b-y)}a\). At \(y=0\): \(A_1\sinh\frac{\pi b}a=1\), others 0. \(u=\dfrac{\sin(\pi x/a)\,\sinh(\pi(b-y)/a)}{\sinh(\pi b/a)}\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Prove that the Dirichlet problem for Poisson's equation \(\Delta u=F\) in a bounded domain has at most one solution, and that the Neumann problem determines the solution up to a constant. (10 marks)</p>
+<details><summary>Solution</summary><p>Let \(u_1,u_2\) be two solutions with the same data; \(w=u_1-u_2\) is harmonic. Green: \(\int_D|\nabla w|^2=\oint w\,\partial_nw\,ds\). Dirichlet: \(w=0\) on \(\partial D\Rightarrow\int|\nabla w|^2=0\Rightarrow w\) constant \(=0\). Neumann: \(\partial_nw=0\Rightarrow\int|\nabla w|^2=0\Rightarrow w\equiv\) const, not necessarily zero. (Existence in the Neumann case needs \(\oint\partial_nu=\int_DF\), by the divergence theorem.)</p></details></div>
+<div class="ex"><p><b>Q5.</b> Find the steady temperature inside a disc of radius \(a\) if the upper half of the boundary is kept at \(T_0\) and the lower half at \(0\); evaluate it on the vertical diameter \(\theta=\pi/2\). (15 marks)</p>
+<details><summary>Solution</summary><p>See Example 15: \(u=\frac{T_0}2+\frac{T_0}\pi\arctan\frac{2ar\sin\theta}{a^2-r^2}\). On \(\theta=\pi/2\): \(u=\frac{T_0}2+\frac{T_0}\pi\arctan\frac{2ar}{a^2-r^2}\). With \(r=a\tan(\beta/2)\): \(\frac{2ar}{a^2-r^2}=\tan\beta\), so \(\beta=2\arctan\frac ra\) and \(u=\frac{T_0}2+\frac{2T_0}\pi\arctan\frac ra\). At \(r=a\): \(\frac{T_0}2+\frac{2T_0}\pi\cdot\frac\pi4=T_0\) ✓; at \(r=0\): \(T_0/2\) ✓.</p></details></div>
+<div class="ex"><p><b>Q6.</b> Solve \(u_t=ku_{xx}\) on \((0,L)\) with \(u(0,t)=0,\ u_x(L,t)=0\), \(u(x,0)=x\). (15 marks)</p>
+<details><summary>Solution</summary><p>Separation: \(X''+\lambda X=0,\ X(0)=0,\ X'(L)=0\Rightarrow X=\sin\mu x\), \(\cos\mu L=0\), \(\mu_n=\frac{(2n-1)\pi}{2L}\). \(u=\sum b_ne^{-k\mu_n^2t}\sin\mu_nx\), \(b_n=\frac2L\int_0^Lx\sin\mu_nx\,dx\) (orthogonality on \((0,L)\) holds for these eigenfunctions with norm \(L/2\)). \(\int_0^Lx\sin\mu x=-\frac{L\cos\mu L}\mu+\frac{\sin\mu L}{\mu^2}=\frac{(-1)^{n+1}}{\mu_n^2}\) (\(\cos\mu_nL=0,\ \sin\mu_nL=(-1)^{n+1}\)). So \(b_n=\frac2L\cdot\frac{4L^2(-1)^{n+1}}{(2n-1)^2\pi^2}=\frac{8L(-1)^{n+1}}{(2n-1)^2\pi^2}\).
+\[u=\frac{8L}{\pi^2}\sum_{n\ge1}\frac{(-1)^{n+1}}{(2n-1)^2}e^{-k\mu_n^2t}\sin\frac{(2n-1)\pi x}{2L}.\]
+Check \(t=0,x=L\): \(\frac{8L}{\pi^2}\sum\frac1{(2n-1)^2}=L\) ✓.</p></details></div>
+
+<hr>
+<p class="nav"><a href="23-pde-second-order-classification.html">&larr; Previous: 23. Second-order PDE</a> | <a href="index.html">Index</a> | <a href="25-roots-interpolation.html">Next: 25. Roots and interpolation &rarr;</a></p>
+</body></html>

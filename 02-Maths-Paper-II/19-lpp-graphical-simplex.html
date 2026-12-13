@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19. Linear Programming: Formulation, Graphical Method, Simplex, Big-M, Two-Phase</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>19. Linear Programming: Formulation, Graphical Method, Simplex, Big-M and Two-Phase</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Formulation of a linear programming problem (LPP); standard and canonical forms; slack, surplus and artificial variables; convex sets and extreme points; basic feasible solutions; fundamental theorem of linear programming; graphical solution (unique, alternative, unbounded, infeasible cases); the simplex algorithm and its optimality criterion; degeneracy; the Big-M (penalty) method; the two-phase method.</p>
+<p><b>Prerequisites:</b> Linear algebra of Paper I (rank, systems of linear equations, linear independence); convexity in \(\mathbb R^n\).</p>
+<p><b>UPSC question style:</b> Each year there is an LPP question of 10-20 marks: solve a 2- or 3-variable problem by simplex, Big-M or two-phase; or prove a theorem (convexity of the feasible region; optimum at an extreme point; extreme point \(\Leftrightarrow\) basic feasible solution). Marks are earned by clean tableaux, correct pivot choices and a final statement of \(x_j\) and \(Z\).</p>
+</div>
+
+<h2>1. Motivation and Formulation</h2>
+<p>A manager must allocate limited resources (labour, machine time, raw material) among competing activities to maximise profit or minimise cost. When the objective and every restriction are linear in the decision variables, the problem is a <b>linear programming problem</b>:
+\[\text{Max (or Min)}\ Z=c_1x_1+\cdots+c_nx_n\quad\text{s.t.}\quad\sum_{j=1}^na_{ij}x_j\ \{\le,=,\ge\}\ b_i\ (i=1,\dots,m),\quad x_j\ge0.\]
+In matrix form: maximise \(c^{\mathsf T}x\) subject to \(Ax\le b,\ x\ge0\).</p>
+<p><b>How to formulate (four steps):</b> (1) identify the decision variables, (2) write the objective, (3) write one inequality per scarce resource or requirement, (4) add non-negativity.</p>
+
+<div class="ex"><p><b>Example 1 (product mix).</b> A carpenter makes tables (profit 25 each) and chairs (profit 20 each). A table needs 3 hours of carpentry and 1 hour of finishing; a chair needs 2 hours of carpentry and 1 hour of finishing. Available: 120 carpentry hours, 50 finishing hours. Formulate and solve.</p>
+<details><summary>Solution</summary><p>Let \(x\) = tables, \(y\) = chairs. Max \(Z=25x+20y\) s.t. \(3x+2y\le120,\ x+y\le50,\ x,y\ge0\). Corner points: \((0,0)\), \((40,0)\) (from \(3x=120\)), \((0,50)\) (from \(y=50\); \(2\cdot50=100\le120\) \(\checkmark\)), and \((20,30)\), the intersection of \(3x+2y=120\) and \(x+y=50\). Values of \(Z\): \(0,\ 1000,\ 1000,\ 500+600=1100\). Optimum: make 20 tables and 30 chairs, profit 1100.</p></details></div>
+
+<div class="ex"><p><b>Example 2 (diet).</b> Two foods \(F_1\) (cost 2 per unit; 1 unit of protein, 1 unit of vitamin) and \(F_2\) (cost 3 per unit; 1 unit of protein, 3 units of vitamin) must supply at least 4 units of protein and 6 units of vitamin. Minimise cost.</p>
+<details><summary>Solution</summary><p>Min \(Z=2x+3y\), \(x+y\ge4,\ x+3y\ge6,\ x,y\ge0\). The feasible region is unbounded, with corner points \((0,4)\), \((3,1)\) (intersection) and \((6,0)\). \(Z=12,\ 9,\ 12\). Minimum is \(9\) at \((3,1)\). (The region extends to infinity but costs are positive, so the minimum exists at a corner.)</p></details></div>
+
+<h2>2. Forms of an LPP</h2>
+<div class="def">
+<p><b>Canonical form:</b> maximise \(c^{\mathsf T}x\), \(Ax\le b\), \(x\ge0\) (for a minimisation problem all constraints are \(\ge\)). <b>Standard form:</b> maximise \(c^{\mathsf T}x\), \(Ax=b\), \(x\ge0\), \(b\ge0\).</p></div>
+<p><b>Conversions.</b> (i) \(\min Z=\max(-Z)\). (ii) A constraint \(\sum a_{ij}x_j\le b_i\) becomes an equation by adding a <b>slack variable</b> \(s_i\ge0\) (cost 0). (iii) A constraint \(\ge b_i\) becomes an equation by subtracting a <b>surplus variable</b> \(s_i\ge0\). (iv) If \(b_i<0\), multiply the constraint by \(-1\) (reversing the inequality). (v) An unrestricted variable is replaced by \(x=x'-x''\) with \(x',x''\ge0\). (vi) An equation can be replaced by two inequalities.</p>
+<div class="ex"><p><b>Example 3.</b> Put in standard form: Min \(Z=3x_1-2x_2+x_3\); \(x_1+x_2+x_3\le10\); \(2x_1-x_2\ge-4\); \(x_1+3x_3=6\); \(x_1,x_2\ge0\), \(x_3\) unrestricted.</p>
+<details><summary>Solution</summary><p>Put \(x_3=x_3'-x_3''\). Maximise \(Z'=-Z=-3x_1+2x_2-x_3'+x_3''\). Constraint 1 \(+s_1\): \(x_1+x_2+x_3'-x_3''+s_1=10\). Constraint 2 has \(b<0\): multiply by \(-1\): \(-2x_1+x_2\le4\), add \(s_2\): \(-2x_1+x_2+s_2=4\). Constraint 3: \(x_1+3x_3'-3x_3''=6\). All variables \(\ge0\).</p></details></div>
+
+<h2>3. Theory of Linear Programming</h2>
+<div class="def">
+<p>For \(Ax=b\) with \(A\) an \(m\times n\) matrix of rank \(m\), \(n>m\): a <b>basic solution</b> is obtained by choosing \(m\) linearly independent columns (a basis \(B\)), setting the other \(n-m\) (nonbasic) variables to \(0\), and solving \(Bx_B=b\). It is a <b>basic feasible solution (BFS)</b> if \(x_B\ge0\), and <b>degenerate</b> if some basic variable is \(0\). A set \(S\) is <b>convex</b> if \(x,y\in S\Rightarrow\lambda x+(1-\lambda)y\in S\) for \(0\le\lambda\le1\); a point of a convex set is an <b>extreme point</b> if it cannot be written as \(\lambda x+(1-\lambda)y\) with \(x\ne y\in S\), \(0<\lambda<1\). The maximum number of basic solutions is \(\binom nm\).</p></div>
+
+<div class="thm"><p><b>Theorem 1.</b> The set \(F=\{x:Ax=b,\ x\ge0\}\) of feasible solutions is convex.</p></div>
+<p><b>Proof.</b> If \(x,y\in F\) and \(0\le\lambda\le1\), then \(z=\lambda x+(1-\lambda)y\ge0\) and \(Az=\lambda b+(1-\lambda)b=b\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 2.</b> A point \(x\in F\) is an extreme point of \(F\) if and only if it is a basic feasible solution.</p></div>
+<p><b>Proof.</b> Let \(x\in F\), with positive components indexed by \(S\) and corresponding columns \(a_j\), \(j\in S\).
+(\(\Leftarrow\)) Let \(x\) be a BFS, so \(\{a_j\}_{j\in S}\) is linearly independent. Suppose \(x=\lambda y+(1-\lambda)z\), \(y,z\in F\), \(0<\lambda<1\). If \(x_j=0\) then \(y_j=z_j=0\) (non-negative numbers whose positive combination is \(0\)). So \(y,z\) are supported in \(S\) and \(A(y-z)=\sum_{j\in S}(y_j-z_j)a_j=0\); independence gives \(y=z\), hence \(x\) is extreme.
+(\(\Rightarrow\)) Suppose \(x\) is not a BFS: the columns \(a_j,j\in S\) are dependent, so there is \(d\ne0\) supported in \(S\) with \(Ad=0\). For small \(\varepsilon>0\), \(x\pm\varepsilon d\ge0\) (components outside \(S\) stay \(0\), components in \(S\) are positive) and \(A(x\pm\varepsilon d)=b\). Then \(x=\frac12(x+\varepsilon d)+\frac12(x-\varepsilon d)\) is not extreme. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 3 (fundamental theorem of LP).</b> If an LPP in standard form has an optimal solution, then it has an optimal basic feasible solution (hence the optimum, when it exists, occurs at an extreme point). Moreover, if it has a feasible solution, it has a BFS.</p></div>
+<p><b>Proof.</b> Among all optimal solutions choose \(x\) with the fewest positive components, support \(S\). Suppose the columns \(a_j\), \(j\in S\), are dependent: there is \(d\ne0\), supported in \(S\), \(Ad=0\). For \(|t|\) small, \(x+td\) is feasible, with objective \(c^{\mathsf T}x+t\,c^{\mathsf T}d\). Since \(x\) is optimal and \(t\) may have either sign, \(c^{\mathsf T}d=0\). Replace \(d\) by \(-d\) if necessary so that some component \(d_k<0\) (possible as \(d\ne0\); if \(d\) has no negative component, \(-d\) has). Increase \(t\) from \(0\) to \(t^*=\min\{x_j/(-d_j):d_j<0\}\). Then \(x'=x+t^*d\ge0\), \(Ax'=b\), objective unchanged (so optimal), and \(x'\) has fewer positive components than \(x\): contradiction. Hence the columns are independent and (after completing to a basis, which is possible because rank \(=m\)) \(x\) is a BFS. The same argument without objective gives a BFS from any feasible solution. \(\blacksquare\)</p>
+<p><b>Consequences.</b> It suffices to examine the finitely many BFS (at most \(\binom nm\)), which is what the simplex method does intelligently.</p>
+<div class="ex"><p><b>Example 4.</b> List all basic solutions of \(x_1+2x_2+x_3=4,\ 2x_1+x_2+x_4=5\) and mark the feasible ones.</p>
+<details><summary>Solution</summary><p>\(m=2,n=4\): at most \(\binom42=6\) basic solutions. Setting two variables to zero:
+\((x_1,x_2)=(2,1)\) feasible; \((x_1,x_3)=(\frac52,\frac32)\) feasible; \((x_1,x_4)=(4,-3)\) infeasible; \((x_2,x_3)=(5,-6)\) infeasible; \((x_2,x_4)=(2,3)\) feasible; \((x_3,x_4)=(4,5)\) feasible. So 4 BFS (none degenerate).</p></details></div>
+
+<h2>4. Graphical Method</h2>
+<p><b>Procedure.</b> (1) Draw each constraint line and shade the feasible side. (2) The intersection is the feasible polygon; find its corner points. (3) Evaluate \(Z\) at corners (or slide the iso-profit line \(Z=\text{const}\) outward). (4) Interpret: unique optimum, alternative optima (iso-profit line parallel to an edge), unbounded (region unbounded in the direction of improvement), infeasible (empty region).</p>
+<div class="ex"><p><b>Example 5 (unique optimum).</b> Max \(Z=3x_1+5x_2\) s.t. \(x_1\le4,\ 2x_2\le12,\ 3x_1+2x_2\le18\), \(x_1,x_2\ge0\).</p>
+<details><summary>Solution</summary><p>Corners: \((0,0)\), \((4,0)\), \((4,3)\) (\(3\cdot4+2x_2=18\)), \((2,6)\) (\(2x_2=12\) with \(3x_1=6\)), \((0,6)\). \(Z=0,12,27,36,30\). Maximum \(36\) at \((2,6)\). The gradient \((3,5)\) lies between the normals \((0,2)\) and \((3,2)\) of the two binding constraints, confirming that \((2,6)\) is optimal.</p></details></div>
+<div class="ex"><p><b>Example 6 (alternative optima).</b> Max \(Z=2x+4y\) s.t. \(x+2y\le5\), \(x+y\le4\), \(x,y\ge0\).</p>
+<details><summary>Solution</summary><p>Corners: \((0,0),(4,0),(3,1),(0,\frac52)\). \(Z=0,8,10,10\). The objective is parallel to the constraint \(x+2y\le5\) (\(Z=2(x+2y)\)): every point of the segment from \((3,1)\) to \((0,\frac52)\) gives \(Z=10\). Infinitely many optimal solutions \(\{\lambda(3,1)+(1-\lambda)(0,\frac52)\}\).</p></details></div>
+<div class="ex"><p><b>Example 7 (unbounded).</b> Max \(Z=x_1+2x_2\) s.t. \(x_1-x_2\le2,\ -x_1+x_2\le3\), \(x_1,x_2\ge0\).</p>
+<details><summary>Solution</summary><p>The region is a strip between the parallel lines \(x_1-x_2=2\) and \(x_2-x_1=3\); it contains the ray \((t,t)\), \(t\ge0\), along which \(Z=3t\to\infty\). No finite maximum.</p></details></div>
+<div class="ex"><p><b>Example 8 (infeasible).</b> Max \(Z=x+y\) s.t. \(x+y\le1\), \(x+y\ge3\).</p>
+<details><summary>Solution</summary><p>The half-planes \(x+y\le1\) and \(x+y\ge3\) are disjoint: the feasible region is empty.</p></details></div>
+<div class="ex"><p><b>Example 9 (degeneracy, redundancy).</b> Max \(Z=3x+2y\) s.t. \(x+y\le4,\ x+3y\le6,\ x\le3\), \(x,y\ge0\).</p>
+<details><summary>Solution</summary><p>Corners: \((0,0),(3,0),(3,1),(0,2)\). All three lines pass through \((3,1)\) (\(3+1=4,\ 3+3=6,\ x=3\)), a <i>degenerate</i> vertex (three constraints binding in two dimensions). \(Z=0,9,11,4\). Maximum \(11\) at \((3,1)\). In the simplex method this shows up as a tie in the ratio test and a basic variable equal to \(0\).</p></details></div>
+
+<h2>5. The Simplex Method</h2>
+<p>We work with \(\max c^{\mathsf T}x\), \(Ax=b\ (b\ge0)\), \(x\ge0\) and a starting basis (slack variables if all constraints are \(\le\)). For a basis \(B\), let \(c_B\) be the basic costs, \(y_j=B^{-1}a_j\), and \(z_j=c_B^{\mathsf T}y_j\). The row \(z_j-c_j\) is called the <b>net-evaluation row</b>.</p>
+<div class="thm"><p><b>Theorem 4 (optimality and improvement).</b> Let \(x\) be a BFS with basis \(B\) and objective value \(Z_0=c_B^{\mathsf T}B^{-1}b\).
+(a) If \(z_j-c_j\ge0\) for all \(j\), then \(x\) is optimal.
+(b) If \(z_k-c_k<0\) and \(y_k\le0\), the problem is unbounded.
+(c) If \(z_k-c_k<0\) and some \(y_{ik}>0\), then bringing \(x_k\) into the basis in place of the variable that gives the minimum ratio \(\theta=\min_{y_{ik}>0}\frac{(B^{-1}b)_i}{y_{ik}}\) gives a BFS with objective \(Z_0+\theta(c_k-z_k)\ge Z_0\) (strict improvement if \(\theta>0\)).</p></div>
+<p><b>Proof.</b> For any feasible \(x\), \(x_B=B^{-1}b-\sum_{j\in N}y_jx_j\), so
+\[Z=c_B^{\mathsf T}x_B+\sum_{j\in N}c_jx_j=Z_0-\sum_{j\in N}(z_j-c_j)x_j.\]
+(a) If every \(z_j-c_j\ge0\) and \(x_j\ge0\), then \(Z\le Z_0\). (b),(c) Raise \(x_k=\theta\ge0\) keeping other nonbasic variables at \(0\): \(x_B=B^{-1}b-\theta y_k\). If \(y_k\le0\) every \(\theta\ge0\) is feasible and \(Z=Z_0+\theta(c_k-z_k)\to\infty\). Otherwise feasibility \(x_B\ge0\) requires \(\theta\le\min_{y_{ik}>0}(B^{-1}b)_i/y_{ik}\); at this \(\theta\) the minimizing basic variable becomes \(0\) and leaves; the new columns are independent because the pivot element \(y_{rk}\) is positive. \(\blacksquare\)</p>
+<div class="note"><p><b>Algorithm summary (maximisation).</b> 1. Write the initial tableau. 2. Entering variable: the most negative \(z_j-c_j\). 3. Leaving variable: minimum positive ratio RHS/(column entry), only over positive entries. 4. Pivot (make the pivot element 1, clear the rest of the column, including the \(Z\)-row). 5. Stop when all \(z_j-c_j\ge0\). <b>Minimisation:</b> either convert to \(\max(-Z)\), or choose the entering variable with the most <i>positive</i> \(z_j-c_j\) and stop when all are \(\le0\).</p></div>
+<p><b>Special outcomes.</b> <i>Alternative optima:</i> at optimality a nonbasic variable has \(z_j-c_j=0\). <i>Unbounded:</i> entering column with no positive entry. <i>Degeneracy:</i> ties in the ratio test give a basic variable \(=0\) in the next tableau; cycling is theoretically possible but extremely rare (Bland's rule: choose the smallest-index candidates, avoids it). <i>Infeasible:</i> in Big-M/Phase I an artificial variable remains positive at the optimum.</p>
+
+<div class="ex"><p><b>Example 10.</b> Solve by simplex: Max \(Z=3x_1+5x_2\) s.t. \(x_1\le4\), \(2x_2\le12\), \(3x_1+2x_2\le18\).</p>
+<details open><summary>Solution</summary><p>Add slacks \(s_1,s_2,s_3\); initial basis \(\{s_1,s_2,s_3\}\) (the BFS \((0,0)\)). Tableaux (the last column shows the ratio test):</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>s1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>4</td><td></td></tr>
+<tr><td>s2</td><td>0</td><td>2</td><td>0</td><td>1</td><td>0</td><td>12</td><td>6</td></tr>
+<tr><td>s3</td><td>3</td><td>2</td><td>0</td><td>0</td><td>1</td><td>18</td><td>9</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-3</td><td>-5</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr></table>
+<p>Iteration 0: entering <b>x2</b>, leaving <b>s2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>s1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>4</td><td>4</td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>0</td><td>1/2</td><td>0</td><td>6</td><td></td></tr>
+<tr><td>s3</td><td>3</td><td>0</td><td>0</td><td>-1</td><td>1</td><td>6</td><td>2</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-3</td><td>0</td><td>0</td><td>5/2</td><td>0</td><td>30</td><td></td></tr></table>
+<p>Iteration 1: entering <b>x1</b>, leaving <b>s3</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>s1</td><td>0</td><td>0</td><td>1</td><td>1/3</td><td>-1/3</td><td>2</td><td></td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>0</td><td>1/2</td><td>0</td><td>6</td><td></td></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>0</td><td>-1/3</td><td>1/3</td><td>2</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>0</td><td>3/2</td><td>1</td><td>36</td><td></td></tr></table>
+<p>Iteration 2: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p><b>Answer:</b> \(x_1=2\), \(x_2=6\), \(s_1=2\) (unused), \(Z_{\max}=36\), agreeing with the graphical solution (Example 5). The path was \((0,0)\to(0,6)\to(2,6)\).</p></details></div>
+
+<div class="ex"><p><b>Example 11 (alternative optima in the tableau).</b> Solve Max \(Z=2x+4y\), \(x+2y\le5\), \(x+y\le4\) (Example 6).</p>
+<details><summary>Solution</summary>
+<table><tr><th>Basis</th><th>x</th><th>y</th><th>s1</th><th>s2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>s1</td><td>1</td><td>2</td><td>1</td><td>0</td><td>5</td><td>5/2</td></tr>
+<tr><td>s2</td><td>1</td><td>1</td><td>0</td><td>1</td><td>4</td><td>4</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-2</td><td>-4</td><td>0</td><td>0</td><td>0</td><td></td></tr></table>
+<p>Iteration 0: entering <b>y</b>, leaving <b>s1</b>.</p>
+<table><tr><th>Basis</th><th>x</th><th>y</th><th>s1</th><th>s2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>y</td><td>1/2</td><td>1</td><td>1/2</td><td>0</td><td>5/2</td><td></td></tr>
+<tr><td>s2</td><td>1/2</td><td>0</td><td>-1/2</td><td>1</td><td>3/2</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>2</td><td>0</td><td>10</td><td></td></tr></table>
+<p>Iteration 1: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>Optimal \(Z=10\) at \((x,y)=(0,\frac52)\). The nonbasic variable \(x\) has \(z_j-c_j=0\): pivoting \(x\) into the basis (ratio: \(\min\{\frac{5/2}{1/2},\frac{3/2}{1/2}\}=3\), so \(s_2\) leaves) gives another optimal BFS \((3,1)\), also \(Z=10\); every convex combination is optimal.</p></details></div>
+
+<div class="ex"><p><b>Example 12 (unbounded in the tableau).</b> Solve Max \(Z=x_1+2x_2\), \(x_1-x_2\le2\), \(-x_1+x_2\le3\).</p>
+<details><summary>Solution</summary>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>s1</td><td>1</td><td>-1</td><td>1</td><td>0</td><td>2</td><td></td></tr>
+<tr><td>s2</td><td>-1</td><td>1</td><td>0</td><td>1</td><td>3</td><td>3</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-1</td><td>-2</td><td>0</td><td>0</td><td>0</td><td></td></tr></table>
+<p>Iteration 0: entering <b>x2</b>, leaving <b>s2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>s1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>5</td><td></td></tr>
+<tr><td>x2</td><td>-1</td><td>1</td><td>0</td><td>1</td><td>3</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-3</td><td>0</td><td>0</td><td>2</td><td>6</td><td></td></tr></table>
+<p>Iteration 1: unbounded.</p>
+
+<p>In the second tableau \(z_1-c_1=-3<0\) but the column of \(x_1\) is \((0,-1)\), with no positive entry: the ratio test has no candidate, so \(Z\) is unbounded (the ray \((t,t)\) of Example 7).</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Solve Max \(Z=2x_1+3x_2+x_3\) s.t. \(x_1+x_2+x_3\le10\), \(2x_1+x_2+3x_3\le12\).</p>
+<details><summary>Solution</summary><p>Slacks \(s_1,s_2\). \(z_j-c_j=(-2,-3,-1)\): \(x_2\) enters; ratios \(10/1,12/1\): \(s_1\) leaves. After pivoting the \(Z\)-row becomes \(z_j-c_j=(1,0,2,\ 3,0)\ge0\) for \((x_1,x_2,x_3,s_1,s_2)\) (all non-negative), so the solution is optimal: \(x_2=10\), \(s_2=2\), \(Z=30\).</p></details></div>
+
+<h2>6. Artificial Variables: Big-M Method</h2>
+<p>If a constraint is \(\ge\) or \(=\) there is no obvious starting BFS. Add a non-negative <b>artificial variable</b> \(R_i\) to each such row (and subtract a surplus variable for \(\ge\)). The artificial variables are forced to zero by giving them a huge penalty: cost \(-M\) in a maximisation (\(+M\) in a minimisation), where \(M\) is a symbol larger than any number encountered. Start with artificials and slacks as basic variables; the net evaluations \(z_j-c_j\) contain \(M\); the entering variable is chosen by the coefficient of \(M\) first, then the constant. Once an artificial variable leaves, its column may be dropped. If an artificial remains in the basis at a positive level at the optimum, the original problem is <b>infeasible</b>.</p>
+<div class="ex"><p><b>Example 14.</b> Min \(Z=4x_1+x_2\) s.t. \(3x_1+x_2=3\), \(4x_1+3x_2\ge6\), \(x_1+2x_2\le4\), \(x_1,x_2\ge0\).</p>
+<details open><summary>Solution</summary><p>Write \(\max Z'=-4x_1-x_2-MR_1-MR_2\) with \(3x_1+x_2+R_1=3\), \(4x_1+3x_2-s_2+R_2=6\), \(x_1+2x_2+s_3=4\). (In the tables \(\tfrac73M-\tfrac43\) is written as "7/3M - 4/3" and the last entry of the \(Z\)-row is the current value of \(Z'\).)</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s2</th><th>s3</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>R1</td><td>3</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>3</td><td>1</td></tr>
+<tr><td>R2</td><td>4</td><td>3</td><td>-1</td><td>0</td><td>0</td><td>1</td><td>6</td><td>3/2</td></tr>
+<tr><td>s3</td><td>1</td><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>4</td><td>4</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-7M + 4</td><td>-4M + 1</td><td>M</td><td>0</td><td>0</td><td>0</td><td>-9M</td><td></td></tr></table>
+<p>Iteration 0: entering <b>x1</b>, leaving <b>R1</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s2</th><th>s3</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>1/3</td><td>0</td><td>0</td><td>1/3</td><td>0</td><td>1</td><td>3</td></tr>
+<tr><td>R2</td><td>0</td><td>5/3</td><td>-1</td><td>0</td><td>-4/3</td><td>1</td><td>2</td><td>6/5</td></tr>
+<tr><td>s3</td><td>0</td><td>5/3</td><td>0</td><td>1</td><td>-1/3</td><td>0</td><td>3</td><td>9/5</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>-5/3M - 1/3</td><td>M</td><td>0</td><td>7/3M - 4/3</td><td>0</td><td>-2M - 4</td><td></td></tr></table>
+<p>Iteration 1: entering <b>x2</b>, leaving <b>R2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s2</th><th>s3</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>1/5</td><td>0</td><td>3/5</td><td>-1/5</td><td>3/5</td><td>3</td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>-3/5</td><td>0</td><td>-4/5</td><td>3/5</td><td>6/5</td><td></td></tr>
+<tr><td>s3</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>-1</td><td>1</td><td>1</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>-1/5</td><td>0</td><td>M - 8/5</td><td>M + 1/5</td><td>-18/5</td><td></td></tr></table>
+<p>Iteration 2: entering <b>s2</b>, leaving <b>s3</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s2</th><th>s3</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>0</td><td>-1/5</td><td>2/5</td><td>0</td><td>2/5</td><td></td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>0</td><td>3/5</td><td>-1/5</td><td>0</td><td>9/5</td><td></td></tr>
+<tr><td>s2</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>-1</td><td>1</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>0</td><td>1/5</td><td>M - 7/5</td><td>M</td><td>-17/5</td><td></td></tr></table>
+<p>Iteration 3: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>Optimal: \(x_1=\frac25,\ x_2=\frac95\), \(s_2=1\) (surplus in the second constraint), \(R_1=R_2=0\); \(Z'=-\frac{17}5\), so \(Z_{\min}=\frac{17}5\). Check: \(3\cdot\frac25+\frac95=3\), \(4\cdot\frac25+3\cdot\frac95=7\ge6\), \(\frac25+\frac{18}5=4\le4\) (binding), and \(4\cdot\frac25+\frac95=\frac{17}5\).</p></details></div>
+
+<h2>7. Two-Phase Method</h2>
+<p>Big-M may suffer from numerical trouble when \(M\) is replaced by a number. The two-phase method separates the work.</p>
+<p><b>Phase I.</b> Minimise \(W=\sum R_i\) (the sum of artificials) over the constraints with artificials added, starting from the artificial basis. (Equivalently maximise \(-\sum R_i\).) If \(\min W>0\) the original problem is infeasible. If \(\min W=0\), the final tableau gives a BFS of the original problem (drive out any artificial remaining in the basis at level zero, or drop its redundant row). <b>Phase II.</b> Delete the artificial columns, insert the original objective, recompute the \(z_j-c_j\) row for the current basis, and continue with simplex.</p>
+<div class="ex"><p><b>Example 15.</b> Max \(Z=3x_1-x_2\) s.t. \(2x_1+x_2\ge2\), \(x_1+3x_2\le3\), \(x_2\le4\), \(x_1,x_2\ge0\).</p>
+<details open><summary>Solution</summary><p>Standard form: \(2x_1+x_2-s_1+R=2\), \(x_1+3x_2+s_2=3\), \(x_2+s_3=4\). Phase I: maximise \(-R\).</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>R</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>R</td><td>2</td><td>1</td><td>-1</td><td>0</td><td>0</td><td>1</td><td>2</td><td>1</td></tr>
+<tr><td>s2</td><td>1</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>3</td><td>3</td></tr>
+<tr><td>s3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>4</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-2</td><td>-1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>-2</td><td></td></tr></table>
+<p>Iteration 0: entering <b>x1</b>, leaving <b>R</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>R</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>1/2</td><td>-1/2</td><td>0</td><td>0</td><td>1/2</td><td>1</td><td></td></tr>
+<tr><td>s2</td><td>0</td><td>5/2</td><td>1/2</td><td>1</td><td>0</td><td>-1/2</td><td>2</td><td></td></tr>
+<tr><td>s3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>4</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td></td></tr></table>
+<p>Iteration 1: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>\(\min W=0\): a feasible basis \(\{x_1,s_2,s_3\}\) is found (\(x_1=1\), the point \((1,0)\)). Phase II: drop \(R\), use \(c=(3,-1,0,0,0)\); the \(Z\)-row is recomputed (\(z_j-c_j=(0,\frac52,-\frac32,0,0)\), so \(s_1\) enters).</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>1/2</td><td>-1/2</td><td>0</td><td>0</td><td>1</td><td></td></tr>
+<tr><td>s2</td><td>0</td><td>5/2</td><td>1/2</td><td>1</td><td>0</td><td>2</td><td>4</td></tr>
+<tr><td>s3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>4</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>5/2</td><td>-3/2</td><td>0</td><td>0</td><td>3</td><td></td></tr></table>
+<p>Iteration 0: entering <b>s1</b>, leaving <b>s2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>3</td><td>0</td><td>1</td><td>0</td><td>3</td><td></td></tr>
+<tr><td>s1</td><td>0</td><td>5</td><td>1</td><td>2</td><td>0</td><td>4</td><td></td></tr>
+<tr><td>s3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>4</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>10</td><td>0</td><td>3</td><td>0</td><td>9</td><td></td></tr></table>
+<p>Iteration 1: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p><b>Answer:</b> \(x_1=3\), \(x_2=0\), \(Z_{\max}=9\) (\(s_1=4\), \(s_3=4\) slack). Graphical check: the feasible region has corners \((1,0)\), \((3,0)\) and \((\frac35,\frac45)\); \(Z=3,\ 9,\ 1\); maximum \(9\) at \((3,0)\).</p></details></div>
+
+<h2>8. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Surplus vs slack:</b> \(\ge\) rows need a surplus variable (coefficient \(-1\)) <i>and</i> an artificial variable; \(\le\) rows need only a slack (coefficient \(+1\)); \(=\) rows need only an artificial.</li>
+<li><b>Ratio test:</b> only positive column entries count. A zero or negative entry is never a candidate. Always divide RHS by the entering column, not by the \(Z\)-row.</li>
+<li><b>Negative RHS:</b> make \(b\ge0\) before starting (multiply by \(-1\), reverse the inequality).</li>
+<li><b>Min vs max:</b> if you convert \(\min Z\) to \(\max(-Z)\), report \(Z_{\min}=-Z'_{\max}\). Do not forget the sign at the end.</li>
+<li><b>Big-M bookkeeping:</b> the \(Z\)-row entries are \(aM+b\); compare first the coefficient of \(M\). Do not drop \(M\) too early.</li>
+<li><b>Pivot the \(Z\)-row too:</b> a frequent arithmetic slip is leaving the \(Z\)-row unchanged after a pivot. Check by verifying that basic columns have \(z_j-c_j=0\).</li>
+<li><b>Final answer:</b> state values of the <i>original</i> variables \(x_j\), not slack/surplus, and the optimal \(Z\). Verify in the original constraints.</li>
+<li><b>Degeneracy:</b> a tie in the ratio test is not an error. Choose either row (Bland: smaller index). The next tableau has a zero RHS entry.</li>
+<li><b>Graphical sanity check:</b> for two-variable problems, verify the simplex answer by evaluating \(Z\) at corners.</li>
+<li><b>Shortcut:</b> in an \(m\times n\) system with all \(\le\) constraints the number of BFS \(\le\binom{m+n}{m}\) (counting slacks).</li>
+</ul>
+
+<h2>9. Formula and Summary Sheet</h2>
+<div class="box">
+<ul>
+<li>LPP: \(\max/\min\ c^{\mathsf T}x\), \(Ax\ (\le,=,\ge)\ b\), \(x\ge0\). \(\min Z=-\max(-Z)\).</li>
+<li>Slack \(+s\) (\(\le\)); surplus \(-s\) plus artificial \(+R\) (\(\ge\)); artificial \(+R\) (\(=\)). Unrestricted \(x=x'-x''\).</li>
+<li>Basic solution: set \(n-m\) variables \(=0\); at most \(\binom nm\); BFS \(\Leftrightarrow\) extreme point of \(\{Ax=b,x\ge0\}\).</li>
+<li>Feasible region convex. If an optimum exists, an optimal BFS exists. Optimal set is convex.</li>
+<li>\(z_j-c_j=c_B^{\mathsf T}B^{-1}a_j-c_j\); max: optimal iff all \(\ge0\); entering = most negative; leaving = min ratio over positive entries; objective change \(=-\theta(z_k-c_k)\).</li>
+<li>Alternative optima: some nonbasic \(z_j-c_j=0\) at the optimum. Unbounded: entering column \(\le0\). Infeasible: artificial positive at optimum.</li>
+<li>Big-M: artificial cost \(\mp M\). Two-phase: Phase I \(\min\sum R_i\) (must be \(0\)); Phase II original \(c\).</li>
+</ul></div>
+
+<h2>10. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Graphically: Max \(Z=4x_1+3x_2\), \(2x_1+x_2\le10\), \(x_1+x_2\le8\), \(x_1\le4\).</p><details><summary>Answer</summary><p>Corners \((0,0),(4,0),(4,2),(2,6),(0,8)\); \(Z=0,16,22,26,24\). Max \(26\) at \((2,6)\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Graphically: Min \(Z=x_1+x_2\), \(2x_1+x_2\ge4\), \(x_1+7x_2\ge7\).</p><details><summary>Answer</summary><p>Corners \((0,4),(\frac{21}{13},\frac{10}{13}),(7,0)\); \(Z=4,\frac{31}{13},7\). Min \(\frac{31}{13}\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Show that Max \(Z=2x+y\), \(x-y\le1\), \(x,y\ge0\) is unbounded.</p><details><summary>Answer</summary><p>\((t,t)\) is feasible for all \(t\ge0\), \(Z=3t\to\infty\).</p></details></div>
+<div class="ex"><p><b>P4.</b> A company makes products \(P\) (profit 40) and \(Q\) (profit 30). \(P\) uses 2 hours on machine A and 1 hour on B; \(Q\) uses 1 hour on A and 1 on B. Machine A has 70 hours, B has 40 hours, and at most 24 units of \(Q\) can be sold. Maximise profit.</p><details><summary>Answer</summary><p>Max \(40x+30y\), \(2x+y\le70,x+y\le40,y\le24\). Corners \((0,0),(35,0),(30,10),(16,24),(0,24)\); \(Z=0,1400,1500,1360,720\). Make 30 of \(P\) and 10 of \(Q\): profit 1500.</p></details></div>
+<div class="ex"><p><b>P5.</b> Solve P1 by the simplex method.</p><details><summary>Answer</summary><p>Slacks \(s_1,s_2,s_3\). \(x_1\) enters (ratios \(10/2,8/1,4/1\)): \(s_3\) leaves, giving \((4,0)\), \(Z=16\). Then \(x_2\) enters (ratios \(2/1,4/1\)): \(s_1\) leaves, \((4,2)\), \(Z=22\). Then \(s_3\)'s column gives a negative \(z_j-c_j\): \(s_3\) re-enters and \(s_2\) leaves, giving \((2,6)\), \(Z=26\). All \(z_j-c_j\ge0\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Solve Max \(Z=3x_1+5x_2+4x_3\), \(2x_1+3x_2\le8\), \(2x_2+5x_3\le10\), \(3x_1+2x_2+4x_3\le15\).</p><details><summary>Answer</summary><p>\(x_1=\frac{89}{41},x_2=\frac{50}{41},x_3=\frac{62}{41}\), \(Z=\frac{765}{41}\) (tableaux in Q3).</p></details></div>
+<div class="ex"><p><b>P7.</b> Solve P2 by the Big-M method.</p><details><summary>Answer</summary><p>\(Z_{\min}=\frac{31}{13}\) at \((\frac{21}{13},\frac{10}{13})\) (tableaux in Q4).</p></details></div>
+<div class="ex"><p><b>P8.</b> Solve P2 by the two-phase method.</p><details><summary>Answer</summary><p>Same answer (tableaux in Q5).</p></details></div>
+<div class="ex"><p><b>P9.</b> Convert to standard form: Min \(Z=2x_1+x_2-x_3\), \(x_1+x_2+x_3\ge5\), \(x_1-x_3\le-2\), \(x_1,x_2\ge0\), \(x_3\) unrestricted.</p><details><summary>Answer</summary><p>\(x_3=x_3'-x_3''\). Max \(Z'=-2x_1-x_2+x_3'-x_3''\). Row 1: \(x_1+x_2+x_3'-x_3''-s_1=5\) (artificial \(R_1\) needed). Row 2 times \(-1\): \(-x_1+x_3'-x_3''\ge2\), i.e. \(-x_1+x_3'-x_3''-s_2=2\) (artificial \(R_2\)). All variables \(\ge0\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Prove: the set of optimal solutions of an LPP is convex.</p><details><summary>Answer</summary><p>If \(x,y\) are optimal with value \(Z^*\), then \(z=\lambda x+(1-\lambda)y\) is feasible (Theorem 1) and \(c^{\mathsf T}z=\lambda Z^*+(1-\lambda)Z^*=Z^*\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Prove: a BFS has at most \(m\) positive components.</p><details><summary>Answer</summary><p>The columns of the positive components are linearly independent vectors of \(\mathbb R^m\); there can be at most \(m\) of them.</p></details></div>
+<div class="ex"><p><b>P12.</b> Show that Max \(Z=6x_1+4x_2\), \(3x_1+2x_2\le12\), \(x_1\le3\) has infinitely many optimal solutions.</p><details><summary>Answer</summary><p>\(Z=2(3x_1+2x_2)\le24\), with equality along the whole segment from \((0,6)\) to \((3,\frac32)\).</p></details></div>
+<div class="ex"><p><b>P13.</b> How many basic solutions does \(x_1+x_2+x_3+x_4=4\), \(x_1+2x_2+x_5=6\) have at most? Find the BFS with \(x_1,x_2\) basic.</p><details><summary>Answer</summary><p>\(\binom52=10\). \(x_1+x_2=4,x_1+2x_2=6\Rightarrow x_2=2,x_1=2\): BFS \((2,2,0,0,0)\) (degenerate? no, both positive).</p></details></div>
+<div class="ex"><p><b>P14.</b> A farmer has 100 acres. Crop X gives profit 300 per acre and needs 3 labour-days per acre, crop Y gives 200 and needs 1; 240 labour-days are available. Maximise profit.</p><details><summary>Answer</summary><p>Max \(300x+200y\), \(x+y\le100,3x+y\le240\). Corners \((0,0),(80,0),(70,30),(0,100)\); \(Z=0,24000,27000,20000\). Optimum 70 acres of X and 30 of Y, profit 27000.</p></details></div>
+
+<h2>11. UPSC-Style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> Prove that the set of all feasible solutions of an LPP is a convex set, and that every basic feasible solution is an extreme point. (15 marks)</p>
+<details><summary>Solution</summary><p>Theorem 1 and the direction (\(\Leftarrow\)) of Theorem 2 (BFS \(\Rightarrow\) extreme point), written out in Section 3.</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> If an LPP has an optimal solution, prove that it has an optimal basic feasible solution. (15 marks)</p>
+<details><summary>Solution</summary><p>Theorem 3: pick an optimal solution with the minimum number of positive components and show its columns are independent (else move along a null-space direction \(d\) with \(c^{\mathsf T}d=0\) until a component vanishes).</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Solve by simplex: Max \(Z=3x_1+5x_2+4x_3\) s.t. \(2x_1+3x_2\le8\), \(2x_2+5x_3\le10\), \(3x_1+2x_2+4x_3\le15\), \(x_i\ge0\). (15 marks)</p>
+<details><summary>Solution</summary><p>Add slacks \(s_1,s_2,s_3\); initial basis is the slacks.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>x3</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>s1</td><td>2</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td><td>8</td><td>8/3</td></tr>
+<tr><td>s2</td><td>0</td><td>2</td><td>5</td><td>0</td><td>1</td><td>0</td><td>10</td><td>5</td></tr>
+<tr><td>s3</td><td>3</td><td>2</td><td>4</td><td>0</td><td>0</td><td>1</td><td>15</td><td>15/2</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-3</td><td>-5</td><td>-4</td><td>0</td><td>0</td><td>0</td><td>0</td><td></td></tr></table>
+<p>Iteration 0: entering <b>x2</b>, leaving <b>s1</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>x3</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x2</td><td>2/3</td><td>1</td><td>0</td><td>1/3</td><td>0</td><td>0</td><td>8/3</td><td></td></tr>
+<tr><td>s2</td><td>-4/3</td><td>0</td><td>5</td><td>-2/3</td><td>1</td><td>0</td><td>14/3</td><td>14/15</td></tr>
+<tr><td>s3</td><td>5/3</td><td>0</td><td>4</td><td>-2/3</td><td>0</td><td>1</td><td>29/3</td><td>29/12</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>1/3</td><td>0</td><td>-4</td><td>5/3</td><td>0</td><td>0</td><td>40/3</td><td></td></tr></table>
+<p>Iteration 1: entering <b>x3</b>, leaving <b>s2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>x3</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x2</td><td>2/3</td><td>1</td><td>0</td><td>1/3</td><td>0</td><td>0</td><td>8/3</td><td>4</td></tr>
+<tr><td>x3</td><td>-4/15</td><td>0</td><td>1</td><td>-2/15</td><td>1/5</td><td>0</td><td>14/15</td><td></td></tr>
+<tr><td>s3</td><td>41/15</td><td>0</td><td>0</td><td>-2/15</td><td>-4/5</td><td>1</td><td>89/15</td><td>89/41</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-11/15</td><td>0</td><td>0</td><td>17/15</td><td>4/5</td><td>0</td><td>256/15</td><td></td></tr></table>
+<p>Iteration 2: entering <b>x1</b>, leaving <b>s3</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>x3</th><th>s1</th><th>s2</th><th>s3</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>0</td><td>15/41</td><td>8/41</td><td>-10/41</td><td>50/41</td><td></td></tr>
+<tr><td>x3</td><td>0</td><td>0</td><td>1</td><td>-6/41</td><td>5/41</td><td>4/41</td><td>62/41</td><td></td></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>0</td><td>-2/41</td><td>-12/41</td><td>15/41</td><td>89/41</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>0</td><td>45/41</td><td>24/41</td><td>11/41</td><td>765/41</td><td></td></tr></table>
+<p>Iteration 3: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>Optimal: \(x_1=\frac{89}{41},\ x_2=\frac{50}{41},\ x_3=\frac{62}{41}\), \(Z_{\max}=\frac{765}{41}\approx18.66\). Check: \(2\cdot\frac{89}{41}+3\cdot\frac{50}{41}=\frac{328}{41}=8\); \(2\cdot\frac{50}{41}+5\cdot\frac{62}{41}=\frac{410}{41}=10\); \(3\cdot89+2\cdot50+4\cdot62=615=15\cdot41\). All constraints are tight (\(s_i=0\)).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Using the Big-M method solve: Min \(Z=x_1+x_2\) s.t. \(2x_1+x_2\ge4\), \(x_1+7x_2\ge7\), \(x_1,x_2\ge0\). (15 marks)</p>
+<details><summary>Solution</summary><p>\(\max Z'=-x_1-x_2-MR_1-MR_2\); rows \(2x_1+x_2-s_1+R_1=4\), \(x_1+7x_2-s_2+R_2=7\).</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>R1</td><td>2</td><td>1</td><td>-1</td><td>0</td><td>1</td><td>0</td><td>4</td><td>4</td></tr>
+<tr><td>R2</td><td>1</td><td>7</td><td>0</td><td>-1</td><td>0</td><td>1</td><td>7</td><td>1</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-3M + 1</td><td>-8M + 1</td><td>M</td><td>M</td><td>0</td><td>0</td><td>-11M</td><td></td></tr></table>
+<p>Iteration 0: entering <b>x2</b>, leaving <b>R2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>R1</td><td>13/7</td><td>0</td><td>-1</td><td>1/7</td><td>1</td><td>-1/7</td><td>3</td><td>21/13</td></tr>
+<tr><td>x2</td><td>1/7</td><td>1</td><td>0</td><td>-1/7</td><td>0</td><td>1/7</td><td>1</td><td>7</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-13/7M + 6/7</td><td>0</td><td>M</td><td>-1/7M + 1/7</td><td>0</td><td>8/7M - 1/7</td><td>-3M - 1</td><td></td></tr></table>
+<p>Iteration 1: entering <b>x1</b>, leaving <b>R1</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>-7/13</td><td>1/13</td><td>7/13</td><td>-1/13</td><td>21/13</td><td></td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>1/13</td><td>-2/13</td><td>-1/13</td><td>2/13</td><td>10/13</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>6/13</td><td>1/13</td><td>M - 6/13</td><td>M - 1/13</td><td>-31/13</td><td></td></tr></table>
+<p>Iteration 2: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>\(x_1=\frac{21}{13},x_2=\frac{10}{13}\), \(Z_{\min}=\frac{31}{13}\), matching the graphical answer (P2).</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> Solve the problem of Q4 by the two-phase method. (15 marks)</p>
+<details><summary>Solution</summary><p><b>Phase I:</b> maximise \(-R_1-R_2\) (equivalently minimise \(R_1+R_2\)).</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>R1</td><td>2</td><td>1</td><td>-1</td><td>0</td><td>1</td><td>0</td><td>4</td><td>4</td></tr>
+<tr><td>R2</td><td>1</td><td>7</td><td>0</td><td>-1</td><td>0</td><td>1</td><td>7</td><td>1</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-3</td><td>-8</td><td>1</td><td>1</td><td>0</td><td>0</td><td>-11</td><td></td></tr></table>
+<p>Iteration 0: entering <b>x2</b>, leaving <b>R2</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>R1</td><td>13/7</td><td>0</td><td>-1</td><td>1/7</td><td>1</td><td>-1/7</td><td>3</td><td>21/13</td></tr>
+<tr><td>x2</td><td>1/7</td><td>1</td><td>0</td><td>-1/7</td><td>0</td><td>1/7</td><td>1</td><td>7</td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>-13/7</td><td>0</td><td>1</td><td>-1/7</td><td>0</td><td>8/7</td><td>-3</td><td></td></tr></table>
+<p>Iteration 1: entering <b>x1</b>, leaving <b>R1</b>.</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>R1</th><th>R2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>-7/13</td><td>1/13</td><td>7/13</td><td>-1/13</td><td>21/13</td><td></td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>1/13</td><td>-2/13</td><td>-1/13</td><td>2/13</td><td>10/13</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td></td></tr></table>
+<p>Iteration 2: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>Phase I optimum \(=0\) with basis \(\{x_1,x_2\}\) (both artificials left). <b>Phase II:</b> delete \(R_1,R_2\); cost \(c=(-1,-1,0,0)\) (maximise \(-x_1-x_2\)).</p>
+<table><tr><th>Basis</th><th>x1</th><th>x2</th><th>s1</th><th>s2</th><th>RHS</th><th>Ratio</th></tr>
+<tr><td>x1</td><td>1</td><td>0</td><td>-7/13</td><td>1/13</td><td>21/13</td><td></td></tr>
+<tr><td>x2</td><td>0</td><td>1</td><td>1/13</td><td>-2/13</td><td>10/13</td><td></td></tr>
+<tr><td>Z<sub>j</sub>-c<sub>j</sub></td><td>0</td><td>0</td><td>6/13</td><td>1/13</td><td>-31/13</td><td></td></tr></table>
+<p>Iteration 0: all Z<sub>j</sub>-c<sub>j</sub> &ge; 0: optimal.</p>
+
+<p>\(Z_{\min}=\frac{31}{13}\) at \((\frac{21}{13},\frac{10}{13})\). (Phase II needs no pivot because the Phase I basis is already optimal.)</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Show by the simplex method that Max \(Z=x_1+2x_2\), \(x_1-x_2\le2\), \(-x_1+x_2\le3\), \(x_1,x_2\ge0\) has an unbounded solution. (10 marks)</p>
+<details><summary>Solution</summary><p>See Example 12: after one pivot \(z_1-c_1=-3<0\) while the column of \(x_1\) is \((0,-1)^{\mathsf T}\), with no positive entry. By Theorem 4(b) the objective can be increased without bound along the ray in which \(x_1\) increases, e.g. \((x_1,x_2)=(t,t+3)\), \(Z=3t+6\).</p></details></div>
+
+<div class="ex"><p><b>Q7.</b> A farmer must choose acreage of crops X and Y: see P14. Formulate and solve graphically, and verify by simplex. (15 marks)</p>
+<details><summary>Solution</summary><p>Formulation and corner values as in P14: optimum \((70,30)\), profit 27000. Simplex check: slacks \(s_1,s_2\); \(x\) enters (ratios \(100,80\)), \(s_2\) leaves; \(z_j-c_j\) for \(y\) is \(-200+300\cdot\frac13=-100<0\), so \(y\) enters (ratios \(\frac{20}{2/3}=30\) and \(\frac{80}{1/3}=240\)), \(s_1\) leaves; the final \(z_j-c_j\) for \(s_1,s_2\) are \(150\) and \(50\), both \(\ge0\); \(Z=27000\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="18-conformal-mapping.html">&larr; Previous: 18. Conformal mapping</a> | <a href="index.html">Index</a> | <a href="20-duality.html">Next: 20. Duality, dual simplex, sensitivity &rarr;</a></p>
+</body></html>

@@ -1,0 +1,164 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>27. Gradient, divergence, curl, curvilinear coordinates, identities</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>27. Gradient, divergence, curl, curvilinear coordinates, identities</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Scalar and vector fields; gradient, directional derivative, normals to surfaces; divergence and curl and their meaning; vector identities involving $\nabla$; irrotational and solenoidal fields, scalar potential; the Laplacian; orthogonal curvilinear coordinates (cylindrical and spherical) with scale factors.</p>
+<p><b>Prerequisites:</b> Chapters 11 (partial derivatives) and 26 (vector algebra).</p>
+<p><b>UPSC weightage / style:</b> Vector analysis carries a 10–15 mark question most years: "find the directional derivative / angle between surfaces", "prove $\nabla\cdot(\mathbf A\times\mathbf B)=\dots$", "show the field is irrotational and find the potential", "express $\nabla^2$ in spherical coordinates". The identities are also used in Chapter 28.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Temperature, pressure, potentials are scalar fields; velocity, force, electric and magnetic fields are vector fields. $\nabla$ packages the three first-order differential operators that describe how fields vary: the gradient (steepest change), divergence (net outflow per unit volume), and curl (local rotation).</p>
+
+<h2>2. Gradient</h2>
+<div class='box def'>The del operator is $\nabla=\mathbf i\dfrac\partial{\partial x}+\mathbf j\dfrac\partial{\partial y}+\mathbf k\dfrac\partial{\partial z}$. For a differentiable scalar field $\varphi$: $\operatorname{grad}\varphi=\nabla\varphi=\Big(\dfrac{\partial\varphi}{\partial x},\dfrac{\partial\varphi}{\partial y},\dfrac{\partial\varphi}{\partial z}\Big)$. The <b>directional derivative</b> of $\varphi$ at $P$ in the direction of the unit vector $\mathbf u$ is $D_{\mathbf u}\varphi=\lim_{h\to0}\dfrac{\varphi(P+h\mathbf u)-\varphi(P)}h$.</div>
+<div class='box thm'><b>Theorem 1.</b> (i) $D_{\mathbf u}\varphi=\nabla\varphi\cdot\mathbf u$. (ii) The maximum of $D_{\mathbf u}\varphi$ over $\mathbf u$ is $|\nabla\varphi|$, attained for $\mathbf u=\dfrac{\nabla\varphi}{|\nabla\varphi|}$. (iii) $\nabla\varphi$ is perpendicular to the level surface $\varphi=c$ through the point.
+<p><i>Proof.</i> (i) By the chain rule, $\dfrac d{dh}\varphi(P+h\mathbf u)=\nabla\varphi\cdot\mathbf u$ at $h=0$. (ii) $\nabla\varphi\cdot\mathbf u=|\nabla\varphi|\cos\theta\le|\nabla\varphi|$. (iii) If $\mathbf r(t)$ is any curve on the surface, $\varphi(\mathbf r(t))=c$, so $\nabla\varphi\cdot\mathbf r'(t)=0$: $\nabla\varphi$ is orthogonal to every tangent vector, hence to the tangent plane. $\blacksquare$</p></div>
+<p><b>Consequences.</b> Unit normal to $\varphi=c$: $\hat{\mathbf n}=\dfrac{\nabla\varphi}{|\nabla\varphi|}$. Tangent plane at $\mathbf p$: $\nabla\varphi(\mathbf p)\cdot(\mathbf r-\mathbf p)=0$. Normal line: $\mathbf r=\mathbf p+t\nabla\varphi$. Angle between two surfaces at a common point = angle between their normals: $\cos\theta=\dfrac{\nabla\varphi_1\cdot\nabla\varphi_2}{|\nabla\varphi_1||\nabla\varphi_2|}$.</p>
+<div class='box ex'><b>Example 1.</b> $\varphi=xy^2+yz^3$. Find $\nabla\varphi$ at $(2,-1,1)$, the directional derivative towards $(1,2,2)$, and the maximum rate of increase.
+<details><summary>Solution</summary>$\nabla\varphi=(y^2,\ 2xy+z^3,\ 3yz^2)=(1,\ -4+1,\ -3)=(1,-3,-3)$. $\mathbf u=\dfrac{(1,2,2)}3$: $D_{\mathbf u}\varphi=\dfrac{1-6-6}3=-\dfrac{11}3$. Maximum rate $=|\nabla\varphi|=\sqrt{19}$.</details></div>
+<div class='box ex'><b>Example 2.</b> Tangent plane and normal line to $x^2+2y^2+3z^2=6$ at $(1,1,1)$.
+<details><summary>Solution</summary>$\nabla F=(2x,4y,6z)=(2,4,6)$. Plane: $2(x-1)+4(y-1)+6(z-1)=0\Rightarrow x+2y+3z=6$. Normal line: $\dfrac{x-1}1=\dfrac{y-1}2=\dfrac{z-1}3$.</details></div>
+<div class='box ex'><b>Example 3.</b> Angle between $x^2+y^2+z^2=9$ and $z=x^2+y^2-3$ at $(2,-1,2)$.
+<details><summary>Solution</summary>Both pass through the point ($4+1+4=9$; $4+1-3=2$). $\nabla F_1=(4,-2,4)$, $|{\cdot}|=6$. $F_2=x^2+y^2-z-3$: $\nabla F_2=(4,-2,-1)$, $|{\cdot}|=\sqrt{21}$. $\cos\theta=\dfrac{16+4-4}{6\sqrt{21}}=\dfrac8{3\sqrt{21}}$.</details></div>
+<div class='box thm'><b>Rules.</b> $\nabla(\varphi\psi)=\varphi\nabla\psi+\psi\nabla\varphi$; $\nabla f(\varphi)=f'(\varphi)\nabla\varphi$. With $r=|\mathbf r|$: $\nabla r=\dfrac{\mathbf r}r=\hat{\mathbf r}$ and $\nabla f(r)=f'(r)\hat{\mathbf r}$, $\nabla r^n=nr^{n-2}\mathbf r$. (Since $r^2=x^2+y^2+z^2$, $\partial_xr=x/r$.)</div>
+
+<h2>3. Divergence and curl</h2>
+<div class='box def'>For $\mathbf A=(A_1,A_2,A_3)$:
+$$\operatorname{div}\mathbf A=\nabla\cdot\mathbf A=\frac{\partial A_1}{\partial x}+\frac{\partial A_2}{\partial y}+\frac{\partial A_3}{\partial z},\qquad\operatorname{curl}\mathbf A=\nabla\times\mathbf A=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\\partial_x&\partial_y&\partial_z\\A_1&A_2&A_3\end{vmatrix}.$$
+$\mathbf A$ is <b>solenoidal</b> if $\nabla\cdot\mathbf A=0$ and <b>irrotational</b> if $\nabla\times\mathbf A=\mathbf 0$.</div>
+<p><b>Meaning.</b> $\nabla\cdot\mathbf A$ at $P$ is the net outward flux per unit volume from a small neighbourhood of $P$ (made precise by the divergence theorem, Chapter 28: $\nabla\cdot\mathbf A=\lim\frac1V\oint\mathbf A\cdot d\mathbf S$). $\nabla\times\mathbf A\cdot\hat{\mathbf n}$ is the circulation per unit area around $\hat{\mathbf n}$ ($=\lim\frac1S\oint\mathbf A\cdot d\mathbf r$, Stokes). For a rigid rotation with angular velocity $\boldsymbol\omega$, $\mathbf v=\boldsymbol\omega\times\mathbf r$ and $\nabla\times\mathbf v=2\boldsymbol\omega$; $\nabla\cdot\mathbf v=0$.</p>
+<div class='box ex'><b>Example 4.</b> $\mathbf A=(x^2y,\ y^2z,\ z^2x)$. Compute $\nabla\cdot\mathbf A$ and $\nabla\times\mathbf A$.
+<details><summary>Solution</summary>$\nabla\cdot\mathbf A=2xy+2yz+2zx$. $\nabla\times\mathbf A=(\partial_yA_3-\partial_zA_2,\ \partial_zA_1-\partial_xA_3,\ \partial_xA_2-\partial_yA_1)=(0-y^2,\ 0-z^2,\ 0-x^2)=(-y^2,-z^2,-x^2)$.</details></div>
+<div class='box ex'><b>Example 5.</b> For $\mathbf r=(x,y,z)$: $\nabla\cdot\mathbf r=3$, $\nabla\times\mathbf r=\mathbf 0$. Show $\nabla\cdot(r^n\mathbf r)=(n+3)r^n$ and $\nabla\times(r^n\mathbf r)=\mathbf 0$. For which $n$ is $r^n\mathbf r$ solenoidal?
+<details><summary>Solution</summary>$\nabla\cdot(r^n\mathbf r)=\nabla r^n\cdot\mathbf r+r^n\nabla\cdot\mathbf r=nr^{n-2}r^2+3r^n=(n+3)r^n$. $\nabla\times(r^n\mathbf r)=\nabla r^n\times\mathbf r+r^n\nabla\times\mathbf r=nr^{n-2}\mathbf r\times\mathbf r=\mathbf 0$. Solenoidal iff $n=-3$ (away from the origin): the field $\mathbf r/r^3$ (inverse-square field).</details></div>
+
+<h2>4. Identities</h2>
+<div class='box thm'><b>Theorem 2.</b> For sufficiently smooth scalar $\varphi,\psi$ and vector $\mathbf A,\mathbf B$:
+<ol>
+<li>$\nabla\cdot(\varphi\mathbf A)=\nabla\varphi\cdot\mathbf A+\varphi\nabla\cdot\mathbf A$.</li>
+<li>$\nabla\times(\varphi\mathbf A)=\nabla\varphi\times\mathbf A+\varphi\nabla\times\mathbf A$.</li>
+<li>$\nabla\cdot(\mathbf A\times\mathbf B)=\mathbf B\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\mathbf B)$.</li>
+<li>$\nabla\times(\mathbf A\times\mathbf B)=\mathbf A(\nabla\cdot\mathbf B)-\mathbf B(\nabla\cdot\mathbf A)+(\mathbf B\cdot\nabla)\mathbf A-(\mathbf A\cdot\nabla)\mathbf B$.</li>
+<li>$\nabla(\mathbf A\cdot\mathbf B)=(\mathbf A\cdot\nabla)\mathbf B+(\mathbf B\cdot\nabla)\mathbf A+\mathbf A\times(\nabla\times\mathbf B)+\mathbf B\times(\nabla\times\mathbf A)$.</li>
+<li>$\nabla\times(\nabla\varphi)=\mathbf 0$ and $\nabla\cdot(\nabla\times\mathbf A)=0$.</li>
+<li>$\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A$, where $\nabla^2\mathbf A=(\nabla^2A_1,\nabla^2A_2,\nabla^2A_3)$.</li>
+<li>$\nabla\cdot(\nabla\varphi)=\nabla^2\varphi=\varphi_{xx}+\varphi_{yy}+\varphi_{zz}$; $\ \nabla\cdot(\varphi\nabla\psi-\psi\nabla\varphi)=\varphi\nabla^2\psi-\psi\nabla^2\varphi$.</li>
+</ol>
+<p><i>Proofs</i> (index notation, summation over repeated indices, $\partial_i=\partial/\partial x_i$, $\varepsilon_{ijk}$ the Levi-Civita symbol; $(\mathbf a\times\mathbf b)_i=\varepsilon_{ijk}a_jb_k$; $\varepsilon_{ijk}\varepsilon_{klm}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}$).</p>
+<p>(1),(2): product rule on $\partial_i(\varphi A_i)$ and $\varepsilon_{ijk}\partial_j(\varphi A_k)$.</p>
+<p>(3): $\partial_i(\varepsilon_{ijk}A_jB_k)=\varepsilon_{ijk}(\partial_iA_j)B_k+\varepsilon_{ijk}A_j\partial_iB_k$. Now $\varepsilon_{ijk}\partial_iA_j=\varepsilon_{kij}\partial_iA_j=(\nabla\times\mathbf A)_k$, and $\varepsilon_{ijk}\partial_iB_k=-\varepsilon_{jik}\partial_iB_k=-(\nabla\times\mathbf B)_j$. So the result is $\mathbf B\cdot\nabla\times\mathbf A-\mathbf A\cdot\nabla\times\mathbf B$.</p>
+<p>(4): $[\nabla\times(\mathbf A\times\mathbf B)]_i=\varepsilon_{ijk}\partial_j\,\varepsilon_{klm}A_lB_m=(\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})\partial_j(A_lB_m)=\partial_m(A_iB_m)-\partial_l(A_lB_i)=A_i\partial_mB_m+B_m\partial_mA_i-B_i\partial_lA_l-A_l\partial_lB_i$.</p>
+<p>(5): Use $\mathbf A\times(\nabla\times\mathbf B)=\nabla_B(\mathbf A\cdot\mathbf B)-(\mathbf A\cdot\nabla)\mathbf B$ componentwise: $[\mathbf A\times(\nabla\times\mathbf B)]_i=A_j\partial_iB_j-A_j\partial_jB_i$. Adding the symmetric expression with $\mathbf A\leftrightarrow\mathbf B$ gives $\partial_i(A_jB_j)-(\mathbf A\cdot\nabla)B_i-(\mathbf B\cdot\nabla)A_i$.</p>
+<p>(6): $[\nabla\times\nabla\varphi]_i=\varepsilon_{ijk}\partial_j\partial_k\varphi=0$ ($\varepsilon$ antisymmetric, mixed partials symmetric). $\nabla\cdot(\nabla\times\mathbf A)=\varepsilon_{ijk}\partial_i\partial_jA_k=0$ for the same reason.</p>
+<p>(7): $[\nabla\times(\nabla\times\mathbf A)]_i=\varepsilon_{ijk}\partial_j\varepsilon_{klm}\partial_lA_m=(\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl})\partial_j\partial_lA_m=\partial_i\partial_mA_m-\partial_j\partial_jA_i$.</p>
+<p>(8): $\nabla\cdot(\varphi\nabla\psi)=\nabla\varphi\cdot\nabla\psi+\varphi\nabla^2\psi$; subtract the same with $\varphi\leftrightarrow\psi$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 6.</b> Verify $\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A$ for $\mathbf A=(xyz,0,0)$.
+<details><summary>Solution</summary>$\nabla\times\mathbf A=(0,\ \partial_z(xyz),\ -\partial_y(xyz))=(0,xy,-xz)$. Its curl: $(\partial_y(-xz)-\partial_z(xy),\ \partial_z0-\partial_x(-xz),\ \partial_x(xy)-\partial_y0)=(0,z,y)$. RHS: $\nabla\cdot\mathbf A=yz$, $\nabla(yz)=(0,z,y)$; $\nabla^2(xyz)=0$. Equal ✓.</details></div>
+<div class='box ex'><b>Example 7.</b> Show that $\nabla\cdot(\nabla\varphi\times\nabla\psi)=0$.
+<details><summary>Solution</summary>By (3): $\nabla\psi\cdot(\nabla\times\nabla\varphi)-\nabla\varphi\cdot(\nabla\times\nabla\psi)=0-0$.</details></div>
+<div class='box ex'><b>Example 8.</b> $\nabla^2f(r)=f''+\dfrac2rf'$; deduce $\nabla^2r^n=n(n+1)r^{n-2}$ and find all spherically symmetric harmonic functions.
+<details><summary>Solution</summary>$\nabla f=f'\hat{\mathbf r}$, $\nabla\cdot(f'\hat{\mathbf r})=f''+f'\nabla\cdot\hat{\mathbf r}$ with $\nabla\cdot\hat{\mathbf r}=\nabla\cdot\dfrac{\mathbf r}r=\dfrac3r-\dfrac{\mathbf r\cdot\mathbf r}{r^3}=\dfrac2r$. For $f=r^n$: $n(n-1)r^{n-2}+2nr^{n-2}=n(n+1)r^{n-2}$. $\nabla^2f=0\Rightarrow(r^2f')'=0\Rightarrow f=a+\dfrac br$ ($n=0,-1$).</details></div>
+
+<h2>5. Conservative fields and potentials</h2>
+<div class='box thm'><b>Theorem 3.</b> If $\mathbf F=\nabla\varphi$ then $\nabla\times\mathbf F=\mathbf 0$. Conversely, if $\nabla\times\mathbf F=\mathbf 0$ on a simply connected domain, there is a scalar potential $\varphi$ with $\mathbf F=\nabla\varphi$ (Chapter 28: path-independence of $\int\mathbf F\cdot d\mathbf r$ by Stokes' theorem). The work done from $P$ to $Q$ is $\varphi(Q)-\varphi(P)$.
+<p><b>Finding $\varphi$:</b> integrate $F_1$ with respect to $x$ (adding an unknown $g(y,z)$), differentiate with respect to $y$ and compare with $F_2$ to find $g_y$, and so on. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 9.</b> Show $\mathbf A=(y^2\cos x+z^3,\ 2y\sin x-4,\ 3xz^2+2)$ is irrotational and find $\varphi$.
+<details><summary>Solution</summary>$\operatorname{curl}$: $\partial_yA_3-\partial_zA_2=0$; $\partial_zA_1-\partial_xA_3=3z^2-3z^2=0$; $\partial_xA_2-\partial_yA_1=2y\cos x-2y\cos x=0$. $\varphi=\int A_1dx=y^2\sin x+xz^3+g(y,z)$; $\varphi_y=2y\sin x+g_y=2y\sin x-4\Rightarrow g=-4y+h(z)$; $\varphi_z=3xz^2+h'=3xz^2+2\Rightarrow h=2z$. $\varphi=y^2\sin x+xz^3-4y+2z$.</details></div>
+<div class='box ex'><b>Example 10.</b> Find $a,b,c$ so that $\mathbf A=(x+2y+az,\ bx-3y-z,\ 4x+cy+2z)$ is irrotational; find $\varphi$.
+<details><summary>Solution</summary>$\partial_yA_3-\partial_zA_2=c+1=0$; $\partial_zA_1-\partial_xA_3=a-4=0$; $\partial_xA_2-\partial_yA_1=b-2=0$. So $a=4,b=2,c=-1$. $\varphi=\dfrac{x^2}2-\dfrac{3y^2}2+z^2+2xy+4xz-yz$ (check: $\varphi_x=x+2y+4z$, $\varphi_y=2x-3y-z$, $\varphi_z=4x-y+2z$ ✓).</details></div>
+<div class='box ex'><b>Example 11.</b> $\mathbf F=(2xy+z^3,\ x^2,\ 3xz^2)$: show it is conservative and find the work from $(1,-2,1)$ to $(3,1,4)$.
+<details><summary>Solution</summary>Curl $=\mathbf 0$ (all three mixed differences vanish). $\varphi=x^2y+xz^3$. Work $=\varphi(3,1,4)-\varphi(1,-2,1)=(9+192)-(-2+1)=201+1=202$.</details></div>
+
+<h2>6. Orthogonal curvilinear coordinates</h2>
+<div class='box def'>Let $\mathbf r=\mathbf r(q_1,q_2,q_3)$ with $\dfrac{\partial\mathbf r}{\partial q_i}\perp\dfrac{\partial\mathbf r}{\partial q_j}$ ($i\ne j$). Scale factors: $h_i=\Big|\dfrac{\partial\mathbf r}{\partial q_i}\Big|$; unit vectors $\mathbf e_i=\dfrac1{h_i}\dfrac{\partial\mathbf r}{\partial q_i}$. Then $d\mathbf r=\sum h_i\,dq_i\,\mathbf e_i$, $ds^2=\sum h_i^2dq_i^2$, volume element $dV=h_1h_2h_3\,dq_1dq_2dq_3$.</div>
+<div class='box thm'><b>Theorem 4.</b> In orthogonal curvilinear coordinates:
+$$\nabla\varphi=\sum_i\frac1{h_i}\frac{\partial\varphi}{\partial q_i}\mathbf e_i,\qquad\nabla\cdot\mathbf A=\frac1{h_1h_2h_3}\Big[\frac\partial{\partial q_1}(h_2h_3A_1)+\frac\partial{\partial q_2}(h_3h_1A_2)+\frac\partial{\partial q_3}(h_1h_2A_3)\Big],$$
+$$\nabla\times\mathbf A=\frac1{h_1h_2h_3}\begin{vmatrix}h_1\mathbf e_1&h_2\mathbf e_2&h_3\mathbf e_3\\\partial_{q_1}&\partial_{q_2}&\partial_{q_3}\\h_1A_1&h_2A_2&h_3A_3\end{vmatrix},\qquad\nabla^2\varphi=\frac1{h_1h_2h_3}\sum_i\frac\partial{\partial q_i}\Big(\frac{h_jh_k}{h_i}\frac{\partial\varphi}{\partial q_i}\Big).$$
+<p><i>Proof.</i> Gradient: $d\varphi=\sum\dfrac{\partial\varphi}{\partial q_i}dq_i$ and $d\varphi=\nabla\varphi\cdot d\mathbf r=\sum(\nabla\varphi)_i\,h_idq_i$; compare. Divergence: the flux of $\mathbf A$ out of the small box with edges $h_idq_i$ through the faces $q_1=$ const is $A_1h_2h_3dq_2dq_3$; the net outflow in the $q_1$ direction is $\dfrac\partial{\partial q_1}(A_1h_2h_3)dq_1dq_2dq_3$; dividing by the volume $h_1h_2h_3dq_1dq_2dq_3$ and summing gives the formula. Laplacian: $\nabla^2\varphi=\nabla\cdot\nabla\varphi$ with $A_i=\dfrac1{h_i}\varphi_{q_i}$. Curl: circulation per unit area about each face, similarly (Stokes' theorem). $\blacksquare$</p></div>
+<table>
+<tr><th>System</th><th>Coordinates</th><th>$(h_1,h_2,h_3)$</th></tr>
+<tr><td>Cartesian</td><td>$(x,y,z)$</td><td>$(1,1,1)$</td></tr>
+<tr><td>Cylindrical</td><td>$(\rho,\phi,z)$: $x=\rho\cos\phi,\ y=\rho\sin\phi$</td><td>$(1,\rho,1)$</td></tr>
+<tr><td>Spherical</td><td>$(r,\theta,\phi)$: $x=r\sin\theta\cos\phi,\ y=r\sin\theta\sin\phi,\ z=r\cos\theta$</td><td>$(1,r,r\sin\theta)$</td></tr>
+</table>
+<div class='box thm'><b>Cylindrical.</b> $\nabla f=f_\rho\mathbf e_\rho+\dfrac1\rho f_\phi\mathbf e_\phi+f_z\mathbf e_z$; $\nabla\cdot\mathbf A=\dfrac1\rho\dfrac{\partial(\rho A_\rho)}{\partial\rho}+\dfrac1\rho\dfrac{\partial A_\phi}{\partial\phi}+\dfrac{\partial A_z}{\partial z}$; $\nabla\times\mathbf A=\Big(\dfrac1\rho A_{z,\phi}-A_{\phi,z}\Big)\mathbf e_\rho+(A_{\rho,z}-A_{z,\rho})\mathbf e_\phi+\dfrac1\rho\big[(\rho A_\phi)_\rho-A_{\rho,\phi}\big]\mathbf e_z$; $\nabla^2f=\dfrac1\rho(\rho f_\rho)_\rho+\dfrac1{\rho^2}f_{\phi\phi}+f_{zz}$.
+<br><b>Spherical.</b> $\nabla f=f_r\mathbf e_r+\dfrac1rf_\theta\mathbf e_\theta+\dfrac1{r\sin\theta}f_\phi\mathbf e_\phi$; $\nabla\cdot\mathbf A=\dfrac1{r^2}(r^2A_r)_r+\dfrac1{r\sin\theta}(\sin\theta A_\theta)_\theta+\dfrac1{r\sin\theta}A_{\phi,\phi}$; $\nabla^2f=\dfrac1{r^2}(r^2f_r)_r+\dfrac1{r^2\sin\theta}(\sin\theta f_\theta)_\theta+\dfrac1{r^2\sin^2\theta}f_{\phi\phi}$.</div>
+<div class='box ex'><b>Example 12.</b> Derive the cylindrical and spherical scale factors.
+<details><summary>Solution</summary>Cylindrical: $\mathbf r=(\rho\cos\phi,\rho\sin\phi,z)$: $\mathbf r_\rho=(\cos\phi,\sin\phi,0)$, $|{\cdot}|=1$; $\mathbf r_\phi=(-\rho\sin\phi,\rho\cos\phi,0)$, $|{\cdot}|=\rho$; $\mathbf r_z=(0,0,1)$. Spherical: $\mathbf r_r=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$, $h_r=1$; $\mathbf r_\theta=r(\cos\theta\cos\phi,\cos\theta\sin\phi,-\sin\theta)$, $h_\theta=r$; $\mathbf r_\phi=r\sin\theta(-\sin\phi,\cos\phi,0)$, $h_\phi=r\sin\theta$. Dot products between these vanish, so orthogonal.</details></div>
+<div class='box ex'><b>Example 13.</b> In spherical coordinates show $\nabla\cdot(r^n\mathbf e_r)=(n+2)r^{n-1}$ and $\nabla^2\dfrac1r=0$ ($r\neq0$).
+<details><summary>Solution</summary>$\dfrac1{r^2}\dfrac d{dr}(r^2r^n)=(n+2)r^{n-1}$; zero iff $n=-2$. $\nabla^2\dfrac1r=\dfrac1{r^2}\dfrac d{dr}\Big(r^2\cdot\Big(-\dfrac1{r^2}\Big)\Big)=0$.</details></div>
+<div class='box ex'><b>Example 14.</b> $\mathbf A=\rho^2\mathbf e_\phi$ (cylindrical). Find $\nabla\cdot\mathbf A$ and $\nabla\times\mathbf A$.
+<details><summary>Solution</summary>Divergence: $\dfrac1\rho\partial_\phi(\rho^2)=0$. Curl: only the $\mathbf e_z$ term: $\dfrac1\rho\dfrac\partial{\partial\rho}(\rho\cdot\rho^2)=3\rho$. $\nabla\times\mathbf A=3\rho\,\mathbf e_z$. (Check the rotation field $\mathbf A=\rho\mathbf e_\phi=(-y,x,0)$: curl $=\dfrac1\rho\dfrac{d}{d\rho}(\rho^2)\mathbf e_z=2\mathbf e_z$ ✓ Cartesian $(0,0,1-(-1))$.)</details></div>
+
+<h2>7. Common mistakes</h2>
+<ul class='box note'>
+<li>Directional derivative with a non-unit vector: always normalise $\mathbf u$.</li>
+<li>Treating $\nabla\cdot\mathbf A$ and $\mathbf A\cdot\nabla$ as the same; the latter is an operator $A_1\partial_x+A_2\partial_y+A_3\partial_z$.</li>
+<li>Computing $\nabla\times\mathbf A$ with the wrong sign of the $\mathbf j$ component.</li>
+<li>Applying Cartesian formulas in curvilinear coordinates (forgetting $h_i$ and that unit vectors depend on position).</li>
+<li>Claiming $\operatorname{curl}\mathbf F=0$ implies a potential on a domain with a hole (e.g. $\mathbf F=(-y,x)/(x^2+y^2)$ on the punctured plane).</li>
+<li>Using $\nabla^2f(r)=f''$ instead of $f''+\frac2rf'$ in 3-D.</li>
+</ul>
+
+<h2>8. Summary / formula sheet</h2>
+<ul>
+<li>$D_{\mathbf u}\varphi=\nabla\varphi\cdot\mathbf u$; normal to $\varphi=c$ is $\nabla\varphi$; angle between surfaces: normals.</li>
+<li>$\nabla\cdot\mathbf r=3$, $\nabla\times\mathbf r=0$, $\nabla r^n=nr^{n-2}\mathbf r$, $\nabla\cdot(r^n\mathbf r)=(n+3)r^n$, $\nabla^2r^n=n(n+1)r^{n-2}$.</li>
+<li>$\nabla\cdot(\mathbf A\times\mathbf B)=\mathbf B\cdot\nabla\times\mathbf A-\mathbf A\cdot\nabla\times\mathbf B$; $\nabla\times\nabla\varphi=0$; $\nabla\cdot\nabla\times\mathbf A=0$; $\nabla\times\nabla\times\mathbf A=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A$.</li>
+<li>Irrotational $\iff$ conservative (simply connected) $\iff\mathbf F=\nabla\varphi$.</li>
+<li>Scale factors: cylindrical $(1,\rho,1)$; spherical $(1,r,r\sin\theta)$; $\nabla^2\varphi=\frac1{h_1h_2h_3}\sum\partial_i(\frac{h_jh_k}{h_i}\partial_i\varphi)$.</li>
+</ul>
+
+<h2>9. Practice problems</h2>
+<ol>
+<li>$\varphi=x^2y+yz$: find $\nabla\varphi$ at $(1,1,2)$.
+<details><summary>Answer</summary>$(2xy,\ x^2+z,\ y)=(2,3,1)$.</details></li>
+<li>Directional derivative of $\varphi=x^2yz+4xz^2$ at $(1,-2,-1)$ along $2\mathbf i-\mathbf j-2\mathbf k$.
+<details><summary>Answer</summary>$\nabla\varphi=(2xyz+4z^2,\ x^2z,\ x^2y+8xz)=(8,-1,-10)$; $\mathbf u=\dfrac{(2,-1,-2)}3$; $\dfrac{16+1+20}3=\dfrac{37}3$.</details></li>
+<li>Tangent plane to $z=x^2+y^2$ at $(1,2,5)$.
+<details><summary>Answer</summary>$F=x^2+y^2-z$: $\nabla F=(2,4,-1)$; $2(x-1)+4(y-2)-(z-5)=0\Rightarrow2x+4y-z=5$.</details></li>
+<li>Angle between $x^2+y^2+z^2=9$ and $z=x^2+y^2-3$ at $(2,-1,2)$.
+<details><summary>Answer</summary>$\cos^{-1}\dfrac8{3\sqrt{21}}$.</details></li>
+<li>Compute $\nabla\cdot\mathbf A$, $\nabla\times\mathbf A$ for $\mathbf A=(x^2y,y^2z,z^2x)$.
+<details><summary>Answer</summary>$2(xy+yz+zx)$; $(-y^2,-z^2,-x^2)$.</details></li>
+<li>Find $a,b,c$ for $\mathbf A=(x+2y+az,bx-3y-z,4x+cy+2z)$ irrotational.
+<details><summary>Answer</summary>$a=4,b=2,c=-1$.</details></li>
+<li>Show $\nabla\cdot(r^n\mathbf r)=(n+3)r^n$.
+<details><summary>Answer</summary>Example 5.</details></li>
+<li>Show $\nabla^2r^n=n(n+1)r^{n-2}$.
+<details><summary>Answer</summary>Example 8.</details></li>
+<li>Prove $\nabla\cdot(\varphi\nabla\psi-\psi\nabla\varphi)=\varphi\nabla^2\psi-\psi\nabla^2\varphi$.
+<details><summary>Answer</summary>Theorem 2(8).</details></li>
+<li>Show $\mathbf F=f(r)\mathbf r$ is irrotational and find its potential.
+<details><summary>Answer</summary>$\nabla\times(f\mathbf r)=\nabla f\times\mathbf r=f'\hat{\mathbf r}\times\mathbf r=\mathbf 0$. $\varphi=\int rf(r)\,dr$ since $\nabla\varphi=\varphi'\hat{\mathbf r}=rf\hat{\mathbf r}=f\mathbf r$.</details></li>
+<li>$\mathbf A=\rho^2\mathbf e_\phi$: curl and divergence.
+<details><summary>Answer</summary>$3\rho\,\mathbf e_z$; $0$.</details></li>
+<li>Show the inverse-square field $\mathbf r/r^3$ is solenoidal and irrotational.
+<details><summary>Answer</summary>Example 5 with $n=-3$.</details></li>
+<li>Find the potential of $\mathbf F=(2xy+z^3,x^2,3xz^2)$.
+<details><summary>Answer</summary>$x^2y+xz^3$.</details></li>
+<li>Prove $\nabla\times(\varphi\mathbf A)=\nabla\varphi\times\mathbf A+\varphi\nabla\times\mathbf A$.
+<details><summary>Answer</summary>First component: $\partial_y(\varphi A_3)-\partial_z(\varphi A_2)=\varphi_yA_3-\varphi_zA_2+\varphi(\partial_yA_3-\partial_zA_2)$.</details></li>
+</ol>
+
+<h2>10. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>Find the directional derivative of $\varphi=x^2yz+4xz^2$ at $(1,-2,-1)$ in the direction $2\mathbf i-\mathbf j-2\mathbf k$.
+<details><summary>Solution</summary>$\dfrac{37}3$ (Practice 2).</details></li>
+<li>Find the angle between the surfaces $x^2+y^2+z^2=9$ and $z=x^2+y^2-3$ at $(2,-1,2)$.
+<details><summary>Solution</summary>Example 3: $\cos^{-1}\dfrac8{3\sqrt{21}}$.</details></li>
+<li>Prove that $\nabla\cdot(\mathbf A\times\mathbf B)=\mathbf B\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\mathbf B)$.
+<details><summary>Solution</summary>Theorem 2(3).</details></li>
+<li>Show that $\mathbf A=(y^2\cos x+z^3,\ 2y\sin x-4,\ 3xz^2+2)$ is conservative and find its scalar potential.
+<details><summary>Solution</summary>Example 9: $\varphi=y^2\sin x+xz^3-4y+2z$.</details></li>
+<li>Show that $\mathbf F=(2xy+z^3,x^2,3xz^2)$ is conservative; find the work done in moving a particle from $(1,-2,1)$ to $(3,1,4)$.
+<details><summary>Solution</summary>Example 11: $202$.</details></li>
+<li>Derive the expressions for $\nabla\varphi$, $\nabla\cdot\mathbf A$ and $\nabla^2\varphi$ in orthogonal curvilinear coordinates and deduce $\nabla^2$ in spherical polar coordinates.
+<details><summary>Solution</summary>Theorem 4; with $h=(1,r,r\sin\theta)$: $\nabla^2\varphi=\dfrac1{r^2\sin\theta}\Big[\partial_r(r^2\sin\theta\,\varphi_r)+\partial_\theta(\sin\theta\,\varphi_\theta)+\partial_\phi\Big(\dfrac1{\sin\theta}\varphi_\phi\Big)\Big]$ which is the stated formula.</details></li>
+<li>Prove $\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A$ and verify for $\mathbf A=(xyz,0,0)$.
+<details><summary>Solution</summary>Theorem 2(7) and Example 6.</details></li>
+<li>If $f(r)$ is a function of $r=|\mathbf r|$ show $\nabla^2f=f''+\dfrac2rf'$ and find the solution that is harmonic in $r>0$.
+<details><summary>Solution</summary>Example 8: $f=a+\dfrac br$.</details></li>
+</ol>
+
+<div class='nav'><a href='26-vector-algebra-differentiation.html'>← Vector algebra, triple products, differentiation of vectors</a><a href='28-integral-theorems.html'>Line/surface/volume integrals, Green, Gauss, Stokes →</a></div></body></html>

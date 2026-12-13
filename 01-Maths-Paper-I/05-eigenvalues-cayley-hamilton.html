@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05. Eigenvalues, Eigenvectors, Cayley–Hamilton – Maths Paper I</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>05. Eigenvalues, Eigenvectors and the Cayley&ndash;Hamilton Theorem</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics covered:</b> Eigenvalues and eigenvectors of matrices and linear operators; characteristic polynomial; eigenspaces; algebraic and geometric multiplicity; independence of eigenvectors for distinct eigenvalues; properties of eigenvalues; Cayley&ndash;Hamilton theorem with proof and applications (inverse, powers); minimal polynomial.</p>
+<p><b>Prerequisites:</b> Chapters 03&ndash;04 (determinants, rank, linear systems, matrix of a linear map).</p>
+<p><b>UPSC weightage / style:</b> One of the "must-do" topics. Standard: "find eigenvalues and eigenvectors of a given \(3\times3\) matrix", "verify Cayley&ndash;Hamilton and find \(A^{-1}\) / \(A^n\)", "prove eigenvectors for distinct eigenvalues are independent", "prove \(AB\) and \(BA\) have the same eigenvalues", "relation between eigenvalues of \(A\), \(A^{-1}\), \(\operatorname{adj}A\), \(p(A)\)". Mostly 8&ndash;12 marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>A matrix usually rotates and shears vectors in complicated ways, but along special directions it merely stretches: \(Av=\lambda v\). Such directions (eigenvectors) and stretch factors (eigenvalues) decode the matrix: powers \(A^n\), solutions of linear recurrences and differential systems \(x'=Ax\), stability, vibration modes, and diagonalization all rest on them.</p>
+
+<h2>2. Definitions</h2>
+<div class="box def"><b>Eigenvalue / eigenvector.</b> Let \(A\in M_n(F)\) (or a linear operator \(T:V\to V\)). A scalar \(\lambda\in F\) is an <i>eigenvalue</i> if \(Av=\lambda v\) for some <b>non-zero</b> vector \(v\), which is then an <i>eigenvector</i> for \(\lambda\). The set \(E_\lambda=\ker(A-\lambda I)\) (with \(0\)) is the <i>eigenspace</i>, a subspace.</div>
+<div class="box def"><b>Characteristic polynomial.</b> \(p_A(\lambda)=\det(\lambda I-A)\) (monic, degree \(n\)); the <i>characteristic equation</i> is \(\det(A-\lambda I)=0\). By Corollary 7 of Chapter 04, \(\lambda\) is an eigenvalue iff \(A-\lambda I\) is singular iff \(p_A(\lambda)=0\).</div>
+<p><b>Algebraic multiplicity</b> \(\mu_a(\lambda)\): multiplicity of \(\lambda\) as a root of \(p_A\). <b>Geometric multiplicity</b> \(\mu_g(\lambda)=\dim E_\lambda=n-\operatorname{rank}(A-\lambda I)\).</p>
+<div class="box note">Over \(\mathbb R\) eigenvalues must be real, and \(p_A\) may have no real roots (rotation by \(90^\circ\): \(\lambda^2+1\)). Over \(\mathbb C\) every matrix has \(n\) eigenvalues counted with multiplicity (Fundamental Theorem of Algebra). Unless told otherwise, UPSC treats the field as \(\mathbb C\) when needed.</div>
+
+<h2>3. Basic theorems</h2>
+<div class="box thm"><b>Theorem 1 (coefficients of \(p_A\)).</b> \(p_A(\lambda)=\lambda^n-(\operatorname{tr}A)\lambda^{n-1}+S_2\lambda^{n-2}-\dots+(-1)^n\det A\), where \(S_k\) = sum of all principal \(k\times k\) minors. Consequently, if the eigenvalues (with algebraic multiplicity) are \(\lambda_1,\dots,\lambda_n\): \(\sum\lambda_i=\operatorname{tr}A\), \(\prod\lambda_i=\det A\).</div>
+<p><b>Proof.</b> Setting \(\lambda=0\): \(p_A(0)=\det(-A)=(-1)^n\det A\). Expanding the determinant by multilinearity in the columns (each column of \(\lambda I-A\) is \(\lambda e_j-a_j\)), the coefficient of \(\lambda^{n-k}\) is \((-1)^kS_k\); for \(k=1\) it is \(-\operatorname{tr}A\). Over \(\mathbb C\), \(p_A=\prod(\lambda-\lambda_i)\); compare coefficients (Vieta). \(\blacksquare\)</p>
+<p>For \(2\times2\): \(p_A=\lambda^2-(\operatorname{tr}A)\lambda+\det A\). For \(3\times3\): \(p_A=\lambda^3-(\operatorname{tr}A)\lambda^2+S_2\lambda-\det A\), \(S_2=\) sum of the three principal \(2\times2\) minors (cofactors of the diagonal).</p>
+
+<div class="box thm"><b>Theorem 2.</b>
+<ol>
+<li>Triangular (in particular diagonal) matrices have eigenvalues equal to the diagonal entries.</li>
+<li>\(A\) and \(A^T\) have the same characteristic polynomial.</li>
+<li>Similar matrices \(B=P^{-1}AP\) have the same characteristic polynomial (and trace, determinant, rank, eigenvalues). Eigenvectors correspond via \(v\mapsto P^{-1}v\).</li>
+<li>If \(Av=\lambda v\) then \(A^kv=\lambda^kv\), \(p(A)v=p(\lambda)v\) for any polynomial \(p\); if \(A\) is invertible, \(\lambda\ne0\) and \(A^{-1}v=\lambda^{-1}v\); and \(\operatorname{adj}(A)v=\frac{\det A}{\lambda}v\).</li>
+<li>\(A\) is singular iff \(0\) is an eigenvalue.</li>
+<li>If the eigenvalues of \(A\) are \(\lambda_i\) then those of \(p(A)\) are \(p(\lambda_i)\), with multiplicities (spectral mapping, via triangularization, Chapter 06).</li>
+<li>For \(A,B\in M_n\): \(AB\) and \(BA\) have the same characteristic polynomial.</li>
+</ol></div>
+<p><b>Proof.</b> (1) \(\lambda I-A\) is triangular with diagonal \(\lambda-a_{ii}\). (2) \(\det(\lambda I-A^T)=\det((\lambda I-A)^T)=\det(\lambda I-A)\). (3) \(\det(\lambda I-P^{-1}AP)=\det(P^{-1}(\lambda I-A)P)=\det(\lambda I-A)\). (4) Induction/linearity gives \(A^kv=\lambda^kv\) and \(p(A)v=p(\lambda)v\). If \(A\) is invertible, \(v=A^{-1}Av=\lambda A^{-1}v\), \(\lambda\ne0\) (else \(v=0\)). \(\operatorname{adj}A=\det A\cdot A^{-1}\). (5) \(\det A=\prod\lambda_i\), or: \(\ker A\ne0\). (7) Let \(M=\begin{pmatrix}\lambda I&A\\B&I\end{pmatrix}\). Left-multiplying by \(\begin{pmatrix}I&-A\\0&I\end{pmatrix}\) gives \(\begin{pmatrix}\lambda I-AB&0\\B&I\end{pmatrix}\), so \(\det M=\det(\lambda I-AB)\). For \(\lambda\ne0\), left-multiplying instead by \(\begin{pmatrix}I&0\\-\lambda^{-1}B&I\end{pmatrix}\) gives \(\begin{pmatrix}\lambda I&A\\0&I-\lambda^{-1}BA\end{pmatrix}\), so \(\det M=\lambda^n\det(I-\lambda^{-1}BA)=\det(\lambda I-BA)\). The two monic polynomials agree for all \(\lambda\ne0\), hence identically. \(\blacksquare\)</p>
+
+<div class="box thm"><b>Theorem 3.</b> Eigenvectors belonging to <i>distinct</i> eigenvalues are linearly independent. Hence an \(n\times n\) matrix with \(n\) distinct eigenvalues has \(n\) independent eigenvectors.</div>
+<p><b>Proof.</b> Induct on the number \(k\) of eigenvectors \(v_1,\dots,v_k\) with distinct eigenvalues \(\lambda_1,\dots,\lambda_k\). \(k=1\): \(v_1\ne0\). Suppose \(\sum_{i\le k}c_iv_i=0\). Apply \(A\): \(\sum c_i\lambda_iv_i=0\). Subtract \(\lambda_k\times\)(original): \(\sum_{i<k}c_i(\lambda_i-\lambda_k)v_i=0\). By induction \(c_i(\lambda_i-\lambda_k)=0\), so \(c_i=0\) for \(i<k\). Then \(c_kv_k=0\Rightarrow c_k=0\). \(\blacksquare\)</p>
+<p><i>Stronger:</i> eigenspaces of distinct eigenvalues are independent (their sum is direct); bases of the eigenspaces, put together, remain independent.</p>
+
+<div class="box thm"><b>Theorem 4.</b> \(1\le\mu_g(\lambda)\le\mu_a(\lambda)\) for every eigenvalue \(\lambda\).</div>
+<p><b>Proof.</b> Let \(g=\dim E_\lambda\ge1\) with basis \(v_1,\dots,v_g\); extend to a basis of \(F^n\) and let \(P\) have these columns. Then \(P^{-1}AP=\begin{pmatrix}\lambda I_g&*\\0&C\end{pmatrix}\), so \(p_A(x)=(x-\lambda)^g\det(xI-C)\), and the multiplicity of \(\lambda\) is at least \(g\). \(\blacksquare\)</p>
+
+<h2>4. Computing eigenvalues and eigenvectors</h2>
+<p><b>Procedure.</b> (1) Compute \(p_A(\lambda)=\det(A-\lambda I)\) (use trace/\(S_2\)/det for \(3\times3\)). (2) Factor to find roots. (3) For each \(\lambda\), solve \((A-\lambda I)v=0\); basis of solutions = eigenvectors. (4) Check: sum of eigenvalues \(=\operatorname{tr}A\), product \(=\det A\), \(Av=\lambda v\).</p>
+
+<div class="box ex"><b>Example 1.</b> \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\).
+<details><summary>Solution</summary>\(\lambda^2-4\lambda+3=0\Rightarrow\lambda=1,3\). \(\lambda=3\): \(\begin{pmatrix}-1&1\\1&-1\end{pmatrix}v=0\Rightarrow v=(1,1)\). \(\lambda=1\): \(x+y=0\Rightarrow v=(1,-1)\). (Orthogonal, as the matrix is symmetric.)</details></div>
+
+<div class="box ex"><b>Example 2.</b> \(A=\begin{pmatrix}1&2\\4&3\end{pmatrix}\).
+<details><summary>Solution</summary>tr \(=4\), det \(=3-8=-5\): \(\lambda^2-4\lambda-5=(\lambda-5)(\lambda+1)\). \(\lambda=5\): \(\begin{pmatrix}-4&2\\4&-2\end{pmatrix}\Rightarrow v=(1,2)\). \(\lambda=-1\): \(\begin{pmatrix}2&2\\4&4\end{pmatrix}\Rightarrow v=(1,-1)\). Check \(A(1,2)=(5,10)\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 3.</b> \(A=\begin{pmatrix}2&0&0\\0&3&4\\0&4&9\end{pmatrix}\).
+<details><summary>Solution</summary>Block structure: eigenvalue 2 and eigenvalues of \(\begin{pmatrix}3&4\\4&9\end{pmatrix}\): \(\lambda^2-12\lambda+11=0\Rightarrow1,11\). Eigenvalues \(2,1,11\) (trace \(14=2+1+11\) &#10003;). Eigenvectors: \(\lambda=2\): \((1,0,0)\); \(\lambda=1\): \(\begin{pmatrix}2&4\\4&8\end{pmatrix}\Rightarrow(0,2,-1)\); \(\lambda=11\): \(\begin{pmatrix}-8&4\\4&-2\end{pmatrix}\Rightarrow(0,1,2)\).</details></div>
+
+<div class="box ex"><b>Example 4 (repeated eigenvalue, enough eigenvectors).</b> \(A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}\).
+<details><summary>Solution</summary>\(A=I+J\) with \(J\) all-ones; \(J\) has eigenvalues \(3,0,0\). So eigenvalues of \(A\): \(4,1,1\) (trace 6, det 4 &#10003;). \(\lambda=4\): \((1,1,1)\). \(\lambda=1\): \(A-I=J\), \(x+y+z=0\): two-dimensional, basis \((1,-1,0),(1,0,-1)\). \(\mu_a=\mu_g=2\) for \(\lambda=1\).</details></div>
+
+<div class="box ex"><b>Example 5 (repeated eigenvalue, deficient).</b> \(A=\begin{pmatrix}2&1\\0&2\end{pmatrix}\); and \(B=\begin{pmatrix}5&-6&-6\\-1&4&2\\3&-6&-4\end{pmatrix}\).
+<details><summary>Solution</summary>\(A\): \(\lambda=2\) twice; \(A-2I=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) has rank 1, \(\mu_g=1<\mu_a=2\): only eigenvectors \(t(1,0)\); not diagonalizable. \(B\): trace 5, \(\det B=5(-16+12)+6(4-6)-6(6-12)=-20-12+36=4\). Principal minors: \(\begin{vmatrix}5&-6\\-1&4\end{vmatrix}=14\), \(\begin{vmatrix}5&-6\\3&-4\end{vmatrix}=-20+18=-2\), \(\begin{vmatrix}4&2\\-6&-4\end{vmatrix}=-16+12=-4\); \(S_2=14-2-4=8\). \(p=\lambda^3-5\lambda^2+8\lambda-4=(\lambda-1)(\lambda-2)^2\) (check: \((\lambda-1)(\lambda^2-4\lambda+4)=\lambda^3-5\lambda^2+8\lambda-4\) &#10003;). \(\lambda=2\): \(B-2I=\begin{pmatrix}3&-6&-6\\-1&2&2\\3&-6&-6\end{pmatrix}\) rank 1, so \(\mu_g=2=\mu_a\): eigenvectors \((2,1,0),(2,0,1)\) (from \(x-2y-2z=0\)). \(\lambda=1\): \((-3,1,-3)\) (check row 3 of \(B-I\): \(3(-3)-6(1)-5(-3)=0\) &#10003;). Diagonalizable.</details></div>
+
+<div class="box ex"><b>Example 6.</b> \(A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\) over \(\mathbb R\) and over \(\mathbb C\).
+<details><summary>Solution</summary>\(\lambda^2+1=0\). No real eigenvalue (rotation by \(90^\circ\) fixes no direction). Over \(\mathbb C\): \(\lambda=\pm i\); \(\lambda=i\): \(-ix-y=0\Rightarrow v=(1,-i)\); \(\lambda=-i\): \(v=(1,i)\).</details></div>
+
+<div class="box ex"><b>Example 7 (properties).</b> A \(3\times3\) matrix has eigenvalues \(1,2,3\). Find eigenvalues of \(A^2+I\), \(A^{-1}\), \(\operatorname{adj}A\), \(\det(A^2+I)\), \(\operatorname{tr}(A^3)\).
+<details><summary>Solution</summary>\(A^2+I\): \(2,5,10\); \(\det=100\). \(A^{-1}\): \(1,\frac12,\frac13\). \(\det A=6\): \(\operatorname{adj}A\): \(6/\lambda=6,3,2\). \(\operatorname{tr}A^3=1+8+27=36\).</details></div>
+
+<div class="box ex"><b>Example 8.</b> Construct \(A\) with eigenvalue \(1\) for \((1,1)\) and \(3\) for \((1,-1)\).
+<details><summary>Solution</summary>\(A=PDP^{-1}\) with \(P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), \(D=\operatorname{diag}(1,3)\), \(P^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\). \(PD=\begin{pmatrix}1&3\\1&-3\end{pmatrix}\), \(A=\frac12\begin{pmatrix}4&-2\\-2&4\end{pmatrix}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\). Check \(A(1,1)=(1,1)\), \(A(1,-1)=(3,-3)\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 9.</b> If \(A^2=A\) (idempotent), \(A^2=I\) (involutory), \(A^k=0\) (nilpotent): possible eigenvalues?
+<details><summary>Solution</summary>\(Av=\lambda v\Rightarrow\lambda^2v=\lambda v\Rightarrow\lambda\in\{0,1\}\). \(\lambda^2=1\Rightarrow\lambda=\pm1\). \(\lambda^k=0\Rightarrow\lambda=0\) (and conversely a matrix with all eigenvalues 0 is nilpotent by Cayley&ndash;Hamilton: \(A^n=0\)).</details></div>
+
+<h2>5. The Cayley&ndash;Hamilton theorem</h2>
+<div class="box thm"><b>Theorem 5 (Cayley&ndash;Hamilton).</b> Every square matrix satisfies its own characteristic equation: if \(p_A(\lambda)=\lambda^n+c_{n-1}\lambda^{n-1}+\dots+c_0\) then \(A^n+c_{n-1}A^{n-1}+\dots+c_1A+c_0I=0\).</div>
+<p><b>Proof.</b> Let \(B(\lambda)=\operatorname{adj}(\lambda I-A)\). Its entries are cofactors of \(\lambda I-A\), polynomials of degree \(\le n-1\) in \(\lambda\); write \(B(\lambda)=B_{n-1}\lambda^{n-1}+\dots+B_1\lambda+B_0\) with constant matrices \(B_i\). By Theorem 4 of Chapter 04, \((\lambda I-A)B(\lambda)=p_A(\lambda)I\). Expand:
+\[\lambda^nB_{n-1}+\lambda^{n-1}(B_{n-2}-AB_{n-1})+\dots+\lambda(B_0-AB_1)-AB_0=\lambda^nI+c_{n-1}\lambda^{n-1}I+\dots+c_0I.\]
+Both sides are polynomials in \(\lambda\) with matrix coefficients, and \(\lambda\) is a scalar commuting with everything, so coefficients agree: \(B_{n-1}=I\), \(B_{n-2}-AB_{n-1}=c_{n-1}I\), \(\dots\), \(B_0-AB_1=c_1I\), \(-AB_0=c_0I\). Multiply the equation for \(\lambda^k\) on the left by \(A^k\) and add all of them. On the left, \(A^nB_{n-1}+A^{n-1}(B_{n-2}-AB_{n-1})+\dots+A(B_0-AB_1)-AB_0\) telescopes to \(0\); on the right we get \(A^n+c_{n-1}A^{n-1}+\dots+c_0I\). Hence \(p_A(A)=0\). \(\blacksquare\)</p>
+<div class="box note"><b>Warning.</b> The naive proof "substitute \(\lambda=A\) in \(\det(\lambda I-A)\)" is invalid (it substitutes a matrix into a scalar-valued determinant, giving \(\det(A\cdot I-A)=\det0=0\), a scalar identity, not the matrix statement).</div>
+
+<h3>Applications</h3>
+<ul>
+<li><b>Inverse:</b> if \(c_0=(-1)^n\det A\ne0\): \(A^{-1}=-\frac1{c_0}(A^{n-1}+c_{n-1}A^{n-2}+\dots+c_1I)\).</li>
+<li><b>Powers:</b> reduce \(A^m\) to a polynomial of degree \(<n\) in \(A\) (divide \(\lambda^m\) by \(p_A\); the remainder \(r(\lambda)\) gives \(A^m=r(A)\)).</li>
+<li><b>Polynomial evaluation</b> of high-degree polynomials in \(A\).</li>
+</ul>
+
+<div class="box ex"><b>Example 10.</b> For \(A=\begin{pmatrix}1&2\\3&4\end{pmatrix}\) verify C&ndash;H, find \(A^{-1}\) and \(A^4\).
+<details><summary>Solution</summary>\(p=\lambda^2-5\lambda-2\). \(A^2=\begin{pmatrix}7&10\\15&22\end{pmatrix}\); \(5A+2I=\begin{pmatrix}7&10\\15&22\end{pmatrix}\) &#10003;. \(A^{-1}=\frac12(A-5I)=\frac12\begin{pmatrix}-4&2\\3&-1\end{pmatrix}\). \(A^3=5A^2+2A=27A+10I\) (as \(A^2=5A+2I\)); \(A^4=27A^2+10A=27(5A+2I)+10A=145A+54I=\begin{pmatrix}199&290\\435&634\end{pmatrix}\). Cross-check: \((A^2)^2=\begin{pmatrix}49+150&70+220\\105+330&150+484\end{pmatrix}\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 11.</b> For \(A=\begin{pmatrix}1&0&2\\0&2&1\\2&0&3\end{pmatrix}\) find \(p_A\), verify C&ndash;H and compute \(A^{-1}\).
+<details><summary>Solution</summary>Expand along column 2: \(\det(A-\lambda I)=(2-\lambda)\big[(1-\lambda)(3-\lambda)-4\big]=(2-\lambda)(\lambda^2-4\lambda-1)\). So \(p_A(\lambda)=(\lambda-2)(\lambda^2-4\lambda-1)=\lambda^3-6\lambda^2+7\lambda+2\) (tr \(=6\); \(\det A=6-8=-2\), \(p(0)=2=-\det A\) &#10003;). \(A^2=\begin{pmatrix}5&0&8\\2&4&5\\8&0&13\end{pmatrix}\). Then \(A^2-6A+7I=\begin{pmatrix}6&0&-4\\2&-1&-1\\-4&0&2\end{pmatrix}\). By C&ndash;H, \(A(A^2-6A+7I)=-2I\), so \(A^{-1}=-\frac12(A^2-6A+7I)=\begin{pmatrix}-3&0&2\\-1&\tfrac12&\tfrac12\\2&0&-1\end{pmatrix}\). Check: row 1 of \(A\) with column 1: \(-3+0+4=1\); with column 3: \(2+0-2=0\); row 2 col 2: \(2\cdot\frac12=1\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 12.</b> \(A=\begin{pmatrix}1&1\\0&1\end{pmatrix}\): find \(A^n\) by C&ndash;H.
+<details><summary>Solution</summary>\(p=(\lambda-1)^2\Rightarrow(A-I)^2=0\). Binomial (\(I\) commutes): \(A^n=(I+N)^n=I+nN\), \(N=A-I\): \(A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}\).</details></div>
+
+<div class="box ex"><b>Example 13.</b> If \(A^2-4A+3I=0\), what can be said about the eigenvalues of \(A\)?<details><summary>Solution</summary>\(Av=\lambda v\Rightarrow(\lambda^2-4\lambda+3)v=0\Rightarrow\lambda\in\{1,3\}\). Moreover \(m_A\mid(\lambda-1)(\lambda-3)\), which has distinct roots, so \(A\) is diagonalizable (Chapter 06).</details></div>
+
+<h2>6. Minimal polynomial</h2>
+<div class="box def">The <i>minimal polynomial</i> \(m_A\) is the monic polynomial of least degree with \(m_A(A)=0\).</div>
+<div class="box thm"><b>Theorem 6.</b> (i) \(m_A\) divides every polynomial \(q\) with \(q(A)=0\), in particular \(p_A\). (ii) \(m_A\) and \(p_A\) have the same roots (the eigenvalues), though multiplicities in \(m_A\) may be smaller. (iii) Similar matrices have the same minimal polynomial.</div>
+<p><b>Proof.</b> (i) Divide: \(q=sm_A+r\), \(\deg r<\deg m_A\); \(r(A)=q(A)-s(A)m_A(A)=0\Rightarrow r=0\) by minimality. (ii) If \(Av=\lambda v\) then \(m_A(\lambda)v=m_A(A)v=0\Rightarrow m_A(\lambda)=0\). Conversely every root of \(m_A\) is a root of \(p_A\) since \(m_A\mid p_A\). (iii) \(q(P^{-1}AP)=P^{-1}q(A)P\). \(\blacksquare\)</p>
+<div class="box ex"><b>Example 14.</b> Minimal polynomial of \(\operatorname{diag}(2,2,3)\); of \(\begin{pmatrix}2&1&0\\0&2&0\\0&0&3\end{pmatrix}\); of \(2I_3\).
+<details><summary>Solution</summary>First: \(p=(\lambda-2)^2(\lambda-3)\), \(m=(\lambda-2)(\lambda-3)\) (since \((D-2I)(D-3I)=0\)). Second: \(p\) same; \((A-2I)(A-3I)\ne0\) (its \((1,2)\) entry is \(-1\); the block is a Jordan block \(J_2(2)\)), so \(m=(\lambda-2)^2(\lambda-3)\). Third: \(m=\lambda-2\). (Diagonalizable \(\iff\) \(m_A\) has distinct roots, Chapter 06.)</details></div>
+
+<h2>7. Eigenvalues of linear operators</h2>
+<p>For \(T:V\to V\), eigenvalues are those of \([T]_B\) for any basis \(B\) (well defined by Theorem 2(3)). Example: \(D=d/dx\) on \(\operatorname{span}\{e^{ax}\}\) has eigenvalue \(a\); \(D\) on \(P_n\) has only eigenvalue \(0\) (eigenvectors: constants), since the matrix is nilpotent. The transpose map on \(M_n\) has eigenvalues \(\pm1\) (symmetric/skew parts), with multiplicities \(\frac{n(n+1)}2\) and \(\frac{n(n-1)}2\).</p>
+
+<h2>8. Common mistakes and tricks</h2>
+<ul>
+<li>Eigenvectors must be non-zero; \(0\) is never an eigenvector (though \(0\) may be an eigenvalue).</li>
+<li>Use \(\det(A-\lambda I)\) vs \(\det(\lambda I-A)\) consistently (they differ by \((-1)^n\)); roots are identical.</li>
+<li>Sign errors in \(S_2\): it is the sum of principal \(2\times2\) minors (<i>cofactors</i> of diagonal entries), not products of eigenvalue pairs' negatives.</li>
+<li>Repeated roots: always compute \(\operatorname{rank}(A-\lambda I)\); \(\mu_g\) may be less than \(\mu_a\).</li>
+<li>Always verify with trace and determinant.</li>
+<li>C&ndash;H: remember the constant term is \(c_0=(-1)^n\det A\); \(A^{-1}\) uses \(-1/c_0\).</li>
+<li>Reduce high powers via the remainder of \(\lambda^m\) mod \(p_A\), not by repeated multiplication.</li>
+<li>Over \(\mathbb R\), non-real eigenvalues come in conjugate pairs for real matrices.</li>
+<li>Shortcuts: row sums constant \(s\Rightarrow s\) is an eigenvalue with eigenvector \((1,\dots,1)\); rank-1 matrix \(uv^T\) has eigenvalues \(v^Tu,0,\dots,0\).</li>
+</ul>
+
+<h2>9. Summary / formula sheet</h2>
+<div class="box"><ul>
+<li>\(Av=\lambda v,\ v\ne0\iff\det(A-\lambda I)=0\). \(p_A=\lambda^n-\operatorname{tr}A\,\lambda^{n-1}+\dots+(-1)^n\det A\).</li>
+<li>\(\sum\lambda_i=\operatorname{tr}A\); \(\prod\lambda_i=\det A\); eigenvalues of \(p(A)\): \(p(\lambda_i)\); of \(A^{-1}\): \(1/\lambda_i\); of \(\operatorname{adj}A\): \(\det A/\lambda_i\).</li>
+<li>Triangular: diagonal entries. \(A,A^T\), similar matrices, share \(p\). \(AB,BA\) share \(p\).</li>
+<li>Distinct eigenvalues \(\Rightarrow\) independent eigenvectors; \(1\le\mu_g\le\mu_a\).</li>
+<li>C&ndash;H: \(p_A(A)=0\). Minimal polynomial divides \(p_A\), same roots.</li>
+<li>\(A^{-1}=-\frac1{c_0}(A^{n-1}+c_{n-1}A^{n-2}+\dots+c_1I)\).</li>
+</ul></div>
+
+<h2>10. Practice problems (with answers)</h2>
+<ol>
+<li>Eigenvalues of \(\begin{pmatrix}2&0&0\\0&3&4\\0&4&9\end{pmatrix}\).<details><summary>Answer</summary>\(2,1,11\).</details></li>
+<li>Eigenvalues and eigenvectors of \(\begin{pmatrix}4&1\\2&3\end{pmatrix}\).<details><summary>Answer</summary>\(\lambda^2-7\lambda+10\): \(5\) with \((1,1)\); \(2\) with \((1,-2)\).</details></li>
+<li>Show a nilpotent matrix has only eigenvalue \(0\).<details><summary>Answer</summary>\(A^kv=\lambda^kv=0\Rightarrow\lambda=0\).</details></li>
+<li>Eigenvalues of the \(3\times3\) all-ones matrix.<details><summary>Answer</summary>\(3,0,0\) (rank 1, trace 3).</details></li>
+<li>Use C&ndash;H to find \(\begin{pmatrix}2&1\\5&3\end{pmatrix}^{-1}\).<details><summary>Answer</summary>\(p=\lambda^2-5\lambda+1\), so \(A^{-1}=5I-A=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}\).</details></li>
+<li>2&times;2 matrix has trace 5, determinant 6. Eigenvalues?<details><summary>Answer</summary>\(\lambda^2-5\lambda+6\): \(2,3\).</details></li>
+<li>Eigenvalues of \(A\) are \(1,-1,2\). Find those of \(A^2-2A+I\) and its determinant.<details><summary>Answer</summary>\((\lambda-1)^2\): \(0,4,1\); determinant \(0\).</details></li>
+<li>Verify C&ndash;H for \(\begin{pmatrix}1&2\\0&3\end{pmatrix}\).<details><summary>Answer</summary>\(p=\lambda^2-4\lambda+3\); \(A^2=\begin{pmatrix}1&8\\0&9\end{pmatrix}\); \(A^2-4A+3I=\begin{pmatrix}0&0\\0&0\end{pmatrix}\).</details></li>
+<li>Show \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) is not diagonalizable.<details><summary>Answer</summary>Only eigenvalue 1; \(A-I\) has rank 1, so a one-dimensional eigenspace.</details></li>
+<li>If \(A\) is invertible, show \(AB\) and \(BA\) are similar.<details><summary>Answer</summary>\(BA=A^{-1}(AB)A\).</details></li>
+<li>Find eigenvalues of \(\begin{pmatrix}1&2&3\\0&4&5\\0&0&6\end{pmatrix}\) and of its inverse.<details><summary>Answer</summary>\(1,4,6\); \(1,\frac14,\frac16\).</details></li>
+<li>Find \(A^{10}\) for \(A=\begin{pmatrix}1&0\\1&1\end{pmatrix}\).<details><summary>Answer</summary>\(A=I+N\), \(N^2=0\): \(A^{10}=I+10N=\begin{pmatrix}1&0\\10&1\end{pmatrix}\).</details></li>
+<li>If \(\lambda\) is an eigenvalue of an invertible matrix \(A\), prove \(\lambda^{-1}\) is an eigenvalue of \(A^{-1}\), with the same eigenvector.<details><summary>Answer</summary>\(Av=\lambda v\Rightarrow v=\lambda A^{-1}v\Rightarrow A^{-1}v=\lambda^{-1}v\).</details></li>
+<li>Characteristic polynomial of the \(2\times2\) matrix \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\) and condition for real eigenvalues.<details><summary>Answer</summary>\(\lambda^2-(a+d)\lambda+(ad-bc)\); real iff \((a-d)^2+4bc\ge0\).</details></li>
+</ol>
+
+<h2>11. UPSC-style (PYQ-pattern) questions</h2>
+<p><i>Written in the pattern of Mains questions; not reproductions of any specific year's paper.</i></p>
+
+<div class="box ex"><b>Q1.</b> State and prove the Cayley&ndash;Hamilton theorem. Verify it for \(A=\begin{pmatrix}1&0&2\\0&2&1\\2&0&3\end{pmatrix}\) and hence find \(A^{-1}\).
+<details><summary>Solution</summary>Theorem 5 and Example 11. Verification: \(A^3=A\cdot A^2=\begin{pmatrix}1&0&2\\0&2&1\\2&0&3\end{pmatrix}\begin{pmatrix}5&0&8\\2&4&5\\8&0&13\end{pmatrix}=\begin{pmatrix}21&0&34\\12&8&23\\34&0&55\end{pmatrix}\). Then \(A^3-6A^2+7A+2I\): entry (1,1): \(21-30+7+2=0\); (1,3): \(34-48+14=0\); (2,2): \(8-24+14+2=0\); (2,3): \(23-30+7=0\); (3,3): \(55-78+21+2=0\); (2,1): \(12-12+0=0\); (3,1): \(34-48+14=0\); the remaining entries are 0. &#10003;</details></div>
+
+<div class="box ex"><b>Q2.</b> Find the eigenvalues and eigenvectors of \(A=\begin{pmatrix}2&-1&1\\-1&2&-1\\1&-1&2\end{pmatrix}\). Using Cayley&ndash;Hamilton compute \(A^{-1}\).
+<details><summary>Solution</summary>tr \(=6\); \(S_2=(4-1)+(4-1)+(4-1)=9\); \(\det A=2(4-1)+1(-2+1)+1(1-2)=6-1-1=4\). \(p=\lambda^3-6\lambda^2+9\lambda-4=(\lambda-1)^2(\lambda-4)\). \(\lambda=4\): \(A-4I=\begin{pmatrix}-2&-1&1\\-1&-2&-1\\1&-1&-2\end{pmatrix}\); \(v=(1,-1,1)\) (check rows: \(-2+1+1=0,\ -1+2-1=0,\ 1+1-2=0\)). \(\lambda=1\): \(A-I\) has rows \((1,-1,1),(-1,1,-1),(1,-1,1)\): rank 1, solutions of \(x-y+z=0\): \((1,1,0),(0,1,1)\). \(A^2=\begin{pmatrix}6&-5&5\\-5&6&-5\\5&-5&6\end{pmatrix}\). By C&ndash;H \(A^3-6A^2+9A-4I=0\Rightarrow A(A^2-6A+9I)=4I\), so \(A^{-1}=\frac14(A^2-6A+9I)=\frac14\begin{pmatrix}3&1&-1\\1&3&1\\-1&1&3\end{pmatrix}\). (Check: row 1 of \(A\) times column 1 of this: \(6-1-1=4\); times column 2: \(2-3+1=0\).)</details></div>
+
+<div class="box ex"><b>Q3.</b> Prove that eigenvectors corresponding to distinct eigenvalues are linearly independent.
+<details><summary>Solution</summary>Theorem 3.</details></div>
+
+<div class="box ex"><b>Q4.</b> Let \(A,B\) be \(n\times n\). Prove that \(AB\) and \(BA\) have the same eigenvalues. Are their eigenvectors the same?
+<details><summary>Solution</summary>Non-zero \(\lambda\): \(ABv=\lambda v\Rightarrow BA(Bv)=\lambda(Bv)\), \(Bv\ne0\) since \(ABv\neq0\). \(\lambda=0\) is an eigenvalue of \(AB\) iff \(\det AB=0\) iff \(\det BA=0\). Eigenvectors differ: \(A=\begin{pmatrix}0&1\\0&0\end{pmatrix}\), \(B=\begin{pmatrix}0&0\\1&0\end{pmatrix}\): \(AB=\operatorname{diag}(1,0)\), \(BA=\operatorname{diag}(0,1)\); same eigenvalues \(\{0,1\}\), eigenvector for \(1\) is \(e_1\) vs \(e_2\).</details></div>
+
+<div class="box ex"><b>Q5.</b> Let \(A\) be a \(3\times3\) matrix with eigenvalues \(1,2,-2\). Find \(\det(\operatorname{adj}(A)+3A^{-1}+I)\)? (Hint: eigenvalues of this matrix.) Also find \(\operatorname{tr}(A^2)\).
+<details><summary>Solution</summary>\(\det A=-4\). \(\operatorname{adj}A=\det A\cdot A^{-1}=-4A^{-1}\), so \(\operatorname{adj}A+3A^{-1}+I=-A^{-1}+I\), eigenvalues \(1-\frac1\lambda\): \(0,\ \frac12,\ \frac32\). Determinant \(0\). \(\operatorname{tr}A^2=1+4+4=9\).</details></div>
+
+<div class="box ex"><b>Q6.</b> Find all eigenvalues and eigenvectors of \(B=\begin{pmatrix}5&-6&-6\\-1&4&2\\3&-6&-4\end{pmatrix}\). Does \(B\) have three independent eigenvectors?
+<details><summary>Solution</summary>Example 5: eigenvalues \(1,2,2\); eigenvectors \((-3,1,-3)\) for \(1\); \((2,1,0),(2,0,1)\) for \(2\). The three are independent (\(\det\begin{pmatrix}-3&2&2\\1&1&0\\-3&0&1\end{pmatrix}=-3(1)-2(1)+2(3)=1\ne0\)). Yes.</details></div>
+
+<div class="box ex"><b>Q7.</b> If \(A\) is a \(2\times2\) real matrix with \(A^2=-I\), show that \(A\) has no real eigenvalue and that its eigenvalues are \(\pm i\); give an example.
+<details><summary>Solution</summary>\(\lambda^2=-1\) for any eigenvalue \(\lambda\): not real. Complex eigenvalues of a real matrix come in conjugate pairs, so \(\{i,-i\}\). Example: \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\).</details></div>
+
+<div class="box ex"><b>Q8.</b> Using the Cayley&ndash;Hamilton theorem, compute \(2A^5-3A^4+A^2-4I\) where \(A=\begin{pmatrix}1&2\\-1&3\end{pmatrix}\).
+<details><summary>Solution</summary>tr \(=4\), det \(=3+2=5\); \(p=\lambda^2-4\lambda+5\). Divide \(2\lambda^5-3\lambda^4+\lambda^2-4\) by \(\lambda^2-4\lambda+5\): \(2\lambda^5-3\lambda^4\): subtract \(2\lambda^3(\lambda^2-4\lambda+5)=2\lambda^5-8\lambda^4+10\lambda^3\) giving \(5\lambda^4-10\lambda^3+\lambda^2-4\). Subtract \(5\lambda^2p=5\lambda^4-20\lambda^3+25\lambda^2\): \(10\lambda^3-24\lambda^2-4\). Subtract \(10\lambda p=10\lambda^3-40\lambda^2+50\lambda\): \(16\lambda^2-50\lambda-4\). Subtract \(16p=16\lambda^2-64\lambda+80\): remainder \(14\lambda-84\). Hence the expression \(=14A-84I=\begin{pmatrix}14-84&28\\-14&42-84\end{pmatrix}=\begin{pmatrix}-70&28\\-14&-42\end{pmatrix}\).</details></div>
+
+<hr>
+<div class="nav">
+<a href="04-matrices-linear-systems.html">&larr; Prev: 04. Matrices and linear systems</a>
+<a href="06-canonical-forms.html">Next: 06. Canonical forms &rarr;</a>
+</div>
+</body></html>

@@ -1,0 +1,348 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logical Reasoning and Syllogisms (CSAT)</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<p><a href="index.html">&larr; CSAT index</a></p>
+<h1>2. Logical Reasoning: Syllogisms, Statements, Assumptions, Arguments, Course of Action</h1>
+<div class="box"><b>Syllabus coverage.</b><br>
+<b>Prelims Paper II (CSAT), qualifying:</b> logical reasoning and analytical ability; decision-making and problem-solving; general mental ability. This chapter covers syllogisms with Venn diagrams (all / some / no), statement-conclusion, conditional logic, statement-assumption, statement-argument, course of action, and logical deduction with small numbers.<br>
+<b>Scope note:</b> all questions below are original and UPSC-style, not past papers. Arrangements, puzzles, directions and blood relations are in chapter 03.</div>
+
+<h2>Part A &ndash; Exam Pattern and Weightage</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Paper</td><td>80 questions, 200 marks, 120 minutes; negative marking one-third; qualifying 33% = 66 marks</td></tr>
+<tr><td>Logical reasoning share</td><td>Typically a modest block, roughly 5&ndash;15 questions depending on the year (indicative; verify against recent papers). Pure syllogism "conclusion follows" sets have appeared less often in recent years than in the early CSAT papers, but statement-inference and "which must be true" items remain</td></tr>
+<tr><td>Typical formats</td><td>(1) Two or three statements, then "which conclusion(s) follow"; (2) statement with assumptions I and II; (3) statement with arguments; (4) statement with courses of action; (5) a short paragraph of conditions followed by "which must be true"; (6) truth-teller and counting problems</td></tr>
+<tr><td>Answer codes</td><td>"I only", "II only", "both I and II", "neither I nor II" (sometimes "either I or II")</td></tr>
+<tr><td>Difficulty</td><td>Easy to moderate. This is the section where a mathematically trained aspirant should lose almost nothing</td></tr>
+</table>
+<div class="note"><b>Target.</b> 90&ndash;95% accuracy here. With 8&ndash;10 questions that is 20&ndash;25 marks, which together with numeracy builds the 66-mark safety floor before comprehension is even touched.</div>
+
+<h2>Part B &ndash; Concepts and Techniques</h2>
+<h3>1. The four standard statements</h3>
+<div class="def"><b>Forms.</b><br>
+<b>A (universal affirmative):</b> All S are P. S is inside P.<br>
+<b>E (universal negative):</b> No S is P. S and P do not overlap.<br>
+<b>I (particular affirmative):</b> Some S are P. At least one S is P. "Some" means at least one, and may be all.<br>
+<b>O (particular negative):</b> Some S are not P. At least one S lies outside P.</div>
+<pre>
+ All S are P          No S is P            Some S are P
+ +--------------+     +-----+  +-----+     +---------+--------+
+ |  P  (  S  )  |     |  S  |  |  P  |     |    S   (X)  P    |   (circles overlap;
+ +--------------+     +-----+  +-----+     +---------+--------+    X = common part)
+ S entirely in P      no overlap           S and P overlap; special cases:
+                                           S may equal P, S may be inside P,
+                                           P may be inside S
+ Some S are not P
+ S has a part outside P. P may be wholly outside S, or overlap S, or be inside S.
+</pre>
+<h3>2. Conversion (swapping subject and predicate)</h3>
+<table>
+<tr><th>Statement</th><th>Converse</th><th>Valid?</th></tr>
+<tr><td>All S are P</td><td>Some P are S</td><td>Valid (partial). "All P are S" is NOT valid</td></tr>
+<tr><td>No S is P</td><td>No P is S</td><td>Valid (complete)</td></tr>
+<tr><td>Some S are P</td><td>Some P are S</td><td>Valid</td></tr>
+<tr><td>Some S are not P</td><td>none</td><td>Not valid. "Some P are not S" does not follow</td></tr>
+</table>
+<p><b>Implication convention.</b> "All S are P" is taken to imply "Some S are P" (classes are non-empty); "No S is P" is taken to imply "Some S are not P". Exam keys follow this convention. Where an answer below depends on it, it is stated.</p>
+<h3>3. Two-premise results (middle term M)</h3>
+<p>Use these as a shortcut; confirm with a diagram whenever in doubt.</p>
+<table>
+<tr><th>Premise 1</th><th>Premise 2</th><th>Definite conclusion</th></tr>
+<tr><td>All A are B</td><td>All B are C</td><td>All A are C; Some C are A</td></tr>
+<tr><td>All A are B</td><td>No B is C</td><td>No A is C; No C is A</td></tr>
+<tr><td>Some A are B</td><td>All B are C</td><td>Some A are C; Some C are A</td></tr>
+<tr><td>Some A are B</td><td>No B is C</td><td>Some A are not C</td></tr>
+<tr><td>No A is B</td><td>All B are C</td><td>Some C are not A</td></tr>
+<tr><td>No A is B</td><td>Some B are C</td><td>Some C are not A</td></tr>
+<tr><td>All A are B</td><td>Some B are C</td><td>None (A and C may not meet)</td></tr>
+<tr><td>All A are B</td><td>All C are B</td><td>None (both inside B, but A and C may be apart)</td></tr>
+<tr><td>Some A are B</td><td>Some B are C</td><td>None</td></tr>
+<tr><td>No A is B</td><td>No B is C</td><td>None</td></tr>
+<tr><td>All A are B</td><td>Some B are not C</td><td>None</td></tr>
+<tr><td>Some A are not B</td><td>All B are C</td><td>None</td></tr>
+</table>
+<div class="note"><b>Why "None" so often?</b> A conclusion about A and C needs the middle term B to link them. If B is a common container (both inside B) or two partial overlaps ("some, some") the link is lost. Remember: <b>two particulars give nothing; two negatives give nothing; a particular first premise with a universal affirmative second gives a particular.</b></div>
+<h3>4. The universal method: draw every possible diagram</h3>
+<ol>
+<li>Draw the premises in the <b>loosest</b> way. Where "some" or "all" allows several arrangements, draw each.</li>
+<li>A conclusion <b>follows</b> only if it is true in <b>every</b> diagram. A conclusion that is true in some diagram only is a <b>possibility</b>, not a definite conclusion.</li>
+<li>A conclusion that contradicts the premises is false in every diagram.</li>
+<li>Common mistake: drawing only the tidy diagram. For "Some A are B; Some B are C", always draw the case where A and C are disjoint.</li>
+</ol>
+<pre>
+ Some A are B; Some B are C. Is "Some A are C" definite?
+
+ Diagram 1: A and C meet in B          Diagram 2: A and C apart
+   A ( [B] ) C                           (A [B] C)  with A and C not touching:
+   overlap exists                        A touches B on the left, C touches B on the right,
+                                         A and C have no common part.
+ True in 1, false in 2 => does NOT follow (it is only possible).
+</pre>
+<h3>5. Special statement forms</h3>
+<table>
+<tr><th>English</th><th>Logical form</th></tr>
+<tr><td>Only A are B</td><td>All B are A</td></tr>
+<tr><td>No one except A is B</td><td>All B are A</td></tr>
+<tr><td>A few / several / most / some A are B</td><td>Some A are B (treat "most" as "some" unless the question asks for a majority)</td></tr>
+<tr><td>All A are B except C</td><td>Treat with care; usually "All A other than C are B"</td></tr>
+<tr><td>Every A is B</td><td>All A are B</td></tr>
+<tr><td>Any A is B</td><td>All A are B</td></tr>
+</table>
+<h3>6. Either-or (complementary pair)</h3>
+<p>Two conclusions that are exhaustive and cannot both be true, but one of which must be true, form an <b>either-or</b> pair. Standard pairs: <b>"Some S are P" and "No S is P"</b>; <b>"All S are P" and "Some S are not P"</b>. The rule applies when neither conclusion follows individually but the premise leaves no third case. It does not apply to "All S are P" and "No S is P" (both could be false).</p>
+<h3>7. Conditional logic (use it for "which must be true")</h3>
+<div class="def"><b>If P then Q.</b> Valid: <b>P therefore Q</b> (modus ponens); <b>not Q therefore not P</b> (contrapositive). Invalid: <b>Q therefore P</b> (affirming the consequent); <b>not P therefore not Q</b> (denying the antecedent).</div>
+<table>
+<tr><th>English</th><th>Form</th></tr>
+<tr><td>P only if Q</td><td>If P then Q</td></tr>
+<tr><td>P if Q</td><td>If Q then P</td></tr>
+<tr><td>P if and only if Q</td><td>Both directions</td></tr>
+<tr><td>Unless P, Q</td><td>If not P then Q (equivalently: if not Q then P)</td></tr>
+<tr><td>Only if P can Q happen</td><td>If Q then P</td></tr>
+<tr><td>P is necessary for Q</td><td>If Q then P</td></tr>
+<tr><td>P is sufficient for Q</td><td>If P then Q</td></tr>
+<tr><td>No Q without P</td><td>If Q then P</td></tr>
+</table>
+<p>Mathematical parallel: "if n is divisible by 6 then n is divisible by 3" is true, its converse is false (n = 9), and its contrapositive is true. A single counter-example kills a "must be true" claim.</p>
+
+<h3>8. Statement and assumption</h3>
+<ul>
+<li>An assumption is something that is <b>taken for granted</b> by the speaker for the statement to make sense. It is hidden, supportive and needed.</li>
+<li><b>Negation test:</b> deny the assumption; if the speaker's plan or claim becomes pointless, it was assumed.</li>
+<li>Accept: mild, feasibility-type or motivation-type assumptions ("the people will respond", "the scheme can be implemented", "the problem exists").</li>
+<li>Reject: extreme words (all, always, never, only), outside facts, consequences of the statement (these are conclusions), and moral judgements not implied.</li>
+<li>Do not confuse with <b>inference</b>: an inference follows <i>from</i> the statement; an assumption lies <i>behind</i> it.</li>
+</ul>
+<h3>9. Statement and argument</h3>
+<ul>
+<li>A <b>strong</b> argument is relevant, specific, of national or practical importance, and logically linked to the question.</li>
+<li>A <b>weak</b> argument is irrelevant, rests on sentiment, popularity or trivia, uses an extreme universal, or merely restates the question, or relies on a different issue.</li>
+<li>Each argument is judged on its own. Both can be strong; both can be weak. The "Yes" or "No" side does not matter; only the reason does.</li>
+<li>An argument that compares with another country or past practice alone ("others do it") is usually weak, because it gives no reason relevant here.</li>
+</ul>
+<h3>10. Statement and course of action</h3>
+<ul>
+<li>A course of action is a step to <b>remedy a problem or improve a situation</b>.</li>
+<li>Follows if it is practical, relevant, proportionate and addresses the cause or the effect directly. Immediate relief plus long-term remedy is usually acceptable.</li>
+<li>Does not follow if it is drastic, impractical, punitive without inquiry, shifts blame, or is unrelated.</li>
+<li>Information the statement lacks can often be obtained by "investigation" or "inquiry" type actions, which are rarely wrong when the cause is unknown.</li>
+</ul>
+<h3>11. Counting with sets (your mathematics advantage)</h3>
+<p>For two sets, |A &cup; B| = |A| + |B| &minus; |A &cap; B|. If everyone belongs to at least one: minimum overlap = |A| + |B| &minus; N; maximum overlap = min(|A|, |B|). For three sets, inclusion-exclusion; for "at least / at most" questions, extreme values occur when sets are nested or as disjoint as possible.</p>
+
+<h2>Part C &ndash; Worked Examples</h2>
+<p>Open the answer only after drawing your own diagram.</p>
+
+<h3>Syllogisms</h3>
+<div class="ex"><b>Example 1.</b> Statements: All cats are animals. All animals are mortal. Conclusions: I. All cats are mortal. II. Some mortal beings are cats.<br>
+<details><summary>Answer</summary><b>Both follow.</b> Chain of A statements: Cats inside animals inside mortal. I is the direct result. II is the converse of "All cats are mortal" (All S are P gives Some P are S).<pre>
+ ( mortal ( animals ( cats ) ) )
+</pre></details></div>
+
+<div class="ex"><b>Example 2.</b> Statements: All A are B. Some B are C. Conclusions: I. Some A are C. II. Some C are A.<br>
+<details><summary>Answer</summary><b>Neither follows.</b> Draw A inside B. The C part of B may lie in the portion of B outside A. Then A and C are disjoint. Both conclusions fail in that diagram. (They are possibilities only.)<pre>
+ B: [ (A)   ...   {C overlaps B only in this right part} ]
+</pre></details></div>
+
+<div class="ex"><b>Example 3.</b> Statements: Some A are B. All B are C. Conclusions: I. Some A are C. II. All A are C.<br>
+<details><summary>Answer</summary><b>I only.</b> The A that are B lie in B, which lies in C, so some A are C. II fails: the rest of A (outside B) need not be in C.</details></div>
+
+<div class="ex"><b>Example 4.</b> Statements: No A is B. Some B are C. Conclusions: I. Some C are not A. II. No C is A.<br>
+<details><summary>Answer</summary><b>I only.</b> The C that are B cannot be A (as B is disjoint from A), so some C are not A. II fails: C also has parts outside B which might overlap A.</details></div>
+
+<div class="ex"><b>Example 5.</b> Statements: All A are B. No B is C. Conclusions: I. No A is C. II. All C are B.<br>
+<details><summary>Answer</summary><b>I only.</b> A is inside B, B is disjoint from C, so A is disjoint from C. II is false: C is outside B (disjoint), so C cannot be inside B.</details></div>
+
+<div class="ex"><b>Example 6.</b> Statements: All A are B. Some B are C. No C is D. Conclusions: I. Some B are not D. II. Some A are not D.<br>
+<details><summary>Answer</summary><b>I only.</b> From "Some B are C" and "No C is D": Some B are not D (table row: Some, No gives Some are not). For II, construct a counter-model: let A be a part of B that is also D but not C. Then every premise holds (A inside B; some of B is C; C and D disjoint), yet all A are D. So II does not follow.</details></div>
+
+<div class="ex"><b>Example 7 (either-or).</b> Statement: Some A are B. Conclusions: I. All A are B. II. Some A are not B. Which option is correct: (a) I only (b) II only (c) either I or II (d) neither?<br>
+<details><summary>Answer</summary><b>(c).</b> Given only that some A are B, either all of A is in B or part of A is outside B. Neither is definite alone, but together they exhaust the cases and exclude each other. Either-or applies.</details></div>
+
+<div class="ex"><b>Example 8 (possibility).</b> Statement: All A are B. Is "Some B are not A" definite or possible?<br>
+<details><summary>Answer</summary><b>Possible, not definite.</b> If B equals A, then all B are A. If B is larger than A, some B are not A. So it holds in one diagram only. A question that asks "is it possible" accepts it; "must be true" rejects it.</details></div>
+
+<div class="ex"><b>Example 9.</b> Statements: All doctors are graduates. Some graduates are teachers. Conclusions: I. Some doctors are teachers. II. Some teachers are graduates.<br>
+<details><summary>Answer</summary><b>II only.</b> II is the converse of the second statement. I is the (All, Some) row: no conclusion.</details></div>
+
+<div class="ex"><b>Example 10.</b> Statements: All pens are books. All books are boxes. All boxes are bags. Conclusions: I. All pens are bags. II. Some bags are books. III. Some bags are pens.<br>
+<details><summary>Answer</summary><b>All three follow.</b> Nest: pens in books in boxes in bags. I is transitivity. II and III are converses (All S are P gives Some P are S) of "All books are bags" and "All pens are bags".</details></div>
+
+<div class="ex"><b>Example 11.</b> Statements: No fish is a bird. All birds are flyers. Conclusion: Some flyers are not fish.<br>
+<details><summary>Answer</summary><b>Follows.</b> Row "No A is B; All B are C" gives "Some C are not A". Birds lie inside flyers and are outside fish, so those flyers are not fish.</details></div>
+
+<div class="ex"><b>Example 12 ("Only").</b> Statements: Only engineers are managers. Some managers are tall. Conclusion: Some engineers are tall.<br>
+<details><summary>Answer</summary><b>Follows.</b> "Only engineers are managers" means All managers are engineers. Some tall persons are managers; these managers are engineers; so some engineers are tall. Row: Some, All gives Some.</details></div>
+
+<div class="ex"><b>Example 13 (Venn relationships).</b> Which diagram represents Doctors, Surgeons, Humans?<br>
+<details><summary>Answer</summary>Three nested circles: Surgeons inside Doctors inside Humans. Every surgeon is a doctor, every doctor is human.</details></div>
+
+<div class="ex"><b>Example 14.</b> Represent Cats, Dogs, Pets.<br>
+<details><summary>Answer</summary>Cats and Dogs are two separate circles (no cat is a dog). The Pets circle overlaps each partly: some cats and some dogs are pets, but not all, and pets include other animals. Diagram: two disjoint circles, each cutting into a large third circle (not enclosed).</details></div>
+
+<div class="ex"><b>Example 15.</b> Represent Women, Mothers, Teachers.<br>
+<details><summary>Answer</summary>Mothers are inside Women. Teachers overlap with Women (some women are teachers) and also include men, so the Teachers circle is partly outside Women. Teachers and Mothers overlap (some mothers are teachers), the overlap lying inside Women.</details></div>
+
+<h3>Conditional logic, deduction and counting</h3>
+<div class="ex"><b>Example 16.</b> "If it rains, the match is cancelled." The match was not cancelled. What follows?<br>
+<details><summary>Answer</summary>It did not rain. Contrapositive of (rain then cancelled) is (not cancelled then no rain).</details></div>
+
+<div class="ex"><b>Example 17.</b> "If it rains, the match is cancelled." The match was cancelled. Did it rain?<br>
+<details><summary>Answer</summary>Cannot say. Affirming the consequent is a fallacy; the match may have been cancelled for another reason (a strike, a pitch problem).</details></div>
+
+<div class="ex"><b>Example 18.</b> "Unless you revise, you will not pass." Meena passed. What follows?<br>
+<details><summary>Answer</summary>Meena revised. "Unless R, not P" means "if not R then not P"; its contrapositive is "if P then R". Note that revising does not guarantee passing.</details></div>
+
+<div class="ex"><b>Example 19.</b> All who work hard succeed. Meena did not succeed. Conclusion?<br>
+<details><summary>Answer</summary>Meena did not work hard. (Hard work implies success, so no success implies no hard work.)</details></div>
+
+<div class="ex"><b>Example 20.</b> "Only those who have cleared Prelims can sit for Mains." Rahul sat for Mains. Conclusion?<br>
+<details><summary>Answer</summary>Rahul cleared Prelims. "Only A can B" gives "if B then A". The converse, that clearing Prelims guarantees a Mains sitting, is not given (he may skip).</details></div>
+
+<div class="ex"><b>Example 21 (truth-tellers).</b> A says "B lies." B says "C lies." C says "A and B both lie." Who tell the truth?<br>
+<details><summary>Answer</summary><b>Only B.</b> Suppose C is truthful. Then A and B both lie. A lying means B does not lie. Contradiction with B lying. So C lies; therefore it is false that both A and B lie, so at least one is truthful. Suppose A is truthful: B lies, so "C lies" is false, so C is truthful, contradicting C lying. So A lies; then "B lies" is false, so B is truthful. Check: B truthful makes "C lies" true (C lies, fine). A lies, C lies, B truthful: consistent.</details></div>
+
+<div class="ex"><b>Example 22 (counting).</b> Of 100 aspirants, 60 read a newspaper daily and 70 attempt a mock test daily. Everyone does at least one. Least and greatest number doing both?<br>
+<details><summary>Answer</summary>Union = 100, so both = 60 + 70 &minus; 100 = 30 at least. At most 60 (all newspaper readers also attempt mocks). Least 30, greatest 60.</details></div>
+
+<div class="ex"><b>Example 23 (counting with neither).</b> In a class of 40, 25 play football, 20 play cricket and 5 play neither. How many play both?<br>
+<details><summary>Answer</summary>Playing at least one = 40 &minus; 5 = 35. Both = 25 + 20 &minus; 35 = 10.</details></div>
+
+<div class="ex"><b>Example 24 (what must be true).</b> Statements: (i) Every member of the committee is a lawyer. (ii) Some lawyers are economists. (iii) No economist is a politician. Which must be true? (a) Some committee members are economists. (b) Some lawyers are not politicians. (c) No committee member is a politician. (d) All economists are on the committee.<br>
+<details><summary>Answer</summary><b>(b).</b> Some lawyers are economists and no economist is a politician, so those lawyers are not politicians: row "Some A are B, No B is C" gives Some A are not C. (a) fails: the economist-lawyers may lie outside the committee. (c) fails: other lawyers may be politicians. (d) is not stated.</details></div>
+
+<h3>Statement and assumption</h3>
+<div class="ex"><b>Example 25.</b> Statement: "The government has decided to give free bicycles to girl students of Class IX in rural areas to improve their attendance." Assumptions: I. Lack of transport is a reason for low attendance of rural girls. II. All the girls will use the bicycles.<br>
+<details><summary>Answer</summary><b>I only.</b> The scheme makes sense only if transport is a barrier (negation test: if it is not, bicycles would not help). II uses "all", an extreme that the plan does not need.</details></div>
+
+<div class="ex"><b>Example 26.</b> Statement: An advertisement says "Use Brand X toothpaste for healthy gums." Assumptions: I. People want healthy gums. II. People read advertisements.<br>
+<details><summary>Answer</summary><b>Both are implicit.</b> The advertiser presumes the benefit is attractive (I) and that the message will be seen (II). Without either, the advertisement would be pointless.</details></div>
+
+<div class="ex"><b>Example 27.</b> Statement: "From next month all employees must carry identity cards inside the office." Assumptions: I. Employees can obtain identity cards before the date. II. Without identity cards no unauthorised person can ever enter.<br>
+<details><summary>Answer</summary><b>I only.</b> The order presumes feasibility. II is an extreme ("no ... ever") and a purpose the order does not need to assume.</details></div>
+
+<h3>Statement and argument</h3>
+<div class="ex"><b>Example 28.</b> "Should the government ban plastic bags?" I. Yes, they clog drains and harm animals. II. No, some people like using them.<br>
+<details><summary>Answer</summary>I is <b>strong</b>: a direct, substantial public-interest reason. II is <b>weak</b>: personal preference is not a sufficient reason against a public-welfare measure.</details></div>
+
+<div class="ex"><b>Example 29.</b> "Should the State fund conservation of heritage monuments?" I. Yes, they are part of national identity and draw tourism revenue. II. No, because monuments are old.<br>
+<details><summary>Answer</summary>I strong; II weak (age is irrelevant to whether conservation is desirable; it even supports it).</details></div>
+
+<h3>Course of action</h3>
+<div class="ex"><b>Example 30.</b> Statement: Many accidents occur at an unguarded railway crossing near a village. Courses: I. Install a guarded gate or build an underpass or overbridge. II. Close the railway line.<br>
+<details><summary>Answer</summary><b>I only.</b> It addresses the cause proportionately. II is drastic and impractical.</details></div>
+
+<div class="ex"><b>Example 31.</b> Statement: A fire in a crowded market killed twelve people because exits were blocked. Courses: I. Audit fire safety in all major markets and clear obstructions. II. Ban all markets.<br>
+<details><summary>Answer</summary><b>I only.</b> II is an extreme overreaction.</details></div>
+
+<div class="ex"><b>Example 32.</b> Statement: A town faces acute shortage of drinking water in summer. Courses: I. Arrange tankers immediately and plan long-term augmentation of supply. II. Ask residents to migrate.<br>
+<details><summary>Answer</summary><b>I only.</b> Relief now plus a long-term remedy. II shifts the burden to citizens.</details></div>
+
+<h2>Part D &ndash; Common Traps</h2>
+<ul>
+<li><b>Using the real world.</b> "Some dogs are cats" is false in reality, but in a syllogism the premise is accepted as true. Do not correct premises.</li>
+<li><b>Converting "All S are P" fully.</b> "All P are S" does not follow; only "Some P are S".</li>
+<li><b>Drawing one tidy diagram.</b> A conclusion must hold in every diagram, so draw the loosest ones.</li>
+<li><b>Two "some"s or two negatives.</b> Never produce a definite conclusion.</li>
+<li><b>Treating "possible" as "definite".</b> Read the stem: "must follow" versus "can be true".</li>
+<li><b>Either-or misuse.</b> Applies only to a complementary pair with a single common subject and predicate, and only when neither follows by itself.</li>
+<li><b>Assumption versus conclusion.</b> A consequence of the statement is not an assumption.</li>
+<li><b>Choosing an argument by agreement.</b> You may like the "No" view; if its reason is trivial, it is weak.</li>
+<li><b>Extreme words</b> in assumptions and arguments ("all", "always", "every", "never", "any") usually mark the weaker choice.</li>
+<li><b>Affirming the consequent</b> ("it was cancelled, so it rained") and <b>denying the antecedent</b> ("it did not rain, so it was not cancelled").</li>
+<li><b>Not checking "Neither".</b> Syllogism keys often end up at "neither follows". Do not hunt for a conclusion that is not there.</li>
+</ul>
+
+<h2>Part E &ndash; Timed Practice Set (original, UPSC-style)</h2>
+<p><b>28 questions, 35 minutes.</b> Score: correct &times; 2.5 minus wrong &times; 0.83. Aim for 25 or more correct. Draw a diagram for every syllogism before choosing.</p>
+<p><b>Q1.</b> Statements: All poets are dreamers. Some dreamers are teachers. Conclusions: I. Some poets are teachers. II. Some teachers are dreamers.<br>(a) I only (b) II only (c) Both I and II (d) Neither I nor II</p>
+<p><b>Q2.</b> Statements: No cow is a horse. All horses are animals. Conclusions: I. Some animals are not cows. II. No cow is an animal.<br>(a) I only (b) II only (c) Both I and II (d) Neither I nor II</p>
+<p><b>Q3.</b> Statements: Some pens are books. All books are tables. No table is a chair. Conclusions: I. Some pens are tables. II. Some books are not chairs. III. No pen is a chair. IV. Some tables are pens.<br>(a) I and II only (b) I, II and IV only (c) III and IV only (d) All four</p>
+<p><b>Q4.</b> Statements: All A are B. All C are B. Conclusions: I. All A are C. II. Some A are C.<br>(a) I only (b) II only (c) Both I and II (d) Neither I nor II</p>
+<p><b>Q5.</b> Statements: Only teachers are scholars. Some scholars are writers. Conclusions: I. Some teachers are writers. II. All writers are teachers.<br>(a) I only (b) II only (c) Both I and II (d) Neither I nor II</p>
+<p><b>Q6.</b> Statements: Some A are B. Some B are C. Some C are D. Conclusions: I. Some A are C. II. Some B are D. III. Some A are D.<br>(a) I only (b) II only (c) I and II only (d) None follows</p>
+<p><b>Q7.</b> Statements: All metals are conductors. Some conductors are liquids. No liquid is a solid. Conclusions: I. Some metals are liquids. II. Some conductors are not solids.<br>(a) I only (b) II only (c) Both I and II (d) Neither I nor II</p>
+<p><b>Q8.</b> Statement: Some bags are boxes. Conclusions: I. All bags are boxes. II. Some bags are not boxes.<br>(a) Only I follows (b) Only II follows (c) Either I or II follows (d) Neither follows</p>
+<p><b>Q9.</b> Statements: All men are mortal. Some mortals are wise. Conclusions: I. Some men are wise. II. No man is wise.<br>(a) Only I follows (b) Only II follows (c) Both follow (d) Either I or II follows</p>
+<p><b>Q10.</b> Which diagram best represents Cats, Dogs and Pets?<br>(a) Three nested circles. (b) Three disjoint circles. (c) Two disjoint circles (cats, dogs), each partially overlapping a third circle (pets). (d) Cats and dogs overlapping, both inside pets.</p>
+<p><b>Q11.</b> If a number is divisible by 6, it is divisible by 3. A number N is not divisible by 3. Which is certainly true?<br>(a) N is divisible by 6. (b) N is not divisible by 6. (c) N may or may not be divisible by 6. (d) N is divisible by 2.</p>
+<p><b>Q12.</b> If it is a holiday, Sita goes to the temple. Sita went to the temple. Which must be true?<br>(a) It was a holiday. (b) It was not a holiday. (c) She goes to the temple only on holidays. (d) None of these can be concluded for certain.</p>
+<p><b>Q13.</b> "Nobody may enter the hall without a ticket." Ravi entered the hall, and the rule was obeyed. Which is certain?<br>(a) Ravi had a ticket. (b) Ravi is an official. (c) All ticket-holders entered. (d) The hall was full.</p>
+<p><b>Q14.</b> "Unless the dam is repaired, the villages will be flooded." The villages were not flooded. Which follows?<br>(a) The dam was repaired. (b) The dam was not repaired. (c) There was no rain. (d) Nothing can be concluded.</p>
+<p><b>Q15.</b> Two persons P and Q, each is either always truthful or always lies. P says: "At least one of us two is a liar." What are P and Q?<br>(a) P liar, Q truthful (b) both liars (c) P truthful, Q liar (d) both truthful</p>
+<p><b>Q16.</b> Among 120 candidates, 70 solved reasoning questions and 80 solved comprehension questions; each candidate solved at least one type. How many solved both?<br>(a) 20 (b) 30 (c) 40 (d) 50</p>
+<p><b>Q17.</b> Statement: "The government should introduce online filing of land records to reduce corruption at the local level." Assumptions: I. Local-level corruption arises partly from manual handling of records. II. All citizens own computers.<br>(a) I only (b) II only (c) Both (d) Neither</p>
+<p><b>Q18.</b> Statement: A manager tells colleagues, "If you wish to avoid traffic, leave before 8 a.m." Assumptions: I. Traffic builds up after 8 a.m. II. The colleagues wish to avoid traffic.<br>(a) I only (b) II only (c) Both I and II (d) Neither</p>
+<p><b>Q19.</b> Statement: A hospital notice reads "Visitors are not allowed in the ICU after 6 p.m." Assumptions: I. Visits after 6 p.m. may interfere with patient care. II. No visitor will ever break the rule.<br>(a) I only (b) II only (c) Both (d) Neither</p>
+<p><b>Q20.</b> "Should the use of mobile phones be banned in schools?" I. Yes, phones distract students from learning. II. No, since some students like them.<br>(a) Only I is strong (b) Only II is strong (c) Both are strong (d) Neither is strong</p>
+<p><b>Q21.</b> "Should voting be made compulsory?" I. Yes, it would raise turnout and make governments more representative. II. No, compelling citizens to vote infringes the freedom to abstain.<br>(a) Only I is strong (b) Only II is strong (c) Both are strong (d) Neither is strong</p>
+<p><b>Q22.</b> Statement: Several hostel students fell ill after eating in the mess. Courses: I. Arrange medical aid at once and test food samples. II. Shut the mess permanently without inquiry.<br>(a) I only (b) II only (c) Both (d) Neither</p>
+<p><b>Q23.</b> Statement: A highway bridge has developed cracks. Courses: I. Restrict heavy traffic and inspect the structure immediately. II. Demolish the bridge at once without inspection.<br>(a) I only (b) II only (c) Both (d) Neither</p>
+<p><b>Q24.</b> Statement: Dengue cases are rising in a city. Courses: I. Intensify mosquito control and public awareness. II. Open additional fever clinics.<br>(a) I only (b) II only (c) Both I and II follow (d) Neither follows</p>
+<p><b>Q25.</b> "If the reservoir is full, the city has water for the year." The city faces a water shortage this year. Which must be true?<br>(a) The reservoir is full. (b) The reservoir is not full. (c) The reservoir has leaks. (d) Nothing can be concluded.</p>
+<p><b>Q26.</b> Argument: "Cities with more green cover have lower summer temperatures, so planting trees will cool our city." Which most weakens it?<br>(a) The cool green cities studied are also coastal and benefit from sea breeze. (b) Trees provide shade. (c) Our city has many parks. (d) Green cover improves air quality.</p>
+<p><b>Q27.</b> In a class of 50, 30 take mathematics, 28 take physics and 6 take neither. How many take both?<br>(a) 8 (b) 10 (c) 14 (d) 20</p>
+<p><b>Q28.</b> Statements: All writers are readers. No reader is lazy. Some lazy persons are singers. Conclusions: I. No writer is lazy. II. Some singers are not readers. III. Some readers are singers.<br>(a) I and II only (b) I and III only (c) II and III only (d) All three</p>
+
+<details><summary>Answers and explanations (Q1&ndash;Q28)</summary>
+<ol>
+<li><b>(b).</b> II is the converse of "Some dreamers are teachers". I is the (All, Some) combination: no conclusion.</li>
+<li><b>(a).</b> Row "No A is B; All B are C" gives "Some C are not A": some animals (the horses) are not cows. II is false: cows may be animals.</li>
+<li><b>(b).</b> I: some pens are books, books are tables, so some pens are tables. II: books are tables and no table is a chair, so no book is a chair, so some books (which exist) are not chairs. IV: converse of I. III fails: the pens that are not books may be chairs.</li>
+<li><b>(d).</b> A and C are both inside B but may be apart.</li>
+<li><b>(a).</b> "Only teachers are scholars" = All scholars are teachers. Some scholars are writers, so some writers are teachers, so some teachers are writers. II is not given.</li>
+<li><b>(d).</b> Two "some" premises never chain; every conclusion has a diagram in which the end terms are apart.</li>
+<li><b>(b).</b> Some conductors are liquids, no liquid is solid, so some conductors are not solids. I: (All, Some) pattern gives nothing.</li>
+<li><b>(c).</b> Complementary pair (All S are P / Some S are not P) and the premise allows only these two cases.</li>
+<li><b>(d).</b> "Some men are wise" and "No man is wise" are contradictory (Some / No): one must hold, neither is fixed by the premises, so either-or applies.</li>
+<li><b>(c).</b> No cat is a dog (disjoint). Only some cats and some dogs are pets, and pets include other animals.</li>
+<li><b>(b).</b> Contrapositive: not divisible by 3 implies not divisible by 6. (Note (c) is wrong because the contrapositive settles it.) (d) is false: N could be odd.</li>
+<li><b>(d).</b> Affirming the consequent; she may go to the temple on other days too.</li>
+<li><b>(a).</b> "No entry without a ticket" is "if entered then ticket".</li>
+<li><b>(a).</b> "Unless R, F" = if not R then F; contrapositive: not F implies R.</li>
+<li><b>(c).</b> If P were a liar, the statement "at least one of us is a liar" would be true, so P would be telling the truth: contradiction. So P is truthful; the statement is true; as P is not a liar, Q must be.</li>
+<li><b>(b).</b> 70 + 80 &minus; 120 = 30.</li>
+<li><b>(a).</b> The proposal presumes manual handling is a source of corruption. II is an extreme ("all citizens") and unnecessary (offices or kiosks could file).</li>
+<li><b>(c).</b> Advice "to avoid traffic leave before 8" presumes traffic exists after 8 and that the audience wants to avoid it.</li>
+<li><b>(a).</b> I is the rationale of the rule. II is an extreme assumption; rules are made because breaches are possible.</li>
+<li><b>(a).</b> I is relevant and substantial. II is a matter of taste.</li>
+<li><b>(c).</b> Both give relevant, substantive reasons on either side of the principle.</li>
+<li><b>(a).</b> I is relief plus investigation. II is drastic and without inquiry.</li>
+<li><b>(a).</b> Precaution and inspection are proportionate; demolition without inspection is not.</li>
+<li><b>(c).</b> Control of the vector and treatment capacity are complementary, practical steps to the problem.</li>
+<li><b>(b).</b> Contrapositive of (full then water for the year): shortage means not full.</li>
+<li><b>(a).</b> It offers an alternative explanation (sea breeze) for the cooler temperatures. The others do not attack the causal link.</li>
+<li><b>(c).</b> At least one subject = 50 &minus; 6 = 44. Both = 30 + 28 &minus; 44 = 14.</li>
+<li><b>(a).</b> I: writers are readers and no reader is lazy, so no writer is lazy. II: some singers are lazy, lazy persons are not readers, so some singers are not readers. III does not follow: only the lazy singers are shown to be non-readers.</li>
+</ol></details>
+<div class="note"><b>Answer key at a glance.</b> 1 b, 2 a, 3 b, 4 d, 5 a, 6 d, 7 b, 8 c, 9 d, 10 c, 11 b, 12 d, 13 a, 14 a, 15 c, 16 b, 17 a, 18 c, 19 a, 20 a, 21 c, 22 a, 23 a, 24 c, 25 b, 26 a, 27 c, 28 a.</div>
+
+<h2>Part F &ndash; Strategy</h2>
+<ul>
+<li><b>Syllogisms:</b> memorise the 12-row table until automatic; for anything unusual, draw. Two minutes of drawing beats five of agonising.</li>
+<li><b>Order of attack in the exam:</b> reasoning is the quickest scoring block. Do it with numeracy before comprehension.</li>
+<li><b>Check the stem:</b> "definitely follows", "possibly true", "must be false", "weakens", "assumption", each needs a different test.</li>
+<li><b>Practice:</b> 15 mixed items a day for two weeks. Keep a list of every pattern that fooled you (e.g. "Only ..." statements, either-or).</li>
+<li><b>Translate to symbols.</b> You are comfortable with set notation and implications: write A &sub; B, A &cap; B = &empty;, P &rArr; Q. Contrapositives become automatic.</li>
+<li><b>Assumption, argument and action questions:</b> prefer the moderate, relevant, practical option; avoid extremes and irrelevant appeals.</li>
+<li><b>Guessing:</b> eliminate extremes first; a leftover of two gives positive expected value.</li>
+</ul>
+
+<h2>Part G &ndash; Revision Sheet</h2>
+<table>
+<tr><th>Topic</th><th>One-line rule</th></tr>
+<tr><td>Four forms</td><td>A: All S are P. E: No S is P. I: Some S are P. O: Some S are not P</td></tr>
+<tr><td>Conversion</td><td>A gives I (partial); E gives E; I gives I; O none</td></tr>
+<tr><td>Chain results</td><td>A,A gives A. A,E gives E. I,A gives I. I,E gives O. E,A gives O. E,I gives O. Others: none</td></tr>
+<tr><td>Follows vs possible</td><td>Follows only if true in every diagram</td></tr>
+<tr><td>Two particulars / two negatives</td><td>No conclusion</td></tr>
+<tr><td>"Only A are B"</td><td>All B are A</td></tr>
+<tr><td>Either-or</td><td>Some / No pair; All / Some-not pair; when neither follows alone</td></tr>
+<tr><td>If P then Q</td><td>Valid: modus ponens, contrapositive. Invalid: converse, inverse</td></tr>
+<tr><td>Unless P, Q</td><td>If not P then Q</td></tr>
+<tr><td>Assumption</td><td>Hidden and needed; negation test; mild not extreme</td></tr>
+<tr><td>Argument</td><td>Strong: relevant, substantial. Weak: trivial, sentiment, "others do it"</td></tr>
+<tr><td>Course of action</td><td>Practical, proportionate, addresses cause; reject drastic or blame-shifting</td></tr>
+<tr><td>Two-set counting</td><td>|A &cup; B| = |A| + |B| &minus; |A &cap; B|; min overlap = |A| + |B| &minus; N</td></tr>
+</table>
+<p class="nav"><a href="01-reading-comprehension.html">&larr; Previous: 01 Reading Comprehension</a> | <a href="index.html">Index</a> | <a href="03-analytical-reasoning.html">Next: 03 Analytical Reasoning &rarr;</a></p>
+</body></html>

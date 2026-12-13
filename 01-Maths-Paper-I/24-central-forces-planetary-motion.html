@@ -1,0 +1,145 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>24. Central forces, planetary motion, Kepler's laws</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>24. Central forces, planetary motion, Kepler's laws</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Central forces; polar components of acceleration; conservation of angular momentum; differential equation of a central orbit ($u=1/r$ and pedal forms); apsidal distances; law of force from a given orbit; inverse-square motion; Kepler's laws; planetary and satellite motion (vis-viva, escape speed, periods).</p>
+<p><b>Prerequisites:</b> Chapters 22–23; polar coordinates; conics (Chapter 16 geometry).</p>
+<p><b>UPSC weightage / style:</b> Almost every year one 10–15 mark question: "Find the law of force if the orbit is $r=\ldots$ (circle through the pole, cardioid, lemniscate, $r^n=a^n\cos n\theta$)", "derive the differential equation of a central orbit", or "deduce Kepler's laws". Pedal-form calculation speed is crucial.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Gravitation, electrostatics and many nuclear/atomic problems involve a force directed along the line to a fixed centre. Central forces conserve angular momentum, reducing the planar problem to one degree of freedom; the inverse-square law yields Kepler's laws.</p>
+
+<h2>2. Polar components and the conservation law</h2>
+<div class='box def'>A force is <b>central</b> if on a particle at $\mathbf r$ it acts along $\mathbf r$ (towards or away from a fixed centre $O$), with magnitude depending on $r$. Write $P$ for the attractive force per unit mass (positive towards $O$).</div>
+<div class='box thm'><b>Theorem 1 (polar acceleration).</b> In polar coordinates $(r,\theta)$ the acceleration is $\mathbf a=(\ddot r-r\dot\theta^2)\hat{\mathbf r}+\dfrac1r\dfrac d{dt}(r^2\dot\theta)\hat{\boldsymbol\theta}$.
+<p><i>Proof.</i> $\hat{\mathbf r}=(\cos\theta,\sin\theta)$, $\hat{\boldsymbol\theta}=(-\sin\theta,\cos\theta)$, $\dot{\hat{\mathbf r}}=\dot\theta\hat{\boldsymbol\theta}$, $\dot{\hat{\boldsymbol\theta}}=-\dot\theta\hat{\mathbf r}$. $\mathbf r=r\hat{\mathbf r}$, $\mathbf v=\dot r\hat{\mathbf r}+r\dot\theta\hat{\boldsymbol\theta}$, $\mathbf a=\ddot r\hat{\mathbf r}+\dot r\dot\theta\hat{\boldsymbol\theta}+(\dot r\dot\theta+r\ddot\theta)\hat{\boldsymbol\theta}-r\dot\theta^2\hat{\mathbf r}$. $\blacksquare$</p></div>
+<div class='box thm'><b>Theorem 2 (angular momentum; Kepler II).</b> Under a central force the motion is planar, and $r^2\dot\theta=h$ is constant. The radius vector sweeps equal areas in equal times: $\dfrac{dA}{dt}=\dfrac12r^2\dot\theta=\dfrac h2$.
+<p><i>Proof.</i> The transverse component of acceleration is zero, so $\dfrac d{dt}(r^2\dot\theta)=0$. Planarity: $\dfrac d{dt}(\mathbf r\times\mathbf v)=\mathbf r\times\mathbf a=\mathbf 0$ since $\mathbf a\parallel\mathbf r$; $\mathbf r\times\mathbf v$ is a fixed vector perpendicular to the motion. Area: $dA=\tfrac12r^2d\theta$. $\blacksquare$</p></div>
+<div class='box thm'><b>Theorem 3 (differential equation of the orbit).</b> With $u=1/r$, $h=r^2\dot\theta$:
+$$\frac{d^2u}{d\theta^2}+u=\frac P{h^2u^2}\qquad\Big(\text{equivalently }P=h^2u^2\Big(u+\frac{d^2u}{d\theta^2}\Big)\Big).$$
+<b>Pedal form:</b> $P=\dfrac{h^2}{p^3}\dfrac{dp}{dr}$, where $p$ is the perpendicular from $O$ on the tangent, and $v^2=\dfrac{h^2}{p^2}$. Also $\dfrac1{p^2}=u^2+\Big(\dfrac{du}d\theta\Big)^2$.
+<p><i>Proof.</i> $\dot\theta=hu^2$; $\dot r=-\dfrac1{u^2}\dot u=-\dfrac1{u^2}\dfrac{du}{d\theta}hu^2=-h\dfrac{du}{d\theta}$; $\ddot r=-h\dfrac{d^2u}{d\theta^2}\dot\theta=-h^2u^2\dfrac{d^2u}{d\theta^2}$. Radial equation $\ddot r-r\dot\theta^2=-P$: $-h^2u^2u''-\dfrac1uh^2u^4=-P$, giving the result. Pedal: the moment of the velocity about $O$ is $vp=r^2\dot\theta=h$, so $v=h/p$. Energy per unit mass: $v\dfrac{dv}{dr}=-P$; $v^2=h^2p^{-2}\Rightarrow v\dfrac{dv}{dr}=\dfrac12\dfrac{d(v^2)}{dr}=-h^2p^{-3}\dfrac{dp}{dr}$, so $P=h^2p^{-3}\dfrac{dp}{dr}$. The relation $1/p^2=u^2+u'^2$ follows from $v^2=\dot r^2+r^2\dot\theta^2=h^2(u'^2+u^2)$. $\blacksquare$</p></div>
+<div class='box thm'><b>Energy.</b> With potential $V(r)$ ($P=dV/dr$), $\tfrac12v^2+V=E$ constant, $v^2=\dot r^2+r^2\dot\theta^2$. <b>Apsidal distances</b> (apses: where $\dot r=0$ i.e. $v\perp\mathbf r$) satisfy $\dfrac{h^2}{2r^2}+V(r)=E$.</div>
+
+<h2>3. Law of force from a given orbit</h2>
+<div class='box thm'><b>Procedure.</b> (a) Given $r=f(\theta)$: set $u=1/f$; compute $u''+u$; $P=h^2u^2(u+u'')$. (b) Given a pedal equation $p=f(r)$: $P=\dfrac{h^2}{p^3}\dfrac{dp}r$. (c) Given $v=v(r)$ along the path: $P=-v\dfrac{dv}{dr}$.</div>
+<div class='box ex'><b>Example 1.</b> A particle describes the circle $r=2a\cos\theta$ about a point $O$ on its circumference. Find the law of force and the speed.
+<details><summary>Solution</summary>$u=\dfrac{\sec\theta}{2a}$, $u'=\dfrac{\sec\theta\tan\theta}{2a}$, $u''=\dfrac{\sec\theta\tan^2\theta+\sec^3\theta}{2a}$. $u''+u=\dfrac{\sec\theta(\tan^2\theta+\sec^2\theta+1)}{2a}=\dfrac{\sec^3\theta}a$. $P=h^2u^2\dfrac{\sec^3\theta}a=h^2\dfrac{\sec^5\theta}{4a^3}$; with $\sec\theta=2au$: $P=8a^2h^2u^5=\dfrac{8a^2h^2}{r^5}$ (inverse fifth power). Speed: $p=\dfrac{r^2}{2a}$ (the chord–tangent relation), so $v^2=\dfrac{h^2}{p^2}=\dfrac{4a^2h^2}{r^4}$.</details></div>
+<div class='box ex'><b>Example 2 (cardioid).</b> Pole at the cusp: $r=a(1+\cos\theta)$. Find $P$.
+<details><summary>Solution</summary>$\tan\phi=\dfrac r{dr/d\theta}=\dfrac{1+\cos\theta}{-\sin\theta}=-\cot\dfrac\theta2$, so $\phi=\dfrac\pi2+\dfrac\theta2$, $\sin\phi=\cos\dfrac\theta2$. $p=r\cos\dfrac\theta2$; $\cos^2\dfrac\theta2=\dfrac{1+\cos\theta}2=\dfrac r{2a}$. $p^2=\dfrac{r^3}{2a}$. $2p\dfrac{dp}{dr}=\dfrac{3r^2}{2a}$, $\dfrac{dp}{dr}=\dfrac{3r^2}{4ap}$. $P=\dfrac{h^2}{p^3}\cdot\dfrac{3r^2}{4ap}=\dfrac{3h^2r^2}{4ap^4}=\dfrac{3h^2r^2\cdot4a^2}{4ar^6}=\dfrac{3ah^2}{r^4}$. Inverse fourth power.</details></div>
+<div class='box ex'><b>Example 3 (lemniscate).</b> $r^2=a^2\cos2\theta$, pole at the node.
+<details><summary>Solution</summary>$p=\dfrac{r^3}{a^2}$ (from $\tan\phi=\dfrac r{r'}$: $2rr'=-2a^2\sin2\theta$, $\tan\phi=\dfrac{r^2}{rr'}=-\cot2\theta$, $\phi=\dfrac\pi2+2\theta$, $\sin\phi=\cos2\theta=\dfrac{r^2}{a^2}$, so $p=r\sin\phi=\dfrac{r^3}{a^2}$). $\dfrac{dp}{dr}=\dfrac{3r^2}{a^2}$. $P=\dfrac{h^2a^6}{r^9}\cdot\dfrac{3r^2}{a^2}=\dfrac{3h^2a^4}{r^7}$.</details></div>
+<div class='box ex'><b>Example 4 (equiangular spiral).</b> $r=ae^{b\theta}$ (pole at centre).
+<details><summary>Solution</summary>$u=\dfrac{e^{-b\theta}}a$, $u''=b^2u$; $P=h^2u^2(1+b^2)u=\dfrac{(1+b^2)h^2}{r^3}$.</details></div>
+<div class='box ex'><b>Example 5 (sinusoidal spirals).</b> $r^n=a^n\cos n\theta$: show $p=\dfrac{r^{n+1}}{a^n}$ and $P=\dfrac{(n+1)h^2a^{2n}}{r^{2n+3}}$.
+<details><summary>Solution</summary>$n\ln r=\ln\cos n\theta+\text{const}$; $\dfrac nr r'=-n\tan n\theta$, so $\cot\phi=\dfrac{r'}r=-\tan n\theta$, $\phi=\dfrac\pi2+n\theta$, $\sin\phi=\cos n\theta=\dfrac{r^n}{a^n}$. $p=r\sin\phi=\dfrac{r^{n+1}}{a^n}$. $\dfrac{dp}{dr}=\dfrac{(n+1)r^n}{a^n}$; $P=\dfrac{h^2a^{3n}}{r^{3n+3}}\cdot\dfrac{(n+1)r^n}{a^n}=\dfrac{(n+1)h^2a^{2n}}{r^{2n+3}}$. ($n=1$: circle through the pole, $P\propto r^{-5}$ ✓ Example 1; $n=2$: lemniscate $P\propto r^{-7}$ ✓.)</details></div>
+<div class='box ex'><b>Example 6 (given speed).</b> A particle moves under a central force with speed $v=k/r^n$. Find the force.
+<details><summary>Solution</summary>$P=-v\dfrac{dv}{dr}=-\dfrac k{r^n}\cdot\dfrac{-nk}{r^{n+1}}=\dfrac{nk^2}{r^{2n+1}}$ (attractive). $n=\tfrac12$: inverse square (as in a circular orbit $v^2=\mu/r$).</details></div>
+
+<h2>4. Inverse-square law and conics</h2>
+<div class='box thm'><b>Theorem 4.</b> If $P=\dfrac\mu{r^2}$ the orbit is the conic $\dfrac lr=1+e\cos(\theta-\theta_0)$ with semi-latus rectum $l=\dfrac{h^2}\mu$ and eccentricity $e$ given by $e^2=1+\dfrac{2Eh^2}{\mu^2}$. Conversely, a conic described with the pole at a focus requires $P=\dfrac{\mu}{r^2}$.
+<p><i>Proof.</i> $u''+u=\dfrac P{h^2u^2}=\dfrac\mu{h^2}$. General solution: $u=\dfrac\mu{h^2}+C\cos(\theta-\theta_0)=\dfrac1l\big[1+e\cos(\theta-\theta_0)\big]$ with $l=\dfrac{h^2}\mu$, $e=Cl$. Energy: at the apse $\theta=\theta_0$, $r_0=\dfrac l{1+e}$, $v_0=\dfrac h{r_0}$, so $E=\dfrac{h^2}{2r_0^2}-\dfrac\mu{r_0}=\dfrac{\mu(1+e)}{l}\Big[\dfrac{1+e}2-1\Big]=\dfrac{\mu(e^2-1)}{2l}=\dfrac{\mu^2(e^2-1)}{2h^2}$. Conversely, $u=\dfrac{1+e\cos\theta}l\Rightarrow u''+u=\dfrac1l\Rightarrow P=\dfrac{h^2}lu^2=\dfrac{\mu}{r^2}$. $\blacksquare$</p>
+Classification: $E<0\Leftrightarrow e<1$ (ellipse); $E=0\Leftrightarrow e=1$ (parabola); $E>0\Leftrightarrow e>1$ (hyperbola).</div>
+<div class='box thm'><b>Theorem 5 (vis-viva).</b> For an elliptic orbit with semi-major axis $a$: $E=-\dfrac\mu{2a}$ and $v^2=\mu\Big(\dfrac2r-\dfrac1a\Big)$.
+<p><i>Proof.</i> $a=\dfrac l{1-e^2}$, so $E=\dfrac{\mu(e^2-1)}{2l}=-\dfrac\mu{2a}$. Then $v^2=2\Big(E+\dfrac\mu r\Big)$. $\blacksquare$</p></div>
+
+<h2>5. Kepler's laws</h2>
+<div class='box thm'><b>Kepler's laws</b> (planets moving under the sun's attraction $\mu/r^2$, $\mu=GM$).
+<ol>
+<li>Each planet moves in an ellipse with the sun at a focus. (Theorem 4 with $e<1$.)</li>
+<li>The radius vector sweeps out equal areas in equal times. (Theorem 2.)</li>
+<li>$T^2=\dfrac{4\pi^2}\mu a^3$: the square of the period is proportional to the cube of the semi-major axis.</li>
+</ol>
+<p><i>Proof of III.</i> Area of ellipse $=\pi ab$; areal velocity $\dfrac h2$, so $T=\dfrac{2\pi ab}h$. Semi-latus rectum $l=\dfrac{b^2}a=\dfrac{h^2}\mu$, so $b=\dfrac h{\sqrt\mu}\sqrt a$ and $T=\dfrac{2\pi a}{h}\cdot\dfrac{h\sqrt a}{\sqrt\mu}=\dfrac{2\pi a^{3/2}}{\sqrt\mu}$. $\blacksquare$</p>
+<p>Conversely (Newton) Kepler I and II imply an inverse-square central force; III shows $\mu$ is the same constant ($GM_\odot$) for all planets.</p></div>
+
+<h2>6. Orbits near the earth; escape speed</h2>
+<div class='box thm'>At distance $r$ with $\mu=gR^2$ ($R$ earth's radius):
+<ul>
+<li><b>Circular orbit:</b> $v_c=\sqrt{\mu/r}$, $T=2\pi\sqrt{r^3/\mu}$ (from $v^2/r=\mu/r^2$). Near the surface: $v_c=\sqrt{gR}\approx7.9$ km/s, $T\approx84$ min.</li>
+<li><b>Escape speed:</b> $v_e=\sqrt{2\mu/r}=\sqrt2v_c$ ($E=0$, parabola). $v^2<2\mu/r$: closed orbit; $v^2>2\mu/r$: hyperbola.</li>
+<li><b>Projection at an apse</b> at distance $r_0$ with speed $V\perp\mathbf r$: $h=r_0V$; the other apsidal distance is $r_1=\dfrac{r_0^2V^2}{2\mu-r_0V^2}$ (from $\dfrac{h^2}{2}u^2-\mu u-E=0$ whose roots sum to $\dfrac{2\mu}{h^2}$). Then $2a=r_0+r_1$.</li>
+</ul></div>
+<div class='box ex'><b>Example 7.</b> Satellite in a circular orbit at height $R$ above the earth: speed and period.
+<details><summary>Solution</summary>$r=2R$: $v=\sqrt{\dfrac{gR^2}{2R}}=\sqrt{\dfrac{gR}2}\approx5.6$ km/s; $T=2\pi\sqrt{\dfrac{8R^3}{gR^2}}=2\pi\cdot2\sqrt2\sqrt{\dfrac Rg}\approx2\sqrt2\times84.4\approx239$ min.</details></div>
+<div class='box ex'><b>Example 8.</b> A particle is projected from distance $r_0$ with speed $V=\sqrt{\mu/(2r_0)}$ perpendicular to the radius under attraction $\mu/r^2$. Find the other apse, the semi-major axis and period.
+<details><summary>Solution</summary>$r_1=\dfrac{r_0^2\mu/(2r_0)}{2\mu-\mu/2}=\dfrac{r_0/2}{3/2}=\dfrac{r_0}3$. $a=\dfrac12\Big(r_0+\dfrac{r_0}3\Big)=\dfrac{2r_0}3$ (check: $E=\dfrac{\mu}{4r_0}-\dfrac\mu{r_0}=-\dfrac{3\mu}{4r_0}=-\dfrac\mu{2a}$ ✓). $T=\dfrac{2\pi a^{3/2}}{\sqrt\mu}=2\pi\Big(\dfrac{2r_0}3\Big)^{3/2}\dfrac1{\sqrt\mu}$.</details></div>
+<div class='box ex'><b>Example 9.</b> A comet has semi-major axis $4$ AU. Its period?
+<details><summary>Solution</summary>In years with $a$ in AU, $T^2=a^3=64$, $T=8$ years.</details></div>
+<div class='box ex'><b>Example 10 (geostationary).</b> $T=86164$ s, $\mu=3.986\times10^{14}$. Find $r$.
+<details><summary>Solution</summary>$r^3=\dfrac{\mu T^2}{4\pi^2}\approx7.50\times10^{22}$, $r\approx4.22\times10^7$ m (about 6.6 earth radii).</details></div>
+<div class='box ex'><b>Example 11 (attractive $\mu r$).</b> Show that under $P=\mu r$ the orbit is an ellipse with centre $O$.
+<details><summary>Solution</summary>Cartesian: $\ddot x=-\mu x$, $\ddot y=-\mu y$, so $x=A\cos(\sqrt\mu t+\alpha)$, $y=B\cos(\sqrt\mu t+\beta)$: eliminating $t$ gives a conic centred at $O$; bounded, so an ellipse.</details></div>
+
+<h2>7. Common mistakes</h2>
+<ul class='box note'>
+<li>Using $a_r=\ddot r$ only; the centripetal term $-r\dot\theta^2$ must be included.</li>
+<li>Forgetting that $P$ in $P=h^2u^2(u+u'')$ is the <i>attractive</i> force per unit mass; $h$ stays as an unspecified constant unless initial data is given.</li>
+<li>Wrong $p$: for the circle $r=2a\cos\theta$ with pole on the circle, $p=\dfrac{r^2}{2a}$, not $r$.</li>
+<li>Confusing the pole with the centre of the curve: the law of force depends on where the centre of force is.</li>
+<li>Applying $E<0\Rightarrow$ ellipse but using $E$ without the $-\mu/r$ potential; or confusing speed of escape with speed of a circular orbit ($\sqrt2$ factor).</li>
+<li>Using $T=2\pi\sqrt{a^3/\mu}$ with $a$ the distance at projection instead of the semi-major axis.</li>
+</ul>
+
+<h2>8. Summary / formula sheet</h2>
+<ul>
+<li>$a_r=\ddot r-r\dot\theta^2$, $a_\theta=\dfrac1r\dfrac d{dt}(r^2\dot\theta)$; central force: $r^2\dot\theta=h$, $\dot A=h/2$.</li>
+<li>$P=h^2u^2(u+u'')=\dfrac{h^2}{p^3}\dfrac{dp}{dr}=-v\dfrac{dv}{dr}$; $v=\dfrac hp$; $\dfrac1{p^2}=u^2+u'^2$.</li>
+<li>Known laws: circle through pole $r^{-5}$; cardioid (pole at cusp) $r^{-4}$; lemniscate $r^{-7}$; equiangular spiral $r^{-3}$; $r^n=a^n\cos n\theta$: $r^{-(2n+3)}$.</li>
+<li>Inverse square: $l=\dfrac{h^2}\mu$; $E=\dfrac{\mu(e^2-1)}{2l}$; $v^2=\mu\big(\frac2r-\frac1a\big)$; $T=2\pi\sqrt{a^3/\mu}$.</li>
+<li>Circular speed $\sqrt{\mu/r}$; escape speed $\sqrt{2\mu/r}$; other apse: $r_1=\dfrac{r_0^2V^2}{2\mu-r_0V^2}$.</li>
+</ul>
+
+<h2>9. Practice problems</h2>
+<ol>
+<li>Find the law of force for the orbit $r=ae^{b\theta}$.
+<details><summary>Answer</summary>$P=\dfrac{(1+b^2)h^2}{r^3}$.</details></li>
+<li>Find the law of force for $r^2=a^2\cos2\theta$.
+<details><summary>Answer</summary>$\dfrac{3h^2a^4}{r^7}$.</details></li>
+<li>Find the law of force for $r=2a\cos\theta$ (pole on circle).
+<details><summary>Answer</summary>$\dfrac{8a^2h^2}{r^5}$.</details></li>
+<li>Find the law of force for the orbit $\dfrac lr=1+e\cos\theta$.
+<details><summary>Answer</summary>$\dfrac{h^2}{l\,r^2}$: $u''+u=\dfrac1l$, $P=\dfrac{h^2}lu^2$.</details></li>
+<li>Show that for $r^n=a^n\cos n\theta$ the force varies as $r^{-(2n+3)}$.
+<details><summary>Answer</summary>Example 5.</details></li>
+<li>Find the speed and period of a satellite in circular orbit at height $R$ above the earth.
+<details><summary>Answer</summary>Example 7: $\sqrt{gR/2}$; $\approx239$ min.</details></li>
+<li>A planet has $a=9$ AU. Find its period.
+<details><summary>Answer</summary>$T^2=729$, $T=27$ years.</details></li>
+<li>Escape and circular speeds at the earth's surface?
+<details><summary>Answer</summary>$\sqrt{gR}\approx7.9$ km/s and $\sqrt{2gR}\approx11.2$ km/s.</details></li>
+<li>Projected from $r_0$ at right angles with $V^2=\dfrac\mu{2r_0}$: other apse?
+<details><summary>Answer</summary>$r_0/3$.</details></li>
+<li>If a particle moves in an ellipse of semi-major axis $a$ under attraction $\mu/r^2$ to a focus, prove $v^2=\mu(2/r-1/a)$ and evaluate at perihelion $r=a(1-e)$.
+<details><summary>Answer</summary>Theorem 5; $v_p^2=\dfrac\mu a\cdot\dfrac{1+e}{1-e}$.</details></li>
+<li>A particle moves under central force with $v=k/r$. Find the force.
+<details><summary>Answer</summary>$n=1$: $P=\dfrac{k^2}{r^3}$.</details></li>
+<li>Show that if the force is $\mu r$ (attractive) the period is $2\pi/\sqrt\mu$ for every orbit.
+<details><summary>Answer</summary>$\ddot x=-\mu x$, each coordinate has period $2\pi/\sqrt\mu$.</details></li>
+<li>Show the radius vector sweeps equal areas in equal times for $P=f(r)$.
+<details><summary>Answer</summary>Theorem 2.</details></li>
+<li>Radius of a geostationary orbit?
+<details><summary>Answer</summary>Example 10: $4.22\times10^7$ m.</details></li>
+</ol>
+
+<h2>10. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>A particle describes the circle $r=2a\cos\theta$ under a force to the origin $O$ on the circumference. Find the law of force and the velocity at any point.
+<details><summary>Solution</summary>$P=\dfrac{8a^2h^2}{r^5}$, $v^2=\dfrac{4a^2h^2}{r^4}$ (Example 1).</details></li>
+<li>Find the law of force towards the cusp for the cardioid $r=a(1+\cos\theta)$.
+<details><summary>Solution</summary>Example 2: $P=\dfrac{3ah^2}{r^4}$.</details></li>
+<li>Obtain the differential equation of the path of a particle under a central force $P$ per unit mass, and show that an inverse-square force gives a conic with the centre of force at a focus.
+<details><summary>Solution</summary>Theorems 3 and 4.</details></li>
+<li>State Kepler's laws and deduce the third from Newtonian inverse-square motion: $T^2=\dfrac{4\pi^2a^3}\mu$.
+<details><summary>Solution</summary>§5.</details></li>
+<li>A particle moves under an attraction $\mu/r^2$ and is projected from a point at distance $r_0$ with speed $\sqrt{\mu/(2r_0)}$ perpendicular to the radius. Find the other apsidal distance and the period.
+<details><summary>Solution</summary>Example 8: $r_0/3$; $T=\dfrac{2\pi}{\sqrt\mu}\Big(\dfrac{2r_0}3\Big)^{3/2}$.</details></li>
+<li>A particle moves under a central attraction $\dfrac\mu{r^3}$. It is projected from distance $a$ at right angles to the radius with speed $\dfrac{\sqrt{2\mu}}a$. Find the equation of the path.
+<details><summary>Solution</summary>$h=a\cdot\dfrac{\sqrt{2\mu}}a=\sqrt{2\mu}$, $h^2=2\mu$. $u''+u=\dfrac P{h^2u^2}=\dfrac{\mu u^3}{2\mu u^2}=\dfrac u2$, so $u''+\dfrac u2=0$. With $u(0)=\dfrac1a$, $u'(0)=0$ (right angle projection): $u=\dfrac1a\cos\dfrac\theta{\sqrt2}$, i.e. $r=a\sec\dfrac\theta{\sqrt2}$ (goes to infinity as $\theta\to\pi/\sqrt2$).</details></li>
+<li>If the speed of a particle describing an orbit under a central force varies inversely as the distance from the centre, find the force law.
+<details><summary>Solution</summary>$v=k/r$: $P=-v\dfrac{dv}{dr}=\dfrac{k^2}{r^3}$. (And since $v=h/p$, $p=\dfrac hkr$: constant angle, equiangular spiral.)</details></li>
+<li>Show that for a satellite in circular orbit of radius $r$ the period is $2\pi\sqrt{r^3/\mu}$ and that the escape speed is $\sqrt2$ times the circular speed.
+<details><summary>Solution</summary>Centripetal: $\dfrac{v^2}r=\dfrac\mu{r^2}$, $v_c=\sqrt{\mu/r}$; $T=\dfrac{2\pi r}{v_c}=2\pi\sqrt{\dfrac{r^3}\mu}$. Escape: $\tfrac12v_e^2=\dfrac\mu r$.</details></li>
+</ol>
+
+<div class='nav'><a href='23-resisting-medium-varying-mass.html'>← Motion in resisting medium, varying mass, tangential/normal acceleration</a><a href='25-statics-equilibrium.html'>Equilibrium, friction, catenary, virtual work, stability, 3-D forces →</a></div></body></html>

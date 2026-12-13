@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16. Taylor and Laurent Series, Singularities, Zeros</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>16. Taylor and Laurent Series, Singularities, Zeros</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Power series and radius of convergence (Cauchy-Hadamard); termwise differentiation; Taylor's theorem; zeros of analytic functions, order of a zero, isolatedness, identity theorem; Laurent's theorem and uniqueness; classification of isolated singularities (removable, pole, essential) with Riemann's and Casorati-Weierstrass theorems; behaviour at infinity; Schwarz's lemma.</p>
+<p><b>Prerequisites:</b> Chapter 08 (series, root and ratio tests), Chapter 11 (uniform convergence, power series on the real line), Chapters 14 and 15 (Cauchy's formula, Cauchy's inequalities, Liouville, maximum modulus).</p>
+<p><b>UPSC question style:</b> (i) Laurent expansion of a rational function in several regions (very frequent); (ii) classify singularities of given functions, find the order of poles or zeros; (iii) radius of convergence of the Taylor series of a given function about a given point (nearest singularity); (iv) identity-theorem questions ("does there exist an analytic function with \(f(1/n)=\dots\)?"); (v) prove Riemann's theorem, Casorati-Weierstrass, Taylor's or Laurent's theorem, Schwarz's lemma. Typical 15 to 25 marks per year.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>For real functions, being infinitely differentiable does not make \(f\) equal to its Taylor series (\(e^{-1/x^2}\)). For analytic functions the situation is perfect: <i>every</i> analytic function is locally its Taylor series, and the series converges in the largest disc free of singularities. Where an analytic function fails to be analytic (an isolated singularity) a more general series with negative powers, the Laurent series, describes it exactly; its coefficient of \((z-a)^{-1}\) is the residue that powers Chapter 17. The type of singularity is read off the principal part, and rigid statements follow: zeros of non-zero analytic functions are isolated, so two analytic functions agreeing on a set with an accumulation point coincide.</p>
+
+<h2>2. Definitions</h2>
+<div class="def">
+<p><b>Power series.</b> \(\sum_{n=0}^\infty a_n(z-a)^n\). Its <b>radius of convergence</b> is \(R=\sup\{r\ge0:\ (|a_n|r^n)\text{ is bounded}\}\in[0,\infty]\).</p>
+<p><b>Zero of order \(m\).</b> \(f\) analytic at \(a\) with \(f(a)=f'(a)=\dots=f^{(m-1)}(a)=0\), \(f^{(m)}(a)\ne0\). A zero of order 1 is <i>simple</i>.</p>
+<p><b>Isolated singularity.</b> \(a\) is an isolated singularity of \(f\) if \(f\) is analytic in a punctured disc \(0<|z-a|<r\) but not (assumed) analytic at \(a\).</p>
+<p><b>Laurent series.</b> \(\sum_{n=-\infty}^\infty a_n(z-a)^n=\underbrace{\sum_{n=0}^\infty a_n(z-a)^n}_{\text{regular part}}+\underbrace{\sum_{n=1}^\infty a_{-n}(z-a)^{-n}}_{\text{principal part}}\); converges where both parts converge. The coefficient \(a_{-1}\) is the <b>residue</b> \(\operatorname{Res}(f,a)\).</p>
+<p><b>Types.</b> At an isolated singularity \(a\) with Laurent expansion in \(0<|z-a|<r\): <b>removable</b> if the principal part is zero; <b>pole of order \(m\)</b> if \(a_{-m}\ne0\) and \(a_{-n}=0\) for \(n>m\) (simple pole if \(m=1\)); <b>essential</b> if infinitely many \(a_{-n}\ne0\). A function whose only singularities in a domain are poles is <b>meromorphic</b>.</p>
+<p><b>Behaviour at \(\infty\).</b> \(f\) has a removable singularity/pole of order \(m\)/essential singularity at \(\infty\) according as \(g(w)=f(1/w)\) has at \(w=0\).</p>
+</div>
+
+<h2>3. Power series</h2>
+<div class="thm"><p><b>Theorem 1 (Cauchy-Hadamard).</b> For \(\sum a_n(z-a)^n\), \(\dfrac1R=\limsup_{n\to\infty}|a_n|^{1/n}\) (with \(1/0=\infty\), \(1/\infty=0\)). The series converges absolutely for \(|z-a|<R\), uniformly on every closed disc \(|z-a|\le r<R\), and diverges for \(|z-a|>R\). If \(\lim|a_{n+1}/a_n|\) exists it equals \(1/R\).</p></div>
+<p><b>Proof.</b> The root test: \(\limsup|a_n(z-a)^n|^{1/n}=|z-a|/R\), which is \(<1\) inside (convergence) and \(>1\) outside (terms do not tend to zero). Uniform convergence on \(|z-a|\le r<R\): \(|a_n(z-a)^n|\le|a_n|r^n\), and \(\sum|a_n|r^n<\infty\); Weierstrass \(M\)-test. The ratio version is the ratio test. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 2 (analyticity of power series).</b> If \(f(z)=\sum a_n(z-a)^n\) has radius \(R>0\), then \(f\) is analytic in \(D(a,R)\), \(f'(z)=\sum na_n(z-a)^{n-1}\) (same radius), and by repetition \(a_n=\dfrac{f^{(n)}(a)}{n!}\). Hence a power series representing \(f\) on a disc is unique.</p></div>
+<p><b>Proof.</b> Partial sums \(S_N\) are polynomials, analytic, and converge to \(f\) uniformly on compact subsets of \(D(a,R)\). \(f\) is continuous, and for any triangle \(\Delta\) in the disc \(\oint_{\partial\Delta}f=\lim\oint_{\partial\Delta}S_N=0\); by Morera (Chapter 15) \(f\) is analytic. By Cauchy's formula for derivatives on a circle \(C\) of radius \(r<R\), \(S_N'(z)=\frac1{2\pi i}\oint_C\frac{S_N(w)}{(w-z)^2}dw\to\frac1{2\pi i}\oint_C\frac{f(w)}{(w-z)^2}dw=f'(z)\) (uniform convergence on \(C\)); but \(S_N'(z)=\sum_{n\le N}na_n(z-a)^{n-1}\), so \(f'\) is given by the differentiated series. Radius: \(\limsup|na_n|^{1/(n-1)}=\limsup|a_n|^{1/n}\) since \(n^{1/n}\to1\). Differentiating \(n\) times and setting \(z=a\) gives \(f^{(n)}(a)=n!a_n\). \(\blacksquare\)</p>
+
+<h2>4. Taylor's theorem</h2>
+<div class="thm"><p><b>Theorem 3 (Taylor).</b> If \(f\) is analytic in the disc \(D(a,R)\), then for every \(z\in D(a,R)\)
+\[ f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(z-a)^n.\]
+Consequently the radius of convergence of the Taylor series of \(f\) at \(a\) is at least the distance from \(a\) to the nearest point where \(f\) fails to be analytic; if \(f\) has a singularity at that nearest point, it equals that distance.</p></div>
+<p><b>Proof.</b> Fix \(z\) with \(|z-a|<r<R\), \(C:|w-a|=r\). By Cauchy's integral formula \(f(z)=\frac1{2\pi i}\oint_C\frac{f(w)}{w-z}dw\). For \(w\in C\), \(q=\frac{|z-a|}r<1\) and
+\[\frac1{w-z}=\frac1{(w-a)\big(1-\frac{z-a}{w-a}\big)}=\sum_{n=0}^\infty\frac{(z-a)^n}{(w-a)^{n+1}},\]
+convergent uniformly in \(w\in C\) (terms bounded by \(q^n/r\)). Multiply by the bounded function \(f(w)\) and integrate termwise:
+\[f(z)=\sum_{n=0}^\infty(z-a)^n\cdot\frac1{2\pi i}\oint_C\frac{f(w)}{(w-a)^{n+1}}dw=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(z-a)^n\]
+by Theorem 8 of Chapter 15. For the radius statement: if the series had radius \(\rho>d\) (where \(d\) is the distance to the nearest singularity \(s\), meaning a point near which \(f\) cannot be continued analytically), its sum would be analytic in \(D(a,\rho)\) and equal to \(f\) in \(D(a,d)\); this sum is an analytic continuation of \(f\) to a neighbourhood of \(s\), contradicting that \(s\) is a singularity. \(\blacksquare\)</p>
+
+<div class="box"><p><b>Standard Taylor series at \(0\).</b></p>
+<ul>
+<li>\(e^z=\sum\frac{z^n}{n!}\) (\(R=\infty\)); \(\sin z=\sum\frac{(-1)^nz^{2n+1}}{(2n+1)!}\), \(\cos z=\sum\frac{(-1)^nz^{2n}}{(2n)!}\), \(\sinh z\), \(\cosh z\) similarly (\(R=\infty\)).</li>
+<li>\(\dfrac1{1-z}=\sum z^n\), \(\dfrac1{1+z}=\sum(-1)^nz^n\), \(\dfrac1{1+z^2}=\sum(-1)^nz^{2n}\) (\(R=1\)).</li>
+<li>\(\operatorname{Log}(1+z)=\sum_{n\ge1}\frac{(-1)^{n+1}z^n}n\), \((1+z)^\alpha=\sum\binom\alpha nz^n\) (principal branch, \(R=1\)); \(\tan^{-1}z=\sum\frac{(-1)^nz^{2n+1}}{2n+1}\) (\(R=1\)).</li>
+<li>\(\tan z=z+\frac{z^3}3+\frac{2z^5}{15}+\dots\) (\(R=\pi/2\)), \(\dfrac z{e^z-1}=1-\frac z2+\frac{z^2}{12}-\dots\) (\(R=2\pi\)).</li>
+</ul></div>
+
+<h2>5. Zeros and the identity theorem</h2>
+<div class="thm"><p><b>Theorem 4.</b> Let \(f\) be analytic on a domain \(G\). (a) If \(f\) is not identically zero near a zero \(a\), then \(f(z)=(z-a)^mg(z)\) with \(m\ge1\), \(g\) analytic, \(g(a)\ne0\), and \(a\) is a zero of order \(m\) (i.e. all zeros have finite order unless \(f\equiv0\) on a neighbourhood). (b) Zeros of a not-identically-zero \(f\) are <b>isolated</b>. (c) (<b>Identity theorem</b>) If \(f,h\) are analytic on \(G\) and \(f=h\) on a set having a limit point in \(G\), then \(f\equiv h\) on \(G\). (d) A zero of order \(m\) of \(f\) is a pole of order \(m\) of \(1/f\).</p></div>
+<p><b>Proof.</b> (a) Taylor: \(f(z)=\sum_{n\ge m}a_n(z-a)^n\) where \(m\) is the least index with \(a_m\ne0\) (exists unless all \(a_n=0\), in which case \(f\equiv0\) near \(a\)). Put \(g(z)=\sum_{n\ge m}a_n(z-a)^{n-m}\) (same radius), analytic, \(g(a)=a_m\ne0\); the order is \(m\) since \(a_n=f^{(n)}(a)/n!\).</p>
+<p>(b), (c): Let \(A=\{z\in G:\ f\equiv0\text{ in some neighbourhood of }z\}\). \(A\) is open by definition. \(A\) is also closed in \(G\): if \(z_k\in A\), \(z_k\to z\in G\), then every derivative \(f^{(n)}\) vanishes at each \(z_k\) and is continuous, so \(f^{(n)}(z)=0\) for all \(n\); by Taylor's theorem \(f\equiv0\) near \(z\), so \(z\in A\). \(G\) connected \(\Rightarrow A=\emptyset\) or \(A=G\). Suppose \(f\not\equiv0\), so \(A=\emptyset\). If \(a\) is a zero, by (a) \(f=(z-a)^mg\) with \(g(a)\ne0\); by continuity \(g\ne0\) near \(a\), hence \(f\ne0\) in a punctured neighbourhood: \(a\) is isolated. This is (b). For (c), put \(F=f-h\); if \(F\not\equiv0\), its zero set has no limit point in \(G\): a limit point \(p\in G\) of zeros satisfies \(F(p)=0\) by continuity and then \(p\) would be a non-isolated zero, contradicting (b). (d) \(1/f=(z-a)^{-m}\cdot(1/g)\) with \(1/g\) analytic near \(a\) and non-zero at \(a\). \(\blacksquare\)</p>
+
+<div class="note"><p><b>Consequences.</b> (1) Analytic functions are determined by their values on any set with an accumulation point (a segment, a sequence converging inside). (2) Identities valid on the real axis, such as \(\sin^2z+\cos^2z=1\), extend to \(\mathbb C\). (3) A non-constant analytic function takes the value \(c\) at isolated points only. (4) A real-valued example for contrast: \(e^{-1/x^2}\) is \(C^\infty\) with all derivatives \(0\) at \(0\) but is not identically zero; no analytic extension exists.</p></div>
+
+<h2>6. Laurent series</h2>
+<div class="thm"><p><b>Theorem 5 (Laurent).</b> Let \(f\) be analytic in the annulus \(A=\{r<|z-a|<R\}\) (\(0\le r<R\le\infty\)). Then for all \(z\in A\),
+\[ f(z)=\sum_{n=-\infty}^\infty a_n(z-a)^n,\qquad a_n=\frac1{2\pi i}\oint_{|w-a|=\rho}\frac{f(w)}{(w-a)^{n+1}}dw\quad(r<\rho<R),\]
+the series converging absolutely in \(A\) and uniformly on compact subsets. The expansion in \(A\) is unique: if \(f=\sum b_n(z-a)^n\) in \(A\) then \(b_n=a_n\).</p></div>
+<p><b>Proof.</b> Fix \(z\in A\) and choose \(r<\rho_1<|z-a|<\rho_2<R\). Apply the deformation theorem (Chapter 15, Theorem 6) and Cauchy's formula on the annulus \(\rho_1<|w-a|<\rho_2\), cutting out a small circle around \(z\): 
+\[ f(z)=\frac1{2\pi i}\oint_{|w-a|=\rho_2}\frac{f(w)}{w-z}dw-\frac1{2\pi i}\oint_{|w-a|=\rho_1}\frac{f(w)}{w-z}dw=I_2-I_1.\]
+<i>Outer integral.</i> On \(|w-a|=\rho_2\), \(|z-a|<\rho_2\), so as in Taylor's theorem \(\frac1{w-z}=\sum_{n\ge0}\frac{(z-a)^n}{(w-a)^{n+1}}\) uniformly, giving \(I_2=\sum_{n\ge0}a_n^{(2)}(z-a)^n\) with \(a_n^{(2)}=\frac1{2\pi i}\oint_{\rho_2}\frac{f(w)}{(w-a)^{n+1}}dw\).
+<i>Inner integral.</i> On \(|w-a|=\rho_1\), \(|w-a|<|z-a|\), so \(-\frac1{w-z}=\frac1{(z-a)-(w-a)}=\sum_{k\ge0}\frac{(w-a)^k}{(z-a)^{k+1}}\), uniformly convergent. Therefore \(-I_1=\sum_{k\ge0}(z-a)^{-k-1}\frac1{2\pi i}\oint_{\rho_1}f(w)(w-a)^kdw=\sum_{n\le-1}a_n^{(1)}(z-a)^n\), with \(n=-k-1\) and \(a_n^{(1)}=\frac1{2\pi i}\oint_{\rho_1}\frac{f(w)}{(w-a)^{n+1}}dw\).
+Since \(f(w)(w-a)^{-n-1}\) is analytic in \(A\), the integrals over circles of radius \(\rho_1,\rho_2\), or any \(\rho\in(r,R)\), coincide (deformation), so \(a_n^{(1)}=a_n^{(2)}=a_n\) is independent of the radius. This is the expansion.
+<i>Uniqueness.</i> If \(f=\sum b_k(z-a)^k\) converges uniformly on the circle \(|z-a|=\rho\), multiply by \((z-a)^{-n-1}\) and integrate: \(\oint(z-a)^{k-n-1}dz=2\pi i\delta_{kn}\) (Chapter 15, Theorem 2), so \(2\pi ib_n=\oint f(z)(z-a)^{-n-1}dz=2\pi ia_n\). \(\blacksquare\)</p>
+
+<div class="note"><p><b>Practical rules for Laurent expansions.</b> (1) Decompose into partial fractions. (2) For a term \(\frac1{z-c}\) in a region where \(|z-a|<|c-a|\) expand in non-negative powers: \(\frac1{z-c}=-\frac1{c-a}\sum\big(\frac{z-a}{c-a}\big)^n\); where \(|z-a|>|c-a|\) expand in negative powers: \(\frac1{z-c}=\frac1{z-a}\sum\big(\frac{c-a}{z-a}\big)^n\). (3) The answer depends on the annulus: one function has different Laurent series in different annuli. (4) By uniqueness any method (algebra, known series) that yields a valid expansion in the region is <i>the</i> Laurent series; no integrals needed. (5) \(\operatorname{Res}(f,a)=a_{-1}\).</p></div>
+
+<h2>7. Isolated singularities</h2>
+<div class="thm"><p><b>Theorem 6 (Riemann's removable singularity theorem).</b> Let \(a\) be an isolated singularity of \(f\). The following are equivalent: (i) \(a\) is removable (all \(a_{-n}=0\)); (ii) \(\lim_{z\to a}f(z)\) exists (finite); (iii) \(f\) is bounded in a punctured neighbourhood of \(a\); (iv) \(\lim_{z\to a}(z-a)f(z)=0\).</p></div>
+<p><b>Proof.</b> (i)\(\Rightarrow\)(ii)\(\Rightarrow\)(iii)\(\Rightarrow\)(iv) are immediate (in (i) \(f=\sum_{n\ge0}a_n(z-a)^n\to a_0\)). (iv)\(\Rightarrow\)(i): for \(n\ge1\) and small \(\rho\), \(|a_{-n}|=\Big|\frac1{2\pi i}\oint_{|w-a|=\rho}f(w)(w-a)^{n-1}dw\Big|\le\max_{|w-a|=\rho}|(w-a)f(w)|\cdot\rho^{n-1}\le\varepsilon(\rho)\rho^{n-1}\), where \(\varepsilon(\rho)\to0\) as \(\rho\to0\). Since \(a_{-n}\) does not depend on \(\rho\) and \(\rho^{n-1}\le1\), \(a_{-n}=0\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 7 (characterisation of poles).</b> For an isolated singularity \(a\) and \(m\ge1\) the following are equivalent: (i) \(a\) is a pole of order \(m\); (ii) \(f(z)=\dfrac{g(z)}{(z-a)^m}\) near \(a\), with \(g\) analytic at \(a\), \(g(a)\ne0\); (iii) \(\lim_{z\to a}(z-a)^mf(z)\) exists and is non-zero; (iv) \(1/f\) has a removable singularity at \(a\) with a zero of order \(m\) there (i.e. \(1/f\) extended by \(0\) at \(a\)). In particular, \(a\) is a pole iff \(|f(z)|\to\infty\) as \(z\to a\).</p></div>
+<p><b>Proof.</b> (i)\(\Leftrightarrow\)(ii): \(g(z)=(z-a)^mf(z)=\sum_{n\ge-m}a_n(z-a)^{n+m}\) is a power series in non-negative powers, analytic, \(g(a)=a_{-m}\ne0\). Reverse by expanding \(g\) in Taylor series. (ii)\(\Rightarrow\)(iii) trivial; (iii)\(\Rightarrow\)(ii) by Riemann's theorem applied to \((z-a)^mf\). (ii)\(\Leftrightarrow\)(iv): \(1/f=(z-a)^m/g\), with \(1/g\) analytic near \(a\). For the last claim: if \(|f|\to\infty\), then \(1/f\) is analytic near \(a\) (except possibly at \(a\)), bounded, tends to \(0\), so it has a removable singularity with value \(0\); \(1/f\not\equiv0\), so its zero at \(a\) has finite order \(m\) (Theorem 4a), giving (iv). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 8 (Casorati-Weierstrass).</b> If \(a\) is an essential singularity of \(f\), then for every \(\delta>0\) the image \(f(\{0<|z-a|<\delta\})\) is dense in \(\mathbb C\). (Picard's great theorem, quoted: it omits at most one value, and takes every other value infinitely often.)</p></div>
+<p><b>Proof.</b> Suppose not: there are \(w_0\in\mathbb C\), \(\varepsilon>0\), \(\delta>0\) with \(|f(z)-w_0|\ge\varepsilon\) for \(0<|z-a|<\delta\). Then \(g(z)=\dfrac1{f(z)-w_0}\) is analytic and bounded (\(|g|\le1/\varepsilon\)) in the punctured disc, so has a removable singularity (Riemann): extend \(g\) analytic at \(a\). \(g\not\equiv0\). If \(g(a)\ne0\): \(f=w_0+1/g\) is analytic at \(a\), so \(a\) is removable for \(f\). If \(g\) has a zero of order \(m\ge1\) at \(a\): \(g=(z-a)^mh\), \(h(a)\ne0\), and \(f=w_0+\dfrac1{(z-a)^mh}\) has a pole of order \(m\). Both contradict \(a\) being essential. \(\blacksquare\)</p>
+
+<div class="note"><p><b>Summary of behaviours near an isolated singularity \(a\):</b>
+removable: \(f\) bounded, \(\lim f\) finite; pole: \(\lim|f|=\infty\); essential: \(\lim f\) does not exist even in the extended sense, and \(f\) comes arbitrarily close to every complex number; e.g. \(e^{1/z}\) takes every non-zero value \(w\) in every neighbourhood of \(0\) (at \(z=1/(\operatorname{Log}w+2\pi ik)\)). <br>
+<b>Non-isolated singularities</b> also exist: \(1/\sin(1/z)\) has poles at \(z=1/(k\pi)\) accumulating at \(0\); \(\operatorname{Log}z\) has a branch point at \(0\) (not isolated, since there is no punctured disc on which a single-valued branch is analytic).</p></div>
+
+<div class="thm"><p><b>Theorem 9 (entire functions and \(\infty\)).</b> Let \(f\) be entire with Taylor series \(\sum a_nz^n\). At \(\infty\): removable iff \(f\) is constant; pole of order \(m\) iff \(f\) is a polynomial of degree \(m\); essential iff \(f\) is not a polynomial (transcendental: \(e^z,\sin z,\cos z\)).</p></div>
+<p><b>Proof.</b> \(g(w)=f(1/w)=\sum a_nw^{-n}\) is the Laurent series at \(w=0\): the principal part vanishes iff \(a_n=0\) for \(n\ge1\) (constant); finitely many negative powers up to \(w^{-m}\) iff \(a_n=0\) for \(n>m\) and \(a_m\ne0\) (polynomial of degree \(m\)); otherwise infinitely many. \(\blacksquare\)</p>
+
+<h2>8. Schwarz's lemma</h2>
+<div class="thm"><p><b>Theorem 10 (Schwarz).</b> Let \(f\) be analytic in \(D=\{|z|<1\}\) with \(|f(z)|\le1\) and \(f(0)=0\). Then \(|f(z)|\le|z|\) for all \(z\in D\) and \(|f'(0)|\le1\). If \(|f(z_0)|=|z_0|\) for some \(z_0\ne0\), or \(|f'(0)|=1\), then \(f(z)=\lambda z\) with \(|\lambda|=1\).</p></div>
+<p><b>Proof.</b> \(f(0)=0\) gives \(f(z)=zg(z)\) with \(g\) analytic in \(D\) (removable singularity, \(g(0)=f'(0)\)). For \(0<r<1\) and \(|z|=r\): \(|g(z)|=|f(z)|/r\le1/r\). By the maximum modulus principle on \(|z|\le r\): \(|g(z)|\le1/r\) for \(|z|\le r\). Fix \(z\) and let \(r\to1\): \(|g(z)|\le1\), i.e. \(|f(z)|\le|z|\), and \(|f'(0)|=|g(0)|\le1\). If \(|g|\) attains the value \(1\) at an interior point (\(|f(z_0)|=|z_0|\) or \(|g(0)|=|f'(0)|=1\)), then \(g\) is constant by the maximum modulus principle, \(g\equiv\lambda\), \(|\lambda|=1\). \(\blacksquare\)</p>
+
+<h2>9. Solved examples (easy to UPSC level)</h2>
+
+<div class="ex"><p><b>Example 1 (radius of convergence).</b> Find \(R\) for (a) \(\sum n!z^n\); (b) \(\sum\frac{z^n}{n!}\); (c) \(\sum\frac{z^{n}}{n^2}\); (d) \(\sum2^nz^{3n}\); (e) \(\sum(1+\frac1n)^{n^2}z^n\).</p>
+<details><summary>Solution</summary>
+<p>(a) \(|a_{n+1}/a_n|=n+1\to\infty\): \(R=0\). (b) ratio \(\frac1{n+1}\to0\): \(R=\infty\). (c) \(|a_n|^{1/n}=n^{-2/n}\to1\): \(R=1\); on \(|z|=1\), \(\sum1/n^2\) converges so absolute convergence on the whole boundary. (d) Put \(w=z^3\): \(\sum(2w)^n\) converges iff \(|w|<\frac12\): \(|z|<2^{-1/3}\); \(R=2^{-1/3}\). (e) \(|a_n|^{1/n}=(1+\frac1n)^n\to e\): \(R=1/e\).</p></details></div>
+
+<div class="ex"><p><b>Example 2 (Taylor series by algebra).</b> Expand (a) \(\dfrac1{(1-z)^2}\) about \(0\); (b) \(\dfrac1{z-3}\) about \(z=1\).</p>
+<details><summary>Solution</summary>
+<p>(a) Differentiate \(\frac1{1-z}=\sum z^n\): \(\frac1{(1-z)^2}=\sum_{n\ge1}nz^{n-1}=\sum_{n\ge0}(n+1)z^n\), \(R=1\). (b) \(\frac1{z-3}=\frac1{(z-1)-2}=-\frac12\cdot\frac1{1-\frac{z-1}2}=-\sum_{n\ge0}\frac{(z-1)^n}{2^{n+1}}\), valid for \(|z-1|<2\) (distance from \(1\) to the singularity \(3\)).</p></details></div>
+
+<div class="ex"><p><b>Example 3 (radius via nearest singularity).</b> Radius of convergence of the Taylor series of (a) \(\dfrac1{z^2-2z+2}\) at \(0\) and at \(1\); (b) \(\dfrac z{e^z-1}\) at \(0\); (c) \(\tan z\) at \(0\); (d) \(\operatorname{Log}z\) at \(z=1+i\).</p>
+<details><summary>Solution</summary>
+<p>(a) \(z^2-2z+2=(z-1)^2+1\), zeros \(1\pm i\). From \(0\): \(|1\pm i|=\sqrt2\). From \(1\): distance \(1\). (b) Singularities where \(e^z=1\), \(z\ne0\): \(z=2\pi ik\), \(k\ne0\) (at \(0\) it is removable). Nearest to \(0\): \(\pm2\pi i\), \(R=2\pi\). (c) Poles \(\frac\pi2+k\pi\): \(R=\frac\pi2\). (d) \(\operatorname{Log}\) is analytic off the ray \((-\infty,0]\). The point of the ray nearest to \(1+i\) is \(0\) (the foot of the perpendicular, \(1\), is not on the ray), at distance \(\sqrt2\). \(R=\sqrt2\).</p></details></div>
+
+<div class="ex"><p><b>Example 4 (orders of zeros).</b> Find the order of the zero at \(z=0\) of (a) \(z-\sin z\); (b) \(1-\cos z\); (c) \(z^2(e^{z^2}-1)\); (d) \(\sin z-\tan z\); and all zeros of \(\sin z\), \(\cos z\), \(e^z-1\) with orders.</p>
+<details><summary>Solution</summary>
+<p>(a) \(z-\sin z=\frac{z^3}6-\dots\): order \(3\). (b) \(\frac{z^2}2-\dots\): order \(2\). (c) \(e^{z^2}-1=z^2+\dots\), total \(z^4\): order \(4\). (d) \(\sin z-\tan z=\sin z\,(1-\sec z)=\sin z\cdot\frac{\cos z-1}{\cos z}\sim z\cdot(-\frac{z^2}2)\): order \(3\). All zeros of \(\sin z\): \(k\pi\), simple (\(\cos k\pi\ne0\)); \(\cos z\): \(\frac\pi2+k\pi\), simple; \(e^z-1\): \(2\pi ik\), simple (derivative \(e^z=1\ne0\)).</p></details></div>
+
+<div class="ex"><p><b>Example 5 (classic Laurent: three regions).</b> Expand \(f(z)=\dfrac1{(z-1)(z-2)}\) in (a) \(|z|<1\); (b) \(1<|z|<2\); (c) \(|z|>2\).</p>
+<details><summary>Solution</summary>
+<p>Partial fractions: \(f=\dfrac1{z-2}-\dfrac1{z-1}\).<br>
+(a) \(|z|<1\): \(\frac1{z-2}=-\frac12\sum\big(\frac z2\big)^n\), \(-\frac1{z-1}=\frac1{1-z}=\sum z^n\). \(f=\sum_{n\ge0}\big(1-2^{-n-1}\big)z^n=\frac12+\frac34z+\frac78z^2+\dots\) (a Taylor series; \(f\) is analytic in \(|z|<1\)).<br>
+(b) \(1<|z|<2\): \(\frac1{z-2}=-\sum_{n\ge0}\frac{z^n}{2^{n+1}}\) (as \(|z|<2\)); \(-\frac1{z-1}=-\frac1z\sum_{n\ge0}z^{-n}=-\sum_{n\ge1}z^{-n}\) (as \(|z|>1\)). \(f=-\sum_{n\ge0}\frac{z^n}{2^{n+1}}-\sum_{n\ge1}z^{-n}\). (The coefficient of \(z^{-1}\) in this annulus is \(-1\).)<br>
+(c) \(|z|>2\): \(\frac1{z-2}=\frac1z\sum\big(\frac2z\big)^n=\sum_{n\ge0}\frac{2^n}{z^{n+1}}\), \(-\frac1{z-1}=-\sum_{n\ge0}\frac1{z^{n+1}}\). \(f=\sum_{n\ge1}\frac{2^n-1}{z^{n+1}}=\frac1{z^2}+\frac3{z^3}+\frac7{z^4}+\dots\)</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Expand \(f(z)=\dfrac1{z(z-1)}\) in (a) \(0<|z|<1\); (b) \(|z|>1\); (c) \(0<|z-1|<1\).</p>
+<details><summary>Solution</summary>
+<p>(a) \(-\frac1z\cdot\frac1{1-z}=-\sum_{n\ge0}z^{n-1}=-\frac1z-1-z-z^2-\dots\) (principal part \(-1/z\); residue \(-1\)). (b) \(\frac1{z^2}\cdot\frac1{1-1/z}=\sum_{n\ge0}z^{-n-2}=\frac1{z^2}+\frac1{z^3}+\dots\) (c) With \(t=z-1\): \(\frac1{(1+t)t}=\frac1t\sum(-1)^nt^n=\frac1t-1+t-t^2+\dots=\sum_{n\ge0}(-1)^n(z-1)^{n-1}\); residue \(1\) at \(z=1\).</p></details></div>
+
+<div class="ex"><p><b>Example 7 (Laurent from known series).</b> Find the Laurent expansion at \(0\) and classify the singularity: (a) \(e^{1/z}\); (b) \(\dfrac{\sin z}{z}\); (c) \(z^2\sin\dfrac1z\); (d) \(\dfrac{1-\cos z}{z^3}\).</p>
+<details><summary>Solution</summary>
+<p>(a) \(\sum_{n\ge0}\frac1{n!z^n}\): infinitely many negative powers: essential. (b) \(1-\frac{z^2}6+\dots\): removable (value 1). (c) \(z^2\big(\frac1z-\frac1{6z^3}+\frac1{120z^5}-\dots\big)=z-\frac1{6z}+\frac1{120z^3}-\dots\): essential. (d) \(\frac{1}{z^3}\big(\frac{z^2}2-\frac{z^4}{24}+\dots\big)=\frac1{2z}-\frac z{24}+\dots\): simple pole, residue \(\frac12\).</p></details></div>
+
+<div class="ex"><p><b>Example 8 (classification).</b> Classify all singularities: (a) \(\dfrac1{z(z-1)^2}\); (b) \(\dfrac{z}{\sin z}\); (c) \(\dfrac{\cos z-1}{z^2}\); (d) \(\tan z\); (e) \(e^{1/(z-1)}\); (f) \(\dfrac1{\sin(1/z)}\); (g) \(\dfrac{z^2}{e^z-1}\).</p>
+<details><summary>Solution</summary>
+<p>(a) \(0\): simple pole; \(1\): double pole. (b) \(\sin z=0\) at \(k\pi\). At \(0\): \(\frac z{\sin z}\to1\): removable. At \(k\pi\), \(k\ne0\): simple poles (numerator \(k\pi\ne0\), \(\sin\) has a simple zero). (c) \(\frac{-z^2/2+\dots}{z^2}\to-\frac12\): removable. (d) \(\frac{\sin z}{\cos z}\): simple poles at \(\frac\pi2+k\pi\). (e) \(z=1\): \(\sum\frac1{n!(z-1)^n}\), essential. (f) Poles at \(z=\frac1{k\pi}\), \(k\ne0\), accumulating at \(0\): \(0\) is a non-isolated singularity. (g) \(e^z-1=z(1+\dots)\): at \(0\), \(\frac{z^2}{z(1+z/2+\dots)}\to0\): removable. At \(2\pi ik\), \(k\ne0\): simple poles.</p></details></div>
+
+<div class="ex"><p><b>Example 9 (order of pole, via zero of the denominator).</b> Find the order of the pole at \(0\): (a) \(\dfrac1{z^2\sin z}\); (b) \(\dfrac{e^z-1}{z^3}\); (c) \(\dfrac{1}{1-\cos z}\); (d) \(\dfrac{\sin z}{z^4}\); (e) \(\cot z\), and at \(\pi\).</p>
+<details><summary>Solution</summary>
+<p>(a) denominator \(z^3(1-\dots)\): order \(3\). (b) \(\frac{z+z^2/2+\dots}{z^3}\): order \(2\). (c) \(1-\cos z\) has a zero of order \(2\): pole of order \(2\). (d) \(\frac{z-z^3/6}{z^4}=z^{-3}-\frac1{6z}+\dots\): order \(3\). (e) \(\cot z=\frac{\cos z}{\sin z}\): at \(0\), \(\sin\) simple zero, \(\cos0=1\): simple pole, residue \(1\); at \(\pi\): \(\cos\pi=-1\ne0\), \(\sin\) has a simple zero: simple pole, with residue \(p/q'=\cos\pi/\cos\pi=1\) (for \(p/q\) with \(q\) having a simple zero).</p></details></div>
+
+<div class="ex"><p><b>Example 10 (identity theorem).</b> (a) Is there an analytic \(f\) near \(0\) with \(f(1/n)=\dfrac1{n+1}\) for all \(n\ge1\)? (b) with \(f(1/n)=\dfrac{(-1)^n}n\)? (c) with \(f(1/(2n))=\dfrac{1}{2n}\) and \(f(1/(2n+1))=0\)?</p>
+<details><summary>Solution</summary>
+<p>(a) \(f(z)=\frac z{1+z}\) satisfies \(f(1/n)=\frac{1/n}{1+1/n}=\frac1{n+1}\); by the identity theorem it is the only one analytic near \(0\) (the points \(1/n\) accumulate at \(0\)). (b) Along even \(n\): \(f(1/n)=1/n\Rightarrow f(z)=z\) (identity theorem with \(z_k=1/(2k)\to0\)), but then \(f(1/n)=1/n\ne-1/n\) for odd \(n\): contradiction; no such \(f\) (the same for \(f\) analytic at \(0\), or on any domain containing \(0\)). (c) Same contradiction: even terms force \(f=z\), then \(f(1/3)=\frac13\ne0\).</p></details></div>
+
+<div class="ex"><p><b>Example 11 (identity theorem, equation \(f=f^2\)).</b> If \(f\) is entire and \(f(x)^2=f(x)\) for real \(x\), show \(f\equiv0\) or \(f\equiv1\).</p>
+<details><summary>Solution</summary>
+<p>\(h=f^2-f=f(f-1)\) is entire and vanishes on \(\mathbb R\) (a set with limit points), so \(h\equiv0\) on \(\mathbb C\). Thus \(f(z)(f(z)-1)=0\) for all \(z\). The zero sets of \(f\) and \(f-1\) cover \(\mathbb C\); each is closed. If \(f\not\equiv0\) its zeros are isolated (hence countable), so \(f-1=0\) off a countable set, hence everywhere by continuity.</p></details></div>
+
+<div class="ex"><p><b>Example 12 (Casorati-Weierstrass in action).</b> Show that \(e^{1/z}\) takes the value \(w=-1\) infinitely often in every neighbourhood of \(0\).</p>
+<details><summary>Solution</summary>
+<p>\(e^{1/z}=-1\iff1/z=i\pi(2k+1)\iff z=\dfrac1{(2k+1)\pi i}\), \(k\in\mathbb Z\). These points \(\to0\) as \(|k|\to\infty\): infinitely many in any neighbourhood.</p></details></div>
+
+<div class="ex"><p><b>Example 13 (Riemann's theorem).</b> Let \(f\) be analytic in \(0<|z|<1\) with \(|f(z)|\le\dfrac1{\sqrt{|z|}}\). Show \(0\) is removable.</p>
+<details><summary>Solution</summary>
+<p>\((z)f(z)\) satisfies \(|zf(z)|\le|z|^{1/2}\to0\). By Theorem 6 (iv) the singularity is removable. (If instead \(|f|\le|z|^{-3/2}\) it could be a simple pole, e.g. \(f=1/z\).)</p></details></div>
+
+<div class="ex"><p><b>Example 14 (Schwarz lemma use).</b> Let \(D\) be the unit disc. Do there exist analytic \(f:D\to D\) with (a) \(f(0)=0,\ f'(0)=\frac32\); (b) \(f(0)=0,\ f(\frac12)=\frac34\); (c) \(f(0)=0,\ f(\frac12)=\frac12\)?</p>
+<details><summary>Solution</summary>
+<p>(a) No: Schwarz gives \(|f'(0)|\le1\). (b) No: \(|f(\frac12)|\le\frac12<\frac34\). (c) Yes, and only \(f(z)=z\): equality \(|f(z_0)|=|z_0|\) forces \(f=\lambda z\), \(|\lambda|=1\), and \(f(\frac12)=\frac12\) gives \(\lambda=1\).</p></details></div>
+
+<div class="ex"><p><b>Example 15 (Laurent about an essential singularity, residue).</b> Find the coefficient of \(z^{-1}\) (the residue) in the Laurent expansions at \(0\) of \(ze^{1/z}\) and \(e^{z+1/z}\).</p>
+<details><summary>Solution</summary>
+<p>\(ze^{1/z}=z\sum\frac1{n!z^n}=z+1+\frac1{2z}+\frac1{6z^2}+\dots\): residue \(\frac12\). \(e^{z+1/z}=e^ze^{1/z}=\sum_{j,k\ge0}\frac{z^{j-k}}{j!k!}\): coefficient of \(z^{-1}\): \(j-k=-1\), \(\sum_{k\ge1}\frac1{(k-1)!k!}\); the series \(\sum_{k\ge1}\frac1{k!(k-1)!}=I_1(2)\approx1.5906\) (modified Bessel function).</p></details></div>
+
+<h2>10. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li><b>Which annulus?</b> A Laurent series is attached to an annulus. State the region first, then expand each partial fraction in the way that converges there (\(|z|<|c|\): positive powers; \(|z|>|c|\): negative powers). Do not expand \(\frac1{1-z}\) as \(\sum z^n\) in \(|z|>1\).</li>
+<li><b>Residue is \(a_{-1}\) only in the punctured disc about that point.</b> The coefficient of \(z^{-1}\) in \(1<|z|<2\) is not the residue at \(0\) or \(1\).</li>
+<li><b>Radius of convergence = distance to the nearest singularity</b>, measured from the <i>centre of the expansion</i>, and singularities include removable-looking ones only if they truly remain (at \(z=0\) of \(\frac{z}{e^z-1}\) the singularity is removable and does not limit the radius).</li>
+<li><b>Order of a pole.</b> Compute \(\lim(z-a)^mf(z)\) and find the \(m\) for which it is finite and non-zero; or find the order of the zero of \(1/f\). A pole of \(\frac{\sin z}{z^4}\) is of order \(3\), not \(4\) (numerator zero cancels one power).</li>
+<li><b>Removable singularities</b> are not "singularities" after redefinition: \(\frac{\sin z}z\) is entire once \(f(0)=1\). Check numerators and denominators for common zeros.</li>
+<li><b>Essential singularity test.</b> Infinitely many negative powers, or the limit fails both to exist and to be \(\infty\). \(e^{1/z}\) (\(\to\infty\) along positive reals, \(\to0\) along negative reals, bounded on imaginary axis) is essential, not a pole.</li>
+<li><b>Identity theorem needs a limit point <i>inside the domain</i>.</b> \(\sin(1/z)\) vanishes at \(\frac1{n\pi}\to0\), but \(0\) is not in its domain. Also the domain must be connected.</li>
+<li><b>Isolated vs non-isolated.</b> \(\frac1{\sin(1/z)}\) and \(\operatorname{Log}z\) at \(0\) are not isolated singularities; the classification (removable/pole/essential) does not apply.</li>
+<li><b>Real vs complex Taylor.</b> A real \(C^\infty\) function need not equal its Taylor series; an analytic complex function always does within the disc of analyticity.</li>
+<li><b>Trick.</b> Multiply and use known series: \(\frac1{(1-z)^2}=\frac{d}{dz}\frac1{1-z}\); substitute: \(\frac1{1+z^2}\) from \(\frac1{1+w}\). Use \(\cot z=\frac1z-\frac z3-\frac{z^3}{45}-\dots\), \(\operatorname{cosec}z=\frac1z+\frac z6+\frac{7z^3}{360}+\dots\).</li>
+</ul></div>
+
+<h2>11. Formula and summary sheet</h2>
+<div class="box">
+<ul>
+<li>\(\dfrac1R=\limsup|a_n|^{1/n}\); \(R=\lim\left|\dfrac{a_n}{a_{n+1}}\right|\) when this limit exists.</li>
+<li>Taylor: \(a_n=\dfrac{f^{(n)}(a)}{n!}=\dfrac1{2\pi i}\oint\dfrac{f(w)}{(w-a)^{n+1}}dw\); \(R\ge\) distance to the nearest singularity.</li>
+<li>Zero of order \(m\): \(f=(z-a)^mg\), \(g(a)\ne0\). Zeros of \(f\not\equiv0\) are isolated; identity theorem.</li>
+<li>Laurent: \(f=\sum_{-\infty}^\infty a_n(z-a)^n\), \(a_n=\frac1{2\pi i}\oint\frac{f(w)}{(w-a)^{n+1}}dw\), unique in the annulus. \(\operatorname{Res}=a_{-1}\).</li>
+<li>Removable: \(\lim f\) finite (equivalently bounded; \((z-a)f\to0\)). Pole of order \(m\): \(\lim(z-a)^mf\ne0,\infty\); \(|f|\to\infty\). Essential: neither; Casorati-Weierstrass.</li>
+<li>Entire \(f\): \(\infty\) removable \(\iff\) constant; pole of order \(m\) \(\iff\) polynomial of degree \(m\); essential \(\iff\) not a polynomial.</li>
+<li>Schwarz: \(|f|\le1\), \(f(0)=0\Rightarrow|f(z)|\le|z|\), \(|f'(0)|\le1\); equality \(\Rightarrow f=\lambda z\).</li>
+</ul></div>
+
+<h2>12. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> Radius of convergence of (a) \(\sum\frac{z^n}{n^2+1}\); (b) \(\sum\frac{(n!)^2}{(2n)!}z^n\); (c) \(\sum n^nz^n\).</p>
+<details><summary>Answer</summary><p>(a) \(1\). (b) \(\frac{a_n}{a_{n+1}}=\frac{(2n+1)(2n+2)}{(n+1)^2}\to4\): \(R=4\). (c) \(|a_n|^{1/n}=n\to\infty\): \(R=0\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Taylor series of \(\sin z\) about \(\pi/2\); radius.</p>
+<details><summary>Answer</summary><p>\(\sin z=\cos(z-\frac\pi2)=\sum\frac{(-1)^n(z-\pi/2)^{2n}}{(2n)!}\), \(R=\infty\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Expand \(\frac1{z^2+1}\) in (a) \(|z|>1\); (b) \(0<|z-i|<2\).</p>
+<details><summary>Answer</summary><p>(a) \(\frac1{z^2}\cdot\frac1{1+z^{-2}}=\sum_{n\ge0}(-1)^nz^{-2n-2}\). (b) \(\frac1{(z-i)(z+i)}\), \(z+i=2i+(z-i)\): \(\frac1{z-i}\cdot\frac1{2i}\sum_{n\ge0}\big(-\frac{z-i}{2i}\big)^n=\frac1{2i(z-i)}-\frac1{(2i)^2}+\dots\). Residue \(\frac1{2i}\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Classify \(0\) for \(\dfrac{e^z-1-z}{z^3}\) and find the residue.</p>
+<details><summary>Answer</summary><p>\(\frac{z^2/2+z^3/6+\dots}{z^3}=\frac1{2z}+\frac16+\dots\): simple pole, residue \(\frac12\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Classify \(0\) for \(z\sin(1/z)\) and for \(\dfrac{\sin z-z}{z^2}\).</p>
+<details><summary>Answer</summary><p>\(z\sin\frac1z=1-\frac1{6z^2}+\dots\): essential. \(\frac{-z^3/6+\dots}{z^2}=-\frac z6+\dots\): removable (value \(0\)).</p></details></div>
+<div class="ex"><p><b>P6.</b> Order of the zero of \(\sin z\,(1+\cos z)\) at \(z=\pi\).</p>
+<details><summary>Answer</summary><p>\(\sin z\) has a simple zero at \(\pi\); \(1+\cos z=1-\cos(z-\pi)=\frac{(z-\pi)^2}2-\dots\): zero of order \(2\). Total \(3\).</p></details></div>
+<div class="ex"><p><b>P7.</b> \(\sin(1/z)\) vanishes at \(1/(n\pi)\to0\); why does this not contradict the identity theorem?</p>
+<details><summary>Answer</summary><p>The accumulation point \(0\) is not in the domain \(\mathbb C\setminus\{0\}\) (it is an essential singularity).</p></details></div>
+<div class="ex"><p><b>P8.</b> Prove \(\cos2z=\cos^2z-\sin^2z\) for all complex \(z\).</p>
+<details><summary>Answer</summary><p>Both sides are entire and agree on \(\mathbb R\) (which has limit points); identity theorem.</p></details></div>
+<div class="ex"><p><b>P9.</b> Find the first three non-zero terms of the Laurent series of \(\cot z\) at \(0\).</p>
+<details><summary>Answer</summary><p>\(\cot z=\frac{1-z^2/2+z^4/24}{z(1-z^2/6+z^4/120)}=\frac1z\big(1-\frac{z^2}3-\frac{z^4}{45}-\dots\big)=\frac1z-\frac z3-\frac{z^3}{45}-\dots\)</p></details></div>
+<div class="ex"><p><b>P10.</b> Laurent expansion of \(\dfrac{e^z}{(z-1)^2}\) about \(z=1\); residue.</p>
+<details><summary>Answer</summary><p>\(e^z=e\cdot e^{z-1}\): \(\frac e{(z-1)^2}\sum\frac{(z-1)^n}{n!}=\frac e{(z-1)^2}+\frac e{z-1}+\frac e2+\dots\). Residue \(e\).</p></details></div>
+<div class="ex"><p><b>P11.</b> If \(f\) has a pole at \(a\), show \(e^{f}\) has an essential singularity at \(a\).</p>
+<details><summary>Answer</summary><p>Near \(a\), \(f(z)\approx c(z-a)^{-m}\), \(c\ne0\); \(\operatorname{Re}f\) takes arbitrarily large positive values along some sequences \(z_k\to a\) (so \(|e^f|\to\infty\)) and large negative values along others (\(e^f\to0\)). So \(\lim e^f\) neither exists (finite) nor is \(\infty\): not removable, not a pole.</p></details></div>
+<div class="ex"><p><b>P12.</b> Find all entire \(f\) with \(|f(z)|\le|z|^2\) for all \(z\).</p>
+<details><summary>Answer</summary><p>Extended Liouville (\(k=2\)): polynomial of degree \(\le2\). \(f(0)=0\) and \(f(z)/z\to0\) as \(z\to0\), so \(f'(0)=0\): \(f=cz^2\); \(|c|\le1\).</p></details></div>
+<div class="ex"><p><b>P13.</b> Does there exist an analytic \(f\) near \(0\) with \(f(1/n)=\sin(1/n)\) for all \(n\) and \(f(0)=1\)?</p>
+<details><summary>Answer</summary><p>No: \(f=\sin z\) on \(\{1/n\}\), so \(f\equiv\sin z\) by the identity theorem, but \(\sin0=0\ne1\) (also continuity forces \(f(0)=\lim f(1/n)=0\)).</p></details></div>
+
+<h2>13. PYQ-style questions with full solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> Obtain the Laurent series of \(f(z)=\dfrac1{(z+1)(z+3)}\) in the region \(1<|z|<3\).</p>
+<details><summary>Solution</summary><p>\(\frac1{(z+1)(z+3)}=\frac12\Big(\frac1{z+1}-\frac1{z+3}\Big)\). For \(|z|>1\): \(\frac1{z+1}=\frac1z\cdot\frac1{1+1/z}=\sum_{n\ge0}(-1)^nz^{-n-1}\). For \(|z|<3\): \(\frac1{z+3}=\frac13\cdot\frac1{1+z/3}=\sum_{n\ge0}\frac{(-1)^nz^n}{3^{n+1}}\). Hence
+\[f(z)=\frac12\Big[\sum_{n=0}^\infty\frac{(-1)^n}{z^{n+1}}-\sum_{n=0}^\infty\frac{(-1)^nz^n}{3^{n+1}}\Big].\]
+Explicitly \(f(z)=\dots+\dfrac1{2z^3}-\dfrac1{2z^2}+\dfrac1{2z}-\dfrac16+\dfrac z{18}-\dots\)</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> Determine the nature of the singularities of (a) \(\dfrac{\sin z}{z^2}\); (b) \(\dfrac{1-\cos z}{z^2}\); (c) \(e^{1/(z-1)}\); (d) \(\dfrac{1}{z^2+1}\); (e) \(\dfrac1{\sin(1/z)}\) at \(z=0\).</p>
+<details><summary>Solution</summary><p>(a) \(\frac{\sin z}{z^2}=\frac1z-\frac z6+\dots\): simple pole at \(0\), residue \(1\). (b) \(\frac12-\frac{z^2}{24}+\dots\): removable at \(0\). (c) \(\sum\frac1{n!(z-1)^n}\): essential singularity at \(1\). (d) \(\pm i\): simple poles. (e) \(\sin(1/z)=0\) at \(z_k=\frac1{k\pi}\); these are poles of \(\frac1{\sin(1/z)}\) accumulating at \(0\): \(0\) is a non-isolated singularity, so it is none of the three types.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Prove that an entire function that is not a polynomial has an essential singularity at \(\infty\). Deduce that \(\sin z\) is unbounded and takes values arbitrarily close to any complex number for large \(|z|\).</p>
+<details><summary>Solution</summary><p>Theorem 9: \(g(w)=f(1/w)=\sum a_nw^{-n}\); a non-polynomial has infinitely many \(a_n\ne0\), infinitely many negative powers, essential. Casorati-Weierstrass at \(w=0\): \(g\) (hence \(f\) on \(|z|>1/\delta\)) comes arbitrarily close to every \(c\in\mathbb C\). \(\sin z\) is not a polynomial (infinitely many zeros), so this applies.</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Let \(f\) be analytic in \(|z|<1\). (a) If \(f(1/n)=f(-1/n)=1/n^2\) for \(n\ge2\), find \(f\). (b) Does an analytic \(f\) exist with \(f(1/n)=\frac1{n^2}\), \(f(-1/n)=-\frac1{n^2}\)?</p>
+<details><summary>Solution</summary><p>(a) \(g(z)=z^2\) agrees with \(f\) on \(\{1/n\}\) which accumulates at \(0\) in the disc; identity theorem: \(f(z)=z^2\). (b) The positive points force \(f=z^2\); then \(f(-1/n)=1/n^2\ne-1/n^2\). No such \(f\).</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> If \(f\) is analytic in \(|z|<1\), \(|f(z)|\le1\), \(f(0)=0\) and \(f'(0)=1\), show \(f(z)=z\).</p>
+<details><summary>Solution</summary><p>Schwarz's lemma: \(|f'(0)|=1\) is the equality case, so \(f(z)=\lambda z\) with \(|\lambda|=1\); \(f'(0)=\lambda=1\). (Proof: \(g=f/z\) has \(|g|\le1\) in the disc with \(|g(0)|=1\); the maximum modulus principle makes \(g\) constant.)</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Expand \(f(z)=\dfrac1{(z-1)(z-3)}\) (a) in a Taylor series about \(0\); (b) in a Laurent series in \(1<|z|<3\); (c) in \(0<|z-1|<2\). Give the radius of convergence in (a).</p>
+<details><summary>Solution</summary><p>\(f=\frac12\Big(\frac1{z-3}-\frac1{z-1}\Big)\). (a) \(|z|<1\): \(\frac1{z-3}=-\sum\frac{z^n}{3^{n+1}}\), \(-\frac1{z-1}=\sum z^n\): \(f=\frac12\sum_{n\ge0}\big(1-3^{-n-1}\big)z^n\); \(R=1\) (nearest singularity \(z=1\)). (b) \(\frac1{z-3}=-\sum_{n\ge0}\frac{z^n}{3^{n+1}}\) (as \(|z|<3\)), \(-\frac1{z-1}=-\sum_{n\ge1}z^{-n}\) (as \(|z|>1\)): \(f=-\frac12\sum_{n\ge0}\frac{z^n}{3^{n+1}}-\frac12\sum_{n\ge1}z^{-n}\). (c) With \(t=z-1\): \(f=\frac1{t(t-2)}=-\frac1{2t}\cdot\frac1{1-t/2}=-\frac1{2t}\sum_{n\ge0}\frac{t^n}{2^n}=-\sum_{n\ge0}\frac{(z-1)^{n-1}}{2^{n+1}}\); principal part \(-\frac1{2(z-1)}\), residue \(-\frac12\) at \(z=1\) (agrees with \(\frac12\cdot(-1)\) from the partial fractions).</p></details></div>
+
+<p>
+<a href="15-complex-integration.html">&larr; Previous: Complex integration</a> |
+<a href="index.html">Index</a> |
+<a href="17-residues-contour-integrals.html">Next: Residues and contour integrals &rarr;</a></p>
+</body></html>

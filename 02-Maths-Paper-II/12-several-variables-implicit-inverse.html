@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12. Several Variables, Implicit and Inverse Function Theorems</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>12. Functions of Several Variables: Differentiability, Implicit and Inverse Function Theorems</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Continuity and differentiability of \(f:\mathbb R^n\to\mathbb R^m\); the derivative as a linear map and the Jacobian matrix; chain rule; equality of mixed partials (Schwarz, Young); Taylor's theorem; contraction mapping principle; Inverse Function Theorem; Implicit Function Theorem; functional dependence; maxima, minima and the Hessian test; Lagrange multipliers.</p>
+<p><b>Prerequisites:</b> Chapter 09 (single-variable differentiability and mean value theorems), Chapter 13 (metric-space completeness is used only in the contraction principle, which is proved here from scratch), basic linear algebra (determinant, invertible matrices, quadratic forms).</p>
+<p><b>UPSC question style:</b> (i) Prove or disprove differentiability using the definition; (ii) a counter-example showing \(f_{xy}\ne f_{yx}\); (iii) verify the hypotheses of the Inverse or Implicit Function Theorem for a concrete map and compute a derivative of the implicit function; (iv) functional dependence via Jacobian; (v) extrema by Hessian or by Lagrange multipliers. Typical value: 10 to 20 marks, roughly one question per year in Paper II Section B.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>In one variable, \(f'(a)\ne0\) tells us that \(f\) is locally invertible, and that \(f(x)=y\) can be solved for \(x\) as a function of \(y\). In several variables we meet systems such as
+\[ x=u+v,\quad y=uv^2 \]
+and ask: can we solve for \((u,v)\) in terms of \((x,y)\), at least near a point? Explicit solution is usually impossible. The Inverse and Implicit Function Theorems say that a <i>linear</i> condition (invertibility of the Jacobian matrix, a determinant being nonzero) already guarantees local solvability, and they give the derivative of the solution without solving anything. They are the foundation of constrained optimisation (Lagrange multipliers), of change of variables in integrals, and of the theory of manifolds.</p>
+
+<h2>2. Definitions</h2>
+<div class="def">
+<p><b>Norm and limit.</b> On \(\mathbb R^n\) use the Euclidean norm \(\|x\|=\sqrt{x_1^2+\dots+x_n^2}\). \(\lim_{x\to a}f(x)=L\) means \(\forall\varepsilon>0\ \exists\delta>0:\ 0<\|x-a\|<\delta\Rightarrow\|f(x)-L\|<\varepsilon\). \(f\) is continuous at \(a\) if \(\lim_{x\to a}f(x)=f(a)\). The limit must be the same along every path; two different path-limits prove non-existence.</p>
+<p><b>Partial derivative.</b> \(\displaystyle \frac{\partial f}{\partial x_i}(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}\).</p>
+<p><b>Differentiability.</b> \(f:U\subseteq\mathbb R^n\to\mathbb R^m\) (\(U\) open) is <i>differentiable at \(a\)</i> if there is a linear map \(L:\mathbb R^n\to\mathbb R^m\) with
+\[ \lim_{h\to0}\frac{\|f(a+h)-f(a)-L(h)\|}{\|h\|}=0. \]
+\(L=Df(a)\) is unique; its matrix is the <b>Jacobian matrix</b> \(J_f(a)=\big[\partial f_i/\partial x_j(a)\big]_{m\times n}\). For \(m=n\), \(\det J_f=\dfrac{\partial(f_1,\dots,f_n)}{\partial(x_1,\dots,x_n)}\) is the <b>Jacobian</b>.</p>
+<p><b>Class \(C^k\).</b> \(f\) is \(C^1\) if all first partials exist and are continuous on \(U\); \(C^k\) if all partials up to order \(k\) are continuous.</p>
+<p><b>Local diffeomorphism.</b> A \(C^1\) map \(f\) is a <i>local \(C^1\)-diffeomorphism at \(a\)</i> if there are open \(V\ni a\), \(W\ni f(a)\) such that \(f:V\to W\) is a bijection with \(C^1\) inverse.</p>
+</div>
+
+<div class="note"><p><b>Hierarchy to remember.</b> \(C^1\Rightarrow\) differentiable \(\Rightarrow\) continuous and all partials exist. None of the reverse arrows holds in general. Existence of partials alone does <i>not</i> even imply continuity.</p></div>
+
+<h2>3. Basic theorems with proofs</h2>
+
+<div class="thm"><p><b>Theorem 1 (differentiable implies continuous, and the matrix is the Jacobian).</b> If \(f\) is differentiable at \(a\) then \(f\) is continuous at \(a\), all partials exist at \(a\), and \(Df(a)\) has matrix \(\big[\partial_jf_i(a)\big]\).</p></div>
+<p><b>Proof.</b> Write \(f(a+h)-f(a)=L(h)+\|h\|\,\eta(h)\) with \(\eta(h)\to0\). Both terms on the right tend to \(0\) (\(L\) is linear on a finite-dimensional space, hence continuous), so \(f(a+h)\to f(a)\). For the matrix, put \(h=te_j\): \(\dfrac{f(a+te_j)-f(a)}{t}=L(e_j)+\dfrac{|t|}{t}\eta(te_j)\to L(e_j)\). So \(\partial_jf(a)=L(e_j)\), the \(j\)-th column of the matrix of \(L\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 2 (continuous partials imply differentiability).</b> If all partial derivatives of \(f:U\subseteq\mathbb R^2\to\mathbb R\) exist in a neighbourhood of \(a=(a_1,a_2)\) and are continuous at \(a\), then \(f\) is differentiable at \(a\). (The same proof works for \(n\) variables and for each component when \(m>1\).)</p></div>
+<p><b>Proof.</b> Write
+\[ f(a_1+h,a_2+k)-f(a_1,a_2)=[f(a_1+h,a_2+k)-f(a_1,a_2+k)]+[f(a_1,a_2+k)-f(a_1,a_2)]. \]
+Apply the single-variable Mean Value Theorem to each bracket: there exist \(\theta,\theta'\in(0,1)\) with
+\[ =h\,f_x(a_1+\theta h,a_2+k)+k\,f_y(a_1,a_2+\theta'k). \]
+Put \(\varepsilon_1=f_x(a_1+\theta h,a_2+k)-f_x(a)\), \(\varepsilon_2=f_y(a_1,a_2+\theta'k)-f_y(a)\); by continuity of the partials at \(a\), \(\varepsilon_1,\varepsilon_2\to0\) as \((h,k)\to0\). Hence
+\[ f(a+(h,k))-f(a)-hf_x(a)-kf_y(a)=h\varepsilon_1+k\varepsilon_2,\qquad \frac{|h\varepsilon_1+k\varepsilon_2|}{\sqrt{h^2+k^2}}\le|\varepsilon_1|+|\varepsilon_2|\to0.\ \blacksquare \]</p>
+
+<div class="thm"><p><b>Theorem 3 (Chain rule).</b> If \(g:\mathbb R^n\to\mathbb R^m\) is differentiable at \(a\) and \(f:\mathbb R^m\to\mathbb R^p\) is differentiable at \(b=g(a)\), then \(f\circ g\) is differentiable at \(a\) and \(D(f\circ g)(a)=Df(b)\,Dg(a)\); in matrices, \(J_{f\circ g}(a)=J_f(b)J_g(a)\).</p></div>
+<p><b>Proof.</b> Let \(A=Dg(a)\), \(B=Df(b)\). Write \(g(a+h)=b+k\) with \(k=Ah+\|h\|\eta(h)\), \(\eta\to0\); and \(f(b+k)-f(b)=Bk+\|k\|\zeta(k)\), \(\zeta(k)\to0\) (\(\zeta(0)=0\)). Then
+\[ f(g(a+h))-f(g(a))=BAh+\|h\|B\eta(h)+\|k\|\zeta(k). \]
+Now \(\|k\|\le\|A\|\|h\|+\|h\|\|\eta(h)\|\le C\|h\|\) for small \(h\), and \(k\to0\) as \(h\to0\) (so \(\zeta(k)\to0\)). Dividing by \(\|h\|\): \(B\eta(h)\to0\) and \(\|k\|\zeta(k)/\|h\|\le C\|\zeta(k)\|\to0\). Hence the remainder is \(o(\|h\|)\) and the derivative is \(BA\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 4 (Schwarz).</b> Let \(f_x,f_y,f_{xy}\) exist in a neighbourhood of \((a,b)\) and let \(f_{xy}\) be continuous at \((a,b)\). Then \(f_{yx}(a,b)\) exists and \(f_{yx}(a,b)=f_{xy}(a,b)\). (Here \(f_{xy}=(f_x)_y\).) In particular, if \(f\) is \(C^2\), mixed partials are equal.</p></div>
+<p><b>Proof (for the \(C^2\) version).</b> For small \(h,k\ne0\) let
+\[\Delta=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b).\]
+Put \(\varphi(x)=f(x,b+k)-f(x,b)\). Then \(\Delta=\varphi(a+h)-\varphi(a)=h\varphi'(a+\theta_1h)=h[f_x(a+\theta_1h,b+k)-f_x(a+\theta_1h,b)]=hk\,f_{xy}(a+\theta_1h,b+\theta_2k)\), using the MVT twice. Interchanging the roles (put \(\psi(y)=f(a+h,y)-f(a,y)\)), \(\Delta=hk\,f_{yx}(a+\theta_3h,b+\theta_4k)\). Hence \(f_{xy}(a+\theta_1h,b+\theta_2k)=f_{yx}(a+\theta_3h,b+\theta_4k)\); letting \((h,k)\to0\) and using continuity of both mixed partials at \((a,b)\) gives \(f_{xy}(a,b)=f_{yx}(a,b)\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 5 (Taylor, second order, two variables).</b> If \(f\in C^2\) near \(a\) and the segment \(a\) to \(a+h\) lies in the domain, then for some \(\theta\in(0,1)\)
+\[ f(a+h)=f(a)+\nabla f(a)\cdot h+\tfrac12\,h^{T}H_f(a+\theta h)\,h,\qquad H_f=\begin{pmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{pmatrix}. \]</p></div>
+<p><b>Proof.</b> Let \(\phi(t)=f(a+th)\), \(t\in[0,1]\). By the chain rule \(\phi'(t)=\nabla f(a+th)\cdot h\), \(\phi''(t)=h^TH_f(a+th)h\) (using \(f_{xy}=f_{yx}\)). One-variable Taylor with Lagrange remainder: \(\phi(1)=\phi(0)+\phi'(0)+\frac12\phi''(\theta)\). \(\blacksquare\)</p>
+
+<h2>4. Contraction mapping principle</h2>
+<div class="def"><p>Let \((X,d)\) be a metric space. \(T:X\to X\) is a <i>contraction</i> if \(d(Tx,Ty)\le c\,d(x,y)\) for all \(x,y\), for some constant \(0\le c<1\).</p></div>
+<div class="thm"><p><b>Theorem 6 (Banach fixed point).</b> If \(X\) is a non-empty complete metric space and \(T:X\to X\) a contraction, then \(T\) has exactly one fixed point.</p></div>
+<p><b>Proof.</b> Pick \(x_0\), set \(x_{n+1}=Tx_n\). Then \(d(x_{n+1},x_n)\le c^n d(x_1,x_0)\). For \(m>n\), \(d(x_m,x_n)\le\sum_{k=n}^{m-1}c^kd(x_1,x_0)\le\dfrac{c^n}{1-c}d(x_1,x_0)\to0\), so \((x_n)\) is Cauchy and converges to some \(x^*\in X\). A contraction is continuous, so \(Tx^*=\lim Tx_n=\lim x_{n+1}=x^*\). If also \(Ty^*=y^*\), then \(d(x^*,y^*)=d(Tx^*,Ty^*)\le c\,d(x^*,y^*)\), forcing \(d(x^*,y^*)=0\). \(\blacksquare\)</p>
+<p>We also need the <b>mean value inequality</b>: if \(g\) is \(C^1\) on a convex set \(K\) with \(\|Dg(x)\|\le M\) there, then \(\|g(x)-g(y)\|\le M\|x-y\|\) for \(x,y\in K\). (Proof: apply the scalar MVT to \(t\mapsto u\cdot g(y+t(x-y))\), with \(u\) the unit vector in the direction of \(g(x)-g(y)\).)</p>
+
+<h2>5. The Inverse Function Theorem</h2>
+<div class="thm"><p><b>Theorem 7 (Inverse Function Theorem).</b> Let \(U\subseteq\mathbb R^n\) be open, \(f:U\to\mathbb R^n\) of class \(C^1\), \(a\in U\), and \(\det J_f(a)\ne0\). Then there exist open sets \(V\ni a\), \(W\ni f(a)\) such that \(f:V\to W\) is a bijection and \(f^{-1}:W\to V\) is \(C^1\), with
+\[ J_{f^{-1}}(f(x))=\big[J_f(x)\big]^{-1},\qquad x\in V. \]</p></div>
+<p><b>Proof.</b> <i>Reduction.</i> Replacing \(f\) by \(x\mapsto A^{-1}\big(f(x+a)-f(a)\big)\) with \(A=Df(a)\) (invertible), we may assume \(a=0\), \(f(0)=0\), \(Df(0)=I\).</p>
+<p><i>Step 1 (a ball where \(f\) is nearly the identity).</i> Let \(g(x)=x-f(x)\). Then \(g\) is \(C^1\), \(Dg(0)=0\). By continuity of \(Dg\) choose \(r>0\) with \(\|Dg(x)\|\le\tfrac12\) on the closed ball \(\bar B_r\). By the mean value inequality
+\[ \|g(x)-g(x')\|\le\tfrac12\|x-x'\|\qquad(x,x'\in\bar B_r). \tag{1}\]
+Shrinking \(r\) we may also assume \(\det Df(x)\ne0\) on \(\bar B_r\) (determinant is continuous).</p>
+<p><i>Step 2 (injectivity with Lipschitz inverse).</i> For \(x,x'\in\bar B_r\): \(\|x-x'\|-\|f(x)-f(x')\|\le\|g(x)-g(x')\|\le\frac12\|x-x'\|\), so
+\[\|x-x'\|\le2\|f(x)-f(x')\|.\tag{2}\]
+Thus \(f\) is injective on \(\bar B_r\).</p>
+<p><i>Step 3 (surjectivity onto \(B_{r/2}\), via contraction).</i> Fix \(y\) with \(\|y\|<r/2\) and define \(T_y(x)=y+g(x)\). For \(x\in\bar B_r\), \(\|T_yx\|\le\|y\|+\|g(x)-g(0)\|\le r/2+r/2=r\) (here \(g(0)=0\)), so \(T_y:\bar B_r\to\bar B_r\); by (1) it is a contraction with \(c=\frac12\). \(\bar B_r\) is closed in \(\mathbb R^n\), hence complete, so \(T_y\) has a unique fixed point \(x\): \(x=y+x-f(x)\), i.e. \(f(x)=y\). Moreover \(\|x\|\le\|y\|+\frac12\|x\|\Rightarrow\|x\|\le2\|y\|<r\), so \(x\) lies in the <i>open</i> ball \(B_r\).</p>
+<p>Put \(W=B_{r/2}\) (open) and \(V=B_r\cap f^{-1}(W)\) (open, by continuity of \(f\)). Steps 2-3 show \(f:V\to W\) is a bijection. By (2) the inverse \(f^{-1}:W\to V\) is Lipschitz, so continuous.</p>
+<p><i>Step 4 (differentiability of the inverse).</i> Let \(y\in W\), \(x=f^{-1}(y)\), and \(y+k\in W\), \(h=f^{-1}(y+k)-x\). Then \(k=f(x+h)-f(x)=Df(x)h+\|h\|\eta(h)\) with \(\eta\to0\); by (2), \(\|h\|\le2\|k\|\) (so \(h\to0\) as \(k\to0\)). Multiply by \(Df(x)^{-1}\):
+\[ h=Df(x)^{-1}k-\|h\|\,Df(x)^{-1}\eta(h),\quad\text{so}\quad \frac{\|h-Df(x)^{-1}k\|}{\|k\|}\le2\|Df(x)^{-1}\|\,\|\eta(h)\|\to0. \]
+Hence \(f^{-1}\) is differentiable at \(y\) with derivative \(Df(x)^{-1}\).</p>
+<p><i>Step 5 (\(C^1\)).</i> \(y\mapsto Df(f^{-1}(y))^{-1}\) is a composition of continuous maps: \(f^{-1}\), then \(Df\) (continuous, since \(f\in C^1\)), then matrix inversion (continuous on invertible matrices by Cramer's rule). So \(f^{-1}\in C^1\). \(\blacksquare\)</p>
+
+<div class="note"><p><b>Remarks.</b> (a) The theorem is <i>local</i>: \(\det J_f\ne0\) everywhere does not imply \(f\) is globally injective (see Example 8). (b) It is false without \(C^1\) (continuity of \(Df\) is used in Steps 1 and 5). (c) For \(n=1\) it says: \(f'(a)\ne0\Rightarrow f\) strictly monotone near \(a\), with \((f^{-1})'=1/f'\). (d) If \(\det J_f(a)=0\) nothing can be concluded from the theorem: \(f(x)=x^3\) is invertible although \(f'(0)=0\), while \(f(x)=x^2\) is not.</p></div>
+
+<h2>6. The Implicit Function Theorem</h2>
+<div class="thm"><p><b>Theorem 8 (Implicit Function Theorem).</b> Let \(F:\Omega\subseteq\mathbb R^{n}\times\mathbb R^m\to\mathbb R^m\) be \(C^1\) on an open set \(\Omega\), \((a,b)\in\Omega\), \(F(a,b)=0\), and suppose the \(m\times m\) matrix \(\dfrac{\partial F}{\partial y}(a,b)=\Big[\dfrac{\partial F_i}{\partial y_j}\Big]\) is invertible. Then there are an open \(U\ni a\) in \(\mathbb R^n\), an open \(V\ni b\) in \(\mathbb R^m\) and a unique function \(g:U\to V\) such that
+\[ F(x,y)=0,\ (x,y)\in U\times V\iff y=g(x). \]
+Moreover \(g\in C^1\), \(g(a)=b\), and
+\[ Dg(x)=-\Big[\frac{\partial F}{\partial y}(x,g(x))\Big]^{-1}\frac{\partial F}{\partial x}(x,g(x)). \]</p></div>
+<p><b>Proof.</b> Define \(\Phi:\Omega\to\mathbb R^n\times\mathbb R^m\), \(\Phi(x,y)=(x,F(x,y))\). It is \(C^1\) and
+\[ D\Phi(a,b)=\begin{pmatrix}I_n&0\\F_x&F_y\end{pmatrix},\qquad\det D\Phi(a,b)=\det F_y(a,b)\ne0. \]
+By the Inverse Function Theorem there are open \(N\ni(a,b)\) and \(N'\ni(a,0)\) with \(\Phi:N\to N'\) a \(C^1\)-diffeomorphism. Its inverse has the form \(\Psi(x,z)=(x,h(x,z))\) with \(h\in C^1\) (since \(\Phi\) preserves the first coordinate). Choose open \(U\ni a\) with \(U\times\{0\}\subset N'\) and set \(g(x)=h(x,0)\). Then \((x,g(x))=\Psi(x,0)\in N\) and \(F(x,g(x))=0\) (apply \(\Phi\) to it); also \(g(a)=b\) because \(\Phi(a,b)=(a,0)\). Uniqueness: if \((x,y)\in N\) and \(F(x,y)=0\) then \(\Phi(x,y)=(x,0)\), so \((x,y)=\Psi(x,0)=(x,g(x))\), i.e. \(y=g(x)\). (Take \(V\) open with \(U\times V\subseteq N\), shrinking \(U\) if necessary so that \(g(U)\subseteq V\).) Finally differentiate \(F(x,g(x))=0\) by the chain rule: \(F_x+F_yDg=0\), hence the formula. \(\blacksquare\)</p>
+
+<div class="box"><p><b>Special cases to memorise.</b></p>
+<ul>
+<li>\(F(x,y)=0\), \(F_y\ne0\): \(\dfrac{dy}{dx}=-\dfrac{F_x}{F_y}\).</li>
+<li>\(F(x,y,z)=0\), \(F_z\ne0\): \(\dfrac{\partial z}{\partial x}=-\dfrac{F_x}{F_z}\), \(\dfrac{\partial z}{\partial y}=-\dfrac{F_y}{F_z}\).</li>
+<li>Two equations \(F(x,u,v)=0,\ G(x,u,v)=0\) with \(\dfrac{\partial(F,G)}{\partial(u,v)}\ne0\): solve the linear system \(F_uu'+F_vv'=-F_x,\ G_uu'+G_vv'=-G_x\) (Cramer): \(\dfrac{du}{dx}=-\dfrac{\partial(F,G)/\partial(x,v)}{\partial(F,G)/\partial(u,v)}\).</li>
+<li>Second derivative: differentiate \(F_x+F_yy'=0\) again to get \(y''=-\dfrac{F_{xx}+2F_{xy}y'+F_{yy}y'^2}{F_y}\).</li>
+</ul></div>
+
+<h2>7. Jacobians and functional dependence</h2>
+<div class="def"><p>Functions \(u_1,\dots,u_n\) of \((x_1,\dots,x_n)\) are <i>functionally dependent</i> on an open set if there is a nonzero (\(C^1\)) function \(\Phi\), not vanishing identically on any open set in the range, with \(\Phi(u_1,\dots,u_n)\equiv0\).</p></div>
+<div class="thm"><p><b>Theorem 9.</b> (a) If \(u_1,\dots,u_n\) are \(C^1\) and functionally dependent, then \(\partial(u_1,\dots,u_n)/\partial(x_1,\dots,x_n)\equiv0\). (b) (Chain rule for Jacobians) \(\dfrac{\partial(u,v)}{\partial(x,y)}\cdot\dfrac{\partial(x,y)}{\partial(u,v)}=1\); and \(\dfrac{\partial(u,v)}{\partial(r,s)}=\dfrac{\partial(u,v)}{\partial(x,y)}\dfrac{\partial(x,y)}{\partial(r,s)}\). (c) Conversely, if the Jacobian vanishes identically <i>and</i> the rank of \(J\) is constant \(=n-1\), the functions are dependent (local statement, by the rank theorem).</p></div>
+<p><b>Proof of (a), \(n=2\) with \(\Phi_{u}\ne0\) or \(\Phi_v\ne0\) somewhere.</b> Differentiating \(\Phi(u,v)=0\) with respect to \(x\) and \(y\): \(\Phi_uu_x+\Phi_vv_x=0\), \(\Phi_uu_y+\Phi_vv_y=0\). This is a homogeneous linear system in \((\Phi_u,\Phi_v)\) with a nonzero solution (at points where \(\nabla\Phi\ne0\)), hence its determinant \(u_xv_y-u_yv_x=0\) there. \(\blacksquare\) Part (b) is the chain rule for matrices together with \(\det(AB)=\det A\det B\) and \(J_{f^{-1}}=J_f^{-1}\).</p>
+<p><b>Standard Jacobians.</b> Polar: \(x=r\cos\theta,\ y=r\sin\theta\): \(\partial(x,y)/\partial(r,\theta)=r\). Spherical: \(x=r\sin\theta\cos\varphi,\ y=r\sin\theta\sin\varphi,\ z=r\cos\theta\): \(\partial(x,y,z)/\partial(r,\theta,\varphi)=r^2\sin\theta\). Cylindrical: \(r\).</p>
+
+<h2>8. Extrema</h2>
+<div class="thm"><p><b>Theorem 10 (necessary condition).</b> If \(f\) has a local extremum at an interior point \(a\) where the partials exist, then \(\nabla f(a)=0\).</p></div>
+<p><b>Proof.</b> \(t\mapsto f(a+te_i)\) has a local extremum at \(t=0\), so its derivative \(f_{x_i}(a)\) vanishes (Fermat). \(\blacksquare\)</p>
+<div class="thm"><p><b>Theorem 11 (second-derivative test, two variables).</b> Let \(f\in C^2\) near \(a\), \(\nabla f(a)=0\), \(r=f_{xx},s=f_{xy},t=f_{yy}\) at \(a\). (i) \(rt-s^2>0,\ r>0\): strict local minimum. (ii) \(rt-s^2>0,\ r<0\): strict local maximum. (iii) \(rt-s^2<0\): saddle point (no extremum). (iv) \(rt-s^2=0\): test inconclusive.</p></div>
+<p><b>Proof.</b> By Theorem 5, \(f(a+h)-f(a)=\frac12Q_{\theta}(h)\) where \(Q_\theta(h)=r_\theta h_1^2+2s_\theta h_1h_2+t_\theta h_2^2\) with coefficients evaluated at \(a+\theta h\).
+(i) \(Q_0\) is positive definite (\(r>0\), \(rt-s^2>0\)), so \(Q_0(h)\ge\lambda\|h\|^2\) with \(\lambda>0\) the smaller eigenvalue. Coefficients are continuous, so for \(\|h\|\) small \(|Q_\theta(h)-Q_0(h)|\le\frac\lambda2\|h\|^2\); hence \(f(a+h)-f(a)\ge\frac\lambda4\|h\|^2>0\). (ii) Apply (i) to \(-f\). (iii) \(Q_0\) is indefinite: there are directions \(u,w\) with \(Q_0(u)>0>Q_0(w)\); the same perturbation argument gives \(f(a+tu)>f(a)\) and \(f(a+tw)<f(a)\) for small \(t\ne0\). (iv) Examples: \(x^4+y^4\) (min), \(-x^4-y^4\) (max), \(x^3+y^3\) (neither), all with \(rt-s^2=0\) at the origin. \(\blacksquare\)</p>
+<p><b>Three variables.</b> With the Hessian \(H\) at a critical point: positive definite (all leading principal minors \(>0\)) gives a minimum; negative definite (minors alternate \(-,+,-\)) gives a maximum; indefinite gives a saddle.</p>
+
+<h2>9. Lagrange multipliers</h2>
+<div class="thm"><p><b>Theorem 12.</b> Let \(f,g:U\subseteq\mathbb R^n\to\mathbb R\) be \(C^1\), and let \(f\) restricted to \(S=\{g=0\}\) have a local extremum at \(a\in S\) with \(\nabla g(a)\ne0\). Then there is \(\lambda\in\mathbb R\) with \(\nabla f(a)=\lambda\nabla g(a)\).</p></div>
+<p><b>Proof.</b> Relabel so that \(\partial g/\partial x_n(a)\ne0\). By the Implicit Function Theorem there is a \(C^1\) function \(\varphi\) near \(a'=(a_1,\dots,a_{n-1})\) with \(g(x',\varphi(x'))=0\) and \(\varphi(a')=a_n\); points of \(S\) near \(a\) are exactly \((x',\varphi(x'))\). So \(h(x')=f(x',\varphi(x'))\) has an unconstrained local extremum at \(a'\), whence \(\partial_ih=f_i+f_n\varphi_i=0\) for \(i<n\). Also \(\varphi_i=-g_i/g_n\) (IFT). Therefore \(f_i-\dfrac{f_n}{g_n}g_i=0\) for \(i<n\); with \(\lambda=f_n/g_n\) this holds trivially for \(i=n\) too. \(\blacksquare\)</p>
+<p><b>Method.</b> Form \(\mathcal L=f-\lambda g\) (several constraints: \(f-\sum\lambda_jg_j\)); solve \(\nabla\mathcal L=0\) together with the constraints; compare the values of \(f\) at all solutions. Existence of a global max/min on a compact constraint set (Weierstrass) justifies choosing the largest and smallest values. For \(k\) constraints one needs \(\nabla g_1,\dots,\nabla g_k\) linearly independent.</p>
+
+<h2>10. Solved examples (easy to UPSC level)</h2>
+
+<div class="ex"><p><b>Example 1 (chain rule).</b> If \(z=f(x,y)\), \(x=u+v\), \(y=u-v\), show \(z_u^2-z_v^2=4z_xz_y\).</p>
+<details><summary>Solution</summary>
+<p>\(z_u=z_xx_u+z_yy_u=z_x+z_y\) and \(z_v=z_xx_v+z_yy_v=z_x-z_y\). Hence \(z_u^2-z_v^2=(z_x+z_y)^2-(z_x-z_y)^2=4z_xz_y\). \(\blacksquare\)</p></details></div>
+
+<div class="ex"><p><b>Example 2 (continuity does not give differentiability).</b> Let \(f(x,y)=\dfrac{x^2y}{x^2+y^2}\), \(f(0,0)=0\). Examine continuity, partial derivatives and differentiability at the origin.</p>
+<details><summary>Solution</summary>
+<p><i>Continuity.</i> \(|f|\le |y|\cdot\frac{x^2}{x^2+y^2}\le|y|\to0\), so \(f\) is continuous.</p>
+<p><i>Partials.</i> \(f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-0}{h}=0\), \(f_y(0,0)=\lim\frac{f(0,k)}{k}=0\).</p>
+<p><i>Differentiability.</i> If differentiable, the derivative must be \((0,0)\), so we need \(\dfrac{f(h,k)}{\sqrt{h^2+k^2}}\to0\). Along \(k=h>0\): \(f(h,h)=h/2\), quotient \(=\dfrac{h/2}{\sqrt2\,h}=\dfrac1{2\sqrt2}\not\to0\). So \(f\) is <b>not</b> differentiable at \((0,0)\), though continuous with both partials existing.</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Let \(f(x,y)=\dfrac{xy}{\sqrt{x^2+y^2}}\), \(f(0,0)=0\). Is \(f\) differentiable at \(0\)?</p>
+<details><summary>Solution</summary>
+<p>\(f_x(0,0)=f_y(0,0)=0\) since \(f\) vanishes on the axes. \(|f|\le\frac12\sqrt{x^2+y^2}\), so \(f\) is continuous. But \(f(h,h)/\sqrt{2h^2}=\dfrac{h^2/(\sqrt2|h|)}{\sqrt2|h|}=\dfrac12\ne0\). Not differentiable.</p></details></div>
+
+<div class="ex"><p><b>Example 4 (mixed partials differ).</b> \(f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}\), \(f(0,0)=0\). Find \(f_{xy}(0,0)\) and \(f_{yx}(0,0)\).</p>
+<details><summary>Solution</summary>
+<p>For \(y\ne0\): \(f_x(0,y)=\lim_{h\to0}\dfrac{f(h,y)-f(0,y)}h=\lim\dfrac{y(h^2-y^2)}{h^2+y^2}=-y\). Also \(f_x(0,0)=0=-0\). So \(f_x(0,y)=-y\) for all \(y\), giving \(f_{xy}(0,0)=\frac{d}{dy}(-y)=-1\).</p>
+<p>For \(x\ne0\): \(f_y(x,0)=\lim_{k\to0}\dfrac{f(x,k)}k=\lim\dfrac{x(x^2-k^2)}{x^2+k^2}=x\), so \(f_{yx}(0,0)=1\).</p>
+<p>Thus \(f_{xy}(0,0)=-1\ne1=f_{yx}(0,0)\). Consistent with Schwarz: the mixed partials are discontinuous at the origin.</p></details></div>
+
+<div class="ex"><p><b>Example 5 (implicit differentiation, two orders).</b> Curve \(x^3+y^3=3xy\). Find \(y'\) and \(y''\) at \((3/2,3/2)\).</p>
+<details><summary>Solution</summary>
+<p>\(F=x^3+y^3-3xy\): \(F_x=3x^2-3y,\ F_y=3y^2-3x\). At \((3/2,3/2)\): \(F_x=\frac{27}4-\frac92=\frac94\), \(F_y=\frac94\neq0\), so IFT applies, \(y=g(x)\) near \(x=3/2\), and \(y'=-F_x/F_y=-1\).</p>
+<p>\(F_{xx}=6x=9,\ F_{xy}=-3,\ F_{yy}=6y=9\). \(y''=-\dfrac{F_{xx}+2F_{xy}y'+F_{yy}y'^2}{F_y}=-\dfrac{9+6+9}{9/4}=-\dfrac{32}{3}\).</p>
+<p>(Numerical check by finite differences gives \(-10.667\).)</p></details></div>
+
+<div class="ex"><p><b>Example 6 (surface).</b> \(x^2+y^2+z^2=6\) near \((1,1,2)\). Find \(z_x,z_y,z_{xx}\).</p>
+<details><summary>Solution</summary>
+<p>\(F_z=2z=4\ne0\). \(z_x=-F_x/F_z=-x/z=-\frac12\), \(z_y=-\frac12\). Differentiate \(z_x=-x/z\): \(z_{xx}=-\dfrac1z+\dfrac{xz_x}{z^2}=-\dfrac12+\dfrac{-1/2}{4}=-\dfrac58\).</p></details></div>
+
+<div class="ex"><p><b>Example 7 (Jacobian and inverse derivative).</b> \(x=u+v,\ y=uv^2\). Find \(\partial(x,y)/\partial(u,v)\) and \(u_x,u_y,v_x,v_y\).</p>
+<details><summary>Solution</summary>
+<p>\(J=\begin{vmatrix}1&1\\v^2&2uv\end{vmatrix}=2uv-v^2=v(2u-v)\). Where \(J\ne0\) the map is locally invertible (IFT) and
+\[\begin{pmatrix}u_x&u_y\\v_x&v_y\end{pmatrix}=\begin{pmatrix}1&1\\v^2&2uv\end{pmatrix}^{-1}=\frac1{v(2u-v)}\begin{pmatrix}2uv&-1\\-v^2&1\end{pmatrix}.\]
+So \(u_x=\dfrac{2u}{2u-v}\), \(u_y=\dfrac{-1}{v(2u-v)}\), \(v_x=\dfrac{-v}{2u-v}\), \(v_y=\dfrac1{v(2u-v)}\). Check: \(u_x+v^2u_y=\frac{2uv-v^2}{v(2u-v)}=1\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 8 (local but not global invertibility).</b> \(f(x,y)=(e^x\cos y,\ e^x\sin y)\). Show \(f\) is locally invertible at every point but not injective.</p>
+<details><summary>Solution</summary>
+<p>\(J_f=\begin{pmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y\end{pmatrix}\), \(\det=e^{2x}>0\). By IFT \(f\) is a local diffeomorphism at every point. But \(f(x,y+2\pi)=f(x,y)\), so \(f\) is not injective on \(\mathbb R^2\). Near \((0,\pi/2)\) the local inverse is \((u,v)\mapsto(\tfrac12\ln(u^2+v^2),\ \operatorname{arccot}(u/v))\) (a branch of the argument). At \(f(0,\pi/2)=(0,1)\): \(J_f=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), so the inverse has Jacobian \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\).</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> \(f(x,y)=(x^2-y^2,\,2xy)\). (a) Where is \(f\) locally invertible? (b) Is it globally injective? (c) Find \(D(f^{-1})\) at \(f(1,1)\).</p>
+<details><summary>Solution</summary>
+<p>(a) \(J=\begin{vmatrix}2x&-2y\\2y&2x\end{vmatrix}=4(x^2+y^2)\ne0\) except at the origin: locally invertible on \(\mathbb R^2\setminus\{0\}\). (b) \(f(-x,-y)=f(x,y)\) (it is \(z\mapsto z^2\)), so not injective. (c) \(f(1,1)=(0,2)\); \(J_f(1,1)=\begin{pmatrix}2&-2\\2&2\end{pmatrix}\), determinant \(8\), inverse \(\frac18\begin{pmatrix}2&2\\-2&2\end{pmatrix}=\begin{pmatrix}1/4&1/4\\-1/4&1/4\end{pmatrix}\). At \((0,0)\) the theorem fails: \(J=0\) and \(f\) is 2-to-1 near every neighbourhood of 0.</p></details></div>
+
+<div class="ex"><p><b>Example 10 (functional dependence).</b> Show \(u=x+y+z,\ v=xy+yz+zx,\ w=x^2+y^2+z^2\) are functionally dependent; are \(u=x+y,\ v=x-y\) dependent?</p>
+<details><summary>Solution</summary>
+<p>\(u^2=x^2+y^2+z^2+2(xy+yz+zx)=w+2v\), so \(\Phi(u,v,w)=u^2-2v-w\equiv0\): dependent (hence \(\partial(u,v,w)/\partial(x,y,z)=0\) by Theorem 9). For \(u=x+y,\ v=x-y\): \(J=\begin{vmatrix}1&1\\1&-1\end{vmatrix}=-2\ne0\): independent.</p>
+<p>Another: \(u=\dfrac{x-y}{x+y}\), \(v=\dfrac{xy}{(x+y)^2}\): since \((x-y)^2=(x+y)^2-4xy\), \(u^2=1-4v\), dependent.</p></details></div>
+
+<div class="ex"><p><b>Example 11 (system, IFT).</b> Show that \(xy^2+xzu+yv^2=3\) and \(u^3yz+2xv-u^2v^2=2\) define \(u,v\) as functions of \((x,y,z)\) near \((1,1,1)\) with \(u=v=1\), and find \(\partial u/\partial x\) there.</p>
+<details><summary>Solution</summary>
+<p>Let \(F=xy^2+xzu+yv^2-3\), \(G=u^3yz+2xv-u^2v^2-2\). At \((x,y,z,u,v)=(1,1,1,1,1)\): \(F=1+1+1-3=0\), \(G=1+2-1-2=0\). \(F_u=xz=1,\ F_v=2yv=2,\ G_u=3u^2yz-2uv^2=1,\ G_v=2x-2u^2v=0\). \(\dfrac{\partial(F,G)}{\partial(u,v)}=1\cdot0-2\cdot1=-2\ne0\). By IFT \(u,v\) are \(C^1\) functions of \((x,y,z)\) near \((1,1,1)\).</p>
+<p>Now \(F_x=y^2+zu=2\), \(G_x=2v=2\). Differentiate w.r.t. \(x\): \(F_uu_x+F_vv_x=-F_x\): \(u_x+2v_x=-2\); \(G_uu_x+G_vv_x=-G_x\): \(u_x=-2\). Hence \(u_x=-2\), \(v_x=0\).</p></details></div>
+
+<div class="ex"><p><b>Example 12 (extrema).</b> Find the extrema of \(f=x^3+y^3-3axy\), \(a>0\).</p>
+<details><summary>Solution</summary>
+<p>\(f_x=3x^2-3ay=0,\ f_y=3y^2-3ax=0\). So \(y=x^2/a\) and \(x^4/a^2=ax\Rightarrow x(x^3-a^3)=0\): critical points \((0,0)\), \((a,a)\). \(r=6x,\ s=-3a,\ t=6y\). At \((0,0)\): \(rt-s^2=-9a^2<0\): saddle. At \((a,a)\): \(rt-s^2=36a^2-9a^2=27a^2>0\), \(r=6a>0\): minimum, value \(f(a,a)=2a^3-3a^3=-a^3\).</p></details></div>
+
+<div class="ex"><p><b>Example 13 (Hessian test inconclusive).</b> Examine \(f=x^4+y^4-2x^2+4xy-2y^2\).</p>
+<details><summary>Solution</summary>
+<p>\(f_x=4x^3-4x+4y=0\), \(f_y=4y^3+4x-4y=0\). Adding: \(x^3+y^3=0\Rightarrow y=-x\). Then \(x^3-x-x=0\Rightarrow x(x^2-2)=0\). Critical points: \((0,0),(\sqrt2,-\sqrt2),(-\sqrt2,\sqrt2)\). \(r=12x^2-4,\ t=12y^2-4,\ s=4\).</p>
+<p>At \((\pm\sqrt2,\mp\sqrt2)\): \(r=t=20\), \(rt-s^2=384>0\), \(r>0\): minima, \(f=4+4-4-8-4=-8\).</p>
+<p>At \((0,0)\): \(r=t=-4,\ s=4\), \(rt-s^2=0\): inconclusive. Directly: \(f(x,x)=2x^4>0\), \(f(x,-x)=2x^4-8x^2<0\) for \(0<|x|<2\), so \(f\) takes both signs near \(0\) while \(f(0,0)=0\): a saddle point.</p></details></div>
+
+<div class="ex"><p><b>Example 14 (Lagrange).</b> Maximise \(x^2y^3z^4\) subject to \(x+y+z=9\), \(x,y,z\ge0\).</p>
+<details><summary>Solution</summary>
+<p>On the compact triangle \(\{x+y+z=9,\ x,y,z\ge0\}\) a maximum exists; it is positive and so interior. Maximise \(\ln f=2\ln x+3\ln y+4\ln z\): \(\dfrac2x=\dfrac3y=\dfrac4z=\lambda\), so \(x=2/\lambda,\ y=3/\lambda,\ z=4/\lambda\); sum \(=9/\lambda=9\), \(\lambda=1\). Max at \((2,3,4)\): \(2^2\cdot3^3\cdot4^4=4\cdot27\cdot256=27648\).</p></details></div>
+
+<div class="ex"><p><b>Example 15 (two constraints).</b> Minimise \(x^2+y^2+z^2\) subject to \(x+y+z=1\) and \(x+2y+3z=6\).</p>
+<details><summary>Solution</summary>
+<p>\(\nabla f=\lambda(1,1,1)+\mu(1,2,3)\): \(2x=\lambda+\mu,\ 2y=\lambda+2\mu,\ 2z=\lambda+3\mu\). Substituting into the constraints: \(3\lambda+6\mu=2\) and \(6\lambda+14\mu=12\). Solving: \(\mu=4,\ \lambda=-22/3\). Then \((x,y,z)=(-\tfrac53,\tfrac13,\tfrac73)\); check \(x+y+z=1\), \(x+2y+3z=6\). \(f=\frac{25+1+49}9=\frac{25}3\). Since the constraint set is a line and \(f\to\infty\) along it, this critical point is the minimum: least distance of origin to the line is \(5/\sqrt3\).</p></details></div>
+
+<h2>10A. More worked examples</h2>
+
+<div class="ex"><p><b>Example 16 (chain rule along a curve).</b> \(z=x^2y\), \(x=t^2\), \(y=e^t\). Find \(dz/dt\).</p>
+<details><summary>Solution</summary><p>\(z_x=2xy=2t^2e^t\), \(x'=2t\); \(z_y=x^2=t^4\), \(y'=e^t\). \(\dfrac{dz}{dt}=z_xx'+z_yy'=4t^3e^t+t^4e^t=e^t t^3(4+t)\). Check: \(z=t^4e^t\), \(z'=4t^3e^t+t^4e^t\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 17 (failure of the inverse function theorem on a fold).</b> \(f(x,y)=(x+y,\ xy)\). Where is \(f\) locally invertible?</p>
+<details><summary>Solution</summary><p>\(J=\begin{vmatrix}1&1\\y&x\end{vmatrix}=x-y\). Locally invertible wherever \(x\ne y\). On the diagonal \(x=y\) the theorem does not apply, and indeed \(f(x,y)=f(y,x)\): every neighbourhood of a diagonal point contains pairs \((x,y)\ne(y,x)\) with the same image, so \(f\) is not injective near any diagonal point. (Geometrically \((x,y)\mapsto(\text{sum},\text{product})\) is the map from roots to coefficients of \(t^2-st+p\); roots collide at the discriminant \(s^2=4p\).)</p></details></div>
+
+<div class="ex"><p><b>Example 18 (global implicit function).</b> Show \(y^5+y+x=0\) defines a unique \(C^1\) function \(y=g(x)\) on all of \(\mathbb R\); find \(g'(0)\) and \(g''(0)\).</p>
+<details><summary>Solution</summary><p>\(F=y^5+y+x\), \(F_y=5y^4+1>0\): for fixed \(x\), \(y\mapsto F\) is strictly increasing, continuous, with limits \(\mp\infty\); so there is exactly one root \(y=g(x)\) (IVT). By IFT at each point \(g\) is \(C^1\). \(g(0)=0\). \(g'=-F_x/F_y=-\dfrac1{5g^4+1}\), so \(g'(0)=-1\). Differentiating \(g'=-(5g^4+1)^{-1}\): \(g''=\dfrac{20g^3g'}{(5g^4+1)^2}\), \(g''(0)=0\).</p></details></div>
+
+<div class="ex"><p><b>Example 19 (differentiable but partials not continuous).</b> \(f(x,y)=x|y|\). Show \(f\) is differentiable at \((0,0)\) although \(f_y\) does not exist at \((x,0)\), \(x\ne0\).</p>
+<details><summary>Solution</summary><p>At the origin, \(f_x=f_y=0\) and \(|f(h,k)|=|h||k|\le\frac12(h^2+k^2)=o(\sqrt{h^2+k^2})\), so \(f\) is differentiable with \(Df(0,0)=0\). But for \(x\ne0\), \(\dfrac{f(x,k)-f(x,0)}k=x\dfrac{|k|}k\) has no limit as \(k\to0\), so \(f_y(x,0)\) does not exist. Thus the hypotheses of Theorem 2 (partials near the point, continuous at it) are sufficient, not necessary.</p></details></div>
+
+<div class="ex"><p><b>Example 20 (Lagrange, plane).</b> Find the point on the plane \(x+2y+3z=14\) nearest to the origin.</p>
+<details><summary>Solution</summary><p>Minimise \(x^2+y^2+z^2\) subject to the constraint: \(2x=\lambda,\ 2y=2\lambda,\ 2z=3\lambda\), so \((x,y,z)=\frac\lambda2(1,2,3)\); constraint: \(\frac\lambda2(1+4+9)=14\Rightarrow\lambda=2\). Point \((1,2,3)\), squared distance \(14\). It is the minimum since the distance is unbounded on the plane.</p></details></div>
+
+<div class="ex"><p><b>Example 21 (tangent line via the gradient).</b> Tangent to \(x^3+y^3=3xy\) at \((\frac32,\frac32)\).</p>
+<details><summary>Solution</summary><p>\(\nabla F=(F_x,F_y)=(\frac94,\frac94)\), normal direction \((1,1)\): tangent \(x+y=3\) (slope \(-1\), matching Example 5).</p></details></div>
+
+<h2>11. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li><b>Existence of partials \(\ne\) differentiability.</b> To disprove differentiability: compute the candidate derivative from the partials and test \(f(h,k)-\text{linear part}=o(\sqrt{h^2+k^2})\) along a line such as \(k=h\) (Examples 2, 3).</li>
+<li><b>Use of Theorem 2.</b> Continuity of partials is <i>sufficient</i>, not necessary. \(f=x^2\sin(1/x)\)-type functions are differentiable with discontinuous derivative.</li>
+<li><b>IFT only gives sufficiency.</b> \(\det J=0\) at a point does not prove non-invertibility (\(x^3\)).</li>
+<li><b>Global vs local.</b> \(\det J\ne0\) everywhere gives only local invertibility (Examples 8, 9). Global injectivity must be checked separately.</li>
+<li><b>Sign in implicit formula.</b> \(dy/dx=-F_x/F_y\); the minus sign is the most common error. For systems, write the linear system and solve rather than recalling a formula.</li>
+<li><b>Verify the hypothesis point.</b> The condition \(F(a,b)=0\) must hold at the point where you apply the theorem; check it.</li>
+<li><b>Lagrange.</b> Check \(\nabla g\ne0\) at the solutions; compare values of \(f\) at all candidates; use compactness to argue max/min exist. Do not use the bordered Hessian unless asked.</li>
+<li><b>Hessian test.</b> If \(rt-s^2=0\) always examine \(f\) along curves (\(y=\pm x\), \(y=x^2\)) or use higher-order terms.</li>
+<li><b>Trick.</b> Jacobian of composition: multiply Jacobians; of inverse: reciprocal. Dependence: look for an identity like \(u^2=w+2v\).</li>
+</ul></div>
+
+<h2>12. Formula and summary sheet</h2>
+<div class="box">
+<ul>
+<li>Differentiable at \(a\): \(f(a+h)=f(a)+Lh+o(\|h\|)\); \(C^1\Rightarrow\) differentiable \(\Rightarrow\) continuous.</li>
+<li>Chain rule: \(J_{f\circ g}=J_f(g)\,J_g\). Schwarz: \(f\in C^2\Rightarrow f_{xy}=f_{yx}\).</li>
+<li>Taylor: \(f(a+h)=f(a)+\nabla f\cdot h+\frac12h^TH(a+\theta h)h\).</li>
+<li>Contraction: \(d(Tx,Ty)\le c\,d(x,y),\ c<1\), complete space \(\Rightarrow\) unique fixed point.</li>
+<li>IFT: \(f\in C^1,\ \det J_f(a)\ne0\Rightarrow\) local \(C^1\) inverse, \(J_{f^{-1}}=J_f^{-1}\).</li>
+<li>ImpFT: \(F(a,b)=0,\ F_y(a,b)\) invertible \(\Rightarrow y=g(x)\), \(Dg=-F_y^{-1}F_x\).</li>
+<li>Jacobians: polar \(r\); cylindrical \(r\); spherical \(r^2\sin\theta\). Dependent \(\Rightarrow J\equiv0\).</li>
+<li>Extrema (2 var): \(rt-s^2>0\): min if \(r>0\), max if \(r<0\); \(<0\): saddle; \(=0\): inconclusive.</li>
+<li>Lagrange: \(\nabla f=\sum\lambda_j\nabla g_j\), constraints satisfied, gradients independent.</li>
+</ul></div>
+
+<h2>13. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> \(f(x,y)=\dfrac{x^3-y^3}{x^2+y^2}\), \(f(0,0)=0\). Find \(f_x(0,0),f_y(0,0)\) and test differentiability.</p>
+<details><summary>Answer</summary><p>\(f_x(0,0)=\lim h^3/h^3=1\), \(f_y(0,0)=-1\). Remainder: \(f(h,k)-h+k=\dfrac{hk(h-k)}{h^2+k^2}\). On \(k=2h\): \(=-\tfrac25h\), and divided by \(\sqrt5|h|\) gives \(\mp\frac2{5\sqrt5}\ne0\). Not differentiable.</p></details></div>
+<div class="ex"><p><b>P2.</b> Compute \(\partial(x,y)/\partial(u,v)\) for \(x=u(1-v),\ y=uv\).</p>
+<details><summary>Answer</summary><p>\(\begin{vmatrix}1-v&-u\\v&u\end{vmatrix}=u(1-v)+uv=u\).</p></details></div>
+<div class="ex"><p><b>P3.</b> For \(x^2+xy+y^2=3\) find \(y'\) and \(y''\) at \((1,1)\).</p>
+<details><summary>Answer</summary><p>\(F_x=2x+y=3,\ F_y=x+2y=3\Rightarrow y'=-1\). \(F_{xx}=2,F_{xy}=1,F_{yy}=2\): \(y''=-\dfrac{2+2(1)(-1)+2(1)}{3}=-\dfrac23\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Show \(z^3-xz+y=0\) defines \(z(x,y)\) near \((2,1,1)\); find \(z_x,z_y\).</p>
+<details><summary>Answer</summary><p>\(F(2,1,1)=1-2+1=0\), \(F_z=3z^2-x=1\ne0\). \(F_x=-z=-1,F_y=1\). \(z_x=-F_x/F_z=1\), \(z_y=-F_y/F_z=-1\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Find the extremum of \(f=xy+\frac1x+\frac1y\).</p>
+<details><summary>Answer</summary><p>\(f_x=y-1/x^2=0,\ f_y=x-1/y^2=0\Rightarrow y=1/x^2,\ x=x^4\Rightarrow x=1,y=1\) (real, nonzero). \(r=2/x^3=2,\ t=2,\ s=1\), \(rt-s^2=3>0\), \(r>0\): local minimum \(f=3\).</p></details></div>
+<div class="ex"><p><b>P6.</b> \(f(x,y)=(x+y^2,\ y+x^2)\). Where is the IFT guaranteed to give a local inverse? Find \(D(f^{-1})(0,0)\).</p>
+<details><summary>Answer</summary><p>\(J=1-4xy\). Local inverse wherever \(xy\ne\frac14\). At the origin \(J_f=I\), so \(D(f^{-1})(0,0)=I\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Maximum and minimum of \(x+2y+3z\) on \(x^2+y^2+z^2=1\).</p>
+<details><summary>Answer</summary><p>\(1=2\lambda x,\ 2=2\lambda y,\ 3=2\lambda z\Rightarrow(x,y,z)=\frac{(1,2,3)}{2\lambda}\), norm condition \(\frac{14}{4\lambda^2}=1\), \(\lambda=\pm\sqrt{7/2}\). Extremes \(\pm\sqrt{14}\) at \(\pm(1,2,3)/\sqrt{14}\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Show \(u=x+y-z,\ v=x-y+z,\ w=x^2+y^2+z^2-2yz\) are functionally dependent.</p>
+<details><summary>Answer</summary><p>\(x=\frac{u+v}2\), \(y-z=\frac{u-v}2\). \(w=x^2+(y-z)^2=\frac{(u+v)^2+(u-v)^2}4=\frac{u^2+v^2}2\). So \(2w=u^2+v^2\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Show that \(x=\cos x\) has exactly one real root, using the contraction principle.</p>
+<details><summary>Answer</summary><p>Roots lie in \([-1,1]\), indeed in \([0,1]\) since \(\cos x>0\) there and \(x=\cos x>0\). \(T(x)=\cos x\) maps \([0,1]\to[\cos1,1]\subset[0,1]\), and \(|T'|=|\sin x|\le\sin1<1\) on \([0,1]\), so by MVT \(T\) is a contraction on the complete space \([0,1]\). Unique fixed point (about \(0.739\)).</p></details></div>
+<div class="ex"><p><b>P10.</b> Show \(\partial(e_1,e_2,e_3)/\partial(x,y,z)=(x-y)(y-z)(x-z)\) for \(e_1=x+y+z,\ e_2=xy+yz+zx,\ e_3=xyz\); interpret.</p>
+<details><summary>Answer</summary><p>Rows \((1,1,1),(y+z,x+z,x+y),(yz,xz,xy)\). Subtract column 2 from column 1 and column 3 from column 2: row1 \((0,0,1)\), row2 \((y-x,z-y,x+y)\), row3 \((z(y-x),x(z-y),xy)\). Expanding along row 1: \(\det=(y-x)\,x(z-y)-(z-y)\,z(y-x)=(y-x)(z-y)(x-z)=(x-y)(y-z)(x-z)\). Interpretation: a cubic's roots depend locally smoothly on its coefficients exactly when the roots are distinct.</p></details></div>
+<div class="ex"><p><b>P11.</b> Show \(\lim_{(x,y)\to0}\dfrac{x^2y^2}{x^2y^2+(x-y)^2}\) does not exist.</p>
+<details><summary>Answer</summary><p>Along \(y=x\): \(x^4/x^4=1\). Along \(y=0\): \(0\). Different limits.</p></details></div>
+<div class="ex"><p><b>P12.</b> Nearest and farthest points of \(x^2+xy+y^2=1\) from the origin.</p>
+<details><summary>Answer</summary><p>\(2x=\lambda(2x+y),\ 2y=\lambda(x+2y)\). Adding: \((x+y)(2-3\lambda)=0\). If \(\lambda=2/3\): \(x=y\), \(3x^2=1\), \(x^2+y^2=2/3\) (min, points \(\pm(1,1)/\sqrt3\)). If \(x=-y\): \(x^2=1\), \(x^2+y^2=2\) (max, points \(\pm(1,-1)\)).</p></details></div>
+<div class="ex"><p><b>P13.</b> Expand \(e^x\sin y\) to second order at the origin and use it to find \(f_{xy}(0,0)\).</p>
+<details><summary>Answer</summary><p>\((1+x+\frac{x^2}2)(y-\frac{y^3}6)=y+xy+\dots\). The Taylor term is \(\tfrac12\cdot2f_{xy}xy\), so the coefficient of \(xy\) is \(f_{xy}(0,0)\): \(f_{xy}(0,0)=1\). Directly \(f_{xy}=e^x\cos y=1\).</p></details></div>
+
+<h2>14. PYQ-style questions with full solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> Define differentiability of \(f(x,y)\) at a point. Show that \(f(x,y)=\sqrt{|xy|}\) is continuous at \((0,0)\), has both partial derivatives there, but is not differentiable.</p>
+<details><summary>Solution</summary><p>Definition: Section 2 (\(f(a+h)-f(a)-Lh=o(\|h\|)\)). Continuity: \(\sqrt{|xy|}\le\frac12(|x|+|y|)\to0\). Partials: \(f(h,0)=0\) so \(f_x(0,0)=0\), likewise \(f_y(0,0)=0\). If differentiable, \(L=0\) and we need \(\sqrt{|hk|}/\sqrt{h^2+k^2}\to0\); on \(k=h\) the quotient is \(|h|/(\sqrt2|h|)=1/\sqrt2\). So not differentiable.</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> Let \(f(x,y)=x^2\tan^{-1}(y/x)-y^2\tan^{-1}(x/y)\) for \(xy\ne0\) and \(f=0\) on the axes. Show \(f_{xy}(0,0)\ne f_{yx}(0,0)\). Which hypothesis of Schwarz's theorem fails?</p>
+<details><summary>Solution</summary><p>For \(y\ne0\), \(f_x(0,y)=\lim_{h\to0}\dfrac{f(h,y)}h=\lim\Big[h\tan^{-1}\frac yh-y^2\frac{\tan^{-1}(h/y)}h\Big]=0-y^2\cdot\frac1y=-y\). (First term is \(h\) times a bounded quantity.) So \(f_{xy}(0,0)=-1\). For \(x\ne0\), \(f_y(x,0)=\lim_{k\to0}\Big[x^2\frac{\tan^{-1}(k/x)}k-k\tan^{-1}\frac xk\Big]=x^2\cdot\frac1x-0=x\), so \(f_{yx}(0,0)=1\). They differ; the mixed partials are not continuous at the origin (Schwarz requires continuity of one of them).</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Show that \(x^2-y^2-u^3+v^2+4=0,\ 2xy+y^2-2u^2+3v^4+8=0\) determine \(u,v\) as differentiable functions of \((x,y)\) near \((2,-1)\) with \(u=2,v=1\), and find \(\partial u/\partial x\) and \(\partial v/\partial x\) there.</p>
+<details><summary>Solution</summary><p>At \((x,y,u,v)=(2,-1,2,1)\): \(F=4-1-8+1+4=0\), \(G=-4+1-8+3+8=0\). \(F_u=-3u^2=-12,\ F_v=2v=2,\ G_u=-4u=-8,\ G_v=12v^3=12\); \(\partial(F,G)/\partial(u,v)=-144+16=-128\ne0\). IFT applies. \(F_x=2x=4,\ G_x=2y=-2\). Linear system: \(-12u_x+2v_x=-4\), \(-8u_x+12v_x=2\). From the first \(v_x=6u_x-2\); then \(-8u_x+72u_x-24=2\Rightarrow u_x=\frac{13}{32}\), \(v_x=\frac{78}{32}-2=\frac7{16}\). (Check second equation: \(-\frac{13}4+\frac{21}4=2\).)</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Find all extrema of \(f=x^3+y^3-63(x+y)+12xy\).</p>
+<details><summary>Solution</summary><p>\(f_x=3x^2-63+12y,\ f_y=3y^2-63+12x\). Subtract: \(3(x-y)(x+y-4)=0\). If \(x=y\): \(x^2+4x-21=0\Rightarrow x=3,-7\). If \(y=4-x\): \(x^2-4x-5=0\Rightarrow x=5,-1\). Critical points \((3,3),(-7,-7),(5,-1),(-1,5)\). \(r=6x,\ t=6y,\ s=12\). \((3,3)\): \(rt-s^2=324-144=180>0,\ r=18>0\): min, \(f=-216\). \((-7,-7)\): \(1764-144>0,\ r=-42<0\): max, \(f=784\). \((5,-1)\): \(30\cdot(-6)-144<0\): saddle; \((-1,5)\): likewise saddle.</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> Find the maximum volume of a rectangular box with sides parallel to the axes inscribed in \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\).</p>
+<details><summary>Solution</summary><p>Maximise \(V=8xyz\) (\(x,y,z>0\)) on \(g=\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}-1=0\). \(8yz=2\lambda x/a^2,\ 8xz=2\lambda y/b^2,\ 8xy=2\lambda z/c^2\). Multiply by \(x,y,z\) resp.: \(8xyz=2\lambda x^2/a^2=2\lambda y^2/b^2=2\lambda z^2/c^2\), so \(\frac{x^2}{a^2}=\frac{y^2}{b^2}=\frac{z^2}{c^2}=\frac13\). \(x=a/\sqrt3\) etc., \(V=\dfrac{8abc}{3\sqrt3}\). The constraint set is compact, \(V\ge0\) with \(V=0\) on the boundary of the positive octant, so this critical point is the maximum.</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Does \(F(x,y)=x^3-y^2=0\) define \(y\) as a function of \(x\), or \(x\) as a function of \(y\), near the origin? What does the Implicit Function Theorem say?</p>
+<details><summary>Solution</summary><p>\(F_x=3x^2,\ F_y=-2y\) both vanish at \((0,0)\): the theorem is silent (hypothesis fails in both directions). Direct analysis: \(y^2=x^3\) forces \(x\ge0\) and gives two values \(y=\pm x^{3/2}\) for each \(x>0\), so \(y\) is <i>not</i> a function of \(x\) near \(0\). But \(x=y^{2/3}\) is a (continuous, non-differentiable at 0) function of \(y\). Moral: IFT is sufficient only, and the \(C^1\) conclusion cannot be improved when \(F_x=0\).</p></details></div>
+
+<p>
+<a href="11-uniform-convergence-power-fourier.html">&larr; Previous: Uniform convergence, power series, Fourier series</a> |
+<a href="index.html">Index</a> |
+<a href="13-metric-spaces.html">Next: Metric spaces &rarr;</a></p>
+</body></html>

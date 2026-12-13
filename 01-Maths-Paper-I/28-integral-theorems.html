@@ -1,0 +1,140 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>28. Line/surface/volume integrals, Green, Gauss, Stokes</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>28. Line/surface/volume integrals, Green, Gauss, Stokes</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Line, surface and volume integrals; fundamental theorem for line integrals and path independence; Green's theorem in the plane; Gauss's divergence theorem; Stokes' theorem; Green's identities; applications (areas, volumes, flux, circulation, work).</p>
+<p><b>Prerequisites:</b> Chapters 13 (multiple integrals), 26–27 (vector algebra, gradient/divergence/curl).</p>
+<p><b>UPSC weightage / style:</b> The most predictable vector-analysis question: "Verify Green's/Gauss's/Stokes' theorem for ...", "evaluate $\iint\mathbf F\cdot\mathbf n\,dS$ using the divergence theorem", "use Stokes' theorem to evaluate $\oint\mathbf F\cdot d\mathbf r$". Usually 10–20 marks. Careful orientation of normals and boundaries decides the marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>The three theorems say that the integral of a derivative over a region equals the integral of the function over its boundary: the fundamental theorem of calculus in higher dimensions. They convert hard surface integrals into easy volume or line integrals (or vice versa), and give conservation laws of physics.</p>
+
+<h2>2. Line integrals</h2>
+<div class='box def'>For a curve $C:\ \mathbf r(t)$, $a\le t\le b$ (piecewise smooth): $\displaystyle\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt=\int_C F_1dx+F_2dy+F_3dz$ (work done by $\mathbf F$); $\displaystyle\int_Cf\,ds=\int_a^bf(\mathbf r(t))|\mathbf r'(t)|dt$ (scalar line integral). Reversing the orientation changes the sign of $\int\mathbf F\cdot d\mathbf r$ but not of $\int f\,ds$.</div>
+<div class='box thm'><b>Theorem 1 (fundamental theorem for line integrals).</b> If $\mathbf F=\nabla\varphi$ with $\varphi$ of class $C^1$, then $\displaystyle\int_C\mathbf F\cdot d\mathbf r=\varphi(B)-\varphi(A)$ for any piecewise smooth curve from $A$ to $B$. Consequently $\oint\mathbf F\cdot d\mathbf r=0$ for every closed curve, and the integral is path-independent. On a simply connected domain, $\nabla\times\mathbf F=\mathbf 0$ is equivalent to these (via Stokes).
+<p><i>Proof.</i> $\dfrac d{dt}\varphi(\mathbf r(t))=\nabla\varphi\cdot\mathbf r'(t)$; integrate from $a$ to $b$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 1.</b> Evaluate $\oint(y\,dx-x\,dy)$ counter-clockwise around $x^2+y^2=a^2$, and $\oint(x^2+y^2)ds$.
+<details><summary>Solution</summary>$x=a\cos t,y=a\sin t$: $y\,dx-x\,dy=(-a^2\sin^2t-a^2\cos^2t)dt=-a^2dt$; integral $-2\pi a^2$. $\oint(x^2+y^2)ds=a^2\cdot2\pi a=2\pi a^3$.</details></div>
+<div class='box ex'><b>Example 2 (path dependence).</b> $\mathbf F=(x^2,xy)$ from $(0,0)$ to $(1,1)$ along (a) $y=x$, (b) $y=x^2$.
+<details><summary>Solution</summary>(a) $\int_0^1(x^2+x\cdot x)dx=\dfrac23$. (b) $y=x^2,dy=2x\,dx$: $\int_0^1(x^2+x\cdot x^2\cdot2x)dx=\dfrac13+\dfrac25=\dfrac{11}{15}$. Different, since $\partial_xQ-\partial_yP=y\neq0$.</details></div>
+
+<h2>3. Surface and volume integrals</h2>
+<div class='box def'>For a smooth surface $S$ with unit normal $\mathbf n$: flux $\displaystyle\iint_S\mathbf F\cdot\mathbf n\,dS$. <b>Evaluation:</b> (i) <b>Parametric</b> $\mathbf r(u,v)$: $\mathbf n\,dS=\pm(\mathbf r_u\times\mathbf r_v)\,du\,dv$, $dS=|\mathbf r_u\times\mathbf r_v|du\,dv$. (ii) <b>Graph</b> $z=f(x,y)$ over $D$: $\mathbf n\,dS=(-f_x,-f_y,1)\,dx\,dy$ (upward), $dS=\sqrt{1+f_x^2+f_y^2}\,dx\,dy$. (iii) <b>Projection:</b> $\iint\mathbf F\cdot\mathbf n\,dS=\iint_{D}\dfrac{\mathbf F\cdot\mathbf n}{|\mathbf n\cdot\mathbf k|}dx\,dy$. For a closed surface $\mathbf n$ is the outward normal. Volume integrals $\iiint_V f\,dV$ are triple integrals (Chapter 13).</div>
+<div class='box ex'><b>Example 3.</b> $\iint_S(x^2+y^2)dS$ over the sphere $r=a$.
+<details><summary>Solution</summary>$dS=a^2\sin\theta\,d\theta\,d\phi$, $x^2+y^2=a^2\sin^2\theta$. Integral $=a^4\cdot2\pi\int_0^\pi\sin^3\theta\,d\theta=a^4\cdot2\pi\cdot\dfrac43=\dfrac{8\pi a^4}3$.</details></div>
+
+<h2>4. Green's theorem in the plane</h2>
+<div class='box thm'><b>Theorem 2 (Green).</b> Let $C$ be a positively oriented (counter-clockwise), piecewise smooth, simple closed curve bounding a region $R$, and $P,Q$ with continuous first partials on $R\cup C$. Then
+$$\oint_CP\,dx+Q\,dy=\iint_R\Big(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Big)dx\,dy.$$
+<p><i>Proof</i> (for $R$ simultaneously of types I and II). Type I: $R=\{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$. Then $\oint P\,dx=\int_a^bP(x,g_1(x))dx+\int_b^aP(x,g_2(x))dx$ (bottom curve left to right, top curve right to left; vertical sides contribute $0$) $=-\int_a^b[P(x,g_2)-P(x,g_1)]dx=-\iint_R\dfrac{\partial P}{\partial y}dA$. Type II: $R=\{c\le y\le d,\ h_1(y)\le x\le h_2(y)\}$: $\oint Q\,dy=\int_c^dQ(h_2,y)dy+\int_d^cQ(h_1,y)dy=\iint_R\dfrac{\partial Q}{\partial x}dA$. Add. General regions: cut into such pieces; interior boundaries cancel. $\blacksquare$</p></div>
+<div class='box thm'><b>Corollaries.</b> (a) Area $A=\tfrac12\oint(x\,dy-y\,dx)=\oint x\,dy=-\oint y\,dx$. (b) Vector form: $\oint\mathbf F\cdot d\mathbf r=\iint(\nabla\times\mathbf F)\cdot\mathbf k\,dA$; normal form: $\oint\mathbf F\cdot\mathbf n\,ds=\iint\nabla\cdot\mathbf F\,dA$ (apply Green to $(-F_2,F_1)$). (c) Multiply-connected regions: sum over boundary components with outer curve counter-clockwise and holes clockwise.</div>
+<div class='box ex'><b>Example 4 (verify).</b> $\oint_C(xy+y^2)dx+x^2dy$, $C$ the closed curve bounded by $y=x$ and $y=x^2$.
+<details><summary>Solution</summary>Double integral: $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}=2x-(x+2y)=x-2y$. Region: $0\le x\le1$, $x^2\le y\le x$: $\int_0^1[xy-y^2]_{x^2}^{x}dx=\int_0^1(x^4-x^3)dx=\dfrac15-\dfrac14=-\dfrac1{20}$. Line integral: along $y=x^2$ ($x:0\to1$): $(x\cdot x^2+x^4)dx+x^2\cdot2x\,dx=(3x^3+x^4)dx\to\dfrac34+\dfrac15=\dfrac{19}{20}$. Along $y=x$ ($x:1\to0$): $(x^2+x^2)dx+x^2dx=3x^2dx\to-1$. Total $\dfrac{19}{20}-1=-\dfrac1{20}$ ✓.</details></div>
+<div class='box ex'><b>Example 5.</b> $\oint(3x^2-8y^2)dx+(4y-6xy)dy$, $C$ bounding $y=\sqrt x$, $y=x^2$.
+<details><summary>Solution</summary>$Q_x-P_y=-6y+16y=10y$. $\int_0^1\int_{x^2}^{\sqrt x}10y\,dy\,dx=\int_0^15(x-x^4)dx=5\Big(\dfrac12-\dfrac15\Big)=\dfrac32$.</details></div>
+<div class='box ex'><b>Example 6 (areas).</b> Area of the ellipse $x=a\cos t,y=b\sin t$; of the astroid $x=a\cos^3t,y=a\sin^3t$.
+<details><summary>Solution</summary>Ellipse: $x\,dy-y\,dx=ab(\cos^2t+\sin^2t)dt=ab\,dt$; $A=\tfrac12\int_0^{2\pi}ab\,dt=\pi ab$. Astroid: $x\,dy-y\,dx=3a^2\sin^2t\cos^2t\,dt$; $\int_0^{2\pi}\sin^2t\cos^2t\,dt=\dfrac14\int\sin^22t\,dt=\dfrac\pi4$; $A=\tfrac12\cdot3a^2\cdot\dfrac\pi4=\dfrac{3\pi a^2}8$.</details></div>
+
+<h2>5. The divergence theorem (Gauss)</h2>
+<div class='box thm'><b>Theorem 3 (Gauss).</b> Let $V$ be a bounded region whose boundary $S$ is a piecewise smooth closed surface with outward unit normal $\mathbf n$, and $\mathbf F$ a $C^1$ vector field on $V\cup S$. Then
+$$\iint_S\mathbf F\cdot\mathbf n\,dS=\iiint_V\nabla\cdot\mathbf F\,dV.$$
+<p><i>Proof</i> (for $V$ simple in each coordinate direction). It suffices to prove $\iint_SF_3\,\mathbf k\cdot\mathbf n\,dS=\iiint_V\dfrac{\partial F_3}{\partial z}dV$ and the analogous statements for $F_1,F_2$. Let $V=\{(x,y)\in D,\ h_1(x,y)\le z\le h_2(x,y)\}$. Then $\iiint\dfrac{\partial F_3}{\partial z}dV=\iint_D[F_3(x,y,h_2)-F_3(x,y,h_1)]dx\,dy$. On the top $S_2$ ($z=h_2$), $\mathbf n\,dS=(-h_{2x},-h_{2y},1)dx\,dy$ so $\mathbf k\cdot\mathbf n\,dS=dx\,dy$; on the bottom $S_1$ the outward normal points down, $\mathbf k\cdot\mathbf n\,dS=-dx\,dy$; on vertical sides $\mathbf k\cdot\mathbf n=0$. Therefore $\iint_SF_3\mathbf k\cdot\mathbf n\,dS=\iint_DF_3(h_2)dx\,dy-\iint_DF_3(h_1)dx\,dy$. The same holds for the other components; add. General regions are cut into simple pieces (interior faces cancel). $\blacksquare$</p></div>
+<div class='box thm'><b>Corollaries.</b>
+<ol>
+<li>$\displaystyle\iint_S\mathbf r\cdot\mathbf n\,dS=3V$, so $V=\tfrac13\oiint\mathbf r\cdot\mathbf n\,dS$; $\ \oiint\mathbf n\,dS=\mathbf 0$ (apply to a constant field $\mathbf c$: $\mathbf c\cdot\oiint\mathbf n\,dS=\iiint0$).</li>
+<li><b>Green's first identity:</b> $\iiint_V(\varphi\nabla^2\psi+\nabla\varphi\cdot\nabla\psi)dV=\oiint_S\varphi\dfrac{\partial\psi}{\partial n}dS$ (apply Gauss to $\varphi\nabla\psi$).</li>
+<li><b>Green's second identity:</b> $\iiint_V(\varphi\nabla^2\psi-\psi\nabla^2\varphi)dV=\oiint_S\Big(\varphi\dfrac{\partial\psi}{\partial n}-\psi\dfrac{\partial\varphi}{\partial n}\Big)dS$.</li>
+<li>$\oiint\dfrac{\mathbf r}{r^3}\cdot\mathbf n\,dS=4\pi$ if the origin is inside $S$, $0$ if outside (Gauss's law).</li>
+</ol></div>
+<div class='box ex'><b>Example 7.</b> $\oiint\mathbf F\cdot\mathbf n\,dS$ for $\mathbf F=(x^3,y^3,z^3)$ over the sphere $r=a$.
+<details><summary>Solution</summary>$\nabla\cdot\mathbf F=3r^2$. $\iiint3r^2dV=3\int_0^ar^2\cdot4\pi r^2dr=\dfrac{12\pi a^5}5$.</details></div>
+<div class='box ex'><b>Example 8 (verify).</b> $\mathbf F=(4x,-2y^2,z^2)$ over the closed surface bounded by $x^2+y^2=4$, $z=0$, $z=3$.
+<details><summary>Solution</summary>Volume side: $\nabla\cdot\mathbf F=4-4y+2z$; $\iiint=4\cdot12\pi-4\iiint y\,dV+2\cdot4\pi\cdot\dfrac92=48\pi-0+36\pi=84\pi$ (volume $=\pi\cdot4\cdot3=12\pi$; $\iiint y=0$ by symmetry; $\iiint z\,dV=4\pi\int_0^3z\,dz=18\pi$ so $2\iiint z=36\pi$). Surface side: curved surface $\mathbf n=\tfrac12(x,y,0)$, $x=2\cos\phi,y=2\sin\phi$, $dS=2\,d\phi\,dz$: $\mathbf F\cdot\mathbf n=\dfrac{4x^2-2y^3}2=8\cos^2\phi-8\sin^3\phi$; $\int_0^3\int_0^{2\pi}(\ldots)2\,d\phi\,dz=3\cdot2\cdot8\pi=48\pi$. Top ($z=3$, $\mathbf n=\mathbf k$): $z^2=9$, area $4\pi$: $36\pi$. Bottom ($z=0$): $\mathbf F\cdot(-\mathbf k)=-z^2=0$. Total $84\pi$ ✓.</details></div>
+<div class='box ex'><b>Example 9.</b> Flux of $\mathbf F=(x^2,y^2,z^2)$ out of the unit cube $[0,1]^3$.
+<details><summary>Solution</summary>$\nabla\cdot\mathbf F=2(x+y+z)$; $\iiint=2\cdot3\cdot\dfrac12=3$.</details></div>
+<div class='box ex'><b>Example 10.</b> $\mathbf F=(yz,zx,xy)$: find the flux through the part of $x^2+y^2+z^2=1$ in the first octant (outwards).
+<details><summary>Solution</summary>Close the surface with the three coordinate quarter-discs. $\nabla\cdot\mathbf F=0$, so total flux $0$. On $x=0$: $\mathbf n=-\mathbf i$, $\mathbf F\cdot\mathbf n=-yz$; $\iint yz\,dy\,dz=\int_0^1y\dfrac{1-y^2}2dy=\dfrac18$, flux $-\dfrac18$. Same for $y=0$ and $z=0$. So sphere flux $=\dfrac38$.</details></div>
+
+<h2>6. Stokes' theorem</h2>
+<div class='box thm'><b>Theorem 4 (Stokes).</b> Let $S$ be an oriented piecewise smooth surface with unit normal $\mathbf n$ whose boundary $C$ is a piecewise smooth closed curve oriented by the right-hand rule relative to $\mathbf n$ (walking along $C$ with head toward $\mathbf n$, $S$ is on the left). For $\mathbf F$ of class $C^1$:
+$$\oint_C\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS.$$
+<p><i>Proof</i> (for $S:\ z=f(x,y)$ over $D$, with upward $\mathbf n$; the $P\,dx$ term). Let $\mathbf F=(P,0,0)$. $\nabla\times\mathbf F=(0,P_z,-P_y)$ and $\mathbf n\,dS=(-f_x,-f_y,1)dx\,dy$. So $\iint(\nabla\times\mathbf F)\cdot\mathbf n\,dS=\iint_D(-P_zf_y-P_y)dx\,dy$ where $P$ and its partials are evaluated at $(x,y,f(x,y))$. On the other hand $\oint_CP\,dx=\oint_{\partial D}\tilde P\,dx$ with $\tilde P(x,y)=P(x,y,f(x,y))$, and Green gives $-\iint_D\dfrac{\partial\tilde P}{\partial y}dx\,dy=-\iint_D(P_y+P_zf_y)dx\,dy$ — equal. The $Q\,dy$ and $R\,dz$ terms are handled the same way. General surfaces: patch together; common edges cancel. $\blacksquare$</p></div>
+<div class='box thm'><b>Corollaries.</b> (a) Green's theorem is Stokes in the $xy$-plane. (b) If $\nabla\times\mathbf F=\mathbf 0$ on a simply connected domain then $\oint\mathbf F\cdot d\mathbf r=0$: conservative. (c) $\oiint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS=0$ over a closed surface (no boundary). (d) The flux of the curl depends only on the boundary curve, not on the surface chosen.</div>
+<div class='box ex'><b>Example 11 (verify).</b> $\mathbf F=(2x-y,\ -yz^2,\ -y^2z)$ over the upper hemisphere $x^2+y^2+z^2=1$, $z\ge0$ with boundary the unit circle in $z=0$.
+<details><summary>Solution</summary>$\nabla\times\mathbf F=(-2yz+2yz,\ 0-0,\ 0-(-1))=(0,0,1)$. Flux through the hemisphere $=\iint\mathbf k\cdot\mathbf n\,dS=$ area of the projection $=\pi$. Line integral: on $z=0$, $\mathbf F\cdot d\mathbf r=(2x-y)dx$; $x=\cos t,y=\sin t$: $\int_0^{2\pi}(2\cos t-\sin t)(-\sin t)dt=\int(-2\sin t\cos t+\sin^2t)dt=0+\pi=\pi$ ✓.</details></div>
+<div class='box ex'><b>Example 12.</b> $\oint_C\mathbf F\cdot d\mathbf r$ with $\mathbf F=(3y,-xz,yz^2)$ and $C$ the circle $x^2+y^2=4$, $z=2$ (counter-clockwise from above).
+<details><summary>Solution</summary>$\nabla\times\mathbf F=(z^2+x,\ 0,\ -z-3)$. Take the disc $z=2$, $\mathbf n=\mathbf k$: $(\nabla\times\mathbf F)\cdot\mathbf k=-5$. Area $4\pi$: integral $=-20\pi$. (Direct check: $z=2$ so $dz=0$; with $x=2\cos t,y=2\sin t$: $3y\,dx=-12\sin^2t\,dt$ gives $-12\pi$, and $-xz\,dy=-8\cos^2t\,dt$ gives $-8\pi$; total $-20\pi$ ✓.)</details></div>
+
+<h2>7. Common mistakes</h2>
+<ul class='box note'>
+<li>Wrong orientation: Green/Stokes boundary must be positive (counter-clockwise looking from the tip of $\mathbf n$); Gauss uses the outward normal.</li>
+<li>Applying Gauss to a surface that is not closed (add the missing faces, as in Example 10) or to a field with a singularity inside (e.g. $\mathbf r/r^3$ at the origin: result $4\pi$, not $0$).</li>
+<li>Using $dS=dx\,dy$ on a non-horizontal surface; use $\dfrac{dx\,dy}{|\mathbf n\cdot\mathbf k|}$ or parametrise.</li>
+<li>Forgetting to check that the boundary of $S$ is exactly $C$ in Stokes' theorem; the choice of $S$ is free, but its boundary is not.</li>
+<li>In "verify" questions, evaluating only one side, or evaluating each of the pieces of a piecewise path with the wrong direction.</li>
+<li>Forgetting that $\oint P\,dx+Q\,dy$ for a path with holes needs inner boundaries clockwise.</li>
+</ul>
+
+<h2>8. Summary / formula sheet</h2>
+<ul>
+<li>$\int_C\mathbf F\cdot d\mathbf r=\int\mathbf F(\mathbf r(t))\cdot\mathbf r'dt$; if $\mathbf F=\nabla\varphi$: $\varphi(B)-\varphi(A)$.</li>
+<li>Green: $\oint P\,dx+Q\,dy=\iint(Q_x-P_y)dA$; area $=\tfrac12\oint x\,dy-y\,dx$.</li>
+<li>Gauss: $\oiint\mathbf F\cdot\mathbf n\,dS=\iiint\nabla\cdot\mathbf F\,dV$; $V=\tfrac13\oiint\mathbf r\cdot\mathbf n\,dS$.</li>
+<li>Stokes: $\oint\mathbf F\cdot d\mathbf r=\iint(\nabla\times\mathbf F)\cdot\mathbf n\,dS$.</li>
+<li>Green's identities: $\iiint(\varphi\nabla^2\psi+\nabla\varphi\cdot\nabla\psi)=\oiint\varphi\psi_n$; $\iiint(\varphi\nabla^2\psi-\psi\nabla^2\varphi)=\oiint(\varphi\psi_n-\psi\varphi_n)$.</li>
+<li>Surface element: graph $dS=\sqrt{1+f_x^2+f_y^2}\,dxdy$; sphere $a^2\sin\theta\,d\theta d\phi$.</li>
+</ul>
+
+<h2>9. Practice problems</h2>
+<ol>
+<li>Evaluate $\oint(y\,dx-x\,dy)$ around the circle $x^2+y^2=a^2$.
+<details><summary>Answer</summary>$-2\pi a^2$.</details></li>
+<li>$\mathbf F=(x^2,xy)$ from $(0,0)$ to $(1,1)$ along $y=x$ and along $y=x^2$.
+<details><summary>Answer</summary>$\tfrac23$ and $\tfrac{11}{15}$.</details></li>
+<li>Verify Green's theorem for $\oint(xy+y^2)dx+x^2dy$ over the region bounded by $y=x,y=x^2$.
+<details><summary>Answer</summary>Both sides $-\tfrac1{20}$ (Example 4).</details></li>
+<li>$\oint(3x^2-8y^2)dx+(4y-6xy)dy$ over the region bounded by $y=\sqrt x,y=x^2$.
+<details><summary>Answer</summary>$\tfrac32$.</details></li>
+<li>Area of the astroid $x^{2/3}+y^{2/3}=a^{2/3}$.
+<details><summary>Answer</summary>$\tfrac{3\pi a^2}8$.</details></li>
+<li>$\oiint\mathbf F\cdot\mathbf n\,dS$ for $\mathbf F=(x^3,y^3,z^3)$ over the sphere $r=a$.
+<details><summary>Answer</summary>$\tfrac{12\pi a^5}5$.</details></li>
+<li>Flux of $(x^2,y^2,z^2)$ out of the unit cube.
+<details><summary>Answer</summary>$3$.</details></li>
+<li>Use Gauss to show the volume of a ball of radius $a$ is $\tfrac43\pi a^3$.
+<details><summary>Answer</summary>$V=\tfrac13\oiint\mathbf r\cdot\mathbf n\,dS=\tfrac13a\cdot4\pi a^2$.</details></li>
+<li>Prove $\oiint\mathbf n\,dS=\mathbf 0$ for a closed surface.
+<details><summary>Answer</summary>$\mathbf c\cdot\oiint\mathbf n\,dS=\iiint\nabla\cdot\mathbf c\,dV=0$ for constant $\mathbf c$.</details></li>
+<li>If $\varphi$ is harmonic in $V$, show $\iiint|\nabla\varphi|^2dV=\oiint\varphi\dfrac{\partial\varphi}{\partial n}dS$.
+<details><summary>Answer</summary>Green's first identity with $\psi=\varphi$, $\nabla^2\varphi=0$.</details></li>
+<li>Verify Stokes for $\mathbf F=(2x-y,-yz^2,-y^2z)$ on the upper unit hemisphere.
+<details><summary>Answer</summary>Both $\pi$.</details></li>
+<li>$\oint\mathbf F\cdot d\mathbf r$, $\mathbf F=(3y,-xz,yz^2)$, $C$: $x^2+y^2=4,z=2$.
+<details><summary>Answer</summary>$-20\pi$.</details></li>
+<li>$\iint(x^2+y^2)dS$ over the unit sphere.
+<details><summary>Answer</summary>$\tfrac{8\pi}3$.</details></li>
+<li>Flux of $(yz,zx,xy)$ through the octant of the unit sphere.
+<details><summary>Answer</summary>$\tfrac38$.</details></li>
+</ol>
+
+<h2>10. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>Verify Green's theorem in the plane for $\oint_C(xy+y^2)dx+x^2dy$ where $C$ is the closed curve bounded by $y=x$ and $y=x^2$.
+<details><summary>Solution</summary>Example 4: both sides $-\tfrac1{20}$.</details></li>
+<li>Verify the divergence theorem for $\mathbf F=4x\mathbf i-2y^2\mathbf j+z^2\mathbf k$ taken over the region bounded by $x^2+y^2=4$, $z=0$, $z=3$.
+<details><summary>Solution</summary>Example 8: $84\pi$.</details></li>
+<li>Verify Stokes' theorem for $\mathbf F=(2x-y)\mathbf i-yz^2\mathbf j-y^2z\mathbf k$ over the upper half of $x^2+y^2+z^2=1$.
+<details><summary>Solution</summary>Example 11: $\pi$.</details></li>
+<li>Prove the divergence theorem for a region that is simple in the $z$-direction (for the $F_3$ component), and deduce $\oiint\mathbf r\cdot\mathbf n\,dS=3V$.
+<details><summary>Solution</summary>Theorem 3 and Corollary 1.</details></li>
+<li>Use Stokes' theorem to evaluate $\oint\mathbf F\cdot d\mathbf r$ for $\mathbf F=(3y,-xz,yz^2)$ around $x^2+y^2=4$, $z=2$.
+<details><summary>Solution</summary>Example 12: $-20\pi$.</details></li>
+<li>Evaluate $\iint_S\mathbf F\cdot\mathbf n\,dS$ for $\mathbf F=(yz,zx,xy)$ over the portion of the unit sphere in the first octant.
+<details><summary>Solution</summary>Example 10: $\tfrac38$.</details></li>
+<li>Show that the area bounded by a simple closed curve is $\tfrac12\oint(x\,dy-y\,dx)$ and hence find the area of the ellipse $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$.
+<details><summary>Solution</summary>Green with $P=-y/2,Q=x/2$ gives $\iint1\,dA$; ellipse $\pi ab$ (Example 6).</details></li>
+<li>If $S$ is a closed surface and $\mathbf r$ the position vector, show that $\oiint\dfrac{\mathbf r\cdot\mathbf n}{r^3}dS=4\pi$ when the origin is inside $S$.
+<details><summary>Solution</summary>$\nabla\cdot(\mathbf r/r^3)=0$ for $r\neq0$. Remove a small ball $B_\varepsilon$ about $O$; Gauss on $V\setminus B_\varepsilon$ gives $\oiint_S=\oiint_{|r|=\varepsilon}\dfrac{\mathbf r\cdot\hat{\mathbf r}}{\varepsilon^3}dS=\dfrac1{\varepsilon^2}\cdot4\pi\varepsilon^2=4\pi$.</details></li>
+</ol>
+
+<div class='nav'><a href='27-gradient-divergence-curl.html'>← Gradient, divergence, curl, curvilinear coordinates, identities</a><a href='29-space-curves-frenet-serret.html'>Space curves, Frenet–Serret formulae →</a></div></body></html>

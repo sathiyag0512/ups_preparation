@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09. Continuity, Uniform Continuity, Differentiability, Mean Value Theorems</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>09. Continuity, Uniform Continuity, Differentiability and Mean Value Theorems</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Limits of functions; continuity (\(\varepsilon\)&ndash;\(\delta\) and sequential); types of discontinuity; properties of continuous functions on \([a,b]\) (boundedness, extreme values, intermediate value); uniform continuity and the Heine&ndash;Cantor theorem; differentiability; Darboux property; Rolle, Lagrange and Cauchy mean value theorems; L'H&ocirc;pital's rule; Taylor's theorem with Lagrange remainder.</p>
+<p><b>Prerequisites:</b> Chapter 07 (completeness), Chapter 08 (sequences, Bolzano&ndash;Weierstrass, subsequences).</p>
+<p><b>UPSC question style:</b> (i) "Prove that a function continuous on a closed interval is uniformly continuous"; (ii) examine uniform continuity of a given function on a given interval; (iii) discuss continuity/differentiability of a piecewise or oscillatory function at a point (e.g. \(x^2\sin\frac1x\)); (iv) state and prove Rolle/Lagrange/Cauchy MVT and use them for inequalities; (v) Taylor/Maclaurin with remainder; (vi) show an equation has exactly one root.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>"Continuous" captures "no jumps"; "differentiable" captures "locally linear". Completeness of \(\mathbb R\) gives deep global consequences: a continuous function on \([a,b]\) is bounded, attains its bounds, takes every intermediate value, and is <i>uniformly</i> continuous; a differentiable function's global change is controlled by its derivative at an intermediate point (mean value theorems). These are the engines behind integration (Chapter 10), power series (Chapter 11), and every error estimate in numerical analysis.</p>
+
+<h2>2. Limits and Continuity</h2>
+<div class="def">
+<p>Let \(f:D\to\mathbb R\), \(a\) a limit point of \(D\). \(\displaystyle\lim_{x\to a}f(x)=L\) iff \(\forall\varepsilon>0\ \exists\delta>0:\ 0<|x-a|<\delta,\ x\in D\Rightarrow|f(x)-L|<\varepsilon\). One-sided limits \(f(a^\pm)\) use \(a<x<a+\delta\) or \(a-\delta<x<a\).</p>
+<p>\(f\) is <b>continuous at \(a\in D\)</b> iff \(\forall\varepsilon\,\exists\delta:\ |x-a|<\delta,\ x\in D\Rightarrow|f(x)-f(a)|<\varepsilon\). \(f\) is continuous on \(D\) if continuous at every point of \(D\). Equivalent (<b>sequential criterion</b>): \(x_n\to a\) (\(x_n\in D\)) implies \(f(x_n)\to f(a)\).</p>
+</div>
+<div class="thm"><p><b>Theorem 1.</b> The \(\varepsilon\)&ndash;\(\delta\) and sequential definitions are equivalent. Consequently sums, products, quotients (denominator \(\ne0\)) and compositions of continuous functions are continuous.</p>
+<details><summary>Proof</summary>
+<p>(&rArr;) If \(x_n\to a\) and \(\varepsilon>0\), take \(\delta\) from the definition; for large \(n\), \(|x_n-a|<\delta\), so \(|f(x_n)-f(a)|<\varepsilon\).</p>
+<p>(&lArr;) Suppose \(f\) is not continuous at \(a\): there is \(\varepsilon_0>0\) such that for every \(n\) some \(x_n\) has \(|x_n-a|<\frac1n\) and \(|f(x_n)-f(a)|\ge\varepsilon_0\). Then \(x_n\to a\) but \(f(x_n)\not\to f(a)\), contradicting the sequential condition.</p>
+<p>The algebraic rules follow from the corresponding rules for limits of sequences (Chapter 08, Theorem 2). Composition: if \(x_n\to a\) then \(g(x_n)\to g(a)\) and then \(f(g(x_n))\to f(g(a))\). \(\square\)</p></details></div>
+<div class="note"><p><b>Use of sequential criterion for discontinuity.</b> To show \(f\) is not continuous (or has no limit) at \(a\), exhibit two sequences \(x_n,y_n\to a\) with \(f(x_n),f(y_n)\) having different limits (or one that fails to converge). Example: Dirichlet function \(f=1\) on \(\mathbb Q\), \(0\) on \(\mathbb R\setminus\mathbb Q\) is discontinuous everywhere (density of both).</p></div>
+
+<h3>Types of discontinuity</h3>
+<p>(i) <b>Removable</b>: \(\lim_{x\to a}f(x)\) exists but \(\ne f(a)\) or \(f(a)\) undefined. (ii) <b>Jump</b> (first kind): \(f(a^+),f(a^-)\) exist and are unequal. (iii) <b>Second kind</b>: at least one one-sided limit does not exist (infinite or oscillatory), e.g. \(\sin\frac1x\) or \(\frac1x\) at 0. Types (i) and (ii) form discontinuities of the <i>first kind</i>.</p>
+<div class="thm"><p><b>Theorem 2.</b> A monotone function \(f:(a,b)\to\mathbb R\) has only jump discontinuities, and the set of its discontinuities is countable.</p>
+<details><summary>Proof</summary>
+<p>Let \(f\) be increasing. For \(c\in(a,b)\), \(f(c^-)=\sup_{x<c}f(x)\) and \(f(c^+)=\inf_{x>c}f(x)\) exist (bounded by \(f(c)\)) and \(f(c^-)\le f(c)\le f(c^+)\); \(f\) is continuous at \(c\) iff \(f(c^-)=f(c^+)\). So any discontinuity is a jump with \(f(c^-)<f(c^+)\). For each such \(c\) pick a rational \(q_c\in(f(c^-),f(c^+))\). If \(c<c'\) are discontinuities, \(f(c^+)\le f(x)\le f(c'^-)\) for \(x\in(c,c')\), so the intervals \((f(c^-),f(c^+))\) are pairwise disjoint and \(c\mapsto q_c\) is injective into \(\mathbb Q\). Hence countable. \(\square\)</p></details></div>
+
+<h2>3. Global Properties of Continuous Functions on \([a,b]\)</h2>
+<div class="thm"><p><b>Theorem 3 (Boundedness and extreme value theorem).</b> If \(f\) is continuous on \([a,b]\), then \(f\) is bounded and attains its supremum and infimum: there are \(x_1,x_2\in[a,b]\) with \(f(x_1)\le f(x)\le f(x_2)\) for all \(x\).</p>
+<details><summary>Proof</summary>
+<p><i>Bounded.</i> If not, choose \(x_n\in[a,b]\) with \(|f(x_n)|>n\). By Bolzano&ndash;Weierstrass some \(x_{n_k}\to x_0\in[a,b]\) (limit lies in \([a,b]\) since it is closed). By continuity \(f(x_{n_k})\to f(x_0)\), so \(\{f(x_{n_k})\}\) is bounded, contradicting \(|f(x_{n_k})|>n_k\to\infty\).</p>
+<p><i>Attained.</i> Let \(M=\sup f\), finite. Choose \(y_n\) with \(f(y_n)>M-\frac1n\). A subsequence \(y_{n_k}\to x_2\in[a,b]\) and \(f(y_{n_k})\to f(x_2)\); also \(M-\frac1{n_k}<f(y_{n_k})\le M\) forces \(f(y_{n_k})\to M\). So \(f(x_2)=M\). Apply this to \(-f\) for the minimum. \(\square\)</p></details></div>
+<div class="note"><p>Failures on non-compact domains: \(\frac1x\) on \((0,1]\) is unbounded; \(x\) on \((0,1)\) has no max; \(\tan x\) on \((-\frac\pi2,\frac\pi2)\) unbounded; a discontinuous \(f(x)=x\) for \(x<1\), \(f(1)=0\) on \([0,1]\) has no max.</p></div>
+
+<div class="thm"><p><b>Theorem 4 (Intermediate Value Theorem).</b> If \(f\) is continuous on \([a,b]\) and \(k\) lies between \(f(a)\) and \(f(b)\), there is \(c\in[a,b]\) with \(f(c)=k\).</p>
+<details><summary>Proof</summary>
+<p>Assume \(f(a)<k<f(b)\) (the other case: use \(-f\); equality cases trivial). Let \(S=\{x\in[a,b]:f(x)<k\}\ni a\), bounded above by \(b\). Put \(c=\sup S\in[a,b]\).</p>
+<p>If \(f(c)<k\): then \(c\neq b\) (as \(f(b)>k\)); by continuity \(f<k\) on \([c,c+\delta)\), so points of \(S\) exceed \(c\): contradiction.</p>
+<p>If \(f(c)>k\): then \(c\ne a\); by continuity \(f>k\) on \((c-\delta,c]\), so no point of \(S\) lies in \((c-\delta,c]\), meaning \(c-\delta\) is an upper bound of \(S\) smaller than \(c\): contradiction. Hence \(f(c)=k\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Corollary 5.</b> (a) The image \(f([a,b])\) of a continuous \(f\) is a closed bounded interval \([m,M]\). (b) A continuous image of any interval is an interval. (c) A polynomial of odd degree has a real root. (d) If \(f:[0,1]\to[0,1]\) is continuous it has a fixed point. (e) A continuous injective function on an interval is strictly monotone, and its inverse is continuous.</p>
+<details><summary>Proof</summary>
+<p>(a) Theorem 3 gives \(m,M\) attained, Theorem 4 gives everything in between. (b) If \(y_1<y<y_2\) are such that \(y_i=f(x_i)\), IVT on the interval between \(x_1,x_2\). (c) \(p(x)/x^n\to\pm1\) as \(x\to\pm\infty\) with opposite signs for odd \(n\); so \(p\) takes both signs; apply IVT. (d) \(g(x)=f(x)-x\) satisfies \(g(0)=f(0)\ge0\), \(g(1)=f(1)-1\le0\); IVT gives \(g(c)=0\). (e) If injective but not strictly monotone, there exist \(x<y<z\) with \(f(y)\) not between \(f(x),f(z)\); IVT then produces two points with the same value, contradicting injectivity. A strictly monotone function whose image is an interval has no jumps, so the inverse (also monotone, with interval domain) is continuous by Theorem 2. \(\square\)</p></details></div>
+
+<h2>4. Uniform Continuity</h2>
+<div class="def"><p>\(f:D\to\mathbb R\) is <b>uniformly continuous</b> on \(D\) if \(\forall\varepsilon>0\ \exists\delta>0\) (depending only on \(\varepsilon\)) such that \(x,y\in D,\ |x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon\). Equivalent negation: there are \(\varepsilon_0>0\) and sequences \(x_n,y_n\in D\) with \(|x_n-y_n|\to0\) but \(|f(x_n)-f(y_n)|\ge\varepsilon_0\). A function is <b>Lipschitz</b> if \(|f(x)-f(y)|\le K|x-y|\).</p></div>
+<div class="thm"><p><b>Theorem 6.</b> (a) Lipschitz &rArr; uniformly continuous &rArr; continuous. (b) (Heine&ndash;Cantor) A continuous function on a closed bounded interval \([a,b]\) is uniformly continuous. (c) If \(f\) is differentiable on an interval with \(|f'|\le K\) then \(f\) is Lipschitz, hence uniformly continuous. (d) A uniformly continuous function maps Cauchy sequences to Cauchy sequences. (e) \(f\) is uniformly continuous on a bounded open interval \((a,b)\) iff it extends continuously to \([a,b]\), i.e. \(f(a^+),f(b^-)\) exist finitely.</p>
+<details><summary>Proof</summary>
+<p>(a) Take \(\delta=\varepsilon/K\); the second implication is trivial.</p>
+<p>(b) Suppose not: there are \(\varepsilon_0\) and \(x_n,y_n\in[a,b]\) with \(|x_n-y_n|<\frac1n\), \(|f(x_n)-f(y_n)|\ge\varepsilon_0\). By Bolzano&ndash;Weierstrass \(x_{n_k}\to x_0\in[a,b]\); then \(|y_{n_k}-x_0|\le|y_{n_k}-x_{n_k}|+|x_{n_k}-x_0|\to0\). By continuity at \(x_0\), \(f(x_{n_k})\to f(x_0)\) and \(f(y_{n_k})\to f(x_0)\); hence \(|f(x_{n_k})-f(y_{n_k})|\to0\), contradicting \(\ge\varepsilon_0\).</p>
+<p>(c) MVT (Section 8): \(|f(x)-f(y)|=|f'(\xi)||x-y|\le K|x-y|\).</p>
+<p>(d) Given \(\varepsilon\), take \(\delta\) as in the definition; if \((x_n)\) is Cauchy, \(|x_m-x_n|<\delta\) for large \(m,n\), so \(|f(x_m)-f(x_n)|<\varepsilon\).</p>
+<p>(e) (&rArr;) For any \(x_n\to a^+\), \((x_n)\) is Cauchy, so \((f(x_n))\) is Cauchy hence convergent; limits along two sequences agree (interlace them). (&lArr;) The extension is continuous on \([a,b]\); apply (b). \(\square\)</p></details></div>
+
+<h2>5. Worked Examples: Continuity</h2>
+<div class="ex"><p><b>Example 1.</b> Prove from the definition that \(f(x)=x^2\) is continuous at \(a\).</p>
+<details><summary>Solution</summary><p>\(|x^2-a^2|=|x-a||x+a|\). If \(|x-a|<1\) then \(|x+a|<2|a|+1\). Choose \(\delta=\min\big(1,\frac\varepsilon{2|a|+1}\big)\): then \(|x^2-a^2|<\varepsilon\).</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Let \(f(x)=x\) for rational \(x\), \(f(x)=0\) for irrational \(x\). Find all points of continuity.</p>
+<details><summary>Solution</summary><p>At \(a=0\): \(|f(x)|\le|x|\), so \(f(x)\to0=f(0)\): continuous. At \(a\ne0\): choose rationals \(r_n\to a\) and irrationals \(s_n\to a\); \(f(r_n)\to a\), \(f(s_n)=0\to0\ne a\). So continuous only at \(0\).</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Discuss continuity at 0 of (a) \(f(x)=x\sin\frac1x\), \(f(0)=0\); (b) \(g(x)=\sin\frac1x\), \(g(0)=0\); (c) \(h(x)=\dfrac{e^{1/x}-1}{e^{1/x}+1}\), \(h(0)=0\).</p>
+<details><summary>Solution</summary><p>(a) \(|x\sin\frac1x|\le|x|\to0\): continuous. (b) Take \(x_n=\frac1{n\pi}\to0\): \(g=0\); \(y_n=\frac1{2n\pi+\pi/2}\to0\): \(g=1\). No limit: second-kind discontinuity. (c) As \(x\to0^+\), \(e^{1/x}\to\infty\), \(h\to1\); as \(x\to0^-\), \(e^{1/x}\to0\), \(h\to-1\). Jump discontinuity (first kind), jump 2.</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Show \(x^3-3x+1=0\) has three real roots and locate them.</p>
+<details><summary>Solution</summary><p>\(f(x)=x^3-3x+1\): \(f(-2)=-1<0\), \(f(-1)=3>0\), \(f(0)=1>0\), \(f(1)=-1<0\), \(f(2)=3>0\). IVT gives roots in \((-2,-1)\), \((0,1)\), \((1,2)\). A cubic has at most three roots, so these are all.</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> If \(f\) is continuous on \([0,1]\), \(f(0)=f(1)\), show there is \(c\in[0,\frac12]\) with \(f(c)=f(c+\frac12)\).</p>
+<details><summary>Solution</summary><p>\(g(x)=f(x+\frac12)-f(x)\) on \([0,\frac12]\). \(g(0)=f(\tfrac12)-f(0)\), \(g(\tfrac12)=f(1)-f(\tfrac12)=f(0)-f(\tfrac12)=-g(0)\). So \(g(0)\) and \(g(\frac12)\) have opposite signs (or are 0); IVT gives \(c\) with \(g(c)=0\).</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Let \(f:\mathbb R\to\mathbb R\) be continuous with \(f(x+y)=f(x)+f(y)\). Prove \(f(x)=cx\).</p>
+<details><summary>Solution</summary><p>Induction: \(f(nx)=nf(x)\); \(f(0)=0\), \(f(-x)=-f(x)\); \(f(\frac pq)=\frac pqf(1)\) (since \(qf(\frac pq)=f(p)=pf(1)\)). So \(f(r)=cr\) with \(c=f(1)\) for all rationals \(r\). For real \(x\) take rationals \(r_n\to x\); continuity gives \(f(x)=\lim cr_n=cx\).</p></details></div>
+
+<h2>6. Worked Examples: Uniform Continuity</h2>
+<div class="ex"><p><b>Example 7.</b> Is \(f(x)=\frac1x\) uniformly continuous on (a) \((0,1)\), (b) \([1,\infty)\)?</p>
+<details><summary>Solution</summary><p>(a) No: \(x_n=\frac1n\), \(y_n=\frac1{n+1}\) have \(|x_n-y_n|=\frac1{n(n+1)}\to0\) but \(|f(x_n)-f(y_n)|=1\). (Also \(f(0^+)=\infty\), Theorem 6(e).) (b) Yes: \(\big|\frac1x-\frac1y\big|=\frac{|x-y|}{xy}\le|x-y|\) for \(x,y\ge1\): Lipschitz with \(K=1\).</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Uniform continuity of \(f(x)=x^2\) on \([0,5]\) and on \(\mathbb R\).</p>
+<details><summary>Solution</summary><p>On \([0,5]\): yes (Heine&ndash;Cantor, or Lipschitz with \(K=10\): \(|x^2-y^2|=|x-y||x+y|\le10|x-y|\)). On \(\mathbb R\): no. \(x_n=n+\frac1n\), \(y_n=n\): \(|x_n-y_n|=\frac1n\to0\) but \(|x_n^2-y_n^2|=2+\frac1{n^2}\ge2\).</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Show \(\sqrt x\) is uniformly continuous on \([0,\infty)\).</p>
+<details><summary>Solution</summary><p>For \(x\ge y\ge0\): \((\sqrt x-\sqrt y)^2\le(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)=x-y\), so \(|\sqrt x-\sqrt y|\le\sqrt{|x-y|}\). Take \(\delta=\varepsilon^2\). (Not Lipschitz near 0, since \(f'\to\infty\); uniform continuity is weaker.) Alternatively: uniformly continuous on \([0,1]\) (compact) and on \([1,\infty)\) (\(|f'|\le\frac12\)), and combine.</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Is \(\sin(x^2)\) uniformly continuous on \(\mathbb R\)? Is \(\sin x\)? Is \(x\sin x\)?</p>
+<details><summary>Solution</summary><p>\(\sin x\): \(|\sin x-\sin y|\le|x-y|\): yes. \(\sin(x^2)\): take \(x_n=\sqrt{2n\pi}\), \(y_n=\sqrt{2n\pi+\pi/2}\). Then \(y_n-x_n=\frac{\pi/2}{y_n+x_n}\to0\), while \(|\sin x_n^2-\sin y_n^2|=|0-1|=1\). Not uniformly continuous. \(x\sin x\): \(x_n=2n\pi\), \(y_n=2n\pi+\frac1n\): \(|x_n-y_n|\to0\), \(f(x_n)=0\), \(f(y_n)=(2n\pi+\frac1n)\sin\frac1n\to2\pi\). Not uniformly continuous.</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Is \(f(x)=x\sin\frac1x\) (\(f(0)=0\)) uniformly continuous on \((0,1]\)? Is \(\ln x\) uniformly continuous on \((0,1]\), on \([1,\infty)\)?</p>
+<details><summary>Solution</summary><p>\(f\) extends continuously to \([0,1]\) (Example 3a): uniformly continuous (Theorem 6e). \(\ln x\) on \((0,1]\): \(\ln x\to-\infty\) at \(0^+\): not. On \([1,\infty)\): \(|\ln x|'=\frac1x\le1\): Lipschitz, uniformly continuous.</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> If \(f,g\) are uniformly continuous and bounded on \(D\), show \(fg\) is uniformly continuous. Show the boundedness is needed.</p>
+<details><summary>Solution</summary><p>With \(|f|,|g|\le B\): \(|f(x)g(x)-f(y)g(y)|\le B|g(x)-g(y)|+B|f(x)-f(y)|\). Counter-example without boundedness: \(f=g=x\) on \(\mathbb R\), \(fg=x^2\) not uniformly continuous.</p></details></div>
+
+<h2>7. Differentiability</h2>
+<div class="def"><p>\(f\) is <b>differentiable at \(a\)</b> if \(f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h\) exists (finitely). Left and right derivatives \(f'(a^\mp)\) use one-sided limits; \(f'(a)\) exists iff both exist and are equal. Equivalent: \(f(a+h)=f(a)+f'(a)h+\eta(h)h\) with \(\eta(h)\to0\) (Carath&eacute;odory form).</p></div>
+
+<div class="thm"><p><b>Theorem 7.</b> (a) Differentiable at \(a\) &rArr; continuous at \(a\). (b) Sum, product (\((fg)'=f'g+fg'\)), quotient, and chain rule \((g\circ f)'(a)=g'(f(a))f'(a)\) hold. (c) (Fermat) If \(f\) has a local extremum at an interior point \(c\) and \(f'(c)\) exists, then \(f'(c)=0\).</p>
+<details><summary>Proof</summary>
+<p>(a) \(f(a+h)-f(a)=\frac{f(a+h)-f(a)}h\cdot h\to f'(a)\cdot0=0\).</p>
+<p>(b) Product: \(\frac{f(a+h)g(a+h)-f(a)g(a)}h=\frac{f(a+h)-f(a)}hg(a+h)+f(a)\frac{g(a+h)-g(a)}h\to f'g+fg'\) using continuity of \(g\) at \(a\) from (a). Chain rule: write \(g(y)-g(b)=[g'(b)+\eta(y)](y-b)\) with \(\eta(y)\to0\) as \(y\to b\), \(\eta(b)=0\) (define \(\eta(y)=\frac{g(y)-g(b)}{y-b}-g'(b)\) for \(y\ne b\)). With \(b=f(a)\), \(y=f(a+h)\): \(\frac{g(f(a+h))-g(f(a))}h=[g'(b)+\eta(f(a+h))]\frac{f(a+h)-f(a)}h\to g'(b)f'(a)\), since \(f(a+h)\to b\) so \(\eta(f(a+h))\to0\). Quotient follows from product and \((1/g)'=-g'/g^2\) (chain rule with \(y\mapsto1/y\)).</p>
+<p>(c) Suppose a local maximum at \(c\). For small \(h>0\): \(\frac{f(c+h)-f(c)}h\le0\), so \(f'(c)\le0\); for \(h<0\) the quotient is \(\ge0\), so \(f'(c)\ge0\). \(\square\)</p></details></div>
+<p><b>Warning.</b> The converse of (a) is false (\(|x|\) at 0; there are even continuous nowhere-differentiable functions). \(f'(c)=0\) does not imply an extremum (\(x^3\) at 0).</p>
+
+<h2>8. Mean Value Theorems</h2>
+<div class="thm"><p><b>Theorem 8 (Rolle).</b> If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\), and \(f(a)=f(b)\), then \(f'(c)=0\) for some \(c\in(a,b)\).</p>
+<details><summary>Proof</summary>
+<p>By Theorem 3, \(f\) attains max \(M\) and min \(m\) on \([a,b]\). If \(M=m\), \(f\) is constant and \(f'\equiv0\). Otherwise at least one of \(M,m\) differs from \(f(a)=f(b)\), so is attained at an interior point \(c\); by Fermat \(f'(c)=0\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 9 (Lagrange's mean value theorem).</b> If \(f\) is continuous on \([a,b]\) and differentiable on \((a,b)\), there is \(c\in(a,b)\) with \(f(b)-f(a)=f'(c)(b-a)\).</p>
+<details><summary>Proof</summary>
+<p>Let \(\varphi(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)\). Then \(\varphi\) is continuous on \([a,b]\), differentiable on \((a,b)\), \(\varphi(a)=\varphi(b)=0\). By Rolle, \(\varphi'(c)=0\), i.e. \(f'(c)=\frac{f(b)-f(a)}{b-a}\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 10 (Cauchy's mean value theorem).</b> If \(f,g\) are continuous on \([a,b]\) and differentiable on \((a,b)\) with \(g'(x)\ne0\) on \((a,b)\), then \(g(a)\ne g(b)\) and there is \(c\in(a,b)\) with \(\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(c)}{g'(c)}\).</p>
+<details><summary>Proof</summary>
+<p>If \(g(a)=g(b)\), Rolle would give \(g'(\xi)=0\), contrary to hypothesis. Let \(\varphi(x)=f(x)-f(a)-\lambda(g(x)-g(a))\) with \(\lambda=\frac{f(b)-f(a)}{g(b)-g(a)}\). Then \(\varphi(a)=\varphi(b)=0\); Rolle gives \(c\) with \(f'(c)=\lambda g'(c)\). \(\square\)</p></details></div>
+<p>Lagrange's theorem is the case \(g(x)=x\). Geometrically: some tangent is parallel to the chord.</p>
+
+<div class="thm"><p><b>Theorem 11 (consequences of MVT).</b> Let \(f\) be continuous on \([a,b]\) and differentiable on \((a,b)\). (a) \(f'\equiv0\Rightarrow f\) constant; \(f'=g'\Rightarrow f-g\) constant. (b) \(f'>0\) (resp. \(\ge0\)) &rArr; \(f\) strictly increasing (resp. increasing); similarly for decreasing. (c) \(|f'|\le K\Rightarrow|f(x)-f(y)|\le K|x-y|\). (d) If \(f'(x)\to L\) as \(x\to a^+\) and \(f\) is continuous at \(a\), then the right derivative \(f'(a^+)=L\). (e) Rolle count: if \(f\) has \(n\) distinct zeros then \(f'\) has at least \(n-1\) distinct zeros in between.</p>
+<details><summary>Proof</summary>
+<p>(a),(b),(c): for \(x<y\), \(f(y)-f(x)=f'(\xi)(y-x)\); read off the sign / size of \(f'(\xi)\). (d) \(\frac{f(a+h)-f(a)}h=f'(\xi_h)\) with \(a<\xi_h<a+h\to a\), and \(f'(\xi_h)\to L\). (e) Apply Rolle between consecutive zeros. \(\square\)</p></details></div>
+<div class="note"><p><b>Caution on (b).</b> A strictly increasing function can have \(f'(x_0)=0\) (\(x^3\)). "\(f'>0\) implies increasing" holds on an <i>interval</i>; and \(f'(a)>0\) at one point does not make \(f\) increasing in a neighbourhood.</p></div>
+
+<div class="thm"><p><b>Theorem 12 (Darboux).</b> If \(f\) is differentiable on \([a,b]\) and \(f'(a)<k<f'(b)\) (or reversed), there is \(c\in(a,b)\) with \(f'(c)=k\). Hence derivatives have the intermediate value property and cannot have jump discontinuities.</p>
+<details><summary>Proof</summary>
+<p>Let \(g(x)=f(x)-kx\); \(g'(a)<0<g'(b)\). \(g\) is continuous so attains a minimum at some \(c\in[a,b]\). Since \(g'(a)<0\), \(g(x)<g(a)\) for \(x\) slightly bigger than \(a\): the minimum is not at \(a\). Since \(g'(b)>0\), \(g(x)<g(b)\) for \(x\) slightly less than \(b\): not at \(b\). So \(c\) is interior and \(g'(c)=0\), i.e. \(f'(c)=k\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 13 (L'H&ocirc;pital's rule, 0/0 form).</b> Let \(f,g\) be differentiable on \((a,b)\), \(g'\ne0\), \(f(x),g(x)\to0\) as \(x\to a^+\), and \(\frac{f'(x)}{g'(x)}\to L\) (finite or \(\pm\infty\)). Then \(\frac{f(x)}{g(x)}\to L\).</p>
+<details><summary>Proof</summary>
+<p>Extend \(f(a)=g(a)=0\), making both continuous on \([a,x]\). Rolle shows \(g(x)\ne0\) (otherwise \(g'\) would vanish). Cauchy MVT on \([a,x]\): \(\frac{f(x)}{g(x)}=\frac{f'(\xi_x)}{g'(\xi_x)}\), \(\xi_x\in(a,x)\). As \(x\to a^+\), \(\xi_x\to a^+\), so the right side \(\to L\). \(\square\)</p></details></div>
+<p>Other indeterminate forms (\(\infty/\infty\), \(0\cdot\infty\), \(\infty-\infty\), \(1^\infty,0^0,\infty^0\)) are reduced to \(0/0\) or \(\infty/\infty\) (via logs for powers). The rule is a tool, not a theorem about "limits equal derivatives": the limit of \(f'/g'\) must exist.</p>
+
+<div class="thm"><p><b>Theorem 14 (Taylor with Lagrange remainder).</b> If \(f^{(n-1)}\) is continuous on \([a,b]\) and \(f^{(n)}\) exists on \((a,b)\), there is \(c\in(a,b)\) with
+\[f(b)=\sum_{k=0}^{n-1}\frac{f^{(k)}(a)}{k!}(b-a)^k+\frac{f^{(n)}(c)}{n!}(b-a)^n.\]</p>
+<details><summary>Proof</summary>
+<p>Define \(\varphi(t)=f(b)-\sum_{k=0}^{n-1}\frac{f^{(k)}(t)}{k!}(b-t)^k-M\frac{(b-t)^n}{n!}\), with \(M\) chosen so that \(\varphi(a)=0\). Also \(\varphi(b)=f(b)-f(b)=0\). Differentiating, the sum telescopes: \(\varphi'(t)=-\frac{f^{(n)}(t)(b-t)^{n-1}}{(n-1)!}+M\frac{(b-t)^{n-1}}{(n-1)!}\). Rolle: \(\varphi'(c)=0\) for some \(c\in(a,b)\), giving \(M=f^{(n)}(c)\); and \(\varphi(a)=0\) is the displayed formula. \(\square\)</p></details></div>
+<p>With \(a=0\) this is Maclaurin's formula. If \(|f^{(n)}|\le K_n\) and \(K_n\frac{|x|^n}{n!}\to0\), then the Taylor series converges to \(f\): e.g. \(e^x,\sin x,\cos x\) for all \(x\).</p>
+
+<div class="thm"><p><b>Theorem 15 (second derivative test).</b> If \(f'(a)=0\) and \(f''(a)>0\) (\(<0\)), then \(f\) has a strict local minimum (maximum) at \(a\).</p>
+<details><summary>Proof</summary>
+<p>\(f''(a)=\lim_{x\to a}\frac{f'(x)}{x-a}>0\), so \(f'(x)<0\) for \(x<a\) and \(>0\) for \(x>a\) near \(a\). By Theorem 11(b) \(f\) decreases then increases. \(\square\)</p></details></div>
+
+<h2>9. Worked Examples: Differentiability and MVT</h2>
+<div class="ex"><p><b>Example 13.</b> Let \(f(x)=x^2\sin\frac1x\) (\(x\ne0\)), \(f(0)=0\). Show \(f\) is differentiable everywhere but \(f'\) is not continuous at 0.</p>
+<details><summary>Solution</summary><p>At 0: \(\frac{f(h)-f(0)}h=h\sin\frac1h\to0\), so \(f'(0)=0\). For \(x\ne0\): \(f'(x)=2x\sin\frac1x-\cos\frac1x\). As \(x\to0\), \(2x\sin\frac1x\to0\) but \(\cos\frac1x\) oscillates between \(\pm1\): \(\lim_{x\to0}f'(x)\) does not exist, so \(f'\) is discontinuous at 0 (second kind). Consistent with Darboux: \(f'\) has no jump but may oscillate.</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Discuss differentiability at 0 of \(|x|\), \(x|x|\), \(x^{1/3}\), \(x\sin\frac1x\) (\(f(0)=0\)), \(|x|^{1/2}\).</p>
+<details><summary>Solution</summary><p>\(|x|\): \(f'(0^+)=1\ne-1=f'(0^-)\): no. \(x|x|\): quotient \(|h|\to0\): yes, \(f'(0)=0\). \(x^{1/3}\): quotient \(h^{-2/3}\to\infty\): no (vertical tangent). \(x\sin\frac1x\): quotient \(\sin\frac1h\) oscillates: no. \(|x|^{1/2}\): quotient \(\pm|h|^{-1/2}\to\pm\infty\): no (cusp).</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Find \(a,b\) such that \(f(x)=x^2\) for \(x\le1\), \(f(x)=ax+b\) for \(x>1\) is differentiable at 1.</p>
+<details><summary>Solution</summary><p>Continuity: \(a+b=1\). Derivatives: \(f'(1^-)=2\), \(f'(1^+)=a\), so \(a=2\), \(b=-1\).</p></details></div>
+
+<div class="ex"><p><b>Example 16.</b> Verify Lagrange's MVT for \(f(x)=x^3\) on \([0,2]\) and \(f(x)=\ln x\) on \([1,e]\); and Cauchy's MVT for \(x^2,x^3\) on \([1,2]\).</p>
+<details><summary>Solution</summary><p>(i) \(\frac{f(2)-f(0)}2=4=3c^2\Rightarrow c=\frac2{\sqrt3}\approx1.155\in(0,2)\). (ii) \(\frac{1-0}{e-1}=\frac1c\Rightarrow c=e-1\approx1.718\in(1,e)\). (iii) \(\frac{4-1}{8-1}=\frac37=\frac{2c}{3c^2}=\frac2{3c}\Rightarrow c=\frac{14}9\in(1,2)\).</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> Prove \(x^5+x+1=0\) has exactly one real root; and \(e^x=1+x\) only at \(x=0\).</p>
+<details><summary>Solution</summary><p>\(f(x)=x^5+x+1\): \(f(-1)=-1<0<1=f(0)\), so a root exists (IVT). If there were two roots, Rolle gives \(f'(c)=5c^4+1=0\), impossible. For \(g=e^x-1-x\): \(g(0)=0\). A second root \(a\ne0\) would give (Rolle) \(c\) strictly between \(0\) and \(a\) with \(g'(c)=e^c-1=0\Rightarrow c=0\), contradiction.</p></details></div>
+
+<div class="ex"><p><b>Example 18.</b> Use MVT to prove: (a) \(\frac x{1+x}<\ln(1+x)<x\) for \(x>0\); (b) \(|\sin a-\sin b|\le|a-b|\); (c) \(\frac{b-a}{1+b^2}<\arctan b-\arctan a<\frac{b-a}{1+a^2}\) for \(0<a<b\); (d) \(e^x>1+x\) for \(x\ne0\).</p>
+<details><summary>Solution</summary><p>(a) \(f=\ln(1+t)\) on \([0,x]\): \(\ln(1+x)=\frac x{1+c}\), \(0<c<x\), and \(\frac1{1+x}<\frac1{1+c}<1\). (b) \(|\cos c|\le1\). (c) \(\arctan'(t)=\frac1{1+t^2}\) is decreasing, so at \(c\in(a,b)\): \(\frac1{1+b^2}<\frac1{1+c^2}<\frac1{1+a^2}\). (d) For \(x>0\), \(e^x-1=xe^c>x\) (\(e^c>1\)); for \(x<0\), \(e^x-1=xe^c\) with \(c\in(x,0)\), \(e^c<1\) and \(x<0\), so \(xe^c>x\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 19.</b> Evaluate (a) \(\lim_{x\to0}\frac{x-\sin x}{x^3}\); (b) \(\lim_{x\to0}\big(\frac1x-\frac1{\sin x}\big)\); (c) \(\lim_{x\to0}(\cos x)^{1/x^2}\); (d) \(\lim_{x\to0^+}x^x\); (e) \(\lim_{x\to0}\frac{\tan x-x}{x^3}\).</p>
+<details><summary>Solution</summary><p>(a) \(\frac{1-\cos x}{3x^2}\to\frac1{6}\) (apply again: \(\frac{\sin x}{6x}\to\frac16\)). (b) \(\frac{\sin x-x}{x\sin x}\to\frac{\cos x-1}{\sin x+x\cos x}\to\frac{0}{0+0}\) again: \(\frac{-\sin x}{2\cos x-x\sin x}\to0\). Limit \(0\). (c) \(\ln L=\lim\frac{\ln\cos x}{x^2}=\lim\frac{-\tan x}{2x}=-\frac12\), \(L=e^{-1/2}\). (d) \(\ln L=\lim\frac{\ln x}{1/x}=\lim\frac{1/x}{-1/x^2}=\lim(-x)=0\), \(L=1\). (e) \(\frac{\sec^2x-1}{3x^2}=\frac{\tan^2x}{3x^2}\to\frac13\).</p></details></div>
+
+<div class="ex"><p><b>Example 20.</b> Show \(\sin x\ge x-\frac{x^3}6\) for \(x\ge0\), and \(e^x\ge1+x+\frac{x^2}2\) for \(x\ge0\).</p>
+<details><summary>Solution</summary><p>Let \(g(x)=\sin x-x+\frac{x^3}6\). \(g(0)=0\), \(g'(x)=\cos x-1+\frac{x^2}2\), \(g'(0)=0\), \(g''(x)=x-\sin x\ge0\) for \(x\ge0\) (since \(\sin x\le x\)). So \(g'\) is increasing from 0, hence \(g'\ge0\); then \(g\) is increasing from 0, hence \(g\ge0\). For \(e^x\): Taylor \(n=3\): \(e^x=1+x+\frac{x^2}2+\frac{e^c}{6}x^3\ge1+x+\frac{x^2}2\) for \(x\ge0\).</p></details></div>
+
+<div class="ex"><p><b>Example 21.</b> If \(f\) is differentiable on \([a,b]\), \(f(a)=f(b)=0\), prove there is \(c\in(a,b)\) with \(f'(c)=f(c)\).</p>
+<details><summary>Solution</summary><p>\(\varphi(x)=e^{-x}f(x)\): \(\varphi(a)=\varphi(b)=0\). Rolle: \(\varphi'(c)=e^{-c}(f'(c)-f(c))=0\).</p></details></div>
+
+<div class="ex"><p><b>Example 22.</b> If \(a_0+\frac{a_1}2+\cdots+\frac{a_n}{n+1}=0\), prove \(a_0+a_1x+\cdots+a_nx^n=0\) has a root in \((0,1)\).</p>
+<details><summary>Solution</summary><p>\(g(x)=a_0x+\frac{a_1x^2}2+\cdots+\frac{a_nx^{n+1}}{n+1}\): \(g(0)=0=g(1)\). Rolle: \(g'(c)=a_0+a_1c+\cdots+a_nc^n=0\), \(c\in(0,1)\).</p></details></div>
+
+<div class="ex"><p><b>Example 23.</b> Let \(f'(x)\) exist and satisfy \(f'(x)=f(x)\) for all \(x\), \(f(0)=0\). Show \(f\equiv0\). Also show \(f(x)=e^{x}f(0)\) in general.</p>
+<details><summary>Solution</summary><p>\(\varphi=e^{-x}f\): \(\varphi'=e^{-x}(f'-f)=0\), so \(\varphi\) constant \(=\varphi(0)=f(0)\), \(f=f(0)e^x\); with \(f(0)=0\), \(f\equiv0\).</p></details></div>
+
+<div class="ex"><p><b>Example 24.</b> Prove: if \(f'(x)>0\) on \((a,b)\) then \(f\) is injective, and \(\arctan x+\arctan\frac1x=\frac\pi2\) for \(x>0\).</p>
+<details><summary>Solution</summary><p>Injective: \(f\) is strictly increasing (Theorem 11b). For the identity, \(h(x)=\arctan x+\arctan\frac1x\): \(h'=\frac1{1+x^2}+\frac{-1/x^2}{1+1/x^2}=\frac1{1+x^2}-\frac1{x^2+1}=0\). So \(h\) is constant on \((0,\infty)\); \(h(1)=\frac\pi4+\frac\pi4=\frac\pi2\).</p></details></div>
+
+<h2>10. Common Mistakes and Tricks</h2>
+<ul>
+<li>Continuity at a point is a statement about <b>that point</b>; uniform continuity is a statement about the <b>whole set</b> (one \(\delta\) for all). Compact (closed bounded) domains make them equivalent; unbounded or open domains do not.</li>
+<li>To refute uniform continuity, use two sequences \(x_n,y_n\) with \(x_n-y_n\to0\) but \(f(x_n)-f(y_n)\not\to0\). Unbounded derivative on a bounded domain or growth of \(f'\) at \(\infty\) are the typical culprits (\(\frac1x\) near 0; \(x^2\), \(x\sin x\), \(\sin x^2\) at \(\infty\)).</li>
+<li>MVT/Rolle need <b>continuity on the closed</b> interval and differentiability on the <b>open</b> one: \(|x|\) on \([-1,1]\) fails Rolle (not differentiable at 0).</li>
+<li>L'H&ocirc;pital: check the indeterminate form first, and that the limit of the derivative quotient exists. \(\lim\frac{x^2\sin(1/x)}{\sin x}=0\) exists but \(\frac{2x\sin(1/x)-\cos(1/x)}{\cos x}\) has no limit: the rule does not apply.</li>
+<li>\(f'(a)\) exists &ne; \(\lim_{x\to a}f'(x)\) exists. Compute \(f'(a)\) from the definition for piecewise/oscillatory functions.</li>
+<li>For "exactly \(k\) roots": existence by IVT, upper bound by Rolle (\(n\) roots of \(f\Rightarrow n-1\) roots of \(f'\)).</li>
+<li>For inequalities: apply MVT to a convenient \(\varphi\) and bound \(\varphi'(c)\) using the range of \(c\); or monotonicity of \(g=\) (RHS&minus;LHS) starting from a known value.</li>
+<li>In Taylor's theorem the point \(c\) depends on \(x\) and \(n\); never differentiate or treat it as constant.</li>
+</ul>
+
+<h2>11. Formula / Summary Sheet</h2>
+<div class="box"><ul>
+<li>Continuity: \(\forall\varepsilon\exists\delta\) or \(x_n\to a\Rightarrow f(x_n)\to f(a)\). Discontinuities: removable, jump, second kind. Monotone &rArr; countably many jumps.</li>
+<li>On \([a,b]\): continuous &rArr; bounded, attains bounds, takes all intermediate values, uniformly continuous. Image of \([a,b]\) is \([m,M]\).</li>
+<li>Lipschitz &rArr; UC &rArr; continuous. \(|f'|\le K\) &rArr; Lipschitz. UC on \((a,b)\) iff finite limits at both ends.</li>
+<li>Rolle: \(f(a)=f(b)\Rightarrow f'(c)=0\). Lagrange: \(f(b)-f(a)=f'(c)(b-a)\). Cauchy: \(\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}\).</li>
+<li>Darboux: derivatives have the intermediate value property. L'H&ocirc;pital: \(\frac f g\to\lim\frac{f'}{g'}\) for \(\frac00,\frac\infty\infty\).</li>
+<li>Taylor: \(f(x)=\sum_{k<n}\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac{f^{(n)}(c)}{n!}(x-a)^n\).</li>
+<li>Standard: \(\frac{x}{1+x}<\ln(1+x)<x\); \(e^x\ge1+x\); \(\sin x\le x\); \(x-\frac{x^3}6\le\sin x\le x\) (\(x\ge0\)); \(\arctan x+\arctan\frac1x=\frac\pi2\).</li>
+</ul></div>
+
+<h2>12. Practice Problems (with answers)</h2>
+<div class="ex"><p><b>P1.</b> Prove that \(f(x)=\sqrt x\) is continuous on \([0,\infty)\) using \(\varepsilon\)&ndash;\(\delta\).</p><details><summary>Answer</summary><p>\(|\sqrt x-\sqrt a|\le\sqrt{|x-a|}\) (for \(a=0\) trivial; in general \(|\sqrt x-\sqrt a|=\frac{|x-a|}{\sqrt x+\sqrt a}\), and \((\sqrt x-\sqrt a)^2\le|x-a|\)); take \(\delta=\varepsilon^2\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Find the points of continuity of \(f(x)=\lfloor x\rfloor+\sqrt{x-\lfloor x\rfloor}\). Is \(f\) continuous?</p><details><summary>Answer</summary><p>At integer \(n\): \(f(n)=n\); \(f(n^-)=(n-1)+\sqrt1=n\); \(f(n^+)=n\). Continuous everywhere (it is increasing and continuous).</p></details></div>
+<div class="ex"><p><b>P3.</b> A continuous \(f:[0,1]\to\mathbb R\) takes only rational values. Show it is constant.</p><details><summary>Answer</summary><p>If \(f(x)\ne f(y)\), IVT gives an irrational value between them: contradiction.</p></details></div>
+<div class="ex"><p><b>P4.</b> Is \(f(x)=\frac{\sin x}x\) (\(f(0)=1\)) uniformly continuous on \(\mathbb R\)?</p><details><summary>Answer</summary><p>Yes: \(f'(x)=\frac{x\cos x-\sin x}{x^2}\) is bounded (continuous, and \(\to0\) at \(\pm\infty\)); Lipschitz.</p></details></div>
+<div class="ex"><p><b>P5.</b> Is \(f(x)=e^x\) uniformly continuous on \((-\infty,0]\)? On \([0,\infty)\)?</p><details><summary>Answer</summary><p>On \((-\infty,0]\): \(|f'|\le1\): yes. On \([0,\infty)\): no, take \(x_n=n+e^{-n}\), \(y_n=n\): \(e^{y_n}(e^{e^{-n}}-1)\ge e^ne^{-n}=1\), while \(x_n-y_n\to0\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Discuss differentiability of \(f(x)=|x-1|+|x-2|\) on \(\mathbb R\).</p><details><summary>Answer</summary><p>Differentiable except at \(1,2\). \(f'=-2\) for \(x<1\), \(0\) on \((1,2)\), \(2\) for \(x>2\). One-sided derivatives differ at 1 and 2.</p></details></div>
+<div class="ex"><p><b>P7.</b> Verify Rolle for \(f(x)=x(x-1)(x-2)\) on \([0,2]\); find \(c\).</p><details><summary>Answer</summary><p>\(f=x^3-3x^2+2x\), \(f'=3x^2-6x+2=0\Rightarrow x=1\pm\frac1{\sqrt3}\); both in \((0,2)\). Hence in fact two values of \(c\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Prove \(\frac{b-a}b<\ln\frac ba<\frac{b-a}a\) for \(0<a<b\).</p><details><summary>Answer</summary><p>MVT for \(\ln\) on \([a,b]\): \(\ln b-\ln a=\frac{b-a}c\), \(a<c<b\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Evaluate \(\lim_{x\to0}\frac{e^x-1-x}{x^2}\), \(\lim_{x\to\infty}\frac{\ln x}{x^{p}}\) (\(p>0\)), \(\lim_{x\to0}\big(\frac{\sin x}x\big)^{1/x^2}\).</p><details><summary>Answer</summary><p>\(\frac12\); \(0\) (\(\frac{1/x}{px^{p-1}}=\frac1{px^p}\to0\)); \(e^{-1/6}\) (\(\ln\) of it is \(\frac{\ln(\sin x/x)}{x^2}\to-\frac16\) since \(\frac{\sin x}x=1-\frac{x^2}6+\cdots\)).</p></details></div>
+<div class="ex"><p><b>P10.</b> If \(f:[a,b]\to\mathbb R\) is differentiable and \(f'\) is bounded by \(K\), is \(f\) uniformly continuous? What if \(f'\) is unbounded?</p><details><summary>Answer</summary><p>Bounded \(f'\): yes (Lipschitz, Theorem 6(c)). On a compact \([a,b]\) every differentiable \(f\) is UC anyway (continuity + Heine&ndash;Cantor), even if \(f'\) is unbounded (\(x^2\sin\frac1{x^2}\)). On a non-compact interval an unbounded \(f'\) may or may not destroy UC: \(\sqrt x\) on \((0,1)\) is UC, \(x^2\) on \(\mathbb R\) is not.</p></details></div>
+<div class="ex"><p><b>P11.</b> Prove: if \(f''(x)\ge0\) on an interval, \(f\) is convex: \(f(\frac{x+y}2)\le\frac{f(x)+f(y)}2\).</p><details><summary>Answer</summary><p>Let \(m=\frac{x+y}2\), \(h=\frac{y-x}2\). Taylor: \(f(m+h)=f(m)+f'(m)h+\frac{f''(\xi_1)}2h^2\); \(f(m-h)=f(m)-f'(m)h+\frac{f''(\xi_2)}2h^2\). Add: \(f(x)+f(y)\ge2f(m)\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Show that \(f(x)=x^3-3x+k\) has at most one root in \([-1,1]\) for any \(k\).</p><details><summary>Answer</summary><p>Two roots in \([-1,1]\) give a zero of \(f'=3x^2-3\) strictly inside \((-1,1)\), but \(f'<0\) there.</p></details></div>
+<div class="ex"><p><b>P13.</b> If \(f:\mathbb R\to\mathbb R\), \(|f(x)-f(y)|\le(x-y)^2\), show \(f\) is constant.</p><details><summary>Answer</summary><p>\(\big|\frac{f(x+h)-f(x)}h\big|\le|h|\to0\), so \(f'\equiv0\), constant.</p></details></div>
+<div class="ex"><p><b>P14.</b> If \(f\) is differentiable on \((a,b)\), \(f'\) is bounded. Show \(f\) is uniformly continuous. Give an example where \(f\) is UC but \(f'\) is unbounded.</p><details><summary>Answer</summary><p>Lipschitz via MVT. Example \(\sqrt x\) on \((0,1)\).</p></details></div>
+
+<h2>13. PYQ-style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> Prove that a function continuous on a closed interval \([a,b]\) is uniformly continuous there. Is it true on \((a,b)\)? (10 marks)</p><details><summary>Solution</summary><p>Theorem 6(b). On \((a,b)\) false: \(\frac1x\) on \((0,1)\) (Example 7). True iff the one-sided limits at the end points are finite (Theorem 6(e)).</p></details></div>
+<div class="ex"><p><b>Q2.</b> State and prove Rolle's theorem. Using it, prove Lagrange's and Cauchy's mean value theorems. (15 marks)</p><details><summary>Solution</summary><p>Theorems 8, 9, 10: auxiliary functions \(\varphi=f-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)\) and \(\varphi=f-f(a)-\lambda(g-g(a))\). Mention that Rolle's proof uses the extreme value theorem and Fermat's theorem.</p></details></div>
+<div class="ex"><p><b>Q3.</b> Examine \(f(x)=x^2\sin\frac1x\) (\(x\ne0\)), \(f(0)=0\) for continuity, differentiability, and the continuity of \(f'\) at 0. Does MVT hold for \(f\) on \([0,\frac1\pi]\)? (10 marks)</p><details><summary>Solution</summary><p>Example 13: continuous and differentiable everywhere, \(f'(0)=0\), \(f'\) discontinuous at 0. MVT: \(f\) is continuous on \([0,\frac1\pi]\), differentiable inside, \(f(\frac1\pi)=\frac1{\pi^2}\sin\pi=0=f(0)\): Rolle applies, giving \(c\) with \(f'(c)=0\), i.e. \(2c\sin\frac1c=\cos\frac1c\). Existence is guaranteed even though \(f'\) is not continuous at 0.</p></details></div>
+<div class="ex"><p><b>Q4.</b> Examine uniform continuity of (a) \(\sin\frac1x\) on \((0,1)\); (b) \(x^2\) on \([0,\infty)\); (c) \(\frac{x}{1+x}\) on \([0,\infty)\); (d) \(\ln x\) on \([1,\infty)\). (12 marks)</p><details><summary>Solution</summary><p>(a) No: \(x_n=\frac1{n\pi}\), \(y_n=\frac1{2n\pi+\pi/2}\) have differences \(\to0\) but \(\sin\) values \(0\) and \(1\). (b) No (Example 8). (c) Yes: \(f'=\frac1{(1+x)^2}\le1\). (d) Yes: \(f'=\frac1x\le1\) on \([1,\infty)\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> State Taylor's theorem with Lagrange's remainder and prove it. Hence expand \(\sin x\) in a Maclaurin series with remainder estimate and show the remainder tends to 0. (12 marks)</p><details><summary>Solution</summary><p>Theorem 14. For \(\sin x\): \(f^{(k)}(0)\) cycles \(0,1,0,-1\). \(R_n(x)=\frac{f^{(n)}(c)}{n!}x^n\) with \(|f^{(n)}|\le1\), so \(|R_n|\le\frac{|x|^n}{n!}\to0\) (Chapter 08, Theorem 10(e)). So \(\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\) for all real \(x\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Prove Darboux's theorem, and show that \(g(x)=\begin{cases}1&x\ge0\\0&x<0\end{cases}\) is not the derivative of any function on \(\mathbb R\). (10 marks)</p><details><summary>Solution</summary><p>Theorem 12. \(g\) takes values 0 and 1 but not \(\frac12\), violating the intermediate value property; so \(g=F'\) is impossible.</p></details></div>
+<div class="ex"><p><b>Q7.</b> Prove the Intermediate Value Theorem. Hence show that every continuous \(f:[0,1]\to[0,1]\) has a fixed point, and that \(x=\cos x\) has a unique real solution. (12 marks)</p><details><summary>Solution</summary><p>Theorem 4, Corollary 5(d). \(g(x)=x-\cos x\): \(g(0)=-1<0\), \(g(1)=1-\cos1>0\): root in \((0,1)\). \(g'=1+\sin x\ge0\) with equality only at isolated points, so \(g\) is strictly increasing: unique root (any root must lie in \([-1,1]\) since \(|\cos x|\le1\)).</p></details></div>
+<div class="ex"><p><b>Q8.</b> Show that \(\lim_{x\to0}\frac{\tan x-x}{x-\sin x}=2\). (6 marks)</p><details><summary>Solution</summary><p>L'H&ocirc;pital: \(\frac{\sec^2x-1}{1-\cos x}=\frac{\tan^2x}{1-\cos x}=\frac{\sin^2x}{\cos^2x(1-\cos x)}=\frac{(1+\cos x)}{\cos^2x}\to2\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="08-sequences-series.html">&larr; Previous: 08. Sequences and series</a> | <a href="index.html">Index</a> | <a href="10-riemann-stieltjes.html">Next: 10. Riemann&ndash;Stieltjes &rarr;</a></p>
+</body></html>

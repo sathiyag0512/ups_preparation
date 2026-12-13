@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13. Metric Spaces: Compactness, Connectedness, Completeness</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>13. Metric Spaces: Compactness, Connectedness, Completeness</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Metric spaces; open and closed sets, interior, closure, limit points, dense sets; continuity and homeomorphism; Cauchy sequences and completeness (\(\mathbb R^n\), \(C[a,b]\)); Cantor intersection theorem; compactness (open covers, sequential compactness, Heine-Borel, total boundedness); continuous functions on compact sets and uniform continuity; connectedness, path-connectedness, intermediate value property.</p>
+<p><b>Prerequisites:</b> Chapter 07 (real numbers, supremum, completeness of \(\mathbb R\)), Chapter 08 (sequences, Cauchy criterion), Chapter 09 (continuity), Chapter 11 (uniform convergence, since \(C[a,b]\) with sup metric is the model example).</p>
+<p><b>UPSC question style:</b> (i) verify whether a given function is a metric; (ii) decide whether a given subset of \(\mathbb R^n\) or of \(C[0,1]\) is open, closed, compact, connected, complete; (iii) prove a standard theorem (continuous image of a compact/connected set, closed subset of compact, compact implies closed and bounded, Cantor intersection, Heine-Borel); (iv) application proofs (fixed points, nonexistence of homeomorphisms). About one question per year, 10 to 20 marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Almost every argument in real analysis uses only the notion of "distance": limits, continuity, convergence, uniform continuity, extreme value theorem, intermediate value theorem. A metric space abstracts exactly this. Once proved in this generality, a theorem applies simultaneously to \(\mathbb R\), \(\mathbb R^n\), spaces of functions (\(C[a,b]\)), spaces of sequences, and to subsets of these. Three properties carry the weight: <b>completeness</b> (Cauchy sequences converge, so limits can be found without knowing them), <b>compactness</b> (finiteness in disguise: continuous functions attain extrema and are uniformly continuous) and <b>connectedness</b> (no gaps: continuous images are intervals).</p>
+
+<h2>2. Definitions</h2>
+<div class="def">
+<p><b>Metric space.</b> A set \(X\) with \(d:X\times X\to[0,\infty)\) such that for all \(x,y,z\): (M1) \(d(x,y)=0\iff x=y\); (M2) \(d(x,y)=d(y,x)\); (M3) \(d(x,z)\le d(x,y)+d(y,z)\).</p>
+<p><b>Examples.</b> (a) \(\mathbb R^n\) with \(d_2(x,y)=\big(\sum(x_i-y_i)^2\big)^{1/2}\), also \(d_1=\sum|x_i-y_i|\), \(d_\infty=\max|x_i-y_i|\). (b) Discrete metric: \(d(x,y)=1\) for \(x\ne y\). (c) \(C[a,b]\) with \(d_\infty(f,g)=\sup_{[a,b]}|f-g|\); also \(d_1(f,g)=\int_a^b|f-g|\). (d) Any subset of a metric space with the restricted metric (subspace).</p>
+<p><b>Ball.</b> \(B(x,r)=\{y:d(x,y)<r\}\); closed ball \(\bar B(x,r)=\{y:d(x,y)\le r\}\).</p>
+<p><b>Open set.</b> \(G\subseteq X\) is open if every \(x\in G\) has some \(r>0\) with \(B(x,r)\subseteq G\). <b>Closed</b>: complement is open.</p>
+<p><b>Limit point</b> of \(A\): \(p\) such that every ball \(B(p,r)\) contains a point of \(A\) other than \(p\). The set of these is \(A'\) (derived set). <b>Closure</b> \(\bar A=A\cup A'\). <b>Interior</b> \(A^\circ\) = set of points having a ball inside \(A\). <b>Boundary</b> \(\partial A=\bar A\setminus A^\circ\). \(A\) is <b>dense</b> in \(X\) if \(\bar A=X\); \(X\) is <b>separable</b> if it has a countable dense subset.</p>
+<p><b>Convergence.</b> \(x_n\to x\) if \(d(x_n,x)\to0\). <b>Cauchy:</b> \(\forall\varepsilon\,\exists N:\ m,n\ge N\Rightarrow d(x_m,x_n)<\varepsilon\). <b>Complete:</b> every Cauchy sequence converges in \(X\).</p>
+<p><b>Bounded:</b> \(X\subseteq B(x_0,R)\) for some \(x_0,R\). <b>Totally bounded:</b> for every \(\varepsilon>0\), \(X\) is covered by finitely many balls of radius \(\varepsilon\). <b>Diameter:</b> \(\sup d(x,y)\).</p>
+<p><b>Continuity.</b> \(f:X\to Y\) is continuous at \(x\) if \(\forall\varepsilon\,\exists\delta:\ d_X(x,x')<\delta\Rightarrow d_Y(f(x),f(x'))<\varepsilon\); uniformly continuous if \(\delta\) can be chosen independent of \(x\). A <b>homeomorphism</b> is a continuous bijection with continuous inverse; an <b>isometry</b> preserves \(d\).</p>
+<p><b>Compact.</b> Every open cover \(\{G_\alpha\}\) of \(X\) has a finite subcover. <b>Sequentially compact:</b> every sequence has a convergent subsequence (limit in \(X\)). A subset is compact if it is compact as a subspace.</p>
+<p><b>Connected.</b> \(X\) is <i>disconnected</i> if \(X=A\cup B\) with \(A,B\) disjoint, non-empty, open (equivalently both closed). Otherwise connected. <b>Path-connected:</b> any two points joined by a continuous \(\gamma:[0,1]\to X\).</p>
+</div>
+
+<div class="note"><p><b>Caution.</b> Openness and closedness are relative to the ambient space. \(\mathbb Q\cap[0,\sqrt2]\) is closed (and also open) in the space \(\mathbb Q\), but is neither open nor closed in \(\mathbb R\). Likewise \((0,1)\) is open in \(\mathbb R\), but as a space in its own right it is both open and closed (and not complete).</p></div>
+
+<h2>3. Topology of metric spaces: basic theorems</h2>
+<div class="thm"><p><b>Theorem 1.</b> (a) Every open ball is open. (b) Arbitrary unions and finite intersections of open sets are open; \(\emptyset,X\) are open. (c) Arbitrary intersections and finite unions of closed sets are closed. (d) \(\bar A\) is the smallest closed set containing \(A\); \(A^\circ\) is the largest open set contained in \(A\); \(A\) is closed iff \(A=\bar A\). (e) \(p\in\bar A\) iff there is a sequence \(a_n\in A\) with \(a_n\to p\). In particular \(A\) is closed iff it contains the limits of all its convergent sequences.</p></div>
+<p><b>Proof.</b> (a) If \(y\in B(x,r)\), put \(\rho=r-d(x,y)>0\); then \(B(y,\rho)\subseteq B(x,r)\) by the triangle inequality. (b) A point of a union lies in one member, which contains a ball about it. For a finite intersection \(G_1\cap\dots\cap G_k\) take the minimum of the radii. (c) De Morgan. (d) \(\bar A\) is closed: if \(p\notin\bar A\) then some ball \(B(p,r)\) misses \(A\) (otherwise \(p\in A\) or \(p\in A'\)), and that ball misses \(\bar A\) too (balls are open: any point of \(\bar A\) in the ball would give a ball inside it meeting \(A\)). Any closed \(F\supseteq A\) contains all limit points of \(A\) (a ball around a limit point missing \(F\) would miss \(A\)), so \(F\supseteq\bar A\). (e) If \(p\in\bar A\), pick \(a_n\in B(p,1/n)\cap A\). Conversely if \(a_n\to p\), every ball around \(p\) contains \(a_n\) for large \(n\), so \(p\in\bar A\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 2 (continuity, three descriptions).</b> For \(f:X\to Y\) between metric spaces the following are equivalent: (i) \(f\) is continuous at every point (\(\varepsilon\)-\(\delta\)); (ii) \(x_n\to x\Rightarrow f(x_n)\to f(x)\); (iii) \(f^{-1}(G)\) is open in \(X\) for every open \(G\subseteq Y\); (iv) \(f^{-1}(F)\) is closed for every closed \(F\).</p></div>
+<p><b>Proof.</b> (i)\(\Rightarrow\)(iii): let \(G\) be open and \(x\in f^{-1}(G)\). Choose \(\varepsilon\) with \(B(f(x),\varepsilon)\subseteq G\) and then \(\delta\) from (i); then \(B(x,\delta)\subseteq f^{-1}(G)\). (iii)\(\Rightarrow\)(i): \(f^{-1}(B(f(x),\varepsilon))\) is open and contains \(x\), so contains some \(B(x,\delta)\). (i)\(\Leftrightarrow\)(ii): (i)\(\Rightarrow\)(ii) is immediate. If (i) fails at \(x\), there is \(\varepsilon\) and \(x_n\) with \(d(x_n,x)<1/n\), \(d(f(x_n),f(x))\ge\varepsilon\), contradicting (ii). (iii)\(\Leftrightarrow\)(iv): complements. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 3.</b> A subspace \(Y\) of a complete metric space \(X\) is complete iff \(Y\) is closed in \(X\).</p></div>
+<p><b>Proof.</b> If \(Y\) is closed and \((y_n)\) is Cauchy in \(Y\), it converges in \(X\) to some \(p\), and \(p\in\bar Y=Y\). Conversely, if \(Y\) is complete and \(y_n\to p\in X\), \((y_n)\) is Cauchy, so converges in \(Y\); by uniqueness of limits \(p\in Y\). So \(Y\) contains its limit points. \(\blacksquare\)</p>
+
+<h2>4. Completeness</h2>
+<div class="thm"><p><b>Theorem 4.</b> (a) Every convergent sequence is Cauchy; a Cauchy sequence is bounded; a Cauchy sequence with a convergent subsequence converges. (b) \(\mathbb R^n\) is complete. (c) \(C[a,b]\) with the sup metric is complete.</p></div>
+<p><b>Proof.</b> (a) \(d(x_m,x_n)\le d(x_m,x)+d(x,x_n)\). If \((x_n)\) is Cauchy, with \(\varepsilon=1\) all terms beyond \(N\) lie in \(B(x_N,1)\). If \(x_{n_k}\to x\) and \(d(x_m,x_n)<\varepsilon/2\) for \(m,n\ge N\), choose \(k\) with \(n_k\ge N\) and \(d(x_{n_k},x)<\varepsilon/2\): then \(d(x_m,x)<\varepsilon\) for \(m\ge N\).</p>
+<p>(b) A Cauchy sequence in \(\mathbb R^n\) is bounded; each coordinate sequence is Cauchy in \(\mathbb R\) (as \(|x_i-y_i|\le d_2(x,y)\)), hence converges by completeness of \(\mathbb R\); then \(d_2(x_k,x)\to0\).</p>
+<p>(c) Let \((f_n)\) be Cauchy in sup-metric. For each \(t\), \(|f_n(t)-f_m(t)|\le d(f_n,f_m)\), so \((f_n(t))\) is Cauchy in \(\mathbb R\) and converges to \(f(t)\). Given \(\varepsilon\), pick \(N\) with \(\sup_t|f_n(t)-f_m(t)|<\varepsilon\) for \(m,n\ge N\); letting \(m\to\infty\): \(|f_n(t)-f(t)|\le\varepsilon\) for all \(t\) and \(n\ge N\). Thus \(f_n\to f\) uniformly; the uniform limit of continuous functions is continuous (Chapter 11), so \(f\in C[a,b]\) and \(d(f_n,f)\le\varepsilon\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 5 (Cantor's intersection theorem).</b> In a complete metric space, if \(F_1\supseteq F_2\supseteq\cdots\) are non-empty closed sets with \(\operatorname{diam}F_n\to0\), then \(\bigcap F_n\) consists of exactly one point.</p></div>
+<p><b>Proof.</b> Pick \(x_n\in F_n\). For \(m>n\), \(x_m\in F_n\) so \(d(x_m,x_n)\le\operatorname{diam}F_n\to0\): Cauchy, so \(x_n\to x\). For each fixed \(k\), \(x_n\in F_k\) for \(n\ge k\), and \(F_k\) is closed, so \(x\in F_k\). Uniqueness: two points of the intersection are at distance \(\le\operatorname{diam}F_n\to0\). \(\blacksquare\)</p>
+<p>(The converse also holds: a metric space in which every such nested sequence has non-empty intersection is complete. Without completeness the theorem fails: see Practice P10.)</p>
+
+<div class="thm"><p><b>Theorem 6 (Baire category, statement).</b> In a complete metric space a countable union of closed sets with empty interior has empty interior; equivalently a non-empty complete space is not a countable union of nowhere dense sets. Consequences: \(\mathbb R\) is uncountable; a complete space without isolated points is uncountable.</p></div>
+
+<h2>5. Compactness</h2>
+<div class="thm"><p><b>Theorem 7.</b> Let \(K\) be a compact subset of a metric space \(X\). (a) \(K\) is closed and bounded. (b) A closed subset of \(K\) is compact. (c) If \(f:K\to Y\) is continuous, then \(f(K)\) is compact.</p></div>
+<p><b>Proof.</b> (a) <i>Bounded:</i> the balls \(B(x_0,n)\), \(n\in\mathbb N\), cover \(K\); finitely many suffice, so \(K\subseteq B(x_0,N)\). <i>Closed:</i> let \(p\notin K\) and \(U_n=\{x:d(x,p)>1/n\}\) (open by Theorem 2, since \(x\mapsto d(x,p)\) is continuous). They cover \(K\), so \(K\subseteq U_N\) for some \(N\) (nested), i.e. \(B(p,1/N)\cap K=\emptyset\). So \(X\setminus K\) is open.</p>
+<p>(b) Let \(F\subseteq K\) be closed and \(\{G_\alpha\}\) an open cover of \(F\) by sets open in \(X\). Then \(\{G_\alpha\}\cup\{X\setminus F\}\) covers \(K\); take a finite subcover; discard \(X\setminus F\).</p>
+<p>(c) If \(\{V_\alpha\}\) is an open cover of \(f(K)\), then \(\{f^{-1}(V_\alpha)\}\) is an open cover of \(K\) (Theorem 2); a finite subcover gives \(f(K)\subseteq V_{\alpha_1}\cup\dots\cup V_{\alpha_k}\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 8 (Heine-Borel).</b> A subset of \(\mathbb R^n\) is compact iff it is closed and bounded.</p></div>
+<p><b>Proof.</b> ("Only if" is Theorem 7(a).) Let \(E\) be closed and bounded; \(E\subseteq Q_0=[-M,M]^n\). By Theorem 7(b) it suffices to show the cube \(Q_0\) is compact. Suppose an open cover \(\{G_\alpha\}\) of \(Q_0\) has no finite subcover. Bisect every edge, dividing \(Q_0\) into \(2^n\) congruent closed subcubes; at least one, \(Q_1\), has no finite subcover. Repeating, we obtain nested closed cubes \(Q_0\supseteq Q_1\supseteq\cdots\), none finitely covered, with \(\operatorname{diam}Q_k=2^{-k}\operatorname{diam}Q_0\to0\). By Cantor's theorem (\(\mathbb R^n\) is complete) there is \(p\in\bigcap Q_k\). Now \(p\in G_\alpha\) for some \(\alpha\) and \(B(p,r)\subseteq G_\alpha\); for large \(k\), \(Q_k\subseteq B(p,r)\) (it contains \(p\) and has diameter \(<r\)), so \(Q_k\) is covered by the single set \(G_\alpha\), a contradiction. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 9 (compact \(\iff\) sequentially compact \(\iff\) complete and totally bounded).</b> For a metric space \(X\) the following are equivalent: (i) \(X\) is compact; (ii) every sequence has a convergent subsequence; (iii) \(X\) is complete and totally bounded.</p></div>
+<p><b>Proof.</b> (i)\(\Rightarrow\)(ii): Let \((x_n)\) be a sequence with no convergent subsequence. Then no point \(p\) is a subsequential limit, so each \(p\) has a ball \(B(p,r_p)\) containing \(x_n\) for only finitely many indices \(n\). Finitely many such balls cover \(X\), so only finitely many indices exist: absurd.</p>
+<p>(ii)\(\Rightarrow\)(iii): A Cauchy sequence has a convergent subsequence, hence converges (Theorem 4a): complete. If \(X\) were not totally bounded, some \(\varepsilon>0\) admits no finite cover by \(\varepsilon\)-balls; choose \(x_1\), then \(x_2\notin B(x_1,\varepsilon)\), then \(x_3\notin B(x_1,\varepsilon)\cup B(x_2,\varepsilon)\), and so on. Then \(d(x_i,x_j)\ge\varepsilon\) for \(i\ne j\), so no subsequence is Cauchy, contradicting (ii).</p>
+<p>(iii)\(\Rightarrow\)(ii): Given a sequence, total boundedness lets us cover \(X\) by finitely many balls of radius \(1\); one contains infinitely many terms; within it cover by balls of radius \(1/2\), pick one containing infinitely many of those terms; etc. A diagonal subsequence is Cauchy, hence convergent by completeness.</p>
+<p>(ii)\(\Rightarrow\)(i): First a <i>Lebesgue number</i>: given an open cover \(\{G_\alpha\}\) there is \(\delta>0\) such that every ball \(B(x,\delta)\) lies in some \(G_\alpha\). Otherwise for each \(n\) pick \(x_n\) with \(B(x_n,1/n)\) in no \(G_\alpha\); a subsequence \(x_{n_k}\to p\), \(p\in G_\alpha\), \(B(p,\varepsilon)\subseteq G_\alpha\); for large \(k\), \(d(x_{n_k},p)<\varepsilon/2\) and \(1/n_k<\varepsilon/2\), so \(B(x_{n_k},1/n_k)\subseteq G_\alpha\): contradiction. Now \(X\) is totally bounded (shown above from (ii)), so finitely many \(\delta\)-balls cover \(X\), each inside some \(G_\alpha\): a finite subcover. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 10 (extreme value theorem).</b> If \(K\) is a non-empty compact metric space and \(f:K\to\mathbb R\) is continuous, then \(f\) is bounded and attains its sup and inf.</p></div>
+<p><b>Proof.</b> \(f(K)\) is compact in \(\mathbb R\) (Theorem 7c), hence closed and bounded (Heine-Borel); a non-empty closed bounded set contains its supremum and infimum. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 11 (uniform continuity).</b> A continuous \(f:K\to Y\) on a compact metric space is uniformly continuous.</p></div>
+<p><b>Proof.</b> If not, there are \(\varepsilon>0\) and \(x_n,y_n\in K\) with \(d(x_n,y_n)<1/n\) but \(d(f(x_n),f(y_n))\ge\varepsilon\). By Theorem 9 a subsequence \(x_{n_k}\to p\); then \(y_{n_k}\to p\) as well. By continuity \(f(x_{n_k})\to f(p)\) and \(f(y_{n_k})\to f(p)\), so \(d(f(x_{n_k}),f(y_{n_k}))\to0\), contradiction. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 12.</b> (a) A continuous bijection from a compact space onto a metric space is a homeomorphism. (b) If \(K\) is compact, \(F\) closed and \(K\cap F=\emptyset\), then \(d(K,F)=\inf\{d(x,y)\}>0\). (c) Every compact metric space is separable.</p></div>
+<p><b>Proof.</b> (a) \(f:K\to Y\): for \(C\) closed in \(K\), \(C\) is compact, \(f(C)\) is compact hence closed in \(Y\); so \((f^{-1})^{-1}(C)=f(C)\) is closed and \(f^{-1}\) is continuous. (b) \(x\mapsto d(x,F)=\inf_{y\in F}d(x,y)\) is continuous (indeed \(|d(x,F)-d(x',F)|\le d(x,x')\)), and positive on \(K\) because \(F\) is closed; on compact \(K\) it attains a positive minimum, which equals \(d(K,F)\). (c) For each \(n\), finitely many \(1/n\)-balls cover \(K\); the union over \(n\) of their centres is countable and dense. \(\blacksquare\)</p>
+
+<div class="note"><p><b>Closed and bounded is not enough in general.</b> In an infinite discrete metric space every set is closed and bounded but only finite sets are compact. In \(C[0,1]\), the closed unit ball is not compact: \(f_n(t)=t^n\) has no uniformly convergent subsequence (pointwise limit is \(0\) on \([0,1)\) and \(1\) at \(t=1\), discontinuous, while a uniform limit of continuous functions is continuous). Arzel&agrave;-Ascoli characterises compact subsets of \(C[a,b]\): closed, bounded and equicontinuous.</p></div>
+
+<h2>6. Connectedness</h2>
+<div class="thm"><p><b>Theorem 13.</b> (a) A subset \(E\subseteq\mathbb R\) is connected iff it is an interval (i.e. \(a<c<b\), \(a,b\in E\Rightarrow c\in E\)). (b) A continuous image of a connected space is connected. (c) Path-connected \(\Rightarrow\) connected. (d) (Intermediate value theorem) If \(f:X\to\mathbb R\) is continuous, \(X\) connected, \(f(a)<c<f(b)\), then \(f(x)=c\) for some \(x\).</p></div>
+<p><b>Proof.</b> (a) <i>Not an interval \(\Rightarrow\) disconnected:</i> if \(a<c<b\) with \(a,b\in E\), \(c\notin E\), then \(E=(E\cap(-\infty,c))\cup(E\cap(c,\infty))\) is a separation by relatively open non-empty disjoint sets. <i>Interval \(\Rightarrow\) connected:</i> suppose the interval \(I=A\cup B\) with \(A,B\) disjoint, non-empty, open in \(I\). Pick \(a\in A,\ b\in B\), say \(a<b\) (otherwise swap names), and let \(s=\sup(A\cap[a,b])\); then \(s\in[a,b]\subseteq I\). If \(s\in A\): \(s\ne b\), so \(s<b\); as \(A\) is open in \(I\), \((s,s+\varepsilon)\subseteq A\) for some small \(\varepsilon\) with \(s+\varepsilon<b\), contradicting the definition of \(s\). If \(s\in B\): \(s\ne a\), so \(s>a\); as \(B\) is open, \((s-\varepsilon,s]\subseteq B\), so no point of \(A\) lies in \((s-\varepsilon,s]\) and \(A\cap[a,b]\subseteq[a,s-\varepsilon]\), whence \(\sup\le s-\varepsilon\), contradiction.</p>
+<p>(b) If \(f(X)=U\cup V\) were a separation (relatively open, disjoint, non-empty), then \(X=f^{-1}(U)\cup f^{-1}(V)\) would be a separation of \(X\). (c) Suppose \(X=A\cup B\) a separation, \(a\in A,b\in B\), \(\gamma\) a path from \(a\) to \(b\). Then \([0,1]=\gamma^{-1}(A)\cup\gamma^{-1}(B)\) is a separation of the connected interval \([0,1]\), contradiction. (d) \(f(X)\) is a connected subset of \(\mathbb R\), hence an interval containing \(f(a),f(b)\), hence \(c\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 14.</b> (a) Convex subsets of \(\mathbb R^n\) (in particular balls, \(\mathbb R^n\)) are path-connected. (b) If \(A_\alpha\) are connected and all contain a common point (or \(A_\alpha\cap A_\beta\neq\emptyset\) for a fixed \(A_\beta\)), then \(\bigcup A_\alpha\) is connected. (c) If \(A\) is connected then so is every \(B\) with \(A\subseteq B\subseteq\bar A\). (d) An open connected subset of \(\mathbb R^n\) is path-connected.</p></div>
+<p><b>Proof.</b> (a) \(\gamma(t)=(1-t)x+ty\). (b) A separation \(\bigcup A_\alpha=U\cup V\); the common point \(p\) lies in, say, \(U\); each connected \(A_\alpha\) lies entirely in \(U\) or in \(V\) (else it would be separated by \(U,V\)), and since \(p\in A_\alpha\cap U\) all lie in \(U\), so \(V=\emptyset\). (c) If \(B=U\cup V\) is a separation by relatively open sets, then \(A\subseteq U\) or \(A\subseteq V\) by connectedness of \(A\), say \(A\subseteq U\). Then \(V\) is relatively closed in \(B\) and \(V\cap A=\emptyset\); but \(V\subseteq B\subseteq\bar A\) and \(V\) is open in \(B\), so \(V\) contains a point of \(\bar A\) with a neighbourhood meeting \(A\), contradicting \(V\cap A=\emptyset\) unless \(V=\emptyset\). (d) Fix \(x_0\) in the set \(G\); the set of points reachable from \(x_0\) by a path in \(G\) is open (balls are convex) and so is its complement in \(G\); connectedness forces the first to be all of \(G\). \(\blacksquare\)</p>
+
+<div class="note"><p><b>Connected but not path-connected:</b> the topologist's sine curve \(\{(x,\sin(1/x)):0<x\le1\}\cup\{(0,y):|y|\le1\}\). It is the closure of a connected set (Theorem 14c), but no path joins \((0,0)\) to a point of the graph.</p></div>
+
+<h2>7. Solved examples (easy to UPSC level)</h2>
+
+<div class="ex"><p><b>Example 1 (is it a metric?).</b> Decide for each: (a) \(d(x,y)=|x-y|^2\) on \(\mathbb R\); (b) \(d(x,y)=|x^2-y^2|\) on \(\mathbb R\); (c) \(d(x,y)=\dfrac{|x-y|}{1+|x-y|}\) on \(\mathbb R\); (d) \(d(f,g)=|f(0)-g(0)|\) on \(C[0,1]\).</p>
+<details><summary>Solution</summary>
+<p>(a) No: \(d(0,2)=4>d(0,1)+d(1,2)=2\); (M3) fails. (b) No: \(d(1,-1)=0\) but \(1\ne-1\); (M1) fails. (It is a metric on \([0,\infty)\).) (c) Yes. (M1), (M2) are clear. For (M3), with \(a=|x-y|,b=|y-z|\) and \(|x-z|\le a+b\), monotonicity of \(t\mapsto\frac t{1+t}\) gives \(d(x,z)\le\frac{a+b}{1+a+b}=\frac a{1+a+b}+\frac b{1+a+b}\le\frac a{1+a}+\frac b{1+b}\). (d) No: distinct functions with equal value at \(0\) are at distance \(0\) (a pseudometric).</p></details></div>
+
+<div class="ex"><p><b>Example 2 (interior, closure, boundary).</b> In \(\mathbb R\) find \(A^\circ,\bar A,A',\partial A\) for \(A=(0,1)\cup\{2\}\), and for \(\mathbb Q\).</p>
+<details><summary>Solution</summary>
+<p>\(A^\circ=(0,1)\) (the point \(2\) has no ball inside \(A\)); \(\bar A=[0,1]\cup\{2\}\); \(A'=[0,1]\) (\(2\) is isolated, not a limit point); \(\partial A=\bar A\setminus A^\circ=\{0,1,2\}\). For \(\mathbb Q\): \(\mathbb Q^\circ=\emptyset\) (every interval contains an irrational), \(\bar{\mathbb Q}=\mathbb R\), \(\partial\mathbb Q=\mathbb R\).</p></details></div>
+
+<div class="ex"><p><b>Example 3 (equivalence of norms on \(\mathbb R^n\)).</b> Show \(d_\infty\le d_2\le d_1\le\sqrt n\,d_2\le n\,d_\infty\). Deduce that the three metrics have the same open sets, convergent and Cauchy sequences.</p>
+<details><summary>Solution</summary>
+<p>\(\max|u_i|\le\sqrt{\sum u_i^2}\) (the max term is one of the terms). \(\sum u_i^2\le(\sum|u_i|)^2\) since cross terms are non-negative. Cauchy-Schwarz: \(\sum1\cdot|u_i|\le\sqrt n\sqrt{\sum u_i^2}\). Finally \(\sqrt{\sum u_i^2}\le\sqrt n\max|u_i|\). Hence balls of one metric contain balls of the others (with radii scaled by \(\sqrt n\) or \(n\)), so the families of open sets coincide; the same inequalities transfer convergence and Cauchy property.</p></details></div>
+
+<div class="ex"><p><b>Example 4 (open/closed via continuity).</b> In \(\mathbb R^2\): is \(S=\{(x,y):xy>1\}\) open? is \(T=\{(x,y):x^2+y^2\le1\}\) closed? \(U=\{(x,y):y=x^2\}\)?</p>
+<details><summary>Solution</summary>
+<p>\(h(x,y)=xy\) is continuous, \(S=h^{-1}((1,\infty))\) is open (Theorem 2). \(T=g^{-1}((-\infty,1])\) with \(g=x^2+y^2\): closed and bounded, so compact. \(U=\{y-x^2=0\}\) is the preimage of the closed set \(\{0\}\): closed, but unbounded, not compact. Neither \(S\) nor \(U\) is compact. \(S\) is not closed: \((1+1/n,1)\in S\) (as \(xy=1+1/n>1\)) converges to \((1,1)\notin S\).</p></details></div>
+
+<div class="ex"><p><b>Example 5 (completeness is not topological).</b> Show that \(d'(x,y)=|\tan^{-1}x-\tan^{-1}y|\) on \(\mathbb R\) is a metric with the same open sets as the usual metric, but \((\mathbb R,d')\) is not complete.</p>
+<details><summary>Solution</summary>
+<p>Metric: \(\tan^{-1}\) is injective, so \(d'\) is the pullback of the usual metric on \((-\pi/2,\pi/2)\). \(\tan^{-1}\) is a homeomorphism \(\mathbb R\to(-\pi/2,\pi/2)\) (strictly increasing, continuous, with continuous inverse \(\tan\)), so \(d'\) induces the usual open sets. The sequence \(x_n=n\) is \(d'\)-Cauchy: \(d'(m,n)\le|\tan^{-1}m-\pi/2|+|\tan^{-1}n-\pi/2|\to0\). But \(n\) has no limit in \(\mathbb R\) (it would converge to \(\pi/2\notin\tan^{-1}\mathbb R\)). So \((\mathbb R,d')\) is homeomorphic to \((\mathbb R,|\cdot|)\) yet not complete.</p></details></div>
+
+<div class="ex"><p><b>Example 6 (compactness by covers).</b> (a) Show \((0,1]\) is not compact. (b) Show \(K=\{0\}\cup\{1/n:n\ge1\}\) is compact. (c) Show \(\{1/n\}\) is not compact.</p>
+<details><summary>Solution</summary>
+<p>(a) \(G_n=(1/n,2)\), \(n\ge1\), cover \((0,1]\), but any finite subfamily is \(G_N\) for the largest index, which misses \(1/(N+1)\)... (these are in \((0,1]\)). (b) Let \(\{G_\alpha\}\) cover \(K\); \(0\in G_{\alpha_0}\), open, so contains \((-\varepsilon,\varepsilon)\), hence all \(1/n\) with \(n>1/\varepsilon\). The finitely many remaining points need one set each. (c) \(\{1/n\}\) is bounded but not closed (\(0\) is a limit point not in it); equivalently the cover \(\{(1/n-\delta_n,1/n+\delta_n)\}\) with tiny \(\delta_n\) isolates each point and has no finite subcover.</p></details></div>
+
+<div class="ex"><p><b>Example 7 (a closed bounded set that is not compact).</b> Show the closed unit ball of \(C[0,1]\) is not compact.</p>
+<details><summary>Solution</summary>
+<p>\(f_n(t)=t^n\) satisfies \(\|f_n\|_\infty=1\). If a subsequence converged uniformly to \(f\in C[0,1]\), it would converge pointwise to \(f\); but the pointwise limit of \(t^n\) is \(\mathbf 1_{\{1\}}\), discontinuous. Contradiction, so no convergent subsequence exists; by Theorem 9 the ball is not compact.</p></details></div>
+
+<div class="ex"><p><b>Example 8 (Banach-type application in a complete space).</b> Show \(T(x)=\dfrac x2+\dfrac1x\) has a unique fixed point in \([1,\infty)\), and find it.</p>
+<details><summary>Solution</summary>
+<p>\([1,\infty)\) is closed in \(\mathbb R\), hence complete. By AM-GM \(T(x)\ge2\sqrt{1/2}=\sqrt2>1\), so \(T\) maps \([1,\infty)\) into itself. \(T'(x)=\frac12-\frac1{x^2}\in[-\frac12,\frac12)\) for \(x\ge1\), so by the MVT \(|Tx-Ty|\le\frac12|x-y|\): a contraction. Hence a unique fixed point, from \(x=\frac x2+\frac1x\Rightarrow x^2=2\): \(x=\sqrt2\). The iterates \(x_{n+1}=x_n/2+1/x_n\) converge to \(\sqrt2\) (Newton/Heron).</p></details></div>
+
+<div class="ex"><p><b>Example 9 (uniform continuity).</b> Which of \(x^2\) on \(\mathbb R\), \(1/x\) on \((0,1)\), \(x^2\) on \([0,1]\), \(\sin(1/x)\) on \((0,1)\) are uniformly continuous?</p>
+<details><summary>Solution</summary>
+<p>\(x^2\) on \(\mathbb R\): \(x_n=n+\frac1n,\ y_n=n\): \(|x_n-y_n|=\frac1n\to0\) but \(|x_n^2-y_n^2|=2+\frac1{n^2}\ge2\). Not UC. \(1/x\) on \((0,1)\): \(x_n=\frac1n,\ y_n=\frac1{2n}\): distance \(\frac1{2n}\to0\), values differ by \(n\to\infty\). Not UC. \(x^2\) on \([0,1]\): continuous on compact: UC (also \(|x^2-y^2|\le2|x-y|\)). \(\sin(1/x)\): \(x_n=\frac1{2n\pi}\), \(y_n=\frac1{2n\pi+\pi/2}\): distance \(\to0\), values \(0\) and \(1\). Not UC (it is continuous and bounded but does not extend continuously to \([0,1]\)).</p></details></div>
+
+<div class="ex"><p><b>Example 10 (homeomorphic or not).</b> Show: (a) \((0,1)\cong\mathbb R\); (b) \([0,1)\not\cong(0,1)\); (c) \(\mathbb R\not\cong\mathbb R^2\); (d) \([0,1]\not\cong(0,1)\).</p>
+<details><summary>Solution</summary>
+<p>(a) \(x\mapsto\tan(\pi(x-\frac12))\). (b) Removing \(0\) from \([0,1)\) leaves the connected set \((0,1)\); removing any point \(c\) from \((0,1)\) leaves \((0,c)\cup(c,1)\), disconnected. A homeomorphism \(h:[0,1)\to(0,1)\) would restrict to a homeomorphism \((0,1)\to(0,1)\setminus\{h(0)\}\), connected to disconnected: impossible. (c) Remove a point: \(\mathbb R\setminus\{p\}\) is disconnected; \(\mathbb R^2\setminus\{q\}\) is path-connected. (d) One is compact, the other not; compactness is preserved by homeomorphism (Theorem 7c).</p></details></div>
+
+<div class="ex"><p><b>Example 11 (connectedness).</b> Decide connectedness: (a) \(\{(x,y):xy=1\}\); (b) \(\mathbb R^2\setminus\{(0,0)\}\); (c) \(\mathbb Q\); (d) \(\{(x,y):x^2+y^2=1\}\); (e) \(\{(x,y):x^2+y^2<1\}\cup\{(1,0)\}\).</p>
+<details><summary>Solution</summary>
+<p>(a) Disconnected: the two branches \(x>0\) and \(x<0\) are relatively open (intersections with open half-planes), disjoint, non-empty, and cover the set. (b) Connected: any two points can be joined by a polygonal path avoiding the origin (go around it). (c) Not connected, indeed any two rationals \(p<q\) are separated by an irrational \(c\in(p,q)\): \(\mathbb Q=(\mathbb Q\cap(-\infty,c))\cup(\mathbb Q\cap(c,\infty))\); \(\mathbb Q\) is totally disconnected. (d) Connected: image of \([0,1]\) under \(t\mapsto(\cos2\pi t,\sin2\pi t)\). (e) Connected: the open disc \(D\) is convex, hence connected, and \(D\subseteq B\subseteq\bar D\) (Theorem 14c).</p></details></div>
+
+<div class="ex"><p><b>Example 12 (open set in \(C[0,1]\)).</b> Show \(P=\{f\in C[0,1]:f(t)>0\ \forall t\}\) is open in \((C[0,1],d_\infty)\) and \(Z=\{f:f(0)=0\}\) is closed.</p>
+<details><summary>Solution</summary>
+<p>If \(f\in P\), \(f\) attains a minimum \(m>0\) on compact \([0,1]\). If \(d_\infty(g,f)<m\) then \(g(t)>f(t)-m\ge0\). So \(B(f,m)\subseteq P\). For \(Z\): the evaluation map \(e(f)=f(0)\) satisfies \(|e(f)-e(g)|\le d_\infty(f,g)\), so is continuous, and \(Z=e^{-1}(\{0\})\) is closed. Consequently \(Z\) is complete (Theorem 3 + 4c).</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> In \(C[0,1]\) compute \(d_\infty(f,g)\) and \(d_1(f,g)\) for \(f(t)=t,\ g(t)=t^2\).</p>
+<details><summary>Solution</summary>
+<p>\(f-g=t-t^2\ge0\) with maximum at \(t=\frac12\) equal to \(\frac14\): \(d_\infty=\frac14\). \(d_1=\int_0^1(t-t^2)\,dt=\frac12-\frac13=\frac16\).</p></details></div>
+
+<h2>8. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li><b>Relative vs absolute.</b> Always state the ambient space. \((0,1)\) is open in \(\mathbb R\), but also closed in the space \((0,1)\). A set can be clopen in a subspace.</li>
+<li><b>Closed + bounded \(\Rightarrow\) compact only in \(\mathbb R^n\).</b> It fails in discrete infinite spaces, in \(C[0,1]\), in \((\mathbb R,\ d=\frac{|x-y|}{1+|x-y|})\).</li>
+<li><b>Completeness is metric, not topological</b> (Example 5): \((0,1)\cong\mathbb R\) but only \(\mathbb R\) is complete. Compactness and connectedness are topological.</li>
+<li><b>Cauchy \(\ne\) convergent</b> unless the space is complete. A Cauchy sequence with a convergent subsequence converges.</li>
+<li><b>Limit point vs point of the set.</b> Isolated points of \(A\) belong to \(A\) but are not in \(A'\). Closure \(=A\cup A'\).</li>
+<li><b>Open cover disproof.</b> To show non-compactness exhibit a specific cover with no finite subcover, or a sequence with no convergent subsequence, or a limit point outside, or unboundedness.</li>
+<li><b>Connected \(\ne\) path-connected</b> in general (topologist's sine curve). The converse (path \(\Rightarrow\) connected) always holds; for open subsets of \(\mathbb R^n\) both agree.</li>
+<li><b>Preimages.</b> Continuity is about preimages of open sets. Images of open sets need not be open (\(\sin\) maps \(\mathbb R\) to \([-1,1]\)).</li>
+<li><b>Trick.</b> To prove a set closed, show it is a preimage \(f^{-1}(\text{closed})\) of a continuous function; to prove open, \(f^{-1}(\text{open})\). To prove incompleteness, give an explicit Cauchy sequence with limit outside.</li>
+</ul></div>
+
+<h2>9. Formula and summary sheet</h2>
+<div class="box">
+<ul>
+<li>Metric: \(d=0\iff x=y\); symmetric; triangle inequality. Ball is open; \(\bar A=A\cup A'\); \(A\) closed \(\iff\) contains limits of its convergent sequences.</li>
+<li>Continuity \(\iff\) preimage of open is open \(\iff\) sequential continuity.</li>
+<li>Complete: \(\mathbb R^n\), \(C[a,b]\) (sup), closed subsets of complete spaces, discrete spaces. Not complete: \(\mathbb Q\), \((0,1)\), \(C[0,1]\) with \(d_1\), polynomials in sup metric.</li>
+<li>Cantor: nested non-empty closed sets with diameters \(\to0\) in complete space meet in one point.</li>
+<li>Compact \(\iff\) sequentially compact \(\iff\) complete + totally bounded. In \(\mathbb R^n\): closed + bounded. Compact \(\Rightarrow\) closed, bounded; closed subset of compact is compact; continuous image compact; extreme value; uniform continuity; continuous bijection compact\(\to\)metric is homeomorphism.</li>
+<li>Connected: no separation. Subsets of \(\mathbb R\): intervals. Continuous image connected; IVT; path-connected \(\Rightarrow\) connected; closure of connected is connected; union of connected sets with a common point is connected.</li>
+<li>Distance to a set: \(|d(x,A)-d(y,A)|\le d(x,y)\); \(d(x,A)=0\iff x\in\bar A\).</li>
+</ul></div>
+
+<h2>10. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> Show \(d(x,y)=\min(|x-y|,1)\) is a metric on \(\mathbb R\). Is \((\mathbb R,d)\) complete? Compact?</p>
+<details><summary>Answer</summary><p>(M3): if \(|x-y|\ge1\) or \(|y-z|\ge1\), the right side is \(\ge1\ge d(x,z)\); otherwise it equals \(|x-y|+|y-z|\ge|x-z|\ge d(x,z)\). Complete: a \(d\)-Cauchy sequence is eventually within \(<1\), where \(d=|\cdot|\), so usual-Cauchy, converges. Not compact: \(x_n=n\) has \(d(m,n)=1\); no convergent subsequence.</p></details></div>
+<div class="ex"><p><b>P2.</b> Find interior, closure and boundary of \(\mathbb Q\cap[0,1]\) in \(\mathbb R\).</p>
+<details><summary>Answer</summary><p>Interior \(\emptyset\); closure \([0,1]\); boundary \([0,1]\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Prove that in a metric space every finite set is closed and every convergent sequence is bounded.</p>
+<details><summary>Answer</summary><p>Finite set \(F\): it has no limit points since a ball of radius \(\frac12\min\) distance to the other points isolates each point; so \(F=\bar F\). Convergent \(x_n\to x\): it is Cauchy, hence bounded (Theorem 4a).</p></details></div>
+<div class="ex"><p><b>P4.</b> Prove: in a compact metric space every infinite subset has a limit point.</p>
+<details><summary>Answer</summary><p>Choose distinct \(a_1,a_2,\dots\in E\). By Theorem 9 a subsequence converges to \(p\). Every ball around \(p\) contains infinitely many distinct terms, hence a point of \(E\) other than \(p\).</p></details></div>
+<div class="ex"><p><b>P5.</b> For non-empty \(A\), show \(|d(x,A)-d(y,A)|\le d(x,y)\) and \(d(x,A)=0\iff x\in\bar A\).</p>
+<details><summary>Answer</summary><p>For \(a\in A\): \(d(x,A)\le d(x,a)\le d(x,y)+d(y,a)\); taking inf over \(a\): \(d(x,A)\le d(x,y)+d(y,A)\). Symmetry gives the claim. \(d(x,A)=0\iff\) there are \(a_n\in A\) with \(d(x,a_n)\to0\iff x\in\bar A\) (Theorem 1e).</p></details></div>
+<div class="ex"><p><b>P6.</b> Show \(\mathbb R^2\) minus a countable set is path-connected.</p>
+<details><summary>Answer</summary><p>Let \(C\) be countable, \(p,q\notin C\), \(p\ne q\). For each point \(m\) on the perpendicular bisector of \(pq\), the broken line \(p\to m\to q\) is a path; two such paths for \(m\ne m'\) meet only at \(p,q\). There are uncountably many \(m\), each point of \(C\) lies on at most one path, so some path avoids \(C\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Show Cantor's intersection theorem fails in \(\mathbb Q\).</p>
+<details><summary>Answer</summary><p>\(F_n=\{q\in\mathbb Q:|q-\sqrt2|\le1/n\}\) is non-empty (density), closed in \(\mathbb Q\), nested, diameter \(\le2/n\to0\), yet \(\bigcap F_n=\emptyset\) since \(\sqrt2\notin\mathbb Q\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Show \(d_1(f,g)=\int_0^1|f-g|\) makes \(C[0,1]\) incomplete.</p>
+<details><summary>Answer</summary><p>\(f_n=0\) on \([0,\frac12]\), \(n(t-\frac12)\) on \([\frac12,\frac12+\frac1n]\), \(1\) afterwards. For \(m>n\), \(|f_n-f_m|\le1\) and vanishes outside \([\frac12,\frac12+\frac1n]\), so \(d_1(f_n,f_m)\le\frac1n\): Cauchy. If \(f_n\to f\in C[0,1]\) in \(d_1\), then \(\int_0^{1/2}|f|=0\) and \(\int_{1/2+\delta}^1|f-1|=0\) for every \(\delta\), so \(f=0\) on \([0,\frac12]\) and \(f=1\) on \((\frac12,1]\): not continuous.</p></details></div>
+<div class="ex"><p><b>P9.</b> Prove every continuous \(f:[0,1]\to[0,1]\) has a fixed point.</p>
+<details><summary>Answer</summary><p>\(g(x)=f(x)-x\) is continuous, \(g(0)=f(0)\ge0\), \(g(1)=f(1)-1\le0\). By IVT (Theorem 13d) \(g(c)=0\) for some \(c\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Give an open cover of \((0,1)\) with no finite subcover, and a sequence in \((0,1)\) with no convergent subsequence in \((0,1)\).</p>
+<details><summary>Answer</summary><p>\(G_n=(1/n,1)\). Sequence \(x_n=1/n\): every subsequence tends to \(0\notin(0,1)\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Is \(A=\{(x,y):x^2+y^2<1\}\cup\{(1,0)\}\) compact? connected? Is \(\{(x,y):x^2+y^2\le1,\ y\ne0\}\) connected?</p>
+<details><summary>Answer</summary><p>\(A\) is not closed (e.g. \((0,1)\) is a limit point not in \(A\)), so not compact; connected by Theorem 14(c). The second set is disconnected: upper half-disc \(y>0\) and lower half-disc \(y<0\) are relatively open, disjoint, non-empty.</p></details></div>
+<div class="ex"><p><b>P12.</b> Show that the sequence space of finitely supported sequences with \(d_\infty\) is not complete.</p>
+<details><summary>Answer</summary><p>\(x^{(n)}=(1,\frac12,\dots,\frac1n,0,\dots)\) is \(d_\infty\)-Cauchy (\(d(x^{(m)},x^{(n)})\le\frac1{n+1}\)) with limit \((1/k)_k\), which has infinite support.</p></details></div>
+<div class="ex"><p><b>P13.</b> If \(f:X\to\mathbb R\) is continuous and \(X\) is compact, show \(\{x:f(x)\ge c\}\) is compact.</p>
+<details><summary>Answer</summary><p>It is \(f^{-1}([c,\infty))\), closed (Theorem 2); a closed subset of a compact space is compact (Theorem 7b).</p></details></div>
+
+<h2>11. PYQ-style questions with full solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> On \(\mathbb R\) let \(d(x,y)=\dfrac{|x-y|}{1+|x-y|}\). Prove that \(d\) is a metric, that \((\mathbb R,d)\) is complete, and that \(\mathbb R\) is closed and bounded in \((\mathbb R,d)\) but not compact.</p>
+<details><summary>Solution</summary><p>Metric: Example 1(c). Complete: let \((x_n)\) be \(d\)-Cauchy, \(\varepsilon\le\frac12\). If \(d(x_m,x_n)<\varepsilon\) then \(\frac t{1+t}<\varepsilon\Rightarrow t<\frac\varepsilon{1-\varepsilon}\le2\varepsilon\), where \(t=|x_m-x_n|\). So \((x_n)\) is Cauchy in the usual metric, converges to \(x\) in the usual metric, and \(d(x_n,x)\le|x_n-x|\to0\). Bounded: \(d<1\). Closed: the whole space. Not compact: \(x_n=n\), \(m\ne n\): \(t\ge1\Rightarrow d(m,n)\ge\frac12\), so no Cauchy, hence no convergent, subsequence; by Theorem 9, not compact. (Consistent with: \((\mathbb R,d)\) is not totally bounded.)</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> Prove that there is no injective continuous map \(f:S^1\to\mathbb R\) from the unit circle.</p>
+<details><summary>Solution</summary><p>\(f(S^1)\) is compact and connected (Theorems 7c, 13b), hence a closed interval \([m,M]\); \(m<M\) by injectivity. Pick \(c\in(m,M)\) and the unique \(p\in S^1\) with \(f(p)=c\). The set \(S^1\setminus\{p\}\) is connected (image of \((0,1)\) under \(t\mapsto(\cos(\theta_p+2\pi t),\sin(\theta_p+2\pi t))\)) and its image is a connected subset of \([m,M]\setminus\{c\}\) (injectivity: \(c\) is not attained again). That image contains \(m\) and \(M\) (attained at points other than \(p\) since \(c\ne m,M\)). A connected subset of \(\mathbb R\) containing \(m\) and \(M\) contains \(c\) (it is an interval): contradiction.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Let \(Y=\{f\in C[0,1]:f(0)=0\}\) and \(\mathcal P\) the set of polynomials, both with the sup metric. Is each complete?</p>
+<details><summary>Solution</summary><p>\(Y\) is closed in the complete space \(C[0,1]\) (Example 12), so complete (Theorem 3). \(\mathcal P\) is not closed: the partial sums \(p_n=\sum_{k\le n}t^k/k!\) are polynomials converging uniformly to \(e^t\notin\mathcal P\); they are Cauchy in \(\mathcal P\) without a limit in \(\mathcal P\). So \(\mathcal P\) is not complete (but is dense in \(C[0,1]\) by Weierstrass).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> State and prove: a continuous function on a compact metric space is uniformly continuous. Show by example that compactness cannot be dropped.</p>
+<details><summary>Solution</summary><p>Proof: Theorem 11. Counter-examples without compactness: \(f(x)=x^2\) on \(\mathbb R\), \(f(x)=1/x\) on \((0,1)\), both worked in Example 9 (compact domain replaced by closed unbounded, bounded non-closed).</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> Let \((X,d)\) be a compact metric space and \(T:X\to X\) satisfy \(d(Tx,Ty)<d(x,y)\) for \(x\ne y\). Prove \(T\) has a unique fixed point.</p>
+<details><summary>Solution</summary><p>\(T\) is continuous (indeed 1-Lipschitz), so \(g(x)=d(x,Tx)\) is continuous on compact \(X\) and attains its minimum at some \(p\). If \(Tp\ne p\) then \(g(Tp)=d(Tp,T^2p)<d(p,Tp)=g(p)\), contradicting minimality. So \(Tp=p\). If \(Tq=q\), \(q\ne p\), then \(d(p,q)=d(Tp,Tq)<d(p,q)\), absurd. (Note that completeness alone would not suffice: the strict inequality without a constant \(c<1\) can fail to give fixed points in non-compact spaces, e.g. \(T(x)=x+\frac1{1+e^x}\) on \(\mathbb R\) satisfies \(|Tx-Ty|<|x-y|\) (as \(|T'|<1\)) but has no fixed point.)</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Let \(K\) be compact and \(F\) closed in a metric space with \(K\cap F=\emptyset\). Prove \(d(K,F)>0\). Show this can fail if \(K\) is only closed.</p>
+<details><summary>Solution</summary><p>Theorem 12(b). Counter-example in \(\mathbb R^2\): \(K=\{(x,0):x\in\mathbb R\}\) and \(F=\{(x,1/x):x>0\}\), both closed, disjoint, yet \(d((n,0),(n,1/n))=1/n\to0\), so \(d(K,F)=0\).</p></details></div>
+
+<p>
+<a href="12-several-variables-implicit-inverse.html">&larr; Previous: Several variables, implicit and inverse function theorems</a> |
+<a href="index.html">Index</a> |
+<a href="14-analytic-functions-cr.html">Next: Analytic functions, Cauchy-Riemann &rarr;</a></p>
+</body></html>

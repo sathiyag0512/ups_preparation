@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18. Conformal Mapping and Möbius Transformations</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>18. Conformal Mapping and M&ouml;bius Transformations</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Conformal mappings and their geometric meaning (preservation of angles, critical points); the maps \(z^2\), \(e^z\), \(\sin z\), \(\log z\), \(z+\frac1z\); bilinear (M&ouml;bius) transformations; the circle-preserving property; cross-ratio; inverse points; fixed points and classification; mapping of half-plane and disc onto each other; Schwarz lemma and automorphisms of the disc; Riemann mapping theorem (statement).</p>
+<p><b>Prerequisites:</b> Chapter 14 (analytic functions, Cauchy-Riemann equations); basic geometry of circles and lines in the plane; maximum modulus principle (Chapter 15).</p>
+<p><b>UPSC question style:</b> "Find the bilinear transformation which maps the points \(z_1,z_2,z_3\) onto \(w_1,w_2,w_3\)"; "Show that a bilinear transformation maps circles onto circles"; "Find the image of a given region (half-plane, strip, sector, region between two circles) under a given map"; "Find the fixed points and classify"; "Show that the cross ratio is invariant"; occasionally a Schwarz-lemma question. Typically 10-15 marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>An analytic function \(w=f(z)\) is a map from the \(z\)-plane to the \(w\)-plane. Where \(f'\neq0\) it behaves, infinitesimally, like a rotation combined with a uniform magnification, so tiny figures are mapped to similar figures and angles between curves are unchanged. This lets us transport a boundary-value problem (heat flow, electrostatics, ideal fluid flow) from an awkward region to a simple one, such as the half-plane or the unit disc, where the solution is known. The theory of M&ouml;bius maps gives a complete, algebraic description of the simplest such maps.</p>
+
+<h2>2. Conformal Maps</h2>
+<div class="def">
+<p>A map \(w=f(z)\) is <b>conformal at \(z_0\)</b> if it preserves the angle between any two smooth curves through \(z_0\), both in magnitude and in sense (orientation). It is conformal on a domain if it is conformal at every point (and, in the usual definition, one-to-one). A point where \(f'(z_0)=0\) is a <b>critical point</b>.</p></div>
+<div class="thm">
+<p><b>Theorem 1.</b> If \(f\) is analytic at \(z_0\) and \(f'(z_0)\ne0\), then \(f\) is conformal at \(z_0\). It rotates all tangent directions by the angle \(\arg f'(z_0)\) and magnifies lengths by \(|f'(z_0)|\).</p></div>
+<p><b>Proof.</b> Let \(\gamma(t)\), \(t\in(-\delta,\delta)\), be a smooth curve with \(\gamma(0)=z_0\), \(\gamma'(0)\ne0\). The image curve is \(\Gamma(t)=f(\gamma(t))\); by the chain rule \(\Gamma'(0)=f'(z_0)\gamma'(0)\ne0\), so \(\Gamma\) is smooth with tangent direction \(\arg\Gamma'(0)=\arg f'(z_0)+\arg\gamma'(0)\). For two curves \(\gamma_1,\gamma_2\) through \(z_0\) the angle between their images is
+\[\arg\Gamma_2'(0)-\arg\Gamma_1'(0)=\arg\gamma_2'(0)-\arg\gamma_1'(0),\]
+since \(\arg f'(z_0)\) cancels. This is the angle between the original curves, with sign. Also \(|\Gamma'(0)|=|f'(z_0)||\gamma'(0)|\), so the local scale factor is \(|f'(z_0)|\) in every direction (the map is locally a similarity, and the area scale is \(|f'|^2\)). \(\blacksquare\)</p>
+<p><b>Converse (statement).</b> If \(w=u+iv\) is a continuously differentiable map of a domain with nonvanishing Jacobian that preserves angles and orientation, then \(u+iv\) satisfies the Cauchy-Riemann equations, so \(f\) is analytic with \(f'\ne0\). Orientation-reversing angle-preserving maps are conjugates of analytic maps (e.g. \(w=\bar z\), which is anti-conformal).</p>
+<div class="note"><p><b>At a critical point</b> (\(f'(z_0)=0\) with \(f^{(m)}(z_0)\) the first nonzero derivative, \(m\ge2\)), angles are multiplied by \(m\), because \(f(z)-f(z_0)\approx c(z-z_0)^m\). For \(w=z^2\) at the origin, angles double; for \(w=z^3\), they triple.</p></div>
+
+<div class="ex"><p><b>Example 1.</b> Find the critical points of \(w=z^3-3z\) and the angle-multiplication there.</p>
+<details><summary>Solution</summary><p>\(w'=3z^2-3=0\Rightarrow z=\pm1\). \(w''=6z\ne0\) at \(\pm1\), so \(m=2\): angles at \(z=\pm1\) are doubled. Elsewhere the map is conformal.</p></details></div>
+
+<h2>3. Elementary Maps</h2>
+<table>
+<tr><th>Map</th><th>Effect</th><th>Conformal except</th></tr>
+<tr><td>\(w=z+b\)</td><td>translation</td><td>none</td></tr>
+<tr><td>\(w=az\), \(a=re^{i\alpha}\)</td><td>rotation by \(\alpha\), magnification \(r\)</td><td>none</td></tr>
+<tr><td>\(w=1/z\)</td><td>inversion in the unit circle followed by reflection in the real axis</td><td>\(z=0\)</td></tr>
+<tr><td>\(w=z^2\)</td><td>doubles the argument, squares the modulus; sector \(0<\arg z<\pi\) onto plane minus the positive real axis; first quadrant onto upper half-plane</td><td>\(z=0\)</td></tr>
+<tr><td>\(w=e^z\)</td><td>strip \(0<y<\pi\) onto upper half-plane; lines \(x=c\) to circles \(|w|=e^c\), lines \(y=c\) to rays \(\arg w=c\)</td><td>none (\(f'\neq0\)), but not one-to-one (period \(2\pi i\))</td></tr>
+<tr><td>\(w=\log z\)</td><td>inverse of \(e^z\); annulus/sectors to rectangles</td><td>\(z=0\)</td></tr>
+<tr><td>\(w=\sin z\)</td><td>half-strip \(|x|<\frac\pi2,\ y>0\) onto upper half-plane</td><td>\(z=\frac\pi2+n\pi\)</td></tr>
+<tr><td>\(w=z+\frac1z\) (Joukowski)</td><td>\(|z|>1\) onto plane minus the segment \([-2,2]\); circle \(|z|=r\) to an ellipse</td><td>\(z=\pm1\)</td></tr>
+</table>
+
+<div class="ex"><p><b>Example 2.</b> Under \(w=z^2\) find the images of the lines \(x=c\) and \(y=c\) (\(c>0\)).</p>
+<details><summary>Solution</summary><p>\(w=u+iv=(x^2-y^2)+2ixy\). Line \(x=c\): \(u=c^2-y^2,\ v=2cy\), so \(y=\frac v{2c}\), \(u=c^2-\frac{v^2}{4c^2}\): a parabola opening to the left with focus at the origin. Line \(y=c\): \(u=x^2-c^2,v=2cx\), \(u=\frac{v^2}{4c^2}-c^2\): a parabola opening to the right. Both families have the origin as focus and they cut orthogonally, as the grid \(x=c,y=c\) does (conformality).</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Show \(w=e^z\) maps the strip \(0<y<\pi\) onto the upper half-plane \(\operatorname{Im}w>0\), and the strip \(0<y<2\pi\) onto the plane cut along the positive real axis.</p>
+<details><summary>Solution</summary><p>\(w=e^xe^{iy}\): \(|w|=e^x\) takes all values in \((0,\infty)\) as \(x\) varies, and \(\arg w=y\). For \(0<y<\pi\), \(\arg w\in(0,\pi)\), all of the upper half-plane, each point exactly once. For \(0<y<2\pi\), \(\arg w\in(0,2\pi)\): all of \(\mathbb C\) except \(\{w\ge0\}\).</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Find the image of the circle \(|z|=2\) under the Joukowski map \(w=z+\frac1z\).</p>
+<details><summary>Solution</summary><p>\(z=2e^{i\theta}\): \(w=2e^{i\theta}+\frac12e^{-i\theta}=\frac52\cos\theta+\frac32i\sin\theta\). So \(u=\frac52\cos\theta\), \(v=\frac32\sin\theta\): the ellipse \(\frac{u^2}{25/4}+\frac{v^2}{9/4}=1\) with foci \(\pm2\). In general \(|z|=r\) maps to \(\frac{u^2}{(r+1/r)^2}+\frac{v^2}{(r-1/r)^2}=1\); for \(r=1\) it degenerates to \([-2,2]\).</p></details></div>
+
+<h2>4. M&ouml;bius (Bilinear) Transformations</h2>
+<div class="def">
+<p>A <b>M&ouml;bius transformation</b> (bilinear / linear fractional transformation) is \(w=T(z)=\dfrac{az+b}{cz+d}\), \(a,b,c,d\in\mathbb C\), \(ad-bc\ne0\). It is regarded as a bijection of the extended plane \(\hat{\mathbb C}=\mathbb C\cup\{\infty\}\), with \(T(-d/c)=\infty\), \(T(\infty)=a/c\) (if \(c=0\): \(T(\infty)=\infty\)).</p></div>
+<p>Since \(T'(z)=\dfrac{ad-bc}{(cz+d)^2}\ne0\), \(T\) is conformal everywhere on \(\hat{\mathbb C}\). The inverse is \(T^{-1}(w)=\dfrac{dw-b}{-cw+a}\), again M&ouml;bius, and the composition of two M&ouml;bius maps is M&ouml;bius (matrix product \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\)); hence M&ouml;bius maps form a group. Scaling all four coefficients by \(\lambda\ne0\) gives the same map.</p>
+<div class="thm">
+<p><b>Theorem 2 (decomposition).</b> Every M&ouml;bius map is a composition of translations, rotation-dilations and the inversion \(z\mapsto1/z\).</p></div>
+<p><b>Proof.</b> If \(c=0\), \(T(z)=\frac adz+\frac bd\) (a dilation and a translation). If \(c\ne0\): \(\dfrac{az+b}{cz+d}=\dfrac ac+\dfrac{bc-ad}{c}\cdot\dfrac1{cz+d}\): apply \(z\mapsto cz+d\), then \(\zeta\mapsto1/\zeta\), then \(\zeta\mapsto\frac{bc-ad}c\zeta+\frac ac\). \(\blacksquare\)</p>
+
+<div class="thm">
+<p><b>Theorem 3 (circle-preserving).</b> A M&ouml;bius map sends every circle or straight line (a "circle" in \(\hat{\mathbb C}\)) onto a circle or straight line.</p></div>
+<p><b>Proof.</b> Translations and rotation-dilations clearly preserve circles and lines, so by Theorem 2 it suffices to treat \(w=1/z\). Every circle or line has the equation \(A|z|^2+Bz+\bar B\bar z+C=0\) with \(A,C\in\mathbb R\) (a line if \(A=0\)). Substitute \(z=1/w\): \(\frac{A}{|w|^2}+\frac Bw+\frac{\bar B}{\bar w}+C=0\); multiply by \(|w|^2\): \(A+B\bar w+\bar Bw+C|w|^2=0\), which is again of the same form (with \(A\) and \(C\) swapped). \(\blacksquare\)</p>
+<p><i>Remark.</i> A circle through the pole \(z=-d/c\) goes to a straight line; otherwise circles go to circles. A line not through the pole goes to a circle through \(T(\infty)\).</p>
+
+<div class="thm">
+<p><b>Theorem 4 (three-point theorem).</b> Given distinct \(z_1,z_2,z_3\) and distinct \(w_1,w_2,w_3\) (in \(\hat{\mathbb C}\)) there is exactly one M&ouml;bius map with \(T(z_i)=w_i\). It is given implicitly by
+\[\frac{(w-w_1)(w_2-w_3)}{(w-w_3)(w_2-w_1)}=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}.\]</p></div>
+<p><b>Proof.</b> <i>Existence.</i> \(S(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}\) is M&ouml;bius (non-degenerate because the \(z_i\) are distinct) and sends \(z_1,z_2,z_3\) to \(0,1,\infty\). Likewise a map \(R\) sends \(w_1,w_2,w_3\) to \(0,1,\infty\). Then \(T=R^{-1}\circ S\) works; the displayed relation is \(R(w)=S(z)\). <i>Uniqueness.</i> If \(T_1,T_2\) both work, \(U=T_2^{-1}T_1\) fixes three points. Fixed points satisfy \(cz^2+(d-a)z-b=0\), a polynomial of degree \(\le2\); having three roots it vanishes identically: \(c=0,\ d=a,\ b=0\), so \(U(z)=z\). \(\blacksquare\)</p>
+
+<div class="def">
+<p>The <b>cross-ratio</b> of four distinct points is \((z_1,z_2,z_3,z_4)=\dfrac{(z_1-z_2)(z_3-z_4)}{(z_1-z_4)(z_3-z_2)}\). (Several equivalent orderings occur in textbooks; be consistent.)</p></div>
+<div class="thm">
+<p><b>Theorem 5.</b> The cross-ratio is invariant under M&ouml;bius maps. Consequently four points are concyclic (or collinear) if and only if their cross-ratio is real.</p></div>
+<p><b>Proof.</b> By Theorem 2 check translation (obvious), dilation \(z\to\lambda z\) (the factor \(\lambda^2\) cancels top and bottom), and \(w=1/z\): \(w_i-w_j=\dfrac{z_j-z_i}{z_iz_j}\), so
+\[(w_1,w_2,w_3,w_4)=\frac{(z_2-z_1)(z_4-z_3)/(z_1z_2z_3z_4)}{(z_4-z_1)(z_2-z_3)/(z_1z_4z_3z_2)}=\frac{(z_1-z_2)(z_3-z_4)}{(z_1-z_4)(z_3-z_2)}.\]
+For the second statement, the M&ouml;bius map sending \(z_1,z_2,z_3\) to \(0,1,\infty\) maps their circle to the real axis and the cross-ratio of the four points becomes simply the image of \(z_4\); \(z_4\) lies on the circle iff its image is real. \(\blacksquare\)</p>
+
+<div class="def">
+<p><b>Inverse points (symmetry).</b> \(z,z^*\) are inverse with respect to the circle \(|z-a|=R\) if \(z^*-a=\dfrac{R^2}{\overline{z-a}}\); for a line they are mirror images. A M&ouml;bius map sends points symmetric w.r.t. a circle \(\mathcal C\) to points symmetric w.r.t. the image circle. Used to find the map taking a given point to the centre of the disc.</p></div>
+
+<h3>4.1 Fixed points and classification</h3>
+<p>Fixed points: \(cz^2+(d-a)z-b=0\). Two distinct fixed points \(p,q\) (finite) give the <b>normal form</b> \(\dfrac{w-p}{w-q}=k\dfrac{z-p}{z-q}\) (\(k\) = multiplier). One fixed point \(p\) (double) gives \(\dfrac1{w-p}=\dfrac1{z-p}+h\). Classification, with \(\sigma=\dfrac{(a+d)^2}{ad-bc}\):</p>
+<ul>
+<li><b>parabolic</b>: one fixed point, \(\sigma=4\) (\(k=1\));</li>
+<li><b>elliptic</b>: \(|k|=1,k\ne1\), i.e. \(\sigma\in[0,4)\) real;</li>
+<li><b>hyperbolic</b>: \(k>0\) real, \(k\ne1\), i.e. \(\sigma>4\);</li>
+<li><b>loxodromic</b>: all other cases (\(\sigma\notin[0,4]\)).</li>
+</ul>
+(\(\sigma=k+\frac1k+2\).)
+
+<h3>4.2 Half-plane and disc</h3>
+<div class="thm">
+<p><b>Theorem 6.</b> (a) \(w=\dfrac{az+b}{cz+d}\) with real \(a,b,c,d\) and \(ad-bc>0\) maps the upper half-plane onto itself. (b) \(w=e^{i\alpha}\dfrac{z-z_0}{z-\bar z_0}\) (\(\operatorname{Im}z_0>0\), \(\alpha\in\mathbb R\)) maps the upper half-plane onto \(|w|<1\), with \(z_0\mapsto0\). (c) \(w=e^{i\alpha}\dfrac{z-a}{1-\bar az}\) (\(|a|<1\)) maps \(|z|<1\) onto \(|w|<1\), with \(a\mapsto0\).</p></div>
+<p><b>Proof.</b> (a) \(\operatorname{Im}w=\operatorname{Im}\dfrac{(az+b)(c\bar z+d)}{|cz+d|^2}=\dfrac{(ad-bc)\operatorname{Im}z}{|cz+d|^2}\), positive when \(\operatorname{Im}z>0\); since the inverse is of the same type, the map is onto. (b) For \(\operatorname{Im}z>0\), \(z\) is closer to \(z_0\) than to its reflection \(\bar z_0\), i.e. \(|z-z_0|<|z-\bar z_0|\), so \(|w|<1\); the real axis goes to \(|w|=1\). Onto-ness: a M&ouml;bius map that sends a circle onto a circle and an interior point to an interior point maps interior onto interior. (c) For \(|z|=1\): \(|1-\bar az|=|\bar z||1-\bar az|=|\bar z-\bar a|=|z-a|\), so \(|w|=1\) on the circle, and \(a\mapsto0\) shows interior goes to interior. \(\blacksquare\)</p>
+
+<div class="thm">
+<p><b>Lemma (Schwarz).</b> If \(f\) is analytic on \(|z|<1\), \(|f|\le1\) and \(f(0)=0\), then \(|f(z)|\le|z|\) and \(|f'(0)|\le1\). If equality holds for some \(z\ne0\) (or \(|f'(0)|=1\)), then \(f(z)=e^{i\alpha}z\).</p></div>
+<p><b>Proof.</b> \(g(z)=f(z)/z\) (with \(g(0)=f'(0)\)) is analytic. On \(|z|=r<1\), \(|g|\le1/r\); by the maximum modulus principle \(|g|\le1/r\) on \(|z|\le r\). Let \(r\to1\): \(|g|\le1\) in the disc. If \(|g|=1\) at an interior point, \(g\) is a unimodular constant by the maximum modulus principle. \(\blacksquare\)</p>
+<div class="thm">
+<p><b>Theorem 7.</b> Every one-to-one analytic map of the unit disc onto itself is of the form \(f(z)=e^{i\alpha}\dfrac{z-a}{1-\bar az}\), \(|a|<1\).</p></div>
+<p><b>Proof.</b> Let \(a=f^{-1}(0)\) and \(\varphi_a(z)=\frac{z-a}{1-\bar az}\). Then \(h=f\circ\varphi_a^{-1}\) is a disc automorphism with \(h(0)=0\). Schwarz gives \(|h(z)|\le|z|\), and applying it to \(h^{-1}\) gives \(|h^{-1}(w)|\le|w|\), whence \(|h(z)|=|z|\) and \(h(z)=e^{i\beta}z\). So \(f=e^{i\beta}\varphi_a\). \(\blacksquare\)</p>
+<p><b>Riemann mapping theorem (statement).</b> Every simply connected proper subdomain of \(\mathbb C\) is conformally equivalent to the unit disc; the map is unique once \(f(z_0)=0\) and \(\arg f'(z_0)=0\) are prescribed.</p>
+
+<h2>5. Solved Examples</h2>
+<div class="ex"><p><b>Example 5.</b> Find the bilinear transformation that maps \(z=1,i,-1\) onto \(w=i,0,-i\).</p>
+<details><summary>Solution</summary><p>Use \(\dfrac{(w-w_1)(w_2-w_3)}{(w-w_3)(w_2-w_1)}=\dfrac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}\) with \(z_1=1,z_2=i,z_3=-1\), \(w_1=i,w_2=0,w_3=-i\).</p>
+<p>Right side: \(\dfrac{(z-1)(i+1)}{(z+1)(i-1)}\). Since \(\frac{1+i}{-1+i}=\frac{(1+i)(-1-i)}{(-1+i)(-1-i)}=\frac{-(1+i)^2}{2}=-i\), the right side is \(-i\dfrac{z-1}{z+1}\). Left side: \(\dfrac{(w-i)(0+i)}{(w+i)(0-i)}=-\dfrac{w-i}{w+i}\).</p>
+<p>So \(\dfrac{w-i}{w+i}=i\dfrac{z-1}{z+1}=:k\). Solve: \(w(1-k)=i(1+k)\), \(w=i\dfrac{1+k}{1-k}=i\dfrac{(z+1)+i(z-1)}{(z+1)-i(z-1)}=i\dfrac{(1+i)z+(1-i)}{(1-i)z+(1+i)}\). Factor \((1-i)\) from top and bottom: \(\frac{1+i}{1-i}=i\), giving \(w=i\dfrac{iz+1}{z+i}=\dfrac{i-z}{z+i}\).</p>
+<p><b>Check:</b> \(z=1\): \(\frac{i-1}{i+1}=i\) \(\checkmark\); \(z=i\): \(0\) \(\checkmark\); \(z=-1\): \(\frac{i+1}{i-1}=-i\) \(\checkmark\). Answer: \(w=\dfrac{i-z}{i+z}\).</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Find the bilinear map sending \(z=0,1,\infty\) onto \(w=-1,-i,1\).</p>
+<details><summary>Solution</summary><p>\(\infty\mapsto1\) forces \(a=c\) (\(a/c=1\)); \(0\mapsto-1\) forces \(b=-d\). So \(w=\frac{az-d}{az+d}\). \(z=1\mapsto-i\): \(a-d=-i(a+d)\Rightarrow a(1+i)=d(1-i)\Rightarrow d=ia\). Take \(a=1\): \(w=\dfrac{z-i}{z+i}\). This is the standard map of the upper half-plane onto the unit disc.</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Find the image of the circle \(|z-1|=1\) under \(w=1/z\). Also the image of the line \(x=c\), \(c\ne0\).</p>
+<details><summary>Solution</summary><p>\(|z-1|=1\) passes through the pole \(z=0\), so the image is a line. Points: \(z=2\mapsto\frac12\); \(z=1+i\mapsto\frac{1-i}2\); both have real part \(\frac12\). The image is the line \(\operatorname{Re}w=\frac12\); the interior \(|z-1|<1\) goes to \(\operatorname{Re}w>\frac12\) (\(z=1\mapsto1\)). Algebraically: \(|z-1|^2=1\iff|z|^2=z+\bar z\iff1=w+\bar w\) with \(z=1/w\): \(\frac1{|w|^2}=\frac1w+\frac1{\bar w}=\frac{w+\bar w}{|w|^2}\Rightarrow\operatorname{Re}w=\frac12\).</p>
+<p>Line \(x=c\): \(z=c+iy\), \(w=\frac{c-iy}{c^2+y^2}\), so \(u=\frac c{c^2+y^2}\), \(v=\frac{-y}{c^2+y^2}\), \(u^2+v^2=\frac1{c^2+y^2}=\frac uc\): the circle \(\left(u-\frac1{2c}\right)^2+v^2=\frac1{4c^2}\) through the origin.</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Find the bilinear map of the unit disc onto itself that sends \(z=\frac12\) to \(0\).</p>
+<details><summary>Solution</summary><p>By Theorem 6(c), \(w=e^{i\alpha}\dfrac{z-\frac12}{1-\frac12z}=e^{i\alpha}\dfrac{2z-1}{2-z}\). With \(\alpha=0\): \(w(0)=-\frac12\), \(|w(e^{i\theta})|=1\) (check \(\theta=0\): \(w(1)=1\)). The general such map includes the rotation factor; if in addition \(w(1)=1\) is demanded, then \(\alpha=0\).</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Map the region between the tangent circles \(|z-1|=1\) and \(|z-2|=2\) (inside the larger, outside the smaller) onto a strip.</p>
+<details><summary>Solution</summary><p>Both circles touch at \(0\). Use \(w=1/z\). The circle \(|z-a|=a\) (centre \(a\), through \(0\)) goes to the line \(\operatorname{Re}w=\frac1{2a}\) (Example 7 pattern). So \(a=1\mapsto\operatorname{Re}w=\frac12\), \(a=2\mapsto\operatorname{Re}w=\frac14\). The region is inside \(|z-2|<2\) (maps to \(\operatorname{Re}w>\frac14\)) and outside \(|z-1|>1\) (maps to \(\operatorname{Re}w<\frac12\)): the strip \(\frac14<\operatorname{Re}w<\frac12\).</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Map the half-disc \(\{|z|<1,\operatorname{Im}z>0\}\) onto (i) the first quadrant, (ii) the upper half-plane, (iii) the unit disc.</p>
+<details><summary>Solution</summary><p>(i) \(\zeta=\dfrac{1+z}{1-z}\). On the diameter \(-1<z<1\), \(\zeta\) is real positive (\(0\) to \(\infty\)); on the semicircle \(z=e^{i\theta}\): \(\zeta=\frac{1+e^{i\theta}}{1-e^{i\theta}}=i\cot\frac\theta2\), the positive imaginary axis. A test point: \(z=\frac i2\mapsto\frac{1+i/2}{1-i/2}=\frac{3/4+i}{5/4}\), in the first quadrant. \(\checkmark\)
+(ii) \(\eta=\zeta^2=\left(\dfrac{1+z}{1-z}\right)^2\) maps the quadrant onto \(\operatorname{Im}\eta>0\) (argument doubles from \((0,\frac\pi2)\) to \((0,\pi)\)).
+(iii) \(w=\dfrac{\eta-i}{\eta+i}\) (Example 6).</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Map the sector \(0<\arg z<\frac\pi4\) onto the unit disc.</p>
+<details><summary>Solution</summary><p>\(\zeta=z^4\) maps it onto \(0<\arg\zeta<\pi\), the upper half-plane. Then \(w=\dfrac{\zeta-i}{\zeta+i}=\dfrac{z^4-i}{z^4+i}\).</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Find the fixed points of (a) \(w=\dfrac{z-1}{z+1}\), (b) \(w=\dfrac{3z-4}{z-1}\), (c) \(w=\dfrac{2z+1}{z+2}\) and classify.</p>
+<details><summary>Solution</summary><p>(a) \(z(z+1)=z-1\Rightarrow z^2=-1\), \(z=\pm i\). \(\sigma=\frac{(1+1)^2}{1\cdot1-(-1)(1)}=\frac42=2\in[0,4)\): <b>elliptic</b>. (b) \(z(z-1)=3z-4\Rightarrow z^2-4z+4=0\), \(z=2\) double; \(\sigma=\frac{(3-1)^2}{-3+4}=4\): <b>parabolic</b>. (c) \(z(z+2)=2z+1\Rightarrow z^2=1\), \(z=\pm1\); \(\sigma=\frac{16}{4-1}=\frac{16}3>4\): <b>hyperbolic</b> (multiplier \(k=\frac13\) or \(3\)).</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Show that \(w=\sin z\) maps the half-strip \(S=\{-\frac\pi2<x<\frac\pi2,\ y>0\}\) one-to-one onto the upper half-plane.</p>
+<details><summary>Solution</summary><p>\(\sin(x+iy)=\sin x\cosh y+i\cos x\sinh y\). In \(S\), \(\cos x>0,\sinh y>0\), so \(\operatorname{Im}w>0\). <i>Injective:</i> \(\sin z_1=\sin z_2\Rightarrow2\cos\frac{z_1+z_2}2\sin\frac{z_1-z_2}2=0\). In \(S\), \(\frac{z_1+z_2}2\) has real part in \((-\frac\pi2,\frac\pi2)\) and positive imaginary part, so \(\cos\neq0\) (zeros of \(\cos\) are real); \(\frac{z_1-z_2}2\) has \(|\operatorname{Re}|<\frac\pi2\) and zeros of \(\sin\) at \(n\pi\), so only \(z_1=z_2\). <i>Onto:</i> given \(\operatorname{Im}w>0\), solve \(\sin z=w\) (possible). Since \(\sin(\pi-z)=\sin z\), we may flip the sign of \(\operatorname{Im}z\), so assume \(y>0\) (\(y\ne0\) because \(w\) is not real). Then \(\operatorname{Im}w>0\) forces \(\cos x>0\); shift \(x\) by a multiple of \(2\pi\) into \((-\frac\pi2,\frac\pi2)\). \(\checkmark\) The boundary rays \(x=\pm\frac\pi2\) go to \(\{u\ge1\}\), \(\{u\le-1\}\) and the base \(y=0\) to \([-1,1]\).</p></details></div>
+
+<div class="ex"><p><b>Example 14 (Schwarz lemma).</b> If \(f\) maps the unit disc into itself analytically and \(f(\frac12)=0\), prove \(|f(0)|\le\frac12\) and \(|f(z)|\le\left|\frac{2z-1}{2-z}\right|\).</p>
+<details><summary>Solution</summary><p>Let \(\varphi(z)=\frac{2z-1}{2-z}\) (Example 8), and \(g=f\circ\varphi^{-1}\). \(\varphi^{-1}(w)=\frac{2w+1}{2+w}\) maps the disc onto itself, and \(\varphi^{-1}(0)=\frac12\), so \(g(0)=f(\frac12)=0\). Schwarz: \(|g(w)|\le|w|\). With \(w=\varphi(z)\): \(|f(z)|\le|\varphi(z)|=\left|\frac{2z-1}{2-z}\right|\). At \(z=0\): \(|f(0)|\le\frac12\).</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Find the bilinear map with fixed points \(1,-1\) taking \(0\) to \(\frac12\).</p>
+<details><summary>Solution</summary><p>Normal form \(\frac{w-1}{w+1}=k\frac{z-1}{z+1}\). At \(z=0,w=\frac12\): \(\frac{-1/2}{3/2}=-\frac13=k(-1)\Rightarrow k=\frac13\). Solve for \(w\): with \(t=\frac13\frac{z-1}{z+1}\), \(w=\frac{1+t}{1-t}=\frac{3(z+1)+(z-1)}{3(z+1)-(z-1)}=\frac{4z+2}{2z+4}=\frac{2z+1}{z+2}\) (the map of Example 12(c)).</p></details></div>
+
+<h2>5A. Further Solved Examples and Applications</h2>
+<div class="ex"><p><b>Example 16.</b> Show that \(w=\dfrac{1+z}{1-z}\) maps the unit disc \(|z|<1\) onto the right half-plane \(\operatorname{Re}w>0\).</p>
+<details><summary>Solution</summary><p>\(\operatorname{Re}\dfrac{1+z}{1-z}=\operatorname{Re}\dfrac{(1+z)(1-\bar z)}{|1-z|^2}=\dfrac{1-|z|^2}{|1-z|^2}\) (the numerator \(1-\bar z+z-|z|^2\) has real part \(1-|z|^2\)). So \(\operatorname{Re}w>0\) iff \(|z|<1\); on \(|z|=1\) (\(z\ne1\)) \(w\) is purely imaginary. The map is M&ouml;bius (\(ad-bc=1+1=2\ne0\)), hence one-to-one onto \(\hat{\mathbb C}\), and so it maps the disc onto the whole half-plane. \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> Find the image of the vertical strip \(0<x<1\) under \(w=e^{i\pi z}\).</p>
+<details><summary>Solution</summary><p>\(w=e^{i\pi(x+iy)}=e^{-\pi y}e^{i\pi x}\): \(|w|=e^{-\pi y}\) takes all values in \((0,\infty)\), \(\arg w=\pi x\in(0,\pi)\). So the image is the upper half-plane \(\operatorname{Im}w>0\); the lines \(x=0\) and \(x=1\) go to the positive and negative real axes. (This is \(e^{\zeta}\) after the rotation-dilation \(\zeta=i\pi z\).)</p></details></div>
+
+<div class="ex"><p><b>Example 18 (inverse points).</b> Find the inverse of \(1+i\) with respect to the circle \(|z|=2\), and the mirror image of \(2+i\) with respect to the line \(\operatorname{Re}z=0\).</p>
+<details><summary>Solution</summary><p>For a circle \(|z-a|=R\): \(z^*=a+\dfrac{R^2}{\overline{z-a}}\). Here \(z^*=\dfrac4{1-i}=\dfrac{4(1+i)}2=2+2i\). Check: \(|z||z^*|=\sqrt2\cdot2\sqrt2=4=R^2\) and both lie on the same ray. For the imaginary axis the mirror image of \(2+i\) is \(-2+i\) (reflection \(z\mapsto-\bar z\)).</p></details></div>
+
+<div class="thm"><p><b>Theorem 8 (composition = matrix product).</b> If \(T_1\leftrightarrow\begin{pmatrix}a_1&b_1\\c_1&d_1\end{pmatrix}\) and \(T_2\leftrightarrow\begin{pmatrix}a_2&b_2\\c_2&d_2\end{pmatrix}\), then \(T_1\circ T_2\) corresponds to the matrix product. Hence M&ouml;bius maps form a group isomorphic to \(PSL(2,\mathbb C)=SL(2,\mathbb C)/\{\pm I\}\).</p></div>
+<p><b>Proof.</b> \(T_1(T_2(z))=\dfrac{a_1\frac{a_2z+b_2}{c_2z+d_2}+b_1}{c_1\frac{a_2z+b_2}{c_2z+d_2}+d_1}=\dfrac{(a_1a_2+b_1c_2)z+(a_1b_2+b_1d_2)}{(c_1a_2+d_1c_2)z+(c_1b_2+d_1d_2)}\), the entries of the product \(\begin{pmatrix}a_1&b_1\\c_1&d_1\end{pmatrix}\begin{pmatrix}a_2&b_2\\c_2&d_2\end{pmatrix}\). The determinant of a product is the product of determinants, so the result is non-degenerate. Two matrices give the same map iff they are proportional. \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 9 (conformal invariance of harmonic functions).</b> If \(w=f(z)\) is analytic and \(u(x,y)\) is harmonic in a simply connected domain \(G'\) containing \(f(G)\), then \(U(z)=u(f(z))\) is harmonic in \(G\).</p></div>
+<p><b>Proof.</b> In the simply connected \(G'\), \(u=\operatorname{Re}g\) for an analytic \(g\) (harmonic conjugate). Then \(U=\operatorname{Re}(g\circ f)\) and \(g\circ f\) is analytic, so \(U\) is harmonic. \(\blacksquare\)</p>
+<p><i>Use:</i> to solve Laplace's equation in a complicated region, map it conformally onto a simple region (half-plane, disc), solve there, and pull the solution back; boundary values are carried along.</p>
+<div class="ex"><p><b>Example 19 (Dirichlet problem in the upper half-plane).</b> Find the bounded harmonic function \(u\) in \(\operatorname{Im}z>0\) with \(u=1\) on \((-1,1)\) and \(u=0\) on the rest of the real axis.</p>
+<details><summary>Solution</summary><p>Take \(u(z)=\dfrac1\pi\big[\arg(z-1)-\arg(z+1)\big]=\dfrac1\pi\operatorname{Im}\log\dfrac{z-1}{z+1}\), the imaginary part of an analytic function in the upper half-plane (principal branches, arguments in \((0,\pi)\)), hence harmonic. On the real axis: for \(x>1\), both arguments \(=0\), so \(u=0\); for \(-1<x<1\), \(\arg(x-1)=\pi\) and \(\arg(x+1)=0\), so \(u=1\); for \(x<-1\), both \(=\pi\), so \(u=0\). It is bounded (\(0<u<1\)). Geometrically \(\pi u\) is the angle subtended at \(z\) by the segment \([-1,1]\), whose level curves are circular arcs through \(\pm1\). The map \(w=\frac{z-1}{z+1}\) sends the half-plane to the half-plane and \(\log\) then flattens it to a strip, in which the solution is linear.</p></details></div>
+
+<div class="ex"><p><b>Example 20.</b> Show that the Joukowski map \(w=z+\frac1z\) maps the upper half of the exterior of the unit disc, \(\{|z|>1,\operatorname{Im}z>0\}\), conformally onto the upper half-plane.</p>
+<details><summary>Solution</summary><p>\(z=re^{i\theta}\) gives \(v=\operatorname{Im}w=\left(r-\frac1r\right)\sin\theta\). For \(r>1\) and \(0<\theta<\pi\), \(v>0\). Injectivity on \(|z|>1\): \(z_1+\frac1{z_1}=z_2+\frac1{z_2}\Rightarrow(z_1-z_2)\left(1-\frac1{z_1z_2}\right)=0\), and \(z_1z_2=1\) is impossible when both moduli exceed \(1\). Surjectivity: for \(w\) with \(\operatorname{Im}w>0\), the roots of \(z^2-wz+1=0\) are \(z,1/z\) with \(z\cdot\frac1z=1\); exactly one has modulus \(>1\) (modulus \(1\) would force \(w\in[-2,2]\)), and it has \(\operatorname{Im}z>0\) since \(v>0\) forces \(\sin\theta>0\) when \(r>1\). The map is conformal since \(w'=1-z^{-2}\ne0\) for \(|z|>1\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 21.</b> Map the region \(\{z:|z|<1,\ \operatorname{Im}z>0\}\) onto the upper half-plane in <i>one</i> step by a composition of two simple maps, and say why \(w=\dfrac{2z}{1+z^2}\) works.</p>
+<details><summary>Solution</summary><p>This is the Joukowski idea in reverse: \(w=\dfrac{2z}{1+z^2}=\dfrac{2}{z+1/z}\) maps \(|z|<1,\operatorname{Im}z>0\) onto the upper half-plane, because \(z+\frac1z\) maps this half-disc onto the <i>lower</i> half-plane (\(v=(r-\frac1r)\sin\theta<0\) for \(r<1\), \(0<\theta<\pi\)), and \(\zeta\mapsto\frac2\zeta\) maps the lower half-plane onto the upper (\(\operatorname{Im}\frac2\zeta=-\frac{2\operatorname{Im}\zeta}{|\zeta|^2}>0\)). So \(w=\frac{2z}{1+z^2}\) maps the half-disc onto the upper half-plane; cross-check with Example 10(ii), \(\left(\frac{1+z}{1-z}\right)^2\) (a different, equally valid map).</p></details></div>
+
+<h2>6. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Determinant:</b> always check \(ad-bc\ne0\) (otherwise the map is constant).</li>
+<li><b>Region vs boundary:</b> after mapping the boundary curves, test <i>one interior point</i> to decide which side is the image. Never infer the image region from the boundary alone.</li>
+<li><b>Pole on the circle:</b> a circle through \(-d/c\) maps to a <i>line</i>, not a circle. A line not through the pole maps to a circle through \(a/c\).</li>
+<li><b>Using \(\infty\) in cross-ratios:</b> drop the factors containing \(\infty\) (e.g. \(z_3=\infty\) gives \(\frac{z-z_1}{z_2-z_1}\)).</li>
+<li><b>Orientation:</b> \(z\mapsto\bar z\) preserves the magnitude of angles but reverses sense: not conformal in the analytic sense.</li>
+<li><b>Critical points:</b> \(z^2\) is not conformal at \(0\); \(e^z\) is conformal everywhere but not one-to-one globally.</li>
+<li><b>Upper half-plane to disc:</b> the pole must be the conjugate point \(\bar z_0\), not \(-z_0\): the correct map is \(\frac{z-z_0}{z-\bar z_0}\).</li>
+<li><b>Trick:</b> To go from a complicated region \(R\) to the disc, first reduce \(R\) to a half-plane (via \(z^n\), \(e^z\), \(1/z\), \(\frac{1+z}{1-z}\)), then apply \(\frac{\zeta-i}{\zeta+i}\).</li>
+</ul>
+
+<h2>7. Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>\(f'(z_0)\ne0\Rightarrow\) conformal; scale \(|f'|\), rotation \(\arg f'\).</li>
+<li>M&ouml;bius: \(w=\frac{az+b}{cz+d}\), \(ad-bc\ne0\); inverse \(\frac{dw-b}{-cw+a}\).</li>
+<li>Three-point map: \((w,w_1,w_2,w_3)=(z,z_1,z_2,z_3)\) with \((z,z_1,z_2,z_3)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}\).</li>
+<li>\(\mathbb H\to D\): \(w=e^{i\alpha}\frac{z-z_0}{z-\bar z_0}\); \(D\to D\): \(w=e^{i\alpha}\frac{z-a}{1-\bar az}\); \(\operatorname{Re}z>0\to D\): \(\frac{z-1}{z+1}\).</li>
+<li>Fixed points: \(cz^2+(d-a)z-b=0\); \(\sigma=\frac{(a+d)^2}{ad-bc}\): \(=4\) parabolic, \([0,4)\) elliptic, \(>4\) hyperbolic, else loxodromic.</li>
+<li>\(w=1/z\): \(|z-a|=a\ (a>0)\mapsto\operatorname{Re}w=\frac1{2a}\); \(x=c\mapsto|w-\frac1{2c}|=\frac1{2|c|}\).</li>
+<li>\(w=e^z\): strip \(0<y<\pi\to\) UHP. \(w=z^2\): first quadrant \(\to\) UHP. \(w=\sin z\): half-strip \(\to\) UHP. Joukowski \(z+\frac1z\): \(|z|=r\to\) ellipse with semi-axes \(r\pm\frac1r\).</li>
+<li>Schwarz: \(f:D\to D\), \(f(0)=0\Rightarrow|f(z)|\le|z|,\ |f'(0)|\le1\).</li>
+</ul></div>
+
+<h2>8. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Show that \(w=\frac{z-1}{z+1}\) maps \(|z|=1\) onto the imaginary axis and \(|z|<1\) onto \(\operatorname{Re}w<0\).</p><details><summary>Answer</summary><p>\(z=e^{i\theta}\): \(w=\frac{e^{i\theta}-1}{e^{i\theta}+1}=i\tan\frac\theta2\) (purely imaginary). \(z=0\mapsto-1\), so the disc goes to the left half-plane.</p></details></div>
+<div class="ex"><p><b>P2.</b> Find the bilinear map taking \(0,1,\infty\) to \(-1,-i,1\).</p><details><summary>Answer</summary><p>\(w=\frac{z-i}{z+i}\) (Example 6).</p></details></div>
+<div class="ex"><p><b>P3.</b> Find the image of \(\operatorname{Im}z>1\) under \(w=1/z\).</p><details><summary>Answer</summary><p>The disc \(|w+\frac i2|<\frac12\). The line \(y=1\) goes to the circle through \(0\) with centre \(-\frac i2\); test \(z=2i\mapsto-\frac i2\) (centre), inside.</p></details></div>
+<div class="ex"><p><b>P4.</b> Image of the first quadrant under \(w=z^2\); image of the hyperbola \(xy=1\).</p><details><summary>Answer</summary><p>The upper half-plane; the line \(v=2\) (since \(v=2xy\)).</p></details></div>
+<div class="ex"><p><b>P5.</b> Image of the line \(y=x\) under \(w=1/z\).</p><details><summary>Answer</summary><p>\(z=t(1+i)\Rightarrow w=\frac{1-i}{2t}\): the line \(v=-u\).</p></details></div>
+<div class="ex"><p><b>P6.</b> Critical points of \(w=z^3-3z\) and of \(w=\cos z\).</p><details><summary>Answer</summary><p>\(\pm1\); for \(\cos z\): \(-\sin z=0\Rightarrow z=n\pi\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Map the upper half-plane onto the unit disc with \(2i\mapsto0\) and \(\infty\mapsto1\).</p><details><summary>Answer</summary><p>\(w=\frac{z-2i}{z+2i}\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Map \(\operatorname{Re}z>0\) onto \(|w|<1\) with \(1\mapsto0\).</p><details><summary>Answer</summary><p>\(w=\frac{z-1}{z+1}\) (\(|z-1|<|z+1|\iff\operatorname{Re}z>0\)).</p></details></div>
+<div class="ex"><p><b>P9.</b> Image of \(\operatorname{Re}z>\frac12\) under \(w=1/z\).</p><details><summary>Answer</summary><p>\(|w-1|<1\).</p></details></div>
+<div class="ex"><p><b>P10.</b> If \(f\) maps the unit disc into itself with \(f(0)=0\) and \(f(\frac12)=\frac12\), prove \(f(z)=z\).</p><details><summary>Answer</summary><p>Schwarz: \(|f(\frac12)|=\frac12\) equals \(|\frac12|\), so \(f(z)=e^{i\alpha}z\); \(f(\frac12)=\frac12\Rightarrow e^{i\alpha}=1\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Show four distinct points are concyclic iff their cross-ratio is real.</p><details><summary>Answer</summary><p>Theorem 5.</p></details></div>
+<div class="ex"><p><b>P12.</b> Show that \(w=z+\frac1z\) maps \(|z|>1\) onto \(\mathbb C\setminus[-2,2]\), and \(|z|=1\) onto \([-2,2]\).</p><details><summary>Answer</summary><p>\(z=e^{i\theta}\mapsto2\cos\theta\). For \(|z|=r>1\) the image is an ellipse with semi-axes \(r\pm\frac1r\); as \(r\) increases from \(1\) to \(\infty\) these ellipses fill the plane outside \([-2,2]\) once. Injectivity: \(z_1+\frac1{z_1}=z_2+\frac1{z_2}\Rightarrow(z_1-z_2)(1-\frac1{z_1z_2})=0\Rightarrow z_1z_2=1\), impossible for \(|z_1|,|z_2|>1\).</p></details></div>
+<div class="ex"><p><b>P13.</b> Fixed points and type of \(w=\frac{4z-1}{z+2}\).</p><details><summary>Answer</summary><p>\(z(z+2)=4z-1\Rightarrow z^2-2z+1=0\), \(z=1\) double. \(\sigma=\frac{(4+2)^2}{8+1}=4\): parabolic.</p></details></div>
+<div class="ex"><p><b>P14.</b> Find the image of the semi-infinite strip \(x>0,\ 0<y<\pi\) under \(w=e^z\).</p><details><summary>Answer</summary><p>\(|w|=e^x>1\), \(\arg w\in(0,\pi)\): the upper half-plane with the half-disc \(|w|\le1\) removed.</p></details></div>
+
+<h2>9. UPSC-Style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> Find the bilinear transformation that maps \(z=-1,0,1\) onto \(w=-1,-i,1\). (10 marks)</p>
+<details><summary>Solution</summary><p>Cross-ratio relation: \(\frac{(w+1)(-i-1)}{(w-1)(-i+1)}=\frac{(z+1)(0-1)}{(z-1)(0+1)}\). Left: \(\frac{-(1+i)}{1-i}=-i\), so \(-i\frac{w+1}{w-1}=-\frac{z+1}{z-1}\), \(\frac{w+1}{w-1}=\frac{z+1}{i(z-1)}=:s\). Then \(w=\frac{s+1}{s-1}=\frac{(z+1)+i(z-1)}{(z+1)-i(z-1)}=\frac{(1+i)z+(1-i)}{(1-i)z+(1+i)}\). Dividing by \((1-i)\): \(\frac{1+i}{1-i}=i\), \(\frac{1-i}{1-i}=1\), so numerator \(iz+1\), denominator \(z+i\). Thus \(w=\dfrac{iz+1}{z+i}\).</p>
+<p>Check: \(z=-1\): \(\frac{-i+1}{-1+i}=-1\) \(\checkmark\); \(z=0\): \(\frac1i=-i\) \(\checkmark\); \(z=1\): \(\frac{i+1}{1+i}=1\) \(\checkmark\).</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> Prove that a bilinear transformation maps circles (or lines) onto circles (or lines), and that it preserves the cross-ratio. (15 marks)</p>
+<details><summary>Solution</summary><p>Theorems 2, 3, 5.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Find the image of the region between the circles \(|z-1|=1\) and \(|z-2|=2\) under \(w=1/z\), and of the half-disc \(|z|<1,\operatorname{Im}z>0\) onto the unit disc by a suitable chain of maps. (8+12 marks)</p>
+<details><summary>Solution</summary><p>Example 9: strip \(\frac14<\operatorname{Re}w<\frac12\). Example 10: \(w=\frac{\eta-i}{\eta+i}\) with \(\eta=\left(\frac{1+z}{1-z}\right)^2\).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Show that the map \(w=z+\frac1z\) maps the circle \(|z|=r\ (r\ne1)\) onto an ellipse and discuss the case \(r=1\). Find the foci. (10 marks)</p>
+<details><summary>Solution</summary><p>\(z=re^{i\theta}\): \(u=(r+\frac1r)\cos\theta\), \(v=(r-\frac1r)\sin\theta\): ellipse \(\frac{u^2}{(r+1/r)^2}+\frac{v^2}{(r-1/r)^2}=1\). \(c^2=(r+\frac1r)^2-(r-\frac1r)^2=4\): foci \(\pm2\), independent of \(r\) (a confocal family). For \(r=1\): \(v=0\), \(u=2\cos\theta\): the segment \([-2,2]\) traversed twice.</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> State and prove Schwarz's lemma. Hence show that the only bijective analytic maps of the unit disc onto itself fixing \(0\) are rotations. (15 marks)</p>
+<details><summary>Solution</summary><p>Lemma and Theorem 7 above: for an automorphism \(f\) with \(f(0)=0\), Schwarz gives \(|f(z)|\le|z|\) and, applied to \(f^{-1}\), \(|z|\le|f(z)|\); so \(|f(z)|=|z|\) and \(f(z)=e^{i\alpha}z\).</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Show that \(w=\sin z\) maps the half-strip \(-\frac\pi2<x<\frac\pi2,y>0\) conformally onto the upper half-plane. (10 marks)</p>
+<details><summary>Solution</summary><p>Example 13. Conformality: \(\frac{dw}{dz}=\cos z\ne0\) in the open half-strip (zeros of \(\cos\) are real, \(\pm\frac\pi2\) on the boundary).</p></details></div>
+
+<div class="ex"><p><b>Q7.</b> Find the fixed points of \(w=\frac{2z-1}{z+2}\), classify it, and write it in normal form. (10 marks)</p>
+<details><summary>Solution</summary><p>\(z(z+2)=2z-1\Rightarrow z^2=-1\), \(z=\pm i\). \(\sigma=\frac{(2+2)^2}{4+1}=\frac{16}5\in[0,4)\): elliptic. Normal form: \(\frac{w-i}{w+i}=k\frac{z-i}{z+i}\) with \(k=\frac{a-cp}{a-cq}\) where \(p=i,q=-i\): \(k=\frac{2-i}{2+i}=\frac{(2-i)^2}{5}=\frac{3-4i}{5}\), \(|k|=1\) (rotation by \(\arg k\)). Check: \(k+\frac1k+2=\frac{3+4i}5+\frac{3-4i}5+2=\frac{16}5\) \(=\sigma\) \(\checkmark\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="17-residues-contour-integrals.html">&larr; Previous: 17. Residues and contour integrals</a> | <a href="index.html">Index</a> | <a href="19-lpp-graphical-simplex.html">Next: 19. LPP, graphical, simplex &rarr;</a></p>
+</body></html>

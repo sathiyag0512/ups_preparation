@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. Normal Subgroups, Quotient Groups, Homomorphisms, Isomorphism Theorems</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>2. Normal Subgroups, Quotient Groups, Homomorphisms and Isomorphism Theorems</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Normal subgroups and equivalent conditions; quotient (factor) groups; homomorphisms, kernel, image; isomorphism; Fundamental theorem of homomorphism (first isomorphism theorem); second and third isomorphism theorems; correspondence theorem; automorphisms and inner automorphisms; direct products; commutator subgroup.</p>
+<p><b>Prerequisites:</b> Chapter 1 (subgroups, cosets, Lagrange, cyclic groups).</p>
+<p><b>UPSC question style:</b> "Show that \(H\) is normal in \(G\) and identify \(G/H\)"; "State and prove the fundamental theorem of homomorphism"; "Prove \(G/Z(G)\cong\operatorname{Inn}(G)\)"; "Prove that \(G/Z\) cyclic implies \(G\) abelian"; "Find all homomorphisms \(\mathbb Z_m\to\mathbb Z_n\)"; "Show \(\mathbb Z_{12}/\langle 4\rangle\cong\mathbb Z_4\)"; "\(G/H\) abelian iff \(H\supseteq G'\)"; "Show that \(\mathbb R/\mathbb Z\) is isomorphic to the circle group".</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>In \(\mathbb Z\) we form \(\mathbb Z_n=\mathbb Z/n\mathbb Z\) by declaring multiples of \(n\) to be zero. We want to do the same in any group: collapse a subgroup \(H\) to the identity and get a smaller group \(G/H\) whose elements are cosets. This works only if left and right cosets agree: \(H\) must be <i>normal</i>. A homomorphism is a structure-preserving map; its kernel is a normal subgroup, and the first isomorphism theorem says every homomorphic image is a quotient. Thus "normal subgroup" and "kernel of a homomorphism" are the same concept.</p>
+
+<h2>2. Normal Subgroups</h2>
+<div class="def">
+<p>A subgroup \(N\le G\) is <b>normal</b>, written \(N\trianglelefteq G\), if \(gNg^{-1}\subseteq N\) for all \(g\in G\) (i.e. \(gng^{-1}\in N\) for all \(g\in G,n\in N\)).</p>
+<p>A group \(G\neq\{e\}\) is <b>simple</b> if its only normal subgroups are \(\{e\}\) and \(G\).</p>
+</div>
+
+<div class="thm"><p><b>Theorem 1 (equivalent conditions).</b> For \(N\le G\) the following are equivalent:
+(a) \(gNg^{-1}\subseteq N\) for all \(g\); (b) \(gNg^{-1}=N\) for all \(g\); (c) \(gN=Ng\) for all \(g\); (d) every left coset is a right coset; (e) \((aN)(bN)=abN\) for all \(a,b\), i.e. the product of two left cosets as subsets is a left coset.</p></div>
+<details open><summary>Proof</summary>
+<p>(a)\(\Rightarrow\)(b): from (a) applied to \(g^{-1}\): \(g^{-1}Ng\subseteq N\), so \(N\subseteq gNg^{-1}\). Together with (a), equality.</p>
+<p>(b)\(\Rightarrow\)(c): \(gNg^{-1}=N\Rightarrow gN=Ng\) (multiply on the right by \(g\)).</p>
+<p>(c)\(\Rightarrow\)(d): trivial. (d)\(\Rightarrow\)(c): if \(gN=Hx\)-type, i.e. \(gN=Nx\) for some \(x\), then \(g=ge\in Nx\) so \(Nx=Ng\). Hence \(gN=Ng\).</p>
+<p>(c)\(\Rightarrow\)(e): \((aN)(bN)=a(Nb)N=a(bN)N=abNN=abN\) since \(NN=N\).</p>
+<p>(e)\(\Rightarrow\)(a): for \(n\in N\), \(g n g^{-1}=(gn)(g^{-1}e)\in(gN)(g^{-1}N)=gg^{-1}N=N\). \(\square\)</p></details>
+
+<h3>Examples of normal subgroups</h3>
+<ul>
+<li>\(\{e\}\) and \(G\); every subgroup of an abelian group.</li>
+<li>The centre \(Z(G)\): \(gzg^{-1}=z\).</li>
+<li>Any subgroup of index 2 (Chapter 1, Ex. 12). E.g. \(A_n\trianglelefteq S_n\), \(\langle r\rangle\trianglelefteq D_n\).</li>
+<li>\(SL_n(\mathbb R)\trianglelefteq GL_n(\mathbb R)\): \(\det(gAg^{-1})=\det A=1\).</li>
+<li>\(\ker\varphi\) for any homomorphism \(\varphi\) (Theorem 5).</li>
+<li>The Klein group \(V_4=\{e,(12)(34),(13)(24),(14)(23)\}\trianglelefteq A_4\) (and \(S_4\)): conjugation permutes the three double transpositions (conjugation preserves cycle type).</li>
+<li>Commutator subgroup \(G'=\langle aba^{-1}b^{-1}\rangle\): conjugate of a commutator is a commutator.</li>
+</ul>
+<div class="note"><p><b>Non-example.</b> \(H=\{e,(12)\}\) in \(S_3\) is not normal: \((13)(12)(13)^{-1}=(32)=(23)\notin H\). Normality is not transitive: \(\{e,(12)(34)\}\trianglelefteq V_4\trianglelefteq A_4\), but \(\{e,(12)(34)\}\) is not normal in \(A_4\) (conjugating by \((123)\) gives \((23)(14)\), not in it). The intersection of normal subgroups is normal; the product \(NM\) of normal subgroups is normal.</p></div>
+
+<h2>3. Quotient Groups</h2>
+<div class="thm"><p><b>Theorem 2.</b> If \(N\trianglelefteq G\), the set \(G/N=\{aN:a\in G\}\) of left cosets is a group under \((aN)(bN)=abN\), of order \([G:N]\), with identity \(N\) and \((aN)^{-1}=a^{-1}N\). The map \(\pi:G\to G/N\), \(a\mapsto aN\) is a surjective homomorphism with kernel \(N\) (the <b>natural projection</b>).</p></div>
+<details open><summary>Proof</summary>
+<p><i>Well-defined:</i> if \(aN=a'N\) and \(bN=b'N\), then \(a'=an_1\), \(b'=bn_2\) and \(a'b'=an_1bn_2=ab(b^{-1}n_1b)n_2\in abN\) since \(b^{-1}n_1b\in N\) by normality. So \(a'b'N=abN\).</p>
+<p><i>Group axioms:</i> associativity \((aN\,bN)cN=abcN=aN(bN\,cN)\); identity \(eN=N\): \(N\cdot aN=aN\); inverse \(a^{-1}N\). Homomorphism and kernel: \(\pi(a)=N\iff a\in N\). \(\square\)</p></details>
+
+<div class="note"><p>The condition of normality is exactly what makes multiplication well defined. In \(S_3\) with \(H=\{e,(12)\}\), cosets \(aH\) do not multiply well.</p></div>
+
+<h2>4. Homomorphisms</h2>
+<div class="def"><p>A map \(\varphi:G\to G'\) between groups is a <b>homomorphism</b> if \(\varphi(ab)=\varphi(a)\varphi(b)\) for all \(a,b\). Its <b>kernel</b> is \(\ker\varphi=\{a:\varphi(a)=e'\}\), its <b>image</b> \(\operatorname{im}\varphi=\varphi(G)\). An <b>isomorphism</b> is a bijective homomorphism (\(G\cong G'\)); an <b>automorphism</b> is an isomorphism \(G\to G\); \(\operatorname{Aut}(G)\) denotes the group of automorphisms under composition. An <b>endomorphism</b> is a homomorphism \(G\to G\).</p></div>
+
+<div class="thm"><p><b>Theorem 3 (basic properties).</b> Let \(\varphi:G\to G'\) be a homomorphism. Then (i) \(\varphi(e)=e'\); (ii) \(\varphi(a^{-1})=\varphi(a)^{-1}\); (iii) \(\varphi(a^n)=\varphi(a)^n\); (iv) \(o(\varphi(a))\) divides \(o(a)\); (v) if \(H\le G\) then \(\varphi(H)\le G'\); if \(H'\le G'\) then \(\varphi^{-1}(H')\le G\); if \(H'\trianglelefteq G'\) then \(\varphi^{-1}(H')\trianglelefteq G\); if \(\varphi\) is onto and \(H\trianglelefteq G\) then \(\varphi(H)\trianglelefteq G'\); (vi) \(\ker\varphi\trianglelefteq G\); (vii) \(\varphi\) injective iff \(\ker\varphi=\{e\}\); (viii) \(\varphi(a)=\varphi(b)\iff a\ker\varphi=b\ker\varphi\).</p></div>
+<details><summary>Proof</summary>
+<p>(i) \(\varphi(e)=\varphi(ee)=\varphi(e)\varphi(e)\); cancel. (ii) \(\varphi(a)\varphi(a^{-1})=\varphi(e)=e'\). (iii) induction. (iv) \(\varphi(a)^{o(a)}=\varphi(a^{o(a)})=e'\).</p>
+<p>(v) Images/preimages of subgroups: use one-step test with (ii). For \(H'\trianglelefteq G'\), \(g\in G\), \(x\in\varphi^{-1}(H')\): \(\varphi(gxg^{-1})=\varphi(g)\varphi(x)\varphi(g)^{-1}\in H'\). If \(\varphi\) onto and \(H\trianglelefteq G\): any \(y\in G'\) is \(\varphi(g)\), and \(y\varphi(h)y^{-1}=\varphi(ghg^{-1})\in\varphi(H)\).</p>
+<p>(vi) Apply (v) to \(H'=\{e'\}\). (vii) \(\varphi(a)=\varphi(b)\iff\varphi(ab^{-1})=e'\iff ab^{-1}\in\ker\varphi\); so injective iff \(\ker=\{e\}\). (viii) same equivalence: \(ab^{-1}\in K\iff a\in Kb=bK\). \(\square\)</p></details>
+
+<h3>Standard homomorphisms</h3>
+<ul>
+<li>\(\det:GL_n(\mathbb R)\to\mathbb R^\times\), onto, kernel \(SL_n(\mathbb R)\).</li>
+<li>\(\exp:(\mathbb R,+)\to(\mathbb R_{>0},\cdot)\): isomorphism.</li>
+<li>\(\mathbb Z\to\mathbb Z_n\), \(k\mapsto k\bmod n\): kernel \(n\mathbb Z\).</li>
+<li>\(\operatorname{sgn}:S_n\to\{\pm1\}\), kernel \(A_n\).</li>
+<li>\(\mathbb R\to S^1\), \(t\mapsto e^{2\pi it}\): kernel \(\mathbb Z\).</li>
+<li>Conjugation \(c_g:G\to G\), \(x\mapsto gxg^{-1}\): an automorphism (<b>inner automorphism</b>).</li>
+<li>\(\mathbb C^\times\to\mathbb R_{>0}\), \(z\mapsto|z|\), kernel \(S^1\).</li>
+</ul>
+
+<h2>5. The Isomorphism Theorems</h2>
+<div class="thm"><p><b>Theorem 4 (Fundamental Theorem of Homomorphism, First Isomorphism Theorem).</b> Let \(\varphi:G\to G'\) be a homomorphism with kernel \(K\). Then \(G/K\cong\varphi(G)\) via \(\bar\varphi(aK)=\varphi(a)\). In particular if \(\varphi\) is onto, \(G/\ker\varphi\cong G'\); and \(|\varphi(G)|=[G:K]\).</p></div>
+<details open><summary>Proof</summary>
+<p><i>Well-defined and injective:</i> by Theorem 3(viii), \(aK=bK\iff\varphi(a)=\varphi(b)\); the "\(\Rightarrow\)" gives well-definedness, "\(\Leftarrow\)" injectivity. <i>Homomorphism:</i> \(\bar\varphi(aKbK)=\bar\varphi(abK)=\varphi(ab)=\varphi(a)\varphi(b)\). <i>Onto \(\varphi(G)\):</i> by definition of image. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 5 (Kernels are exactly normal subgroups).</b> \(N\le G\) is normal iff \(N=\ker\varphi\) for some homomorphism \(\varphi\). (\(\Leftarrow\): Theorem 3(vi); \(\Rightarrow\): \(\pi:G\to G/N\).)</p></div>
+
+<div class="thm"><p><b>Theorem 6 (Second Isomorphism Theorem / Diamond).</b> If \(H\le G\) and \(N\trianglelefteq G\), then \(HN\le G\), \(N\trianglelefteq HN\), \(H\cap N\trianglelefteq H\), and \(HN/N\cong H/(H\cap N)\).</p></div>
+<details><summary>Proof</summary>
+<p>\(HN=NH\) since \(N\) is normal, so \(HN\le G\) (Ch.1 Thm 7d); \(N\) is normal in \(HN\) as it is normal in \(G\). Define \(\varphi:H\to HN/N\), \(h\mapsto hN\). Homomorphism (restriction of \(\pi\)). Onto: \(hnN=hN\). Kernel: \(hN=N\iff h\in N\iff h\in H\cap N\). Apply Theorem 4. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 7 (Third Isomorphism Theorem).</b> If \(N\trianglelefteq G\), \(M\trianglelefteq G\) and \(N\subseteq M\), then \(M/N\trianglelefteq G/N\) and \((G/N)/(M/N)\cong G/M\).</p></div>
+<details><summary>Proof</summary>
+<p>Define \(\varphi:G/N\to G/M\), \(aN\mapsto aM\). Well-defined: \(aN=bN\Rightarrow a^{-1}b\in N\subseteq M\Rightarrow aM=bM\). Homomorphism, onto. Kernel: \(aM=M\iff a\in M\), so \(\ker\varphi=\{aN:a\in M\}=M/N\). By Theorem 4. \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 8 (Correspondence theorem).</b> Let \(N\trianglelefteq G\). Then \(H\mapsto H/N\) is a bijection between subgroups of \(G\) containing \(N\) and subgroups of \(G/N\); normal subgroups correspond to normal subgroups, and \([G:H]=[G/N:H/N]\).</p></div>
+<details><summary>Proof</summary>
+<p>Map: \(H\mapsto\pi(H)=H/N\). Inverse: \(\bar H\mapsto\pi^{-1}(\bar H)\), a subgroup containing \(N=\ker\pi\) (Theorem 3(v)). Composition: \(\pi(\pi^{-1}(\bar H))=\bar H\) since \(\pi\) is onto; \(\pi^{-1}(\pi(H))=HN=H\) when \(N\subseteq H\). Normality is preserved by Theorem 3(v) in both directions (for \(\pi^{-1}\) of a normal subgroup, and \(\pi\) of a normal subgroup as \(\pi\) is onto). Index: cosets \(aH\leftrightarrow(aN)(H/N)\). \(\square\)</p></details>
+
+<h2>6. Automorphisms, Inner Automorphisms, Centre</h2>
+<div class="thm"><p><b>Theorem 9.</b> (i) \(\operatorname{Inn}(G)=\{c_g\}\trianglelefteq\operatorname{Aut}(G)\), and \(G/Z(G)\cong\operatorname{Inn}(G)\). (ii) \(\operatorname{Aut}(\mathbb Z_n)\cong U(n)\), of order \(\varphi(n)\). (iii) If \(G/Z(G)\) is cyclic, \(G\) is abelian.</p></div>
+<details open><summary>Proof</summary>
+<p>(i) \(c_g\) is a homomorphism: \(c_g(xy)=gxyg^{-1}=(gxg^{-1})(gyg^{-1})\), bijective with inverse \(c_{g^{-1}}\). The map \(\Phi:G\to\operatorname{Aut}(G)\), \(g\mapsto c_g\), is a homomorphism since \(c_gc_h=c_{gh}\). Kernel: \(c_g=\mathrm{id}\iff gxg^{-1}=x\ \forall x\iff g\in Z(G)\). Image is \(\operatorname{Inn}(G)\). Theorem 4 gives \(G/Z\cong\operatorname{Inn}(G)\). Normality: for \(\alpha\in\operatorname{Aut}(G)\), \(\alpha c_g\alpha^{-1}(x)=\alpha(g\alpha^{-1}(x)g^{-1})=\alpha(g)x\alpha(g)^{-1}=c_{\alpha(g)}(x)\).</p>
+<p>(ii) An automorphism \(\alpha\) of \(\mathbb Z_n\) is determined by \(\alpha(1)=u\), and must send the generator 1 to a generator, so \(\gcd(u,n)=1\); conversely \(x\mapsto ux\) is an automorphism for such \(u\). \(\alpha_u\alpha_v=\alpha_{uv}\), so \(u\mapsto\alpha_u\) is an isomorphism \(U(n)\to\operatorname{Aut}(\mathbb Z_n)\).</p>
+<p>(iii) Chapter 1, Q5 (\(G=\bigcup g^iZ\), elements commute). \(\square\)</p></details>
+
+<div class="thm"><p><b>Theorem 10 (Commutator subgroup).</b> Let \(G'\) be generated by all commutators \([a,b]=aba^{-1}b^{-1}\). Then \(G'\trianglelefteq G\); \(G/G'\) is abelian; and for \(N\trianglelefteq G\): \(G/N\) is abelian iff \(G'\subseteq N\).</p></div>
+<details><summary>Proof</summary>
+<p>\(g[a,b]g^{-1}=[gag^{-1},gbg^{-1}]\), so conjugates of generators are generators; \(G'\) is normal. In \(G/N\): \(aNbN=bNaN\iff\) \(abN=baN\iff(ba)^{-1}(ab)=a^{-1}b^{-1}ab=[a^{-1},b^{-1}]\in N\). As \(a,b\) range over \(G\), these range over all commutators. So \(G/N\) abelian \(\iff\) all commutators lie in \(N\iff G'\subseteq N\). Taking \(N=G'\) shows \(G/G'\) is abelian. \(\square\)</p></details>
+
+<h2>7. Direct Products</h2>
+<div class="def"><p>For groups \(G,H\), \(G\times H\) with componentwise operation \((g,h)(g',h')=(gg',hh')\). \(o(g,h)=\operatorname{lcm}(o(g),o(h))\). \(G\times\{e\}\) and \(\{e\}\times H\) are normal, with \((G\times H)/(G\times\{e\})\cong H\).</p></div>
+<div class="thm"><p><b>Theorem 11.</b> \(\mathbb Z_m\times\mathbb Z_n\) is cyclic iff \(\gcd(m,n)=1\), and then \(\cong\mathbb Z_{mn}\) (Chinese remainder). More generally if \(\gcd(m,n)=1\) then \(U(mn)\cong U(m)\times U(n)\).</p></div>
+<details><summary>Proof</summary>
+<p>If \(\gcd=1\): \((1,1)\) has order \(\operatorname{lcm}(m,n)=mn=|G|\), so it generates. If \(d=\gcd>1\): every element has order dividing \(\operatorname{lcm}(m,n)=mn/d<mn\), so none generates. \(\square\)</p></details>
+
+<h2>8. Solved Examples</h2>
+
+<div class="ex"><p><b>Example 1 (easy).</b> Show that \(\mathbb Z/n\mathbb Z\) is cyclic of order \(n\).</p><details><summary>Solution</summary><p>\(n\mathbb Z\trianglelefteq\mathbb Z\) (abelian). Cosets \(k+n\mathbb Z\), \(k=0,\dots,n-1\), distinct by division algorithm. \(1+n\mathbb Z\) generates: \(k(1+n\mathbb Z)=k+n\mathbb Z\). So \(\mathbb Z/n\mathbb Z\cong\mathbb Z_n\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Show \(H=\{e,(12)\}\) is not normal in \(S_3\), but \(A_3\) is. Find \(S_3/A_3\).</p><details><summary>Solution</summary><p>\((13)(12)(13)=(23)\notin H\). \(A_3\) has index 2, hence normal; \(S_3/A_3\cong\mathbb Z_2\) (the only group of order 2), with cosets \(A_3\) and \((12)A_3\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Prove \(GL_n(\mathbb R)/SL_n(\mathbb R)\cong\mathbb R^\times\).</p><details><summary>Solution</summary><p>\(\det:GL_n(\mathbb R)\to\mathbb R^\times\) is a homomorphism (\(\det AB=\det A\det B\)), onto (for \(c\ne0\) take \(\operatorname{diag}(c,1,\dots,1)\)), with kernel \(SL_n\). Apply Theorem 4. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Show \(\mathbb R/\mathbb Z\cong S^1=\{z\in\mathbb C:|z|=1\}\).</p><details><summary>Solution</summary><p>\(\varphi(t)=e^{2\pi it}\) is a homomorphism \((\mathbb R,+)\to(S^1,\cdot)\) since \(e^{2\pi i(s+t)}=e^{2\pi is}e^{2\pi it}\). Onto: every unit complex number is \(e^{i\theta}\). Kernel: \(e^{2\pi it}=1\iff t\in\mathbb Z\). Theorem 4. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Prove \(\mathbb Z_{12}/\langle\bar4\rangle\cong\mathbb Z_4\).</p><details><summary>Solution</summary><p>\(\langle4\rangle=\{0,4,8\}\), order 3, so the quotient has order 4. The element \(\bar1+\langle4\rangle\) has order: \(k\cdot1\in\langle4\rangle\iff k\in\{0,4,8\}+12\mathbb Z\iff4\mid k\); so order 4. A group of order 4 with an element of order 4 is \(\mathbb Z_4\). Alternatively use \(\varphi:\mathbb Z_{12}\to\mathbb Z_4\), \(k\mapsto k\bmod4\) (well-defined as \(4\mid12\)), onto, kernel \(\{0,4,8\}\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Show \(A_4/V_4\cong\mathbb Z_3\), where \(V_4\) is the Klein group inside \(A_4\).</p><details><summary>Solution</summary><p>\(V_4\trianglelefteq A_4\) as shown above, and \(|A_4/V_4|=12/4=3\); a group of prime order is cyclic \(\cong\mathbb Z_3\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Determine all homomorphisms \(\mathbb Z_m\to\mathbb Z_n\). In particular count them when \(m=12,n=18\).</p><details><summary>Solution</summary><p>\(\varphi\) is determined by \(\varphi(1)=x\), and \(x\) must satisfy \(m\cdot x\equiv0\pmod n\) so that \(\varphi(m\cdot1)=\varphi(0)=0\). Conversely each such \(x\) gives a homomorphism \(k\mapsto kx\). The solutions \(x\in\mathbb Z_n\) of \(mx\equiv0\pmod n\) are the multiples of \(n/\gcd(m,n)\), so there are exactly \(\gcd(m,n)\) homomorphisms. For \(m=12,n=18\): \(\gcd=6\); \(x\in\{0,3,6,9,12,15\}\). (Check \(12\cdot3=36\equiv0\pmod{18}\).) \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Is there a surjective homomorphism \(\mathbb Z_{12}\to\mathbb Z_5\)? Is \(\mathbb Z_8\cong\mathbb Z_2\times\mathbb Z_4\)?</p><details><summary>Solution</summary><p>No to the first: image order \(5\) would divide 12 (\(|\varphi(G)|=[G:\ker]\) divides \(|G|\)). No to the second: \(\mathbb Z_2\times\mathbb Z_4\) has no element of order 8 (max order lcm\((2,4)=4\)), so it is not cyclic. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Show that \(\mathbb Z\times\mathbb Z\) and \(\mathbb Z\) are not isomorphic; and \(\mathbb Q\) and \(\mathbb Z\) are not isomorphic.</p><details><summary>Solution</summary><p>\(\mathbb Z\) is cyclic; \(\mathbb Z^2\) is not: if \((a,b)\) generated it, then the first-coordinate and second-coordinate maps would show \((1,0)=k(a,b)\), \((0,1)=l(a,b)\), so \(ka=1\), \(lb=1\), \(kb=0\Rightarrow b=0\), contradicting \(lb=1\). \(\mathbb Q\) is not cyclic (Ch.1, P8). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Find \(Z(Q_8)\), \(Q_8/Z(Q_8)\), and \(Q_8'\).</p><details><summary>Solution</summary><p>\(Q_8=\{\pm1,\pm i,\pm j,\pm k\}\), \(ij=k=-ji\). \(i,j,k\) do not commute with each other, so \(Z=\{\pm1\}\). \(|Q_8/Z|=4\) and every element squares to \(\pm1\in Z\), so every non-identity element of the quotient has order 2: it is the Klein group \(V\). Commutator: \(iji^{-1}j^{-1}=(ij)\,((-i)(-j))=k\cdot k=-1\). So \(-1\in Q_8'\); since \(Q_8/\{\pm1\}\) is abelian, \(Q_8'\subseteq\{\pm1\}\); hence \(Q_8'=\{\pm1\}\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Let \(N\trianglelefteq G\), \(|N|=m\), \(|G/N|=n\) with \(\gcd(m,n)=1\). Show \(N\) is the only subgroup of order \(m\). (Hint: consider \(HN/N\).)</p><details><summary>Solution</summary><p>Let \(|H|=m\). Then \(HN/N\cong H/(H\cap N)\) has order dividing \(m\) (second theorem) and also is a subgroup of \(G/N\), so its order divides \(n\). Since \(\gcd(m,n)=1\) it has order 1, i.e. \(H\subseteq N\); then \(|H|=|N|\) gives \(H=N\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 12 (UPSC level).</b> Prove that every homomorphic image of a cyclic group is cyclic, and that for \(d\mid n\), \(\mathbb Z_n/\langle d\rangle\cong\mathbb Z_d\).</p><details><summary>Solution</summary><p>If \(G=\langle a\rangle\) and \(\varphi:G\to G'\) is onto, every element of \(G'\) is \(\varphi(a^k)=\varphi(a)^k\), so \(G'=\langle\varphi(a)\rangle\). For the quotient: \(k\mapsto k\bmod d\) is a well-defined (as \(d\mid n\)) onto homomorphism \(\mathbb Z_n\to\mathbb Z_d\) with kernel \(\{k:d\mid k\}=\langle d\rangle\); apply Theorem 4. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Prove: \(\operatorname{Aut}(\mathbb Z_{10})\cong\mathbb Z_4\) and \(\operatorname{Aut}(\mathbb Z_8)\cong V_4\).</p><details><summary>Solution</summary><p>\(\operatorname{Aut}(\mathbb Z_n)\cong U(n)\). \(U(10)=\{1,3,7,9\}\): \(3^2=9,3^3=27\equiv7,3^4=81\equiv1\), so \(3\) has order 4, cyclic \(\cong\mathbb Z_4\). \(U(8)=\{1,3,5,7\}\): each square is 1, so it is Klein (Ch.1, P10). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Prove that a normal subgroup \(N\) of order 2 in a group \(G\) lies in the centre \(Z(G)\).</p><details><summary>Solution</summary><p>\(N=\{e,x\}\). For \(g\in G\), \(gxg^{-1}\in N\) and \(\ne e\), so \(gxg^{-1}=x\); hence \(gx=xg\). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> If \(G\) has exactly one subgroup \(H\) of a given finite order, prove \(H\trianglelefteq G\).</p><details><summary>Solution</summary><p>For any \(g\), \(gHg^{-1}\) is a subgroup of the same order (conjugation \(c_g\) is a bijection and homomorphism). By uniqueness \(gHg^{-1}=H\). \(\square\)</p></details></div>
+
+
+<div class="ex"><p><b>Example 16.</b> Determine all homomorphic images of \(S_3\) (up to isomorphism).</p><details><summary>Solution</summary><p>Images are \(S_3/N\) for \(N\trianglelefteq S_3\). The normal subgroups of \(S_3\) are \(\{e\}\), \(A_3\), \(S_3\) (a normal subgroup is a union of conjugacy classes \(\{e\},\{3\text{ transpositions}\},\{2\text{ 3-cycles}\}\) with order dividing 6: \(1,\ 1+2=3,\ 6\); \(1+3=4\) does not divide 6). Images: \(S_3\), \(\mathbb Z_2\), trivial. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> Let \(\varphi:D_4\to\mathbb Z_2\) be defined by \(\varphi(r^is^j)=\bar j\). Verify it is a homomorphism and find the kernel. Hence find three normal subgroups of index 2 in \(D_4\).</p><details><summary>Solution</summary><p>Every element is uniquely \(r^is^j\) (\(0\le i\le3,\ j\in\{0,1\}\)); \(\varphi\) counts the number of reflections mod 2. Using \(sr=r^{-1}s\), \((r^is^j)(r^ks^l)=r^{i+(-1)^jk}s^{j+l}\), so \(\varphi\) of the product is \(\overline{j+l}\): homomorphism. Kernel \(\langle r\rangle=\{e,r,r^2,r^3\}\). The other two index-2 subgroups \(\{e,r^2,s,sr^2\}\) and \(\{e,r^2,sr,sr^3\}\) (Klein groups) are kernels of the two other non-trivial homomorphisms \(D_4\to\mathbb Z_2\) (each is of index 2, hence normal). \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 18.</b> Prove \((\mathbb Z_4\times\mathbb Z_2)/\langle(2,0)\rangle\cong\mathbb Z_2\times\mathbb Z_2\) and \((\mathbb Z_4\times\mathbb Z_2)/\langle(0,1)\rangle\cong\mathbb Z_4\).</p><details><summary>Solution</summary><p>First: \(\varphi(a,b)=(a\bmod2,b)\) is an onto homomorphism \(\mathbb Z_4\times\mathbb Z_2\to\mathbb Z_2\times\mathbb Z_2\) (well-defined as \(2\mid4\)), kernel \(\{(0,0),(2,0)\}\). Second: \(\psi(a,b)=a\) is onto \(\mathbb Z_4\), kernel \(\{(0,0),(0,1)\}\). Theorem 4. \(\square\)</p></details></div>
+
+<div class="ex"><p><b>Example 19.</b> Let \(\varphi:G\to H\) be a homomorphism, \(|G|=24\), \(|\ker\varphi|=4\). Find \(|\varphi(G)|\), and if \(g\in G\) has order 8, what can \(o(\varphi(g))\) be?</p><details><summary>Solution</summary><p>\(|\varphi(G)|=24/4=6\). \(o(\varphi(g))\) divides 8 and divides 6 (order of an element of the image group of order 6), so it divides \(\gcd(8,6)=2\): it is 1 or 2. In fact \(o(\varphi(g))=o(g)/|\langle g\rangle\cap\ker\varphi|\) hence \(\ge8/4=2\); so it equals 2. \(\square\)</p></details></div>
+
+<h2>8a. Simple Groups and Composition Series (overview)</h2>
+<div class="def"><p>A <b>composition series</b> of a finite group \(G\) is a chain \(G=G_0\trianglerighteq G_1\trianglerighteq\cdots\trianglerighteq G_k=\{e\}\) with each \(G_i/G_{i+1}\) simple. By the Jordan-H&ouml;lder theorem the multiset of factors is independent of the series. An abelian group is simple iff it is \(\mathbb Z_p\); \(G\) is <b>solvable</b> if all composition factors are cyclic of prime order (equivalently, the derived series \(G\supseteq G'\supseteq G''\supseteq\cdots\) reaches \(\{e\}\)).</p></div>
+<div class="ex"><p><b>Example 20.</b> Find a composition series of \(S_4\) and of \(\mathbb Z_{12}\).</p><details><summary>Solution</summary><p>\(S_4\trianglerighteq A_4\trianglerighteq V_4\trianglerighteq\{e\}\) with factors \(\mathbb Z_2,\mathbb Z_3,\) and \(V_4\) is not simple; refine \(V_4\trianglerighteq\{e,(12)(34)\}\trianglerighteq\{e\}\) (any subgroup of an abelian group is normal). Factors \(\mathbb Z_2,\mathbb Z_3,\mathbb Z_2,\mathbb Z_2\): \(S_4\) is solvable. \(\mathbb Z_{12}\supset\langle2\rangle\supset\langle4\rangle\supset\{0\}\) with factors \(\mathbb Z_2,\mathbb Z_2,\mathbb Z_3\) (order of \(\langle2\rangle\) is 6, \(\langle4\rangle\) is 3). A different series \(\mathbb Z_{12}\supset\langle3\rangle\supset\langle6\rangle\supset\{0\}\) has factors \(\mathbb Z_3,\mathbb Z_2,\mathbb Z_2\): same multiset, as Jordan-H&ouml;lder predicts. \(\square\)</p></details></div>
+
+<h2>9. Common Mistakes and Tricks</h2>
+<ul>
+<li>Normal means \(gng^{-1}\in N\) for all \(g\in G\), not merely for \(g\in N\) and not "elements commute".</li>
+<li>Normality is not transitive. But characteristic subgroups of normal subgroups are normal.</li>
+<li>To show \(G/N\cong H\): construct a surjection \(G\to H\) with kernel \(N\). Verify well-definedness, onto, kernel.</li>
+<li>Order of \(\varphi(a)\) divides both \(o(a)\) and \(|G'|\); use to rule out homomorphisms.</li>
+<li>Count homomorphisms from a cyclic group by images of the generator: need \(\varphi(g)^{o(g)}=e\).</li>
+<li>\(G/N\) abelian does not mean \(G\) abelian (\(S_3/A_3\)).</li>
+<li>If \(G/Z\) is cyclic then \(G\) is abelian; therefore \(G/Z\) can never be cyclic nontrivial; e.g. \(G/Z\) is never of prime order.</li>
+<li>Isomorphism invariants: order, abelian-ness, number of elements of each order, cyclicity, centre size.</li>
+<li>\(\operatorname{lcm}\) rule: \(o(g,h)=\operatorname{lcm}(o(g),o(h))\); \(\mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}\) iff coprime.</li>
+</ul>
+
+<h2>10. Formula and Summary Sheet</h2>
+<div class="box"><ul>
+<li>\(N\trianglelefteq G\iff gNg^{-1}=N\ \forall g\iff gN=Ng\ \forall g\). Index 2 \(\Rightarrow\) normal. Kernels = normal subgroups.</li>
+<li>\(|G/N|=|G|/|N|\); \((aN)(bN)=abN\).</li>
+<li>First: \(G/\ker\varphi\cong\operatorname{im}\varphi\). Second: \(HN/N\cong H/(H\cap N)\). Third: \((G/N)/(M/N)\cong G/M\).</li>
+<li>\(G/Z(G)\cong\operatorname{Inn}(G)\); \(G/Z\) cyclic \(\Rightarrow\) abelian; \(\operatorname{Aut}(\mathbb Z_n)\cong U(n)\).</li>
+<li>\(G/G'\) is the largest abelian quotient; \(G/N\) abelian \(\iff G'\le N\).</li>
+<li>\(|\operatorname{Hom}(\mathbb Z_m,\mathbb Z_n)|=\gcd(m,n)\).</li>
+<li>\(\varphi\) injective \(\iff\ker\varphi=\{e\}\); \(|\operatorname{im}\varphi|\) divides \(|G|\) and \(|G'|\).</li>
+<li>\(\mathbb Z_m\times\mathbb Z_n\cong\mathbb Z_{mn}\iff\gcd(m,n)=1\).</li>
+</ul></div>
+
+<h2>11. Practice Problems</h2>
+<div class="ex"><p><b>P1.</b> Show \(A_n\trianglelefteq S_n\) and find \(S_n/A_n\).</p><details><summary>Answer</summary><p>\(A_n=\ker(\operatorname{sgn}:S_n\to\{\pm1\})\); sgn is onto for \(n\ge2\); \(S_n/A_n\cong\mathbb Z_2\).</p></details></div>
+<div class="ex"><p><b>P2.</b> Find the kernel and image of \(\varphi:\mathbb Z\to\mathbb Z_{12}\), \(\varphi(x)=\overline{8x}\). Identify \(\mathbb Z/\ker\varphi\).</p><details><summary>Answer</summary><p>\(8x\equiv0\pmod{12}\iff3\mid2x\iff3\mid x\). Kernel \(3\mathbb Z\). Image \(\langle8\rangle=\{0,8,4\}\). \(\mathbb Z/3\mathbb Z\cong\mathbb Z_3\cong\langle8\rangle\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Count homomorphisms \(\mathbb Z_{20}\to\mathbb Z_{30}\); how many are injective?</p><details><summary>Answer</summary><p>\(\gcd=10\). Injective means image of order 20, but 20 does not divide 30: none.</p></details></div>
+<div class="ex"><p><b>P4.</b> Show that \(\mathbb C^\times/S^1\cong\mathbb R_{>0}\).</p><details><summary>Answer</summary><p>\(z\mapsto|z|\) onto, kernel \(S^1\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Prove the intersection of two normal subgroups is normal and \(NM\) is a normal subgroup.</p><details><summary>Answer</summary><p>\(g(N\cap M)g^{-1}\subseteq N\cap M\). \(NM=MN\) subgroup; \(g(nm)g^{-1}=(gng^{-1})(gmg^{-1})\in NM\).</p></details></div>
+<div class="ex"><p><b>P6.</b> If \(N\trianglelefteq G\), \(G/N\) has order \(n\), prove \(g^n\in N\) for all \(g\in G\).</p><details><summary>Answer</summary><p>\((gN)^n=N\) by Lagrange in \(G/N\), i.e. \(g^nN=N\).</p></details></div>
+<div class="ex"><p><b>P7.</b> Show \(\operatorname{Inn}(G)\) cannot be a non-trivial cyclic group.</p><details><summary>Answer</summary><p>\(\operatorname{Inn}(G)\cong G/Z\); if cyclic, \(G\) is abelian so \(Z=G\) and \(\operatorname{Inn}(G)\) is trivial.</p></details></div>
+<div class="ex"><p><b>P8.</b> Let \(\varphi:G\to H\) be a homomorphism, \(|G|=15\), \(|H|=8\). Prove \(\varphi\) is trivial.</p><details><summary>Answer</summary><p>\(|\operatorname{im}\varphi|\) divides \(\gcd(15,8)=1\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Show that \(\mathbb Z_6\not\cong S_3\) and \(\mathbb Z_4\not\cong\mathbb Z_2\times\mathbb Z_2\).</p><details><summary>Answer</summary><p>\(S_3\) non-abelian; \(\mathbb Z_4\) has an element of order 4, the Klein group does not.</p></details></div>
+<div class="ex"><p><b>P10.</b> Find \(Z(S_3)\), \(Z(D_4)\) and \(D_4/Z(D_4)\).</p><details><summary>Answer</summary><p>\(Z(S_3)=\{e\}\); \(Z(D_4)=\{e,r^2\}\); quotient has order 4, every element squares into \(Z\) so it is Klein.</p></details></div>
+<div class="ex"><p><b>P11.</b> Show a subgroup \(H\) of index 2 contains all squares and the commutator subgroup \(G'\).</p><details><summary>Answer</summary><p>\(G/H\cong\mathbb Z_2\) is abelian so \(G'\subseteq H\) (Thm 10); \(g^2H=(gH)^2=H\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Show \(\mathbb Z_{mn}/\langle m\rangle\cong\mathbb Z_m\) and identify \(\mathbb Z_{24}/\langle6\rangle\).</p><details><summary>Answer</summary><p>\(k\mapsto k\bmod m\) well-defined, kernel \(\langle m\rangle\). \(\langle6\rangle\) has order 4, quotient \(\cong\mathbb Z_6\).</p></details></div>
+<div class="ex"><p><b>P13.</b> Compute \(S_3'\) and \(S_3/S_3'\).</p><details><summary>Answer</summary><p>\(S_3/A_3\) is abelian so \(S_3'\subseteq A_3\); \(S_3'\neq\{e\}\) as \(S_3\) is non-abelian, and \(|A_3|=3\) is prime, so \(S_3'=A_3\) and \(S_3/S_3'\cong\mathbb Z_2\).</p></details></div>
+
+<div class="ex"><p><b>P14.</b> Show that \(\mathbb Z_{30}/\langle5\rangle\cong\mathbb Z_5\) and find all homomorphisms \(\mathbb Z_{30}\to\mathbb Z_{12}\) that are onto \(\langle3\rangle\).</p><details><summary>Answer</summary><p>\(\langle5\rangle\) has order 6; quotient of order 5, cyclic, \(\cong\mathbb Z_5\). Homomorphisms: \(1\mapsto x\) with \(30x\equiv0\pmod{12}\iff6x\equiv0\iff x\) even \(\Rightarrow6\) homomorphisms (\(\gcd=6\)). For the image to be \(\langle3\rangle\), \(x\) must generate it, so \(x\in\{3,9\}\); both are odd, contradicting \(x\) even. So none of these homomorphisms is onto \(\langle3\rangle\).</p></details></div>
+<div class="ex"><p><b>P15.</b> Let \(G\) be a group with \(Z(G)\) of index 4. Show \(G/Z(G)\) is the Klein group (not cyclic).</p><details><summary>Answer</summary><p>Order 4 so \(\mathbb Z_4\) or \(V_4\); \(G/Z\) cannot be cyclic (else \(G\) abelian, index 1). So \(V_4\).</p></details></div>
+
+<h2>12. UPSC-style Questions</h2>
+<div class="ex"><p><b>Q1.</b> State and prove the fundamental theorem of homomorphism of groups. (10 marks)</p><details><summary>Solution</summary><p>Theorem 4 above.</p></details></div>
+<div class="ex"><p><b>Q2.</b> Let \(H,N\) be subgroups of \(G\) with \(N\) normal. Prove \(H\cap N\trianglelefteq H\) and \(H/(H\cap N)\cong HN/N\). Deduce: if \(|H|=6,|N|=10\) in some group with \(N\) normal and \(|G|=30\), find \(|H\cap N|\). (12 marks)</p><details><summary>Solution</summary><p>Theorem 6. \(|HN|=60/|H\cap N|\le30\Rightarrow|H\cap N|\ge2\), and divides \(\gcd(6,10)=2\), so \(|H\cap N|=2\), \(|HN|=30\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Prove that \(G/Z(G)\cong\operatorname{Inn}(G)\), and that if \(G/Z(G)\) is cyclic then \(G\) is abelian. (10 marks)</p><details><summary>Solution</summary><p>Theorem 9.</p></details></div>
+<div class="ex"><p><b>Q4.</b> Prove that a subgroup \(H\) of index 2 in \(G\) is normal. Is a subgroup of index 3 always normal? (8 marks)</p><details><summary>Solution</summary><p>Index 2: Ch.1 Ex.12. Index 3: not always; \(\{e,(12)\}\le S_3\) has index 3 and is not normal.</p></details></div>
+<div class="ex"><p><b>Q5.</b> Find all homomorphisms from \(\mathbb Z_{12}\) to \(\mathbb Z_{8}\) and the kernel of each. (8 marks)</p><details><summary>Solution</summary><p>\(\gcd(12,8)=4\): \(\varphi(1)=x\) with \(12x\equiv0\pmod8\iff 4x\equiv0\iff x\) even: \(x\in\{0,2,4,6\}\), giving 4 maps \(k\mapsto kx\). Kernels: \(x=0\): \(\mathbb Z_{12}\); \(x=4\): \(\{k:4k\equiv0\ (8)\}=\{k\text{ even}\}\), order 6; \(x=2,6\): \(2k\equiv0\pmod8\iff4\mid k\): \(\{0,4,8\}\), order 3.</p></details></div>
+<div class="ex"><p><b>Q6.</b> Prove that if \(G\) is a group and \(N\trianglelefteq G\) with both \(N\) and \(G/N\) abelian, nothing more can be said about commutativity of \(G\); give an example. Show \(G'\subseteq N\). (8 marks)</p><details><summary>Solution</summary><p>\(G/N\) abelian \(\Rightarrow G'\subseteq N\) (Theorem 10). Example: \(G=S_3\), \(N=A_3\cong\mathbb Z_3\); \(N\) and \(G/N\cong\mathbb Z_2\) abelian but \(G\) is not.</p></details></div>
+<div class="ex"><p><b>Q7.</b> Show that \(V_4\trianglelefteq A_4\) and \(A_4\) has no normal subgroup of order 2, 3, 4 other than \(V_4\); thus classify normal subgroups of \(A_4\). (10 marks)</p><details><summary>Solution</summary><p>Normal subgroups are unions of conjugacy classes with size dividing 12. Classes in \(A_4\): \(\{e\}\) (1), double transpositions (3), two classes of 3-cycles (4 each). Sizes: \(1\), \(1+3=4\) (\(V_4\)), \(1+4=5\), \(1+3+4=8\), \(1+4+4=9\) — none of 5, 8, 9 divides 12, \(1+3+4+4=12\) (all). So the only normal subgroups are \(\{e\}\), \(V_4\), \(A_4\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="01-groups-subgroups-cosets.html">&larr; Previous: 1. Groups, subgroups, cosets</a> | <a href="index.html">Index</a> | <a href="03-permutation-groups-sylow.html">Next: 3. Permutation groups, Sylow &rarr;</a></p>
+</body></html>

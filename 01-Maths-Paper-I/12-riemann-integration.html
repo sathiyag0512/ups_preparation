@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12. Riemann Integration, Improper Integrals, Beta and Gamma Functions</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>12. Riemann Integration, Improper Integrals, Beta and Gamma Functions</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Riemann (Darboux) integral and integrability; fundamental theorems of calculus; mean value theorems of integral calculus; integral as limit of a sum; improper integrals of the first and second kind, tests of convergence; Beta and Gamma functions and their use in evaluating integrals.</p>
+<p><b>Prerequisites:</b> Chapter 08 (continuity, uniform continuity, MVT), standard integration techniques.</p>
+<p><b>UPSC weightage / style:</b> Typically 10-20 marks: test of convergence of an improper integral, an evaluation via Beta-Gamma, a limit of a sum converted to an integral, or a question on Riemann integrability (Darboux sums, a given discontinuous function). Beta-Gamma evaluation is a near-certain scoring question.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>The integral formalises "area under a curve" as a limit of sums, and the fundamental theorem links it with differentiation. Improper integrals extend the idea to unbounded intervals or integrands; Gamma and Beta functions are the master tools for evaluating many such integrals in closed form.</p>
+
+<h2>2. The Riemann (Darboux) Integral</h2>
+<div class="def">
+<p>Let \(f:[a,b]\to\mathbb R\) be bounded. A <b>partition</b> \(P:\ a=x_0<x_1<\dots<x_n=b\), with \(\Delta x_i=x_i-x_{i-1}\), \(M_i=\sup_{[x_{i-1},x_i]}f\), \(m_i=\inf_{[x_{i-1},x_i]}f\). The <b>upper</b> and <b>lower sums</b> are \(U(P,f)=\sum M_i\Delta x_i\), \(L(P,f)=\sum m_i\Delta x_i\). The upper and lower integrals are \(\overline\int f=\inf_PU(P,f)\) and \(\underline\int f=\sup_PL(P,f)\). \(f\) is <b>Riemann integrable</b> if they are equal; the common value is \(\int_a^bf\,dx\).</p>
+<p>Equivalent (Riemann sum) form: \(\lim_{\|P\|\to0}\sum f(\xi_i)\Delta x_i=I\) for any tags \(\xi_i\in[x_{i-1},x_i]\).</p>
+</div>
+<div class="thm">
+<p><b>Lemma.</b> Refining a partition does not decrease \(L\) and does not increase \(U\); consequently \(L(P_1)\le U(P_2)\) for any two partitions, and \(\underline\int\le\overline\int\).</p>
+<p><b>Theorem 1 (Riemann's criterion).</b> A bounded \(f\) is integrable on \([a,b]\) iff for every \(\varepsilon>0\) there is a partition \(P\) with \(U(P,f)-L(P,f)<\varepsilon\).</p>
+<p><i>Proof.</i> (\(\Leftarrow\)) \(L(P)\le\underline\int\le\overline\int\le U(P)\), so \(0\le\overline\int-\underline\int<\varepsilon\) for all \(\varepsilon\). (\(\Rightarrow\)) Given \(\varepsilon\), choose \(P_1,P_2\) with \(U(P_1)<I+\frac\varepsilon2\), \(L(P_2)>I-\frac\varepsilon2\); the common refinement \(P\) satisfies \(U(P)-L(P)\le U(P_1)-L(P_2)<\varepsilon\). \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Theorem 2.</b> (a) Every continuous function on \([a,b]\) is integrable. (b) Every monotonic function on \([a,b]\) is integrable. (c) A bounded function with finitely many discontinuities is integrable. (Lebesgue: a bounded \(f\) is integrable iff its set of discontinuities has measure zero.)</p>
+<p><i>Proof.</i> (a) By Heine-Cantor \(f\) is uniformly continuous: choose \(\delta\) with \(|x-y|<\delta\Rightarrow|f(x)-f(y)|<\frac\varepsilon{b-a}\). For a partition of mesh \(<\delta\), \(M_i-m_i\le\frac\varepsilon{b-a}\), so \(U-L\le\frac\varepsilon{b-a}\sum\Delta x_i=\varepsilon\). (b) If \(f\) is increasing, \(M_i-m_i=f(x_i)-f(x_{i-1})\); for an equal partition of mesh \(h\), \(U-L=h\sum(f(x_i)-f(x_{i-1}))=h(f(b)-f(a))<\varepsilon\) for small \(h\). (c) The oscillation contributes at most \(2\sup|f|\times\)(total length of small intervals around each jump), which can be made \(<\varepsilon/2\); on the remaining closed pieces \(f\) is continuous. \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Properties.</b> For integrable \(f,g\): linearity; \(f\le g\Rightarrow\int f\le\int g\); \(|\int f|\le\int|f|\) (and \(|f|,f^2,fg\) are integrable); additivity \(\int_a^b=\int_a^c+\int_c^b\); \(\int_a^bf=-\int_b^af\).</p>
+</div>
+
+<div class="ex"><p><b>Example 1.</b> Using Darboux sums show \(\int_0^1x\,dx=\frac12\).</p>
+<details><summary>Solution</summary><p>Take \(P_n\): \(x_i=\frac in\). \(f=x\) is increasing: \(m_i=\frac{i-1}n\), \(M_i=\frac in\). \(L=\sum_{i=1}^n\frac{i-1}n\cdot\frac1n=\frac{n(n-1)}{2n^2}=\frac{n-1}{2n}\); \(U=\frac{n(n+1)}{2n^2}=\frac{n+1}{2n}\). \(U-L=\frac1n\to0\), so integrable, and \(L\to\frac12\leftarrow U\). Integral \(=\frac12\).</p></details></div>
+<div class="ex"><p><b>Example 2.</b> Show Dirichlet's function \(f=1\) on \(\mathbb Q\), \(0\) off \(\mathbb Q\), is not integrable on \([0,1]\).</p>
+<details><summary>Solution</summary><p>Every subinterval contains rationals and irrationals: \(M_i=1,m_i=0\). \(U(P)=1,L(P)=0\) for every \(P\). Upper integral \(1\ne0\) lower integral. Not integrable. (Note \(|f|\) and \(f^2\) fail too; but \(g=f-\frac12\) has \(|g|\equiv\frac12\) integrable while \(g\) is not: integrability of \(|f|\) does not imply that of \(f\).)</p></details></div>
+<div class="ex"><p><b>Example 3.</b> Show \(f(x)=\begin{cases}1&x\in[0,1)\\2&x=1\end{cases}\) is integrable on \([0,1]\) and find the integral. Also \(g(x)=\sin\frac1x\) (\(g(0)=0\)) on \([0,1]\).</p>
+<details><summary>Solution</summary><p>\(f\) has a single discontinuity: integrable. Take a partition with last interval \([1-\eta,1]\): \(U-L=\eta(2-1)=\eta\), arbitrarily small. Integral \(=1\). \(g\) is bounded and continuous except at \(0\): integrable by Theorem 2(c).</p></details></div>
+
+<h3>Fundamental Theorems and Integral Mean Values</h3>
+<div class="thm">
+<p><b>Theorem 3 (FTC I).</b> If \(f\) is integrable on \([a,b]\), \(F(x)=\int_a^xf\) is (Lipschitz) continuous; if \(f\) is continuous at \(x\), then \(F'(x)=f(x)\).</p>
+<p><i>Proof.</i> \(|F(x+h)-F(x)|\le M|h|\). For \(f\) continuous at \(x\): \(\frac{F(x+h)-F(x)}h-f(x)=\frac1h\int_x^{x+h}(f(t)-f(x))dt\), bounded in modulus by \(\sup_{|t-x|\le|h|}|f(t)-f(x)|\to0\). \(\square\)</p>
+<p><b>Theorem 4 (FTC II).</b> If \(f\) is integrable and \(f=\Phi'\) on \([a,b]\), then \(\int_a^bf=\Phi(b)-\Phi(a)\).</p>
+<p><i>Proof.</i> For any partition, LMVT gives \(\Phi(b)-\Phi(a)=\sum[\Phi(x_i)-\Phi(x_{i-1})]=\sum f(\xi_i)\Delta x_i\) with some \(\xi_i\in(x_{i-1},x_i)\). Hence \(L(P)\le\Phi(b)-\Phi(a)\le U(P)\) for all \(P\), forcing equality with the integral. \(\square\)</p>
+<p><b>Theorem 5 (First mean value theorem).</b> If \(f\) is continuous and \(g\ge0\) integrable on \([a,b]\), then \(\int_a^bfg=f(\xi)\int_a^bg\) for some \(\xi\in[a,b]\). (With \(g=1\): \(\int f=(b-a)f(\xi)\).) <i>Proof:</i> \(m\int g\le\int fg\le M\int g\); IVT gives the intermediate value.</p>
+<p><b>Leibniz rule.</b> \(\dfrac{d}{dx}\int_{\alpha(x)}^{\beta(x)}f(t)\,dt=f(\beta)\beta'-f(\alpha)\alpha'\) (continuous \(f\), differentiable \(\alpha,\beta\)); and \(\frac d{dx}\int_a^bf(x,t)dt=\int_a^bf_x\,dt\) under suitable continuity.</p>
+</div>
+
+<div class="ex"><p><b>Example 4.</b> Find \(\dfrac{d}{dx}\displaystyle\int_x^{x^2}\frac{\sin t}t\,dt\) and \(\displaystyle\lim_{x\to0}\frac1{x^3}\int_0^x\sin t^2\,dt\).</p>
+<details><summary>Solution</summary><p>First: \(\frac{\sin x^2}{x^2}\cdot2x-\frac{\sin x}x=\frac{2\sin x^2}{x}-\frac{\sin x}x\). Second (\(\frac00\)): L'Hopital with FTC: \(\lim\frac{\sin x^2}{3x^2}=\frac13\).</p></details></div>
+<div class="ex"><p><b>Example 5.</b> Prove \(\dfrac\pi6\le\displaystyle\int_0^1\frac{dx}{\sqrt{4-x^2-x^3}}\le\dfrac\pi{4\sqrt2}\).</p>
+<details><summary>Solution</summary><p>On \([0,1]\): \(x^3\le x^2\) gives \(4-x^2-x^3\ge4-2x^2\), and \(x^3\ge0\) gives \(4-x^2-x^3\le4-x^2\). Hence \(\frac1{\sqrt{4-x^2}}\le\frac1{\sqrt{4-x^2-x^3}}\le\frac1{\sqrt{4-2x^2}}\). Integrate: \(\int_0^1\frac{dx}{\sqrt{4-x^2}}=\sin^{-1}\frac12=\frac\pi6\); \(\int_0^1\frac{dx}{\sqrt2\sqrt{2-x^2}}=\frac1{\sqrt2}\sin^{-1}\frac1{\sqrt2}=\frac\pi{4\sqrt2}\).</p></details></div>
+
+<h3>Integral as the limit of a sum</h3>
+<p>If \(f\) is integrable on \([0,1]\): \(\displaystyle\lim_{n\to\infty}\frac1n\sum_{r=1}^nf\Big(\frac rn\Big)=\int_0^1f(x)\,dx\). More generally the sum with \(\frac{r}{n}\to x\), \(\frac1n\to dx\).</p>
+<div class="ex"><p><b>Example 6.</b> Evaluate (a) \(\lim\sum_{r=1}^n\frac n{n^2+r^2}\); (b) \(\lim\frac{(n!)^{1/n}}n\); (c) \(\lim\sum_{r=1}^n\frac1{\sqrt{n^2+r^2}}\).</p>
+<details><summary>Solution</summary><p>(a) \(=\frac1n\sum\frac1{1+(r/n)^2}\to\int_0^1\frac{dx}{1+x^2}=\frac\pi4\). (b) \(\ln=\frac1n\sum\ln\frac rn\to\int_0^1\ln x\,dx=-1\); limit \(e^{-1}\). (c) \(=\frac1n\sum\frac1{\sqrt{1+(r/n)^2}}\to\int_0^1\frac{dx}{\sqrt{1+x^2}}=\ln(1+\sqrt2)\).</p></details></div>
+<div class="ex"><p><b>Example 7.</b> \(\lim_{n\to\infty}\Big[\dfrac{(2n)!}{n!\,n^n}\Big]^{1/n}\).</p>
+<details><summary>Solution</summary><p>\(\frac{(2n)!}{n!n^n}=\prod_{r=1}^n\frac{n+r}n\). \(\ln\) of the \(n\)th root \(=\frac1n\sum\ln(1+\frac rn)\to\int_0^1\ln(1+x)dx=[(1+x)\ln(1+x)-x]_0^1=2\ln2-1\). Limit \(=e^{2\ln2-1}=\frac4e\).</p></details></div>
+<div class="ex"><p><b>Example 8.</b> Prove: if \(f\) is continuous, \(f\ge0\) on \([a,b]\) and \(\int_a^bf=0\), then \(f\equiv0\).</p>
+<details><summary>Solution</summary><p>Suppose \(f(c)>0\). By continuity \(f>\frac{f(c)}2\) on an interval \(J\) of length \(\ell>0\) around \(c\) (inside \([a,b]\)). Then \(\int_a^bf\ge\int_Jf\ge\frac{f(c)}2\ell>0\), contradiction.</p></details></div>
+
+<h2>3. Improper Integrals</h2>
+<div class="def">
+<p><b>Type 1 (infinite limits).</b> \(\int_a^\infty f=\lim_{R\to\infty}\int_a^Rf\). \(\int_{-\infty}^\infty f=\int_{-\infty}^cf+\int_c^\infty f\) (both must converge separately). <b>Type 2 (unbounded integrand).</b> If \(f\) is unbounded near \(b\): \(\int_a^bf=\lim_{\eta\to0^+}\int_a^{b-\eta}f\); if the singularity is at an interior point \(c\), split at \(c\). Convergent if the limit is finite. <b>Absolutely convergent</b> if \(\int|f|\) converges (then \(\int f\) converges); <b>conditionally convergent</b> if \(\int f\) converges but \(\int|f|\) does not.</p>
+</div>
+<div class="thm">
+<p><b>Theorem 6 (basic p-integrals).</b> \(\int_1^\infty\frac{dx}{x^p}\) converges iff \(p>1\) (value \(\frac1{p-1}\)); \(\int_0^1\frac{dx}{x^p}\) converges iff \(p<1\) (value \(\frac1{1-p}\)); more generally \(\int_a^b\frac{dx}{(x-a)^p}\) converges iff \(p<1\). Proof: direct integration and the limits \(R^{1-p},\eta^{1-p}\).</p>
+<p><b>Theorem 7 (comparison).</b> If \(0\le f\le g\): \(\int g\) convergent \(\Rightarrow\int f\) convergent; \(\int f\) divergent \(\Rightarrow\int g\) divergent. <b>Limit comparison:</b> if \(f,g>0\) and \(\lim\frac fg=\ell\in(0,\infty)\), the two integrals behave alike.</p>
+<p><b>\(\mu\)-test.</b> Type 1: if \(\lim_{x\to\infty}x^\mu f(x)=\ell\) (finite) then \(\int^\infty f\) converges for \(\mu>1\), and diverges for \(\mu\le1\) when \(\ell\ne0\). Type 2 (singularity at \(a\)): if \(\lim_{x\to a^+}(x-a)^\mu f(x)=\ell\) finite, converges for \(\mu<1\) and diverges for \(\mu\ge1\) if \(\ell\ne0\).</p>
+<p><b>Dirichlet's test.</b> If \(F(R)=\int_a^Rf\) is bounded and \(g\) is monotonic decreasing to \(0\), then \(\int_a^\infty fg\) converges. (Gives \(\int_1^\infty\frac{\sin x}x\,dx\).) <b>Abel's test:</b> \(\int f\) convergent, \(g\) monotonic and bounded \(\Rightarrow\int fg\) convergent.</p>
+</div>
+<div class="ex"><p><b>Example 9.</b> Test convergence: (a) \(\int_1^\infty\frac{x}{\sqrt{x^4+1}}dx\); (b) \(\int_1^\infty\frac{dx}{x\sqrt{1+x}}\); (c) \(\int_0^1\frac{dx}{\sqrt{1-x^4}}\); (d) \(\int_0^2\frac{dx}{(x-1)^2}\).</p>
+<details><summary>Solution</summary><p>(a) \(x\cdot\frac x{\sqrt{x^4+1}}\to1\): \(\mu=1\), \(\ell=1\ne0\): diverges. (b) \(x^{3/2}f\to1\): \(\mu=\frac32>1\): converges. (c) Singular at \(1\): \(1-x^4=(1-x)(1+x)(1+x^2)\), so \((1-x)^{1/2}f\to\frac1{\sqrt4}=\frac12\); \(\mu=\frac12<1\): converges. (d) Interior singularity at \(1\): \(\int_0^1\frac{dx}{(x-1)^2}\) diverges (\(p=2\ge1\)). So the integral diverges; the naive value \(\big[-\frac1{x-1}\big]_0^2=-2\) is wrong.</p></details></div>
+<div class="ex"><p><b>Example 10.</b> Evaluate (a) \(\int_0^1\ln x\,dx\); (b) \(\int_0^{\pi/2}\ln\sin x\,dx\).</p>
+<details><summary>Solution</summary><p>(a) \(\int_\eta^1\ln x=[x\ln x-x]_\eta^1=-1-\eta\ln\eta+\eta\to-1\). (b) \(I=\int_0^{\pi/2}\ln\sin x\,dx\) converges (\(\ln\sin x\sim\ln x\), \(\mu\)-test with \(\mu=\frac12\)). By \(x\to\frac\pi2-x\), \(I=\int\ln\cos x\). So \(2I=\int_0^{\pi/2}\ln\frac{\sin2x}2=\int_0^{\pi/2}\ln\sin2x\,dx-\frac\pi2\ln2\). Substituting \(u=2x\): \(\int_0^{\pi/2}\ln\sin2x\,dx=\frac12\int_0^\pi\ln\sin u\,du=\int_0^{\pi/2}\ln\sin u\,du=I\). So \(2I=I-\frac\pi2\ln2\Rightarrow I=-\frac\pi2\ln2\).</p></details></div>
+<div class="ex"><p><b>Example 11.</b> Show \(\int_0^\infty\frac{\sin x}x\,dx\) converges but not absolutely.</p>
+<details><summary>Solution</summary><p>Near \(0\) the integrand \(\to1\): no singularity. On \([1,\infty)\): integrate by parts: \(\int_1^R\frac{\sin x}x=\big[-\frac{\cos x}x\big]_1^R-\int_1^R\frac{\cos x}{x^2}\). The boundary term converges, and \(\int\frac{|\cos x|}{x^2}\le\int\frac1{x^2}\) converges. Not absolute: \(|\sin x|\ge\sin^2x=\frac{1-\cos2x}2\), so \(\int_1^R\frac{|\sin x|}x\ge\frac12\ln R-\frac12\int_1^R\frac{\cos2x}x\to\infty\) (the cosine integral converges). (Value of the convergent integral: \(\frac\pi2\).)</p></details></div>
+
+<h2>4. Gamma and Beta Functions</h2>
+<div class="def">
+<p>\(\Gamma(n)=\displaystyle\int_0^\infty e^{-x}x^{n-1}dx\) (\(n>0\)). \(B(m,n)=\displaystyle\int_0^1x^{m-1}(1-x)^{n-1}dx\) (\(m,n>0\)). Convergence: at \(0\) the integrand is \(\sim x^{n-1}\), \(\mu=1-n<1\iff n>0\); at \(\infty\) \(e^{-x}\) beats any power. For \(B\): singularities at \(0\) (\(\sim x^{m-1}\)) and \(1\) (\(\sim(1-x)^{n-1}\)) are integrable iff \(m>0,n>0\).</p>
+</div>
+<div class="thm">
+<p><b>Theorem 8 (Gamma).</b> (i) \(\Gamma(n+1)=n\Gamma(n)\); \(\Gamma(1)=1\); \(\Gamma(k+1)=k!\) for \(k\in\mathbb N_0\). (ii) \(\Gamma(\frac12)=\sqrt\pi\). (iii) For \(-1<n<0\) define \(\Gamma(n)=\frac{\Gamma(n+1)}n\) (extends to non-integers: \(\Gamma(0),\Gamma(-1),\dots\) are infinite).</p>
+<p><i>Proof (i).</i> \(\Gamma(n+1)=\int_0^\infty x^ne^{-x}dx=[-x^ne^{-x}]_0^\infty+n\int_0^\infty x^{n-1}e^{-x}dx=n\Gamma(n)\). \(\Gamma(1)=\int e^{-x}=1\). (ii) follows from Theorem 9: \(\Gamma(\frac12)^2=B(\frac12,\frac12)\Gamma(1)\). \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Theorem 9 (Beta properties).</b> (i) \(B(m,n)=B(n,m)\). (ii) \(B(m,n)=2\int_0^{\pi/2}\sin^{2m-1}\theta\cos^{2n-1}\theta\,d\theta\). (iii) \(B(m,n)=\int_0^\infty\frac{x^{m-1}}{(1+x)^{m+n}}dx=\int_0^\infty\frac{x^{n-1}}{(1+x)^{m+n}}dx\). (iv) \(B(m,n)=\dfrac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}\).</p>
+<p><i>Proof.</i> (i) \(x\to1-x\). (ii) \(x=\sin^2\theta\): \(dx=2\sin\theta\cos\theta\,d\theta\). (iii) \(x=\frac t{1+t}\): \(1-x=\frac1{1+t}\), \(dx=\frac{dt}{(1+t)^2}\): integrand \(\frac{t^{m-1}}{(1+t)^{m-1}}\cdot\frac1{(1+t)^{n-1}}\cdot\frac1{(1+t)^2}=\frac{t^{m-1}}{(1+t)^{m+n}}\). (iv) \(\Gamma(m)\Gamma(n)=\int_0^\infty\!\!\int_0^\infty e^{-(x+y)}x^{m-1}y^{n-1}dxdy\) (positive integrand, Tonelli). Substitute \(x=uv,\ y=u(1-v)\), \(u\in(0,\infty),v\in(0,1)\), Jacobian \(\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}v&u\\1-v&-u\end{vmatrix}=-u\), \(|J|=u\). Then
+\[\Gamma(m)\Gamma(n)=\int_0^\infty e^{-u}u^{m+n-1}du\int_0^1v^{m-1}(1-v)^{n-1}dv=\Gamma(m+n)B(m,n).\ \square\]</p>
+</div>
+<div class="thm">
+<p><b>Corollaries.</b> (a) \(\Gamma(\frac12)^2=B(\frac12,\frac12)=2\int_0^{\pi/2}d\theta=\pi\), so \(\Gamma(\frac12)=\sqrt\pi\) (positive integrand). Hence \(\int_0^\infty e^{-x^2}dx=\frac{\sqrt\pi}2\). (b) <b>Reflection:</b> \(\Gamma(n)\Gamma(1-n)=B(n,1-n)=\int_0^\infty\frac{x^{n-1}}{1+x}dx=\dfrac\pi{\sin n\pi}\) (\(0<n<1\); the last equality is the standard value of this integral, obtained by residues or by termwise integration). (c) <b>Wallis-type:</b> \(\int_0^{\pi/2}\sin^p\theta\cos^q\theta\,d\theta=\frac12B\big(\frac{p+1}2,\frac{q+1}2\big)\) (\(p,q>-1\)). (d) <b>Duplication:</b> \(\Gamma(n)\Gamma(n+\frac12)=2^{1-2n}\sqrt\pi\,\Gamma(2n)\). (e) \(\int_0^\infty x^{a}e^{-bx^c}dx=\frac1{c\,b^{(a+1)/c}}\Gamma\big(\frac{a+1}c\big)\).</p>
+</div>
+
+<div class="ex"><p><b>Example 12.</b> Evaluate \(\Gamma(\frac52)\), \(\Gamma(-\frac12)\), \(\Gamma(\frac14)\Gamma(\frac34)\).</p>
+<details><summary>Solution</summary><p>\(\Gamma(\frac52)=\frac32\cdot\frac12\sqrt\pi=\frac{3\sqrt\pi}4\). \(\Gamma(\frac12)=-\frac12\Gamma(-\frac12)\Rightarrow\Gamma(-\frac12)=-2\sqrt\pi\). \(\Gamma(\frac14)\Gamma(\frac34)=\frac\pi{\sin(\pi/4)}=\pi\sqrt2\).</p></details></div>
+<div class="ex"><p><b>Example 13.</b> Evaluate \(\int_0^{\pi/2}\sin^6x\cos^4x\,dx\).</p>
+<details><summary>Solution</summary><p>\(=\frac12B(\frac72,\frac52)=\frac12\frac{\Gamma(7/2)\Gamma(5/2)}{\Gamma(6)}\). \(\Gamma(\frac72)=\frac{15\sqrt\pi}8\), \(\Gamma(\frac52)=\frac{3\sqrt\pi}4\), \(\Gamma(6)=120\). Product \(=\frac{45\pi}{32}\). Result \(=\frac12\cdot\frac{45\pi}{32\cdot120}=\frac{45\pi}{7680}=\frac{3\pi}{512}\).</p></details></div>
+<div class="ex"><p><b>Example 14.</b> Evaluate \(\int_0^\infty\frac{dx}{1+x^4}\), \(\int_0^\infty x^4e^{-x^2}dx\), \(\int_0^{\pi/2}\sqrt{\tan x}\,dx\).</p>
+<details><summary>Solution</summary><p>(a) \(t=x^4\): \(dx=\frac14t^{-3/4}dt\): \(\frac14\int_0^\infty\frac{t^{-3/4}}{1+t}dt=\frac14B(\frac14,\frac34)=\frac14\Gamma(\frac14)\Gamma(\frac34)=\frac14\cdot\pi\sqrt2=\frac\pi{2\sqrt2}\). (b) \(t=x^2\): \(\frac12\int t^{3/2}e^{-t}dt=\frac12\Gamma(\frac52)=\frac{3\sqrt\pi}8\). (c) \(\sin^{1/2}\cos^{-1/2}\): \(\frac12B(\frac34,\frac14)=\frac12\cdot\pi\sqrt2=\frac\pi{\sqrt2}\).</p></details></div>
+<div class="ex"><p><b>Example 15.</b> Evaluate \(\int_0^1x^2(\ln x)^3dx\) and \(\int_0^1x^4(1-x)^3dx\).</p>
+<details><summary>Solution</summary><p>Put \(x=e^{-t}\), \(dx=-e^{-t}dt\), \(\ln x=-t\); the limits \(x:0\to1\) become \(t:\infty\to0\), and the sign of \(dx\) flips them back: \(\int_0^1x^2(\ln x)^3dx=\int_0^\infty e^{-3t}(-t)^3dt=-\frac{\Gamma(4)}{3^4}=-\frac6{81}=-\frac2{27}\). Second: \(B(5,4)=\frac{4!3!}{8!}=\frac{144}{40320}=\frac1{280}\).</p></details></div>
+<div class="ex"><p><b>Example 16.</b> Show \(\int_0^1\frac{dx}{\sqrt{1-x^4}}\cdot\int_0^1\frac{x^2dx}{\sqrt{1-x^4}}=\frac\pi4\).</p>
+<details><summary>Solution</summary><p>\(x^4=t\): first \(=\frac14B(\frac14,\frac12)\); second: \(x^2dx=\frac14t^{-1/4}dt\): \(\frac14B(\frac34,\frac12)\). Product \(=\frac1{16}\frac{\Gamma(\frac14)\Gamma(\frac12)}{\Gamma(\frac34)}\cdot\frac{\Gamma(\frac34)\Gamma(\frac12)}{\Gamma(\frac54)}=\frac1{16}\frac{\pi\,\Gamma(\frac14)}{\frac14\Gamma(\frac14)}=\frac\pi4\).</p></details></div>
+
+<h2>5. Common Mistakes and Tricks</h2>
+<ul>
+<li>Integrability \(\ne\) continuity; a bounded function with finitely many jumps is integrable. Unbounded functions are not Riemann integrable (they are improper).</li>
+<li>If \(|f|\) is integrable it does not follow that \(f\) is (Example 2).</li>
+<li>Interior singularities: always split (Example 9d); a symmetric cancellation (principal value) is not convergence.</li>
+<li>\(\int_{-\infty}^\infty\) requires both halves to converge; \(\lim_{R\to\infty}\int_{-R}^R x\,dx=0\) does not make \(\int_{-\infty}^\infty x\,dx\) converge.</li>
+<li>In the \(\mu\)-test, the case \(\mu=1\) with \(\ell\ne0\) diverges; use the correct direction of inequality for each type.</li>
+<li>Beta-Gamma: check the shape \(\int_0^{\pi/2}\sin^p\cos^q\) gives \(\frac12B(\frac{p+1}2,\frac{q+1}2)\), not \(B(p,q)\); with \(x^c\) substitution do not forget the factor \(\frac1c\).</li>
+<li>\(\Gamma\) of a negative non-integer via the recurrence; \(\Gamma(0)\) is undefined.</li>
+<li>Limit-of-sum problems: identify \(f\) from \(\frac rn\); shift of index (\(r=0\) vs \(1\)) does not alter the limit; if the summand includes \(\frac1n\) factor missing, introduce it by dividing.</li>
+</ul>
+
+<h2>6. Summary / Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>Integrable \(\iff U-L<\varepsilon\). Continuous, monotone, finitely discontinuous bounded functions are integrable.</li>
+<li>FTC: \(\frac d{dx}\int_{\alpha}^{\beta}f=f(\beta)\beta'-f(\alpha)\alpha'\); \(\int_a^bF'=F(b)-F(a)\).</li>
+<li>\(\lim\frac1n\sum f(\frac rn)=\int_0^1f\).</li>
+<li>\(\int_1^\infty x^{-p}\): \(p>1\); \(\int_0^1x^{-p}\): \(p<1\).</li>
+<li>\(\Gamma(n+1)=n\Gamma(n)\), \(\Gamma(\frac12)=\sqrt\pi\), \(\Gamma(n)\Gamma(1-n)=\frac\pi{\sin n\pi}\).</li>
+<li>\(B(m,n)=\frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}=2\int_0^{\pi/2}\sin^{2m-1}\cos^{2n-1}=\int_0^\infty\frac{x^{m-1}}{(1+x)^{m+n}}\).</li>
+<li>\(\int_0^{\pi/2}\sin^p\cos^q=\frac12B(\frac{p+1}2,\frac{q+1}2)\).</li>
+</ul>
+</div>
+
+<h2>7. Practice Problems</h2>
+<ol>
+<li>Evaluate \(\int_0^\infty e^{-x}x^5dx\).<details><summary>Answer</summary>\(\Gamma(6)=120\).</details></li>
+<li>Evaluate \(\int_0^\infty xe^{-x^3}dx\).<details><summary>Answer</summary>\(t=x^3\): \(\frac13\Gamma(\frac23)\).</details></li>
+<li>Find \(B(3,2)\).<details><summary>Answer</summary>\(\frac{2!1!}{4!}=\frac1{12}\).</details></li>
+<li>\(\int_0^{\pi/2}\sin^5\theta\,d\theta\).<details><summary>Answer</summary>\(\frac12B(3,\frac12)=\frac12\cdot\frac{\Gamma(3)\Gamma(\frac12)}{\Gamma(\frac72)}=\frac12\cdot\frac{2\sqrt\pi}{15\sqrt\pi/8}=\frac8{15}\) (Wallis: \(\frac{4\cdot2}{5\cdot3}\)).</details></li>
+<li>\(\int_0^{\pi/2}\sin^4\theta\cos^2\theta\,d\theta\).<details><summary>Answer</summary>\(\frac12B(\frac52,\frac32)=\frac12\cdot\frac{\frac{3\sqrt\pi}4\cdot\frac{\sqrt\pi}2}{\Gamma(4)}=\frac12\cdot\frac{3\pi/8}6=\frac\pi{32}\) (Wallis: \(\frac{3\cdot1\cdot1}{6\cdot4\cdot2}\cdot\frac\pi2\)).</details></li>
+<li>Test \(\int_1^\infty\frac{dx}{x\sqrt{1+x}}\) and \(\int_0^1\frac{dx}{x^{1/3}(1-x)^{1/2}}\).<details><summary>Answer</summary>First converges (\(\mu=\frac32\)); second converges (\(\mu=\frac13<1\) at \(0\), \(\frac12<1\) at \(1\)); it equals \(B(\frac23,\frac12)\).</details></li>
+<li>\(\lim\frac1n\sum_{r=1}^n\sin\frac{r\pi}n\).<details><summary>Answer</summary>\(\int_0^1\sin\pi x\,dx=\frac2\pi\).</details></li>
+<li>\(\lim\sum_{r=1}^n\frac{r^2}{n^3}\).<details><summary>Answer</summary>\(\int_0^1x^2=\frac13\).</details></li>
+<li>\(\int_0^\infty\frac{dx}{(1+x^2)^2}\).<details><summary>Answer</summary>\(x=\tan\theta\): \(\int_0^{\pi/2}\cos^2\theta=\frac\pi4\).</details></li>
+<li>\(\int_0^1\frac{dx}{\sqrt{1-x^4}}\) in terms of \(B\).<details><summary>Answer</summary>\(\frac14B(\frac14,\frac12)\).</details></li>
+<li>Prove \(\int_0^\infty x^{n-1}e^{-ax}dx=\frac{\Gamma(n)}{a^n}\) (\(a>0\)).<details><summary>Answer</summary>\(t=ax\).</details></li>
+<li>Is \(\int_0^1\frac{\sin(1/x)}{x}dx\) convergent?<details><summary>Answer</summary>Put \(u=\frac1x\): \(\int_1^\infty\frac{\sin u}u du\), conditionally convergent.</details></li>
+<li>Show \(f(x)=x\) rational, \(0\) irrational, is not integrable on \([0,1]\).<details><summary>Answer</summary>Every interval contains irrationals, so \(m_i=0\) and \(L=0\). Rationals are dense, so \(M_i=x_i\) and \(U=\sum x_i\Delta x_i\ge\sum x_{i-1}\Delta x_i\to\frac12\) as the mesh shrinks; upper integral \(\frac12\ne0\).</details></li>
+<li>If \(f\) is continuous and \(\int_0^xf=\int_x^1f\) for all \(x\in[0,1]\), show \(f\equiv0\).<details><summary>Answer</summary>Differentiate (FTC): \(f(x)=-f(x)\).</details></li>
+</ol>
+
+<h2>8. UPSC-Style (PYQ-type) Questions</h2>
+<p><i>Written in the style of past Paper I questions; not reproductions and no year is claimed.</i></p>
+<div class="ex"><p><b>Q1.</b> Prove that \(B(m,n)=\frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)}\) and deduce \(\Gamma(\frac12)=\sqrt\pi\). (12 marks)</p>
+<details><summary>Solution</summary><p>Theorem 9(iv) and Corollary (a).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Examine the convergence of \(\int_0^\infty e^{-x}x^{n-1}dx\) and \(\int_0^1x^{m-1}(1-x)^{n-1}dx\). (10 marks)</p>
+<details><summary>Solution</summary><p>Split \(\Gamma\) at \(1\): \(\int_0^1\): \(x^{n-1}e^{-x}\le x^{n-1}\), converges for \(n>0\) (\(p=1-n<1\)); diverges for \(n\le0\) as \(x^{n-1}e^{-x}\ge\frac1e x^{n-1}\). \(\int_1^\infty\): \(x^2\cdot x^{n-1}e^{-x}\to0\) as \(x\to\infty\), so the integrand is \(\le\frac1{x^2}\) for large \(x\): converges for every \(n\). So \(\Gamma(n)\) converges iff \(n>0\). Beta: near \(0\) the integrand \(\sim x^{m-1}\), converges iff \(m>0\); near \(1\), \(\sim(1-x)^{n-1}\), converges iff \(n>0\). Hence converges iff \(m,n>0\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Evaluate \(\int_0^{\pi/2}\sqrt{\tan x}\,dx\) and \(\int_0^\infty\frac{x^2}{1+x^4}dx\). (10 marks)</p>
+<details><summary>Solution</summary><p>First: Example 14(c): \(\frac\pi{\sqrt2}\). Second: \(t=x^4\): \(x^2dx=\frac14t^{-1/4}dt\): \(\frac14B(\frac34,\frac14)=\frac14\cdot\pi\sqrt2=\frac{\pi}{2\sqrt2}\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Evaluate \(\lim_{n\to\infty}\Big[\frac1{n+1}+\frac1{n+2}+\dots+\frac1{2n}\Big]\) and \(\lim_{n\to\infty}\Big[\frac{(2n)!}{n!\,n^n}\Big]^{1/n}\). (10 marks)</p>
+<details><summary>Solution</summary><p>First \(=\frac1n\sum_{r=1}^n\frac1{1+r/n}\to\int_0^1\frac{dx}{1+x}=\ln2\). Second: Example 7, \(\frac4e\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Show that a function continuous on \([a,b]\) is Riemann integrable. Is \(f(x)=\begin{cases}\sin\frac1x&x\ne0\\0&x=0\end{cases}\) integrable on \([0,1]\)? (12 marks)</p>
+<details><summary>Solution</summary><p>Theorem 2(a). \(f\) is bounded by \(1\) with a single discontinuity at \(0\): yes, integrable (Theorem 2(c)); explicitly, cover \([0,\eta]\) by one interval contributing at most \(2\eta\) to \(U-L\), and use continuity on \([\eta,1]\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Test for convergence \(\int_0^\infty\frac{x^{m-1}}{1+x}dx\) (\(m\) real) and evaluate it for \(0<m<1\) in terms of the Gamma function. (12 marks)</p>
+<details><summary>Solution</summary><p>Near \(0\): \(\sim x^{m-1}\), converges iff \(m>0\). Near \(\infty\): \(\sim x^{m-2}\), converges iff \(m-2<-1\iff m<1\). So converges iff \(0<m<1\). Value: Theorem 9(iii) with \(m+n=1\): \(B(m,1-m)=\Gamma(m)\Gamma(1-m)=\frac\pi{\sin m\pi}\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="11-several-variables.html">&larr; Previous: 11. Functions of several variables</a> | <a href="index.html">Index</a> | <a href="13-multiple-integrals-applications.html">Next: 13. Multiple integrals and applications &rarr;</a></p>
+</body></html>

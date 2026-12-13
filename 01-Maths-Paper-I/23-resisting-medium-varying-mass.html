@@ -1,0 +1,151 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>23. Motion in resisting medium, varying mass, tangential/normal acceleration</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>23. Motion in resisting medium, varying mass, tangential/normal acceleration</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Motion in a resisting medium (resistance $\propto v$ and $\propto v^2$, vertical and horizontal), motion of a particle of varying mass (rocket, raindrop), tangential and normal components of acceleration, motion on vertical circles and cycloid.</p>
+<p><b>Prerequisites:</b> Chapter 22; first-order ODEs (Chapter 17); curvature (Chapter 10).</p>
+<p><b>UPSC weightage / style:</b> One 8–10 mark question most years: "A particle is projected upwards in a medium with resistance $kv^2$; find the greatest height and the time", rocket motion, or a question on tangential/normal components (often with a vertical circle or cycloid).</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Real motion is rarely frictionless: air resistance depends on speed, rockets lose mass as they accelerate, and curved paths require components of force along and perpendicular to the path. This chapter extends $F=ma$ to those settings.</p>
+
+<h2>2. Motion in a resisting medium</h2>
+<p>Take resistance per unit mass $R(v)$ opposing motion, with $g$ downward. Use $a=\dfrac{dv}{dt}=v\dfrac{dv}{dx}$ to obtain $v(t)$ or $v(x)$.</p>
+
+<h3>2.1 Resistance $kv$ (linear)</h3>
+<div class='box thm'><b>Falling from rest.</b> $\dfrac{dv}{dt}=g-kv$. Then $v=\dfrac gk(1-e^{-kt})$, terminal velocity $V=\dfrac gk$, distance $x=\dfrac gkt-\dfrac g{k^2}(1-e^{-kt})$, and in terms of distance $x=\dfrac g{k^2}\ln\dfrac g{g-kv}-\dfrac vk$.
+<p><i>Proof.</i> $\dfrac{dv}{g-kv}=dt\Rightarrow-\dfrac1k\ln(g-kv)=t+C$; $v(0)=0$ gives $g-kv=ge^{-kt}$. Integrate $v$ for $x$. For $v(x)$: $v\dfrac{dv}{dx}=g-kv\Rightarrow dx=\dfrac{v\,dv}{g-kv}=\Big[-\dfrac1k+\dfrac{g/k}{g-kv}\Big]dv$, so $x=-\dfrac vk-\dfrac g{k^2}\ln(g-kv)+C$, and $x=0$ at $v=0$. $\blacksquare$ (For small $k$: $x\to\frac{v^2}{2g}$ ✓.)</p></div>
+<div class='box thm'><b>Projected upwards with speed $u$.</b> $\dfrac{dv}{dt}=-(g+kv)$. Then $v=\Big(u+\dfrac gk\Big)e^{-kt}-\dfrac gk$, time to max height $t_1=\dfrac1k\ln\Big(1+\dfrac{ku}g\Big)$, greatest height $H=\dfrac uk-\dfrac g{k^2}\ln\Big(1+\dfrac{ku}g\Big)$.
+<p><i>Proof.</i> $\dfrac d{dt}(g+kv)=-k(g+kv)\Rightarrow g+kv=(g+ku)e^{-kt}$. $v=0$: $e^{-kt_1}=\dfrac g{g+ku}$. Using $v\dfrac{dv}{dx}=-(g+kv)$: $dx=-\dfrac{v\,dv}{g+kv}$, $\int_u^0\!\!-\dfrac{v\,dv}{g+kv}=\int_0^u\dfrac{v\,dv}{g+kv}=\Big[\dfrac vk-\dfrac g{k^2}\ln(g+kv)\Big]_0^u=H$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 1.</b> A body falls from rest with $g=10$ and resistance $0.5v$ per unit mass. Find the terminal speed and the time to reach $15$ m/s.
+<details><summary>Solution</summary>$V=\dfrac{10}{0.5}=20$ m/s. $15=20(1-e^{-0.5t})\Rightarrow e^{-0.5t}=\dfrac14\Rightarrow t=2\ln4=4\ln2\approx2.77$ s.</details></div>
+
+<h3>2.2 Resistance $kv^2$ (quadratic)</h3>
+<div class='box thm'><b>Falling from rest.</b> $\dfrac{dv}{dt}=g-kv^2$. With $V^2=\dfrac gk$: $v=V\tanh\!\Big(\dfrac{gt}V\Big)$ ($\frac gV=\sqrt{gk}$), distance $x=\dfrac1k\ln\cosh\!\sqrt{gk}\,t$, and $v^2=V^2(1-e^{-2kx})$.
+<p><i>Proof.</i> $\dfrac{dv}{V^2-v^2}=k\,dt\Rightarrow\dfrac1{2V}\ln\dfrac{V+v}{V-v}=kt$, so $v=V\tanh(kVt)$ and $kV=\sqrt{gk}$. $x=\int v\,dt=\dfrac{V}{kV}\ln\cosh(kVt)=\dfrac1k\ln\cosh(kVt)$. For $v(x)$: $v\dfrac{dv}{dx}=g-kv^2\Rightarrow\dfrac d{dx}(v^2)=2g-2kv^2\Rightarrow v^2=\dfrac gk+Ce^{-2kx}$, $v(0)=0\Rightarrow C=-\dfrac gk$. $\blacksquare$</p></div>
+<div class='box thm'><b>Projected upwards with speed $u$.</b> $v\dfrac{dv}{dx}=-(g+kv^2)$ gives $v^2=\Big(u^2+\dfrac gk\Big)e^{-2kx}-\dfrac gk$; greatest height $H=\dfrac1{2k}\ln\Big(1+\dfrac{ku^2}g\Big)$; time up $t_1=\dfrac1{\sqrt{gk}}\tan^{-1}\Big(u\sqrt{\dfrac kg}\Big)$. Falling back from $H$, the speed on return to the point of projection is $v_1=\dfrac u{\sqrt{1+ku^2/g}}=\dfrac{uV}{\sqrt{V^2+u^2}}<u$.
+<p><i>Proof.</i> $\dfrac d{dx}(g+kv^2)=2kv\dfrac{dv}{dx}=-2k(g+kv^2)$, so $g+kv^2=(g+ku^2)e^{-2kx}$; set $v=0$: $e^{-2kH}=\dfrac g{g+ku^2}$. Time: $t_1=\int_0^u\dfrac{dv}{g+kv^2}=\dfrac1{\sqrt{gk}}\tan^{-1}\Big(u\sqrt{k/g}\Big)$. Descent: $v_1^2=\dfrac gk(1-e^{-2kH})=\dfrac gk\cdot\dfrac{ku^2/g}{1+ku^2/g}=\dfrac{u^2}{1+ku^2/g}$. $\blacksquare$</p></div>
+
+<h3>2.3 Horizontal motion</h3>
+<div class='box thm'>(a) Resistance $kv$: $v\dfrac{dv}{dx}=-kv\Rightarrow v=u-kx$; stops after distance $\dfrac uk$ (time infinite since $v=ue^{-kt}$). (b) Resistance $kv^2$: $\dfrac{dv}{dx}=-kv\Rightarrow v=ue^{-kx}$; $\dfrac1v=\dfrac1u+kt$, so $x=\dfrac1k\ln(1+kut)$. (c) Resistance $kv^3$: $\dfrac1v=\dfrac1u+kx$, i.e. $v=\dfrac u{1+kux}$ and $t=\dfrac xu+\dfrac{kx^2}2$.</div>
+<div class='box ex'><b>Example 2.</b> A bullet at $400$ m/s travels in a medium with resistance $kv^2$ per unit mass; its speed halves in 100 m. Find $k$, its speed after 300 m, and the time to travel the first 100 m.
+<details><summary>Solution</summary>$v=ue^{-kx}$: $\dfrac12=e^{-100k}$, $k=\dfrac{\ln2}{100}$. At 300 m: $400e^{-3\ln2}=\dfrac{400}8=50$ m/s. Time: $\dfrac1v=\dfrac1u+kt\Rightarrow t=\dfrac{1/200-1/400}{k}=\dfrac{1/400}{(\ln2)/100}=\dfrac1{4\ln2}\approx0.36$ s.</details></div>
+
+<h2>3. Motion of a particle with varying mass</h2>
+<div class='box def'>For a particle (or body) whose mass changes, Newton's second law in the form $F=\dfrac{d(mv)}{dt}$ holds only if the mass added or lost is at rest in the inertial frame. General case: apply conservation of momentum to the system consisting of the body plus the mass about to be gained/lost.</div>
+<div class='box thm'><b>Rocket equation.</b> A rocket of mass $m(t)$ ejects gas with speed $u$ <i>relative to the rocket</i> (backwards) under external force $F$ (along the direction of motion). Then
+$$m\frac{dv}{dt}=F-u\frac{dm}{dt}.$$
+<p><i>Proof.</i> In time $dt$ the rocket ejects mass $\delta=-dm>0$ whose velocity is $v-u$. Momentum at $t$: $mv$. At $t+dt$: $(m-\delta)(v+dv)+\delta(v-u)=mv+m\,dv-\delta u$ (neglecting $\delta\,dv$). Equating the change to $F\,dt$: $m\,dv-\delta u=F\,dt$, with $\delta=-dm$: $m\dfrac{dv}{dt}=F-u\dfrac{dm}{dt}$. $\blacksquare$</p>
+<b>Consequences.</b> If $F=-mg$ (vertical flight) and mass decreases at constant rate $\alpha$ ($m=m_0-\alpha t$): $\dfrac{dv}{dt}=-g+\dfrac{u\alpha}m\Rightarrow v=u\ln\dfrac{m_0}m-gt$ (from rest). Without gravity: $v=u\ln\dfrac{m_0}{m}$ (Tsiolkovsky).</div>
+<div class='box ex'><b>Example 3.</b> A rocket of mass $1000$ kg burns $600$ kg of fuel uniformly in $60$ s, with exhaust speed $2000$ m/s relative to the rocket. Find its velocity at burnout (a) ignoring gravity, (b) with $g=9.8$ (vertical flight).
+<details><summary>Solution</summary>$m=400$ at burnout: $u\ln\dfrac{1000}{400}=2000\ln2.5\approx1832.6$ m/s. (b) subtract $gt=588$: $\approx1244.6$ m/s.</details></div>
+<div class='box ex'><b>Example 4 (raindrop).</b> A raindrop falling through saturated air condenses vapour at rate $\dfrac{dm}{dt}=km$ (the condensed mass is initially at rest). Find $v(t)$ starting from rest.
+<details><summary>Solution</summary>Force on drop $=mg$; the added mass is at rest so $\dfrac d{dt}(mv)=mg$: $m\dot v+\dot mv=mg\Rightarrow\dot v+kv=g\Rightarrow v=\dfrac gk(1-e^{-kt})$, same as linear resistance, with terminal speed $g/k$.</details></div>
+<div class='box ex'><b>Example 5.</b> A truck of mass $M$ moves with speed $v$ under a constant force $F$ while sand falls vertically onto it at a constant rate $\alpha$ kg/s. Find $v(t)$ if $v(0)=0$, $M=M_0+\alpha t$.
+<details><summary>Solution</summary>Sand is at rest horizontally: $\dfrac d{dt}(Mv)=F\Rightarrow Mv=Ft$, $v=\dfrac{Ft}{M_0+\alpha t}$.</details></div>
+
+<h2>4. Tangential and normal components of acceleration</h2>
+<div class='box thm'><b>Theorem.</b> For a particle moving on a plane curve with speed $v=\dfrac{ds}{dt}$, the acceleration has components $a_t=\dfrac{dv}{dt}=v\dfrac{dv}{ds}$ along the tangent and $a_n=\dfrac{v^2}\rho$ along the inward normal ($\rho$ = radius of curvature).
+<p><i>Proof.</i> Velocity $\mathbf v=v\,\hat{\mathbf T}$. Then $\mathbf a=\dot v\,\hat{\mathbf T}+v\dfrac{d\hat{\mathbf T}}{dt}$. With $\psi$ the angle of the tangent, $\dfrac{d\hat{\mathbf T}}{dt}=\dfrac{d\psi}{dt}\hat{\mathbf N}=\dfrac{d\psi}{ds}\dfrac{ds}{dt}\hat{\mathbf N}=\dfrac v\rho\hat{\mathbf N}$ since $\dfrac{d\psi}{ds}=\dfrac1\rho$. Hence $\mathbf a=\dot v\hat{\mathbf T}+\dfrac{v^2}\rho\hat{\mathbf N}$. $\blacksquare$</p>
+Equations of motion: $m\,v\dfrac{dv}{ds}=F_t$, $\ m\dfrac{v^2}\rho=F_n$ (towards the centre of curvature). For $\mathbf r(t)$: $a_t=\dfrac{\mathbf v\cdot\mathbf a}{|\mathbf v|}$, $a_n=\dfrac{|\mathbf v\times\mathbf a|}{|\mathbf v|}$ (so $a_t^2+a_n^2=|\mathbf a|^2$).</div>
+<div class='box ex'><b>Example 6.</b> For $\mathbf r=(t,t^2)$ find $a_t,a_n$.
+<details><summary>Solution</summary>$\mathbf v=(1,2t)$, $\mathbf a=(0,2)$, $|\mathbf v|=\sqrt{1+4t^2}$. $a_t=\dfrac{4t}{\sqrt{1+4t^2}}$; $a_n=\dfrac{|1\cdot2-0|}{\sqrt{1+4t^2}}=\dfrac2{\sqrt{1+4t^2}}$. Check: $a_t^2+a_n^2=\dfrac{16t^2+4}{1+4t^2}=4=|\mathbf a|^2$ ✓.</details></div>
+<div class='box ex'><b>Example 7.</b> Radius of curvature of a projectile's path at the highest point, and at the point of projection.
+<details><summary>Solution</summary>Speed $u$ at angle $\alpha$. At the top, velocity $=u\cos\alpha$ horizontal and gravity is wholly normal: $g=\dfrac{u^2\cos^2\alpha}\rho$, $\rho=\dfrac{u^2\cos^2\alpha}g$. At projection the normal component of $g$ is $g\cos\alpha$: $\rho=\dfrac{u^2}{g\cos\alpha}$.</details></div>
+<div class='box ex'><b>Example 8.</b> $\mathbf r=(e^t\cos t,e^t\sin t)$: find $a_t$ and $a_n$.
+<details><summary>Solution</summary>$\mathbf v=e^t(\cos t-\sin t,\sin t+\cos t)$, $|\mathbf v|=\sqrt2e^t$. $\mathbf a=2e^t(-\sin t,\cos t)$, $|\mathbf a|=2e^t$. $a_t=\dfrac{d|\mathbf v|}{dt}=\sqrt2e^t$; $a_n=\sqrt{4-2}\,e^t=\sqrt2e^t$.</details></div>
+
+<h2>5. Motion on a smooth vertical circle</h2>
+<div class='box thm'><b>Particle inside a smooth circular track (radius $a$).</b> Let $\theta$ be measured from the lowest point and $u$ the speed there. Energy: $v^2=u^2-2ag(1-\cos\theta)$. Normal reaction $N$ (towards the centre): $N-mg\cos\theta=\dfrac{mv^2}a$, so
+$$N=m\Big(\frac{u^2}a-2g+3g\cos\theta\Big).$$
+<ul>
+<li>Complete the circle iff $N\ge0$ at the top ($\theta=\pi$): $u^2\ge5ag$ (top speed$^2$ $\ge ag$).</li>
+<li>If $2ag<u^2<5ag$: the particle leaves the circle where $N=0$, i.e. $\cos\theta=\dfrac{2ag-u^2}{3ag}<0$ (above the centre).</li>
+<li>If $u^2\le2ag$: oscillates about the bottom (never above the level of the centre).</li>
+</ul>
+For a bob on a string, tension $T$ replaces $N$; for a bead on a wire (can have negative $N$) the condition is only $u^2>4ag$.</div>
+<div class='box ex'><b>Example 9.</b> $u^2=3ag$: where does the particle leave the circle and with what speed?
+<details><summary>Solution</summary>$\cos\theta=\dfrac{2ag-3ag}{3ag}=-\dfrac13$, i.e. at height $\dfrac a3$ above the centre. $v^2=3ag-2ag\big(1+\tfrac13\big)=\dfrac{ag}3$.</details></div>
+<div class='box thm'><b>Simple pendulum (large oscillations).</b> Released from rest at angle $\alpha$: $v^2=2gl(\cos\theta-\cos\alpha)$, and $T-mg\cos\theta=\dfrac{mv^2}l\Rightarrow T=mg(3\cos\theta-2\cos\alpha)$. At the bottom $T=mg(3-2\cos\alpha)$; for $\alpha=60^\circ$, $T=2mg$.</div>
+
+<h2>6. Motion on a smooth cycloid</h2>
+<div class='box thm'><b>Tautochrone.</b> A particle slides on a smooth cycloid with axis vertical and vertex downward, $s=4a\sin\psi$ ($s$ measured from the vertex, $\psi$ the tangent angle). Tangential equation: $\dfrac{d^2s}{dt^2}=-g\sin\psi=-\dfrac g{4a}s$. SHM with period $4\pi\sqrt{a/g}$ <i>independent of amplitude</i>. Normal reaction $N=mg\cos\psi+\dfrac{mv^2}\rho$ with $\rho=4a\cos\psi$.
+<p><i>Proof.</i> Resolve gravity along the tangent: the component towards the vertex is $g\sin\psi$ (with $\psi$ the inclination of the tangent to the horizontal and $s$ measured from the vertex, $\sin\psi=\dfrac s{4a}$), so $\ddot s=-g\sin\psi=-\dfrac g{4a}s$, $\omega^2=\dfrac g{4a}$, $T=\dfrac{2\pi}\omega=4\pi\sqrt{\dfrac ag}$. $\blacksquare$</p></div>
+
+<h2>7. Common mistakes</h2>
+<ul class='box note'>
+<li>Sign of resistance: it always opposes motion; on the way up it adds to gravity ($-(g+kv)$), on the way down it subtracts ($g-kv$). Ascent and descent are different equations.</li>
+<li>Using the ascent formulae for the descent: the particle returns with speed less than $u$.</li>
+<li>Rocket: $u$ is speed <i>relative to the rocket</i>, not to the ground; sign of $dm/dt$ is negative.</li>
+<li>Applying $F=d(mv)/dt$ blindly when the mass being lost leaves with the rocket's own velocity.</li>
+<li>Normal acceleration is $v^2/\rho$ toward the <i>centre of curvature</i>, not away; inward forces are positive in $N-mg\cos\theta=mv^2/a$ on an inside track.</li>
+<li>Leaving the circle condition uses $N=0$, not $v=0$.</li>
+</ul>
+
+<h2>8. Summary / formula sheet</h2>
+<table>
+<tr><th>Situation</th><th>Result</th></tr>
+<tr><td>Fall, resistance $kv$</td><td>$v=\frac gk(1-e^{-kt})$, $V=g/k$</td></tr>
+<tr><td>Up, resistance $kv$</td><td>$t_1=\frac1k\ln(1+\frac{ku}g)$, $H=\frac uk-\frac g{k^2}\ln(1+\frac{ku}g)$</td></tr>
+<tr><td>Fall, resistance $kv^2$</td><td>$v=V\tanh\sqrt{gk}\,t$, $v^2=V^2(1-e^{-2kx})$, $V^2=g/k$</td></tr>
+<tr><td>Up, resistance $kv^2$</td><td>$H=\frac1{2k}\ln(1+\frac{ku^2}g)$, $t_1=\frac1{\sqrt{gk}}\tan^{-1}(u\sqrt{k/g})$, return speed $\frac{uV}{\sqrt{u^2+V^2}}$</td></tr>
+<tr><td>Horizontal $kv$ / $kv^2$ / $kv^3$</td><td>$v=u-kx$ / $v=ue^{-kx}$ / $v=\frac u{1+kux}$</td></tr>
+<tr><td>Rocket</td><td>$m\dot v=F-u\dot m$; $v=u\ln\frac{m_0}m-gt$</td></tr>
+<tr><td>Components</td><td>$a_t=v\frac{dv}{ds}$, $a_n=\frac{v^2}\rho$</td></tr>
+<tr><td>Vertical circle</td><td>$N=m(\frac{u^2}a-2g+3g\cos\theta)$; loop needs $u^2\ge5ag$</td></tr>
+<tr><td>Cycloid</td><td>$T=4\pi\sqrt{a/g}$</td></tr>
+</table>
+
+<h2>9. Practice problems</h2>
+<ol>
+<li>Show that for a body falling from rest under gravity with resistance $kv$ per unit mass, the distance fallen when its speed is $v$ is $\dfrac g{k^2}\ln\dfrac g{g-kv}-\dfrac vk$.
+<details><summary>Answer</summary>§2.1.</details></li>
+<li>Terminal velocity for resistance $kv^2$, $g=10$, $k=0.1$?
+<details><summary>Answer</summary>$V=\sqrt{g/k}=10$ m/s.</details></li>
+<li>Prove the time of ascent under resistance $kv^2$ is $\dfrac1{\sqrt{gk}}\tan^{-1}\Big(u\sqrt{\dfrac kg}\Big)$.
+<details><summary>Answer</summary>$t=\int_0^u\dfrac{dv}{g+kv^2}$ gives the result.</details></li>
+<li>Show that the speed on return to the starting point is $\dfrac{uV}{\sqrt{u^2+V^2}}$.
+<details><summary>Answer</summary>§2.2: $v_1^2=\dfrac{u^2}{1+u^2/V^2}$.</details></li>
+<li>A particle moving horizontally with resistance $kv$ is projected with speed $u$. Find the distance travelled before rest.
+<details><summary>Answer</summary>$v=u-kx\Rightarrow x=\dfrac uk$.</details></li>
+<li>A rocket (mass $1000$ kg, $600$ kg fuel burnt in $60$ s, $u=2000$ m/s) has what burnout velocity without gravity?
+<details><summary>Answer</summary>$2000\ln2.5\approx1832.6$ m/s.</details></li>
+<li>A car goes round a circle of radius $50$ m at constant speed $10$ m/s. Normal acceleration?
+<details><summary>Answer</summary>$\dfrac{100}{50}=2$ m/s$^2$.</details></li>
+<li>Particle inside a smooth vertical circle with $u^2=4ag$. Where does it leave and with what speed?
+<details><summary>Answer</summary>$\cos\theta=\dfrac{2ag-4ag}{3ag}=-\dfrac23$; $v^2=4ag-2ag\big(1+\tfrac23\big)=\dfrac{2ag}3$.</details></li>
+<li>Bob released from $\alpha=60^\circ$: tension at the bottom?
+<details><summary>Answer</summary>$mg(3-2\cos60^\circ)=2mg$.</details></li>
+<li>Period of a bead sliding on a smooth cycloid with $a=2.5$ m ($g=10$)?
+<details><summary>Answer</summary>$4\pi\sqrt{2.5/10}=2\pi\approx6.28$ s.</details></li>
+<li>Find $a_t$ and $a_n$ for $\mathbf r=(e^t\cos t,e^t\sin t)$.
+<details><summary>Answer</summary>Example 8: both $\sqrt2e^t$.</details></li>
+<li>A rocket in gravity-free space must reach speed $3u$. What must $m_0/m$ be?
+<details><summary>Answer</summary>$\ln\dfrac{m_0}m=3\Rightarrow\dfrac{m_0}m=e^3\approx20.1$.</details></li>
+<li>For a particle in a vertical circle (string), show that the difference of tensions at the lowest and highest points is $6mg$.
+<details><summary>Answer</summary>$T_b=\dfrac{mu^2}a+mg$; $T_t=\dfrac{mv_t^2}a-mg$ with $v_t^2=u^2-4ag$; difference $=4mg+2mg=6mg$.</details></li>
+<li>A particle of unit mass moves in a line with retardation $kv^3$; find $v(x)$ and $t(x)$.
+<details><summary>Answer</summary>$v=\dfrac u{1+kux}$; $t=\dfrac xu+\dfrac{kx^2}2$.</details></li>
+</ol>
+
+<h2>10. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>A particle is projected vertically upward with velocity $u$ in a medium whose resistance per unit mass is $kv^2$. Find the greatest height, time to reach it, and show that the velocity with which it returns to the point of projection is $\dfrac{uV}{\sqrt{u^2+V^2}}$ ($V$ terminal velocity).
+<details><summary>Solution</summary>§2.2: $H=\dfrac1{2k}\ln\Big(1+\dfrac{ku^2}g\Big)$; $t_1=\dfrac1{\sqrt{gk}}\tan^{-1}\Big(u\sqrt{k/g}\Big)$; return speed $v_1^2=V^2(1-e^{-2kH})=\dfrac{u^2V^2}{V^2+u^2}$.</details></li>
+<li>A particle falls from rest in a medium with resistance $kv$ per unit mass. Prove $v=\dfrac gk(1-e^{-kt})$ and find the distance covered in time $t$.
+<details><summary>Solution</summary>§2.1: $x=\dfrac gkt-\dfrac g{k^2}(1-e^{-kt})$.</details></li>
+<li>Derive the equation of motion of a rocket and show that, starting from rest in a gravity-free region with exhaust speed $u$, $v=u\ln\dfrac{m_0}m$.
+<details><summary>Solution</summary>Rocket equation §3 with $F=0$: $m\,dv=-u\,dm\Rightarrow v=u\ln\dfrac{m_0}m$.</details></li>
+<li>A particle moves on the inside of a smooth vertical circle of radius $a$ and is projected from the lowest point with speed $\sqrt{3ag}$. Find where it leaves the circle and the greatest height above the lowest point that it subsequently reaches.
+<details><summary>Solution</summary>It leaves where $\cos\theta=-\tfrac13$ (height $\tfrac a3$ above the centre) with $v^2=\tfrac{ag}3$ (Example 9). The velocity is perpendicular to the radius; with $\sin\theta=\tfrac{2\sqrt2}3$ the velocity components are $v_x=-\tfrac v3$ (horizontal) and $v_y=\tfrac{2\sqrt2}3v$ (upward). As a projectile it rises a further $\dfrac{v_y^2}{2g}=\dfrac{8}{9}\cdot\dfrac{ag}{3}\cdot\dfrac1{2g}=\dfrac{4a}{27}$. Greatest height above the centre $=\dfrac a3+\dfrac{4a}{27}=\dfrac{13a}{27}$; above the lowest point $a+\dfrac{13a}{27}=\dfrac{40a}{27}$. (Energy check at the top, where $v^2=v_x^2=\dfrac{ag}{27}$: $\tfrac12\cdot\dfrac{ag}{27}=\tfrac12(3ag)-gh\Rightarrow h=\dfrac{40a}{27}$ ✓.)</details></li>
+<li>Show that a particle moving on a smooth cycloid oscillates in a time independent of the amplitude.
+<details><summary>Solution</summary>§6: $\ddot s=-\dfrac g{4a}s$.</details></li>
+<li>A bob of a simple pendulum of length $l$ is released from a horizontal position. Find the tension at angle $\theta$ below the horizontal and at the lowest point.
+<details><summary>Solution</summary>Let $\phi$ be the angle from the vertical; release at $\alpha=90^\circ$: $T=mg(3\cos\phi-0)=3mg\cos\phi$. At the lowest point $\phi=0$: $T=3mg$. In terms of angle $\theta$ below the horizontal ($\phi=90^\circ-\theta$): $T=3mg\sin\theta$.</details></li>
+<li>A particle of unit mass moves along a straight line under retardation $kv^3$ (resistance). If it starts with speed $u$, find the speed and time after travelling a distance $x$.
+<details><summary>Solution</summary>$v\dfrac{dv}{dx}=-kv^3\Rightarrow\dfrac d{dx}\Big(\dfrac1v\Big)=k\Rightarrow v=\dfrac u{1+kux}$; $t=\int\dfrac{dx}v=\dfrac xu+\dfrac{kx^2}2$.</details></li>
+<li>Find the tangential and normal accelerations of a particle with position $(t,t^2)$ and verify the radius of curvature at the origin is $\tfrac12$.
+<details><summary>Solution</summary>Example 6: $a_n(0)=2$, speed $1$: $\rho=\dfrac{v^2}{a_n}=\dfrac12$ ✓ (the parabola $y=x^2$ has curvature 2 at the origin).</details></li>
+</ol>
+
+<div class='nav'><a href='22-rectilinear-motion-shm.html'>← Rectilinear motion, simple harmonic motion</a><a href='24-central-forces-planetary-motion.html'>Central forces, planetary motion, Kepler's laws →</a></div></body></html>

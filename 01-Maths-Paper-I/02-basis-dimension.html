@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02. Linear Dependence, Basis, Dimension – Maths Paper I</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>02. Linear Dependence, Basis and Dimension</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics covered:</b> Linear dependence and independence; spanning sets; basis; the replacement (exchange) theorem; dimension; extension of independent sets and reduction of spanning sets to bases; dimension of subspaces; \(\dim(W_1+W_2)\) formula; coordinates relative to a basis.</p>
+<p><b>Prerequisites:</b> Chapter 01 (vector spaces, subspaces, span); solving homogeneous linear systems.</p>
+<p><b>UPSC weightage / style:</b> Very high. Almost every year there is a question of the form "find a basis and dimension of \(U\), \(W\), \(U\cap W\), \(U+W\)", "show that the given vectors form a basis", "prove that any two bases have the same number of elements" or "if \(\dim V=n\), show that any \(n\) independent vectors form a basis". Usually 8&ndash;10 marks, computational with a short proof.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>A plane is "two-dimensional" because two non-parallel vectors generate it, with no redundancy. We make this precise: a <i>basis</i> is a spanning set with no redundancy, and <i>dimension</i> is the (well-defined) size of a basis. The central theorem is that this size does not depend on the basis chosen.</p>
+
+<h2>2. Linear independence</h2>
+<div class="box def"><b>Definition.</b> Vectors \(v_1,\dots,v_k\in V\) are <i>linearly dependent</i> if there exist scalars \(a_1,\dots,a_k\), not all zero, with \(a_1v_1+\cdots+a_kv_k=0\). Otherwise they are <i>linearly independent</i>: \(\sum a_iv_i=0\Rightarrow a_1=\dots=a_k=0\). An infinite set is independent if every finite subset is.</div>
+
+<div class="box thm"><b>Theorem 1 (basic facts).</b>
+<ol>
+<li>Any set containing \(0\) is dependent; \(\{v\}\) is independent iff \(v\ne0\).</li>
+<li>A superset of a dependent set is dependent; a subset of an independent set is independent.</li>
+<li>\(v_1,\dots,v_k\) (\(k\ge2\)) are dependent iff some \(v_j\) is a linear combination of the others. More precisely, if \(v_1,\dots,v_k\) are dependent and \(v_1\neq 0\), some \(v_j\) (\(j\ge2\)) is a combination of \(v_1,\dots,v_{j-1}\).</li>
+<li>If \(v_1,\dots,v_k\) are independent and \(v\notin\operatorname{span}\{v_1,\dots,v_k\}\), then \(v_1,\dots,v_k,v\) are independent.</li>
+</ol></div>
+<p><b>Proof.</b> (1) \(1\cdot0=0\) is a non-trivial relation; \(av=0\Rightarrow a=0\) when \(v\ne0\). (2) Extend a non-trivial relation by zero coefficients; the second is the contrapositive. (3) If \(\sum a_iv_i=0\) with \(a_j\ne0\), then \(v_j=-a_j^{-1}\sum_{i\ne j}a_iv_i\). Conversely \(v_j=\sum_{i\neq j} b_iv_i\) gives the relation \(v_j-\sum b_iv_i=0\) with coefficient \(1\) on \(v_j\). For the refined form take the largest \(j\) with \(a_j\ne0\). (4) If \(\sum a_iv_i+bv=0\) with \(b\ne0\), then \(v\in\operatorname{span}\), contradiction; so \(b=0\), and independence gives \(a_i=0\). \(\blacksquare\)</p>
+
+<h3>Testing independence in \(F^n\)</h3>
+<p>Form the matrix whose columns (or rows) are the vectors. Vectors \(v_1,\dots,v_k\in F^n\) are independent iff \(Ax=0\) has only the trivial solution, \(A=[v_1\cdots v_k]\), iff \(\operatorname{rank}A=k\). For \(k=n\): iff \(\det A\ne0\).</p>
+
+<div class="box ex"><b>Example 1.</b> Are \((1,2,3),(2,3,4),(3,4,5)\) independent in \(\mathbb R^3\)?
+<details><summary>Solution</summary>\(2(2,3,4)-(1,2,3)=(3,4,5)\), i.e. \(v_1-2v_2+v_3=0\). Dependent. (Rows are in arithmetic progression so \(\det=0\).)</details></div>
+
+<div class="box ex"><b>Example 2.</b> Are \((1,1,0),(0,1,1),(1,0,1)\) independent over \(\mathbb R\)? Over \(\mathbb Z_2\)?
+<details><summary>Solution</summary>\(\det\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}=1(1-0)-1(0-1)+0=2\ne0\): independent over \(\mathbb R\). Over \(\mathbb Z_2\), \(2=0\): indeed the sum of the three vectors is \((2,2,2)=0\), dependent. The field matters.</details></div>
+
+<div class="box ex"><b>Example 3.</b> Show \(e^x,e^{2x},e^{3x}\) are independent in \(C(\mathbb R)\); show \(\sin x,\cos x\) independent; show \(\sin x,\cos x,\sin(x+1)\) dependent.
+<details><summary>Solution</summary>Suppose \(ae^x+be^{2x}+ce^{3x}=0\) for all \(x\). Use the Wronskian: \(W=\det\begin{pmatrix}e^x&e^{2x}&e^{3x}\\e^x&2e^{2x}&3e^{3x}\\e^x&4e^{2x}&9e^{3x}\end{pmatrix}=e^{6x}\det\begin{pmatrix}1&1&1\\1&2&3\\1&4&9\end{pmatrix}=2e^{6x}\ne0\) (Vandermonde \((2-1)(3-1)(3-2)=2\)). Independent. For \(\sin,\cos\): \(a\sin x+b\cos x=0\) at \(x=0\) gives \(b=0\), at \(x=\pi/2\) gives \(a=0\). Dependence: \(\sin(x+1)=\cos1\sin x+\sin1\cos x\).</details></div>
+
+<div class="box ex"><b>Example 4.</b> \(1,\sqrt2\) are independent over \(\mathbb Q\) but dependent over \(\mathbb R\).
+<details><summary>Solution</summary>\(a+b\sqrt2=0\) with rationals \(a,b\), \(b\ne0\Rightarrow\sqrt2=-a/b\in\mathbb Q\), false; so \(b=0\), \(a=0\). Over \(\mathbb R\): \(\sqrt2\cdot1-1\cdot\sqrt2=0\).</details></div>
+
+<h2>3. Basis</h2>
+<div class="box def"><b>Basis.</b> A subset \(B\subseteq V\) is a <i>basis</i> if it is linearly independent and spans \(V\).</div>
+<div class="box thm"><b>Theorem 2.</b> \(B=\{v_1,\dots,v_n\}\) is a basis of \(V\) iff every \(v\in V\) can be written <i>uniquely</i> as \(v=a_1v_1+\dots+a_nv_n\).</div>
+<p><b>Proof.</b> Spanning gives existence. If \(\sum a_iv_i=\sum b_iv_i\) then \(\sum(a_i-b_i)v_i=0\), and independence gives \(a_i=b_i\). Conversely, uniqueness for \(v=0\) (\(0=\sum0\cdot v_i\)) is independence. \(\blacksquare\)</p>
+<p>The unique scalars \((a_1,\dots,a_n)\) are the <b>coordinates</b> of \(v\) relative to the ordered basis \(B\), written \([v]_B\).</p>
+
+<p><b>Standard bases.</b> \(F^n\): \(e_1,\dots,e_n\). \(M_{m\times n}\): matrix units \(E_{ij}\) (\(mn\) of them). \(P_n\): \(1,x,\dots,x^n\). \(P\): \(\{1,x,x^2,\dots\}\) (infinite).</p>
+
+<h2>4. The replacement theorem and dimension</h2>
+<div class="box thm"><b>Lemma A.</b> A homogeneous system of \(m\) linear equations in \(n>m\) unknowns over a field has a non-trivial solution.</div>
+<p><b>Proof</b> (induction on \(m\)). \(m=0\): any non-zero vector. Suppose true for \(m-1\) equations. Consider \(\sum_{j}a_{ij}x_j=0\), \(i=1..m\). If every \(a_{mn}=a_{in}=0\) (the \(x_n\) column all zero), take \(x_n=1\), other \(x_j=0\). Otherwise, reorder the equations so \(a_{mn}\ne0\). Solve the \(m\)-th equation for \(x_n=-a_{mn}^{-1}\sum_{j<n}a_{mj}x_j\) and substitute into the first \(m-1\) equations: this gives \(m-1\) homogeneous equations in \(n-1>m-1\) unknowns \(x_1..x_{n-1}\); by induction there is a non-trivial solution; define \(x_n\) by the formula. The resulting vector is non-zero, and satisfies all \(m\) equations. \(\blacksquare\)</p>
+
+<div class="box thm"><b>Theorem 3 (Replacement / Steinitz).</b> If \(V\) is spanned by \(m\) vectors \(v_1,\dots,v_m\), then any \(n>m\) vectors \(w_1,\dots,w_n\) of \(V\) are linearly dependent. Consequently, the size of any independent set is \(\le\) the size of any spanning set.</div>
+<p><b>Proof.</b> Write \(w_j=\sum_{i=1}^ma_{ij}v_i\). Then \(\sum_jx_jw_j=\sum_i\big(\sum_ja_{ij}x_j\big)v_i\). The system \(\sum_ja_{ij}x_j=0\) (\(i=1..m\)) has \(m\) equations and \(n>m\) unknowns, so by Lemma A it has a non-trivial solution \((x_j)\); for it, \(\sum x_jw_j=0\). \(\blacksquare\)</p>
+
+<div class="box thm"><b>Theorem 4 (invariance of dimension).</b> If \(V\) has a finite basis, all bases of \(V\) are finite and have the same number of elements. That number is \(\dim V\).</div>
+<p><b>Proof.</b> Let \(B\) (\(m\) elements) and \(B'\) be bases. \(B\) spans, \(B'\) is independent, so by Theorem 3 \(|B'|\le m\) (every finite subset of \(B'\) has size \(\le m\); thus \(B'\) is finite). Symmetrically \(m\le|B'|\). \(\blacksquare\)</p>
+<div class="box def"><b>Dimension.</b> \(\dim V\) = number of elements of a basis. \(\dim\{0\}=0\) (empty basis). If no finite basis exists, \(V\) is infinite-dimensional (e.g. \(P(\mathbb R)\), \(C[0,1]\), \(\mathbb R\) over \(\mathbb Q\)).<br>
+Examples: \(\dim F^n=n\); \(\dim M_{m\times n}=mn\); \(\dim P_n=n+1\); \(\dim_{\mathbb R}\mathbb C=2\), \(\dim_{\mathbb C}\mathbb C=1\); \(\dim_{\mathbb R}\mathbb C^n=2n\).</div>
+
+<div class="box thm"><b>Theorem 5.</b> Let \(\dim V=n\).
+<ol>
+<li>Any independent set has \(\le n\) elements; any spanning set has \(\ge n\) elements.</li>
+<li>Any independent set can be extended to a basis; any finite spanning set contains a basis.</li>
+<li>Any \(n\) independent vectors form a basis; any \(n\) spanning vectors form a basis.</li>
+<li>If \(W\le V\) then \(\dim W\le n\), with equality iff \(W=V\); any basis of \(W\) extends to a basis of \(V\).</li>
+</ol></div>
+<p><b>Proof.</b> (1) Theorem 3. (2) Extension: start with independent \(S\); if \(\operatorname{span}S\ne V\) choose \(v\notin\operatorname{span}S\), then \(S\cup\{v\}\) is independent (Thm 1(4)). The size cannot exceed \(n\), so the process stops, and it stops only when \(S\) spans. Reduction: from a finite spanning set \(T\), pick a maximal independent subset \(S\subseteq T\). Every \(t\in T\setminus S\) makes \(S\cup\{t\}\) dependent, hence \(t\in\operatorname{span}S\) (Thm 1(3),(4)), so \(\operatorname{span}S\supseteq T\) and equals \(V\). (3) An independent \(n\)-set extends to a basis having exactly \(n\) elements, so no vector was added. A spanning \(n\)-set contains a basis of size \(n\), hence equals it. (4) Independent sets in \(W\) are independent in \(V\), so they have \(\le n\) elements: choose a maximal independent subset of \(W\); it spans \(W\) (as in (2)), giving a finite basis of \(W\) with \(\dim W\le n\). If \(\dim W=n\), a basis of \(W\) is \(n\) independent vectors in \(V\), hence a basis of \(V\) by (3), so \(W=V\). \(\blacksquare\)</p>
+
+<div class="box note"><b>Exam tactic.</b> If \(\dim V=n\) is known, to prove \(n\) vectors form a basis you need to verify only <i>one</i> of independence / spanning. For \(F^n\): \(\det\ne0\).</div>
+
+<h2>5. Dimension of a sum</h2>
+<div class="box thm"><b>Theorem 6.</b> For finite-dimensional subspaces \(U,W\) of \(V\):
+\[\dim(U+W)=\dim U+\dim W-\dim(U\cap W).\]
+In particular the sum is direct iff \(\dim(U+W)=\dim U+\dim W\).</div>
+<p><b>Proof.</b> Let \(\{z_1..z_r\}\) be a basis of \(U\cap W\). Extend to a basis \(\{z_1..z_r,u_1..u_s\}\) of \(U\) and \(\{z_1..z_r,w_1..w_t\}\) of \(W\). Claim: \(\mathcal B=\{z_i,u_j,w_k\}\) is a basis of \(U+W\) (so \(\dim=r+s+t=(r+s)+(r+t)-r\)). Spanning is clear. Independence: suppose \(\sum\alpha_iz_i+\sum\beta_ju_j+\sum\gamma_kw_k=0\). Then \(x:=\sum\gamma_kw_k=-\sum\alpha_iz_i-\sum\beta_ju_j\in U\cap W\) (it lies in \(W\) by the left, in \(U\) by the right). So \(x=\sum\delta_iz_i\), i.e. \(\sum\delta_iz_i-\sum\gamma_kw_k=0\), which forces all \(\gamma_k=0\) (independence of the \(W\)-basis). Then \(\sum\alpha_iz_i+\sum\beta_ju_j=0\) forces \(\alpha_i=\beta_j=0\) (independence of the \(U\)-basis). \(\blacksquare\)</p>
+
+<h2>6. Finding bases: computational recipes</h2>
+<ul>
+<li><b>Basis of a span</b> \(\operatorname{span}\{v_1..v_k\}\subseteq F^n\): put the vectors as <i>rows</i> of a matrix and row reduce; non-zero rows of the echelon form give a basis, and the rank is the dimension. (Row operations do not change the row space.) Alternatively use columns: the pivot columns of the <i>original</i> matrix are a basis of the column span.</li>
+<li><b>Basis of a solution space</b> \(\{x:Ax=0\}\): solve, express in terms of free variables; each free variable gives one basis vector. \(\dim=n-\operatorname{rank}A\).</li>
+<li><b>Basis of \(U\cap W\)</b>: if \(U,W\) are given as solution sets, combine the equations; if as spans, equate \(\sum a_iu_i=\sum b_jw_j\) and solve; or compute \(\dim(U\cap W)\) from Theorem 6 and find the common vectors.</li>
+</ul>
+
+<div class="box ex"><b>Example 5.</b> Find a basis and the dimension of \(\operatorname{span}\{(1,2,3,4),(2,3,4,5),(3,4,5,6),(4,5,6,7)\}\).
+<details><summary>Solution</summary>\(v_2-v_1=(1,1,1,1)\), \(v_3-v_2=(1,1,1,1)\), \(v_4-v_3=(1,1,1,1)\). Hence \(v_3=2v_2-v_1\) and \(v_4=3v_2-2v_1\). So \(\{v_1,v_2\}\) spans and is independent (not proportional). Basis \(\{(1,2,3,4),(2,3,4,5)\}\), dimension 2.</details></div>
+
+<div class="box ex"><b>Example 6.</b> \(W=\{(x,y,z,w)\in\mathbb R^4:x+y+z+w=0,\ x-y+z-w=0\}\). Find a basis.
+<details><summary>Solution</summary>Adding: \(2x+2z=0\Rightarrow z=-x\). Subtracting: \(2y+2w=0\Rightarrow w=-y\). So \((x,y,-x,-y)=x(1,0,-1,0)+y(0,1,0,-1)\). Basis \(\{(1,0,-1,0),(0,1,0,-1)\}\), \(\dim W=2=4-\operatorname{rank}\) (rank 2).</details></div>
+
+<div class="box ex"><b>Example 7.</b> Extend \(\{(1,1,1,1),(0,1,1,1)\}\) to a basis of \(\mathbb R^4\).
+<details><summary>Solution</summary>Add \(e_3=(0,0,1,0)\) and \(e_4=(0,0,0,1)\). The matrix with rows \((1,1,1,1),(0,1,1,1),(0,0,1,0),(0,0,0,1)\) is upper triangular with diagonal \(1,1,1,1\), determinant \(1\ne0\). Four independent vectors in \(\mathbb R^4\): a basis.</details></div>
+
+<div class="box ex"><b>Example 8.</b> Show \(\{1+x,\ x+x^2,\ 1+x^2\}\) is a basis of \(P_2\) and find the coordinates of \(1+2x+3x^2\).
+<details><summary>Solution</summary>In coordinates \((1,x,x^2)\) the vectors are \((1,1,0),(0,1,1),(1,0,1)\), \(\det=2\ne0\) (Example 2), so a basis since \(\dim P_2=3\). Solve \(a(1+x)+b(x+x^2)+c(1+x^2)=1+2x+3x^2\): \(a+c=1,\ a+b=2,\ b+c=3\). Sum: \(a+b+c=3\), so \(b=2,\ c=1,\ a=0\). Check: \(2(x+x^2)+(1+x^2)=1+2x+3x^2\). &#10003; Coordinates \((0,2,1)\).</details></div>
+
+<div class="box ex"><b>Example 9.</b> Let \(U=\operatorname{span}\{(1,0,1,0),(0,1,0,1)\}\), \(W=\operatorname{span}\{(1,1,1,1),(1,0,0,0)\}\) in \(\mathbb R^4\). Find \(\dim(U+W)\), \(\dim(U\cap W)\) and a basis of the intersection.
+<details><summary>Solution</summary>Let \(a=(1,0,1,0),b=(0,1,0,1),c=(1,1,1,1),d=(1,0,0,0)\). \(c=a+b\). So \(U+W=\operatorname{span}\{a,b,d\}\). Independence: \(\alpha a+\beta b+\gamma d=(\alpha+\gamma,\beta,\alpha,\beta)=0\Rightarrow\alpha=\beta=\gamma=0\). So \(\dim(U+W)=3\), \(\dim U=\dim W=2\) (\(c,d\) independent), hence \(\dim(U\cap W)=2+2-3=1\). Since \(c=a+b\in U\cap W\) and \(c\ne0\), basis of \(U\cap W\): \(\{(1,1,1,1)\}\).</details></div>
+
+<div class="box ex"><b>Example 10.</b> Dimensions of the spaces of \(n\times n\) real: (a) symmetric, (b) skew-symmetric, (c) upper triangular, (d) trace-zero matrices.
+<details><summary>Solution</summary>(a) Basis \(E_{ii}\) (\(n\)) and \(E_{ij}+E_{ji}\) (\(i<j\), \(\binom n2\)): \(n(n+1)/2\). (b) Basis \(E_{ij}-E_{ji}\), \(i<j\): \(n(n-1)/2\). (c) \(E_{ij},i\le j\): \(n(n+1)/2\). (d) \(n^2-1\) (kernel of the non-zero linear functional trace; or use \(E_{ij}\) \((i\ne j)\), \(E_{ii}-E_{nn}\)). Check (a)+(b)\(=n^2\), consistent with \(M_n=S\oplus K\).</details></div>
+
+<div class="box ex"><b>Example 11.</b> If \(u,v,w\) are independent in a real vector space, show \(u+v,\ v+w,\ w+u\) are independent. Does this hold over \(\mathbb Z_2\)?
+<details><summary>Solution</summary>\(a(u+v)+b(v+w)+c(w+u)=(a+c)u+(a+b)v+(b+c)w=0\Rightarrow a+c=a+b=b+c=0\). From \(a+b=0,\ b+c=0\) we get \(a=c\); with \(a+c=0\) this gives \(2a=0\Rightarrow a=0\) over \(\mathbb R\), so \(a=b=c=0\). Over \(\mathbb Z_2\), \(a=b=c=1\) works: \((u+v)+(v+w)+(w+u)=2(u+v+w)=0\); dependent.</details></div>
+
+<div class="box ex"><b>Example 12 (Taylor basis).</b> Show \(\{1,x-a,(x-a)^2,\dots,(x-a)^n\}\) is a basis of \(P_n\).
+<details><summary>Solution</summary>It has \(n+1=\dim P_n\) elements, so check independence: if \(\sum c_k(x-a)^k=0\) identically, the polynomial is zero, and the substitution \(t=x-a\) gives \(\sum c_kt^k=0\) as a polynomial in \(t\), so all \(c_k=0\). Basis. Coordinates of \(p\) are \(p^{(k)}(a)/k!\) (Taylor's formula).</details></div>
+
+<div class="box ex"><b>Example 13.</b> Find \(k\) such that \((1,2,k),(0,1,1),(1,0,-1)\) is dependent.
+<details><summary>Solution</summary>\(\det\begin{pmatrix}1&2&k\\0&1&1\\1&0&-1\end{pmatrix}=1(-1-0)-2(0-1)+k(0-1)=-1+2-k=1-k\). Dependent iff \(k=1\). (Check \(k=1\): \((1,2,1)=2(0,1,1)+(1,0,-1)\): \((0+1,2+0,2-1)=(1,2,1)\) &#10003;.)</details></div>
+
+<h2>7. Infinite-dimensional remarks</h2>
+<p>Using Zorn's lemma, every vector space has a basis (a Hamel basis), and any two have the same cardinality. \(P(\mathbb R)\) has the countable basis \(\{x^k\}\). \(\mathbb R\) over \(\mathbb Q\) has a Hamel basis of cardinality \(2^{\aleph_0}\). For the exam, only finite-dimensional theory is needed, but be able to show \(P\) is infinite-dimensional: if \(P\) had a finite spanning set, the maximum degree among them \(d\) would bound all degrees, but \(x^{d+1}\in P\) is not reached.</p>
+
+<h2>8. Common mistakes and tricks</h2>
+<ul>
+<li>Counting vectors to test a basis without ensuring independence: \(n\) vectors in \(n\)-space needn't be a basis.</li>
+<li>Row-reducing and then using the <i>reduced</i> rows as a basis of the original span is fine for row space; but for column space you must read the pivot positions and take the <i>original</i> columns.</li>
+<li>Using the formula \(\dim(U+W)=\dim U+\dim W-\dim(U\cap W)\) for three subspaces: it fails (inclusion&ndash;exclusion is false for three subspaces).</li>
+<li>Assuming a subspace of a given dimension is unique; two different planes in \(\mathbb R^3\) both have dimension 2.</li>
+<li>Forgetting that dimension depends on the field: \(\dim_{\mathbb R}\mathbb C=2\), \(\dim_{\mathbb C}\mathbb C=1\).</li>
+<li>Trick: \(\dim\) of solution set \(=n-\operatorname{rank}\); two planes through origin in \(\mathbb R^3\) intersect in dimension \(\ge1\) (since \(2+2-3\)). Two 3-dimensional subspaces of \(\mathbb R^5\) meet in dimension \(\ge1\).</li>
+</ul>
+
+<h2>9. Summary / formula sheet</h2>
+<div class="box"><ul>
+<li>Independent: \(\sum a_iv_i=0\Rightarrow\) all \(a_i=0\). Basis = independent + spanning = unique representation.</li>
+<li>Any independent set size \(\le\) any spanning set size; all bases have size \(\dim V\).</li>
+<li>\(\dim V=n\): \(n\) independent \(\Leftrightarrow\) \(n\) spanning \(\Leftrightarrow\) basis; independent sets extend, spanning sets shrink to bases.</li>
+<li>\(W\le V\): \(\dim W\le\dim V\), equality iff \(W=V\).</li>
+<li>\(\dim(U+W)=\dim U+\dim W-\dim(U\cap W)\).</li>
+<li>\(\dim M_{m\times n}=mn\), \(\dim P_n=n+1\), sym \(=\frac{n(n+1)}2\), skew \(=\frac{n(n-1)}2\), \(\dim_{\mathbb R}\mathbb C^n=2n\).</li>
+<li>Solution space of \(Ax=0\), \(A\) \(m\times n\): \(\dim=n-\operatorname{rank}A\).</li>
+</ul></div>
+
+<h2>10. Practice problems (with answers)</h2>
+<ol>
+<li>Are \((1,2,1),(2,1,0),(1,-1,2)\) independent in \(\mathbb R^3\)?<details><summary>Answer</summary>Rows \((1,2,1),(2,1,0),(1,-1,2)\): \(1(1\cdot2-0\cdot(-1))-2(2\cdot2-0\cdot1)+1(2\cdot(-1)-1\cdot1)=2-8-3=-9\ne0\). Independent.</details></li>
+<li>Basis and dimension of \(\{(x,y,z,w):x=y,\ z=w\}\).<details><summary>Answer</summary>\((1,1,0,0),(0,0,1,1)\); dimension 2.</details></li>
+<li>Dimension of trace-zero \(3\times3\) matrices?<details><summary>Answer</summary>8.</details></li>
+<li>Dimension of \(\{p\in P_3:p(1)=0\}\) and a basis.<details><summary>Answer</summary>3; basis \(x-1,\ x^2-1,\ x^3-1\) (or \((x-1),(x-1)x,(x-1)x^2\)). Dimension \(=4-1\).</details></li>
+<li>Coordinates of \((4,5,6)\) in the basis \((1,1,0),(0,1,1),(1,0,1)\).<details><summary>Answer</summary>\(a+c=4,\ a+b=5,\ b+c=6\); \(a+b+c=7.5\Rightarrow(a,b,c)=(1.5,\,3.5,\,2.5)\).</details></li>
+<li>Extend \(\{(1,1,0),(0,1,1)\}\) to a basis of \(\mathbb R^3\).<details><summary>Answer</summary>Add \((0,0,1)\): the matrix is upper triangular with unit diagonal, det 1.</details></li>
+<li>\(U=\{x+y+z=0\}\), \(W=\{x=z\}\) in \(\mathbb R^3\). Find \(\dim(U\cap W)\) and \(\dim(U+W)\).<details><summary>Answer</summary>\(U\cap W\): \(x=z,\ 2x+y=0\), spanned by \((1,-2,1)\), dimension 1. \(\dim(U+W)=2+2-1=3\), so \(U+W=\mathbb R^3\).</details></li>
+<li>Show \(\sin x,\cos x,\sin(x+1)\) are dependent.<details><summary>Answer</summary>\(\sin(x+1)=\cos1\,\sin x+\sin1\,\cos x\).</details></li>
+<li>Dimension of the space of \(3\times3\) real symmetric matrices with trace zero.<details><summary>Answer</summary>\(6-1=5\).</details></li>
+<li>Find \(\lambda\) for which \((1,\lambda,0),(0,1,\lambda),(\lambda,0,1)\) is a basis of \(\mathbb R^3\).<details><summary>Answer</summary>\(\det=1(1-0)-\lambda(0-\lambda^2)+0=1+\lambda^3\). Basis iff \(\lambda\ne-1\).</details></li>
+<li>If \(V\) has dimension \(n\) and \(W_1,W_2\) are subspaces of dimension \(n-1\), \(W_1\ne W_2\), what is \(\dim(W_1\cap W_2)\)?<details><summary>Answer</summary>\(W_1+W_2\supsetneq W_1\) so equals \(V\) (dimension \(n\)); \(\dim(W_1\cap W_2)=2(n-1)-n=n-2\).</details></li>
+<li>Is \(\{(1,0,0),(0,1,0),(1,1,0)\}\) a basis of \(\mathbb R^3\)? Of the plane \(z=0\)?<details><summary>Answer</summary>Neither (dependent: third = sum of first two); it spans the plane \(z=0\) but is not independent.</details></li>
+<li>Prove \(\dim_{\mathbb R}\mathbb C^n=2n\).<details><summary>Answer</summary>Basis \(\{e_k,\ ie_k\}_{k=1}^n\): any \(z=(x_k+iy_k)=\sum x_ke_k+y_k(ie_k)\), uniquely.</details></li>
+</ol>
+
+<h2>11. UPSC-style (PYQ-pattern) questions</h2>
+<p><i>Written in the pattern of Mains questions; not reproductions of any specific year's paper.</i></p>
+
+<div class="box ex"><b>Q1.</b> Prove that if \(V\) is spanned by \(n\) vectors, then any \(n+1\) vectors of \(V\) are linearly dependent; deduce that every basis has the same number of elements.
+<details><summary>Solution</summary>Theorem 3 and Theorem 4 above (via Lemma A).</details></div>
+
+<div class="box ex"><b>Q2.</b> In \(\mathbb R^4\) let \(U=\operatorname{span}\{(1,1,0,-1),(1,2,3,0),(2,3,3,-1)\}\), \(W=\operatorname{span}\{(1,2,2,-2),(2,3,2,-3),(1,3,4,-3)\}\). Find the dimensions of \(U\), \(W\), \(U+W\), \(U\cap W\) and a basis of \(U\cap W\).
+<details><summary>Solution</summary>Let \(u_1=(1,1,0,-1),u_2=(1,2,3,0),u_3=(2,3,3,-1)\). \(u_1+u_2=(2,3,3,-1)=u_3\), and \(u_1,u_2\) are not proportional, so \(\dim U=2\). Let \(w_1=(1,2,2,-2),w_2=(2,3,2,-3),w_3=(1,3,4,-3)\). Seek \(w_3=\alpha w_1+\beta w_2\): first coordinate \(\alpha+2\beta=1\), second \(2\alpha+3\beta=3\): \(\beta=-1,\alpha=3\). Third: \(2\cdot3+2(-1)=4\) &#10003;; fourth: \(-6+3=-3\) &#10003;. So \(w_3=3w_1-w_2\), \(\dim W=2\). Now \(w_1+u_1=(2,3,2,-3)=w_2\), so \(u_1=w_2-w_1\in W\); thus \(u_1\in U\cap W\). \(U+W=\operatorname{span}\{u_1,u_2,w_1\}\). Reduce: \(u_1=(1,1,0,-1)\), \(u_2-u_1=(0,1,3,1)\), \(w_1-u_1=(0,1,2,-1)\); the last two have difference \((0,0,1,2)\ne0\) and are not proportional, so rank 3. \(\dim(U+W)=3\), \(\dim(U\cap W)=2+2-3=1\); basis \(\{(1,1,0,-1)\}\).</details></div>
+
+<div class="box ex"><b>Q3.</b> Let \(V\) be \(n\)-dimensional and \(S=\{v_1,\dots,v_n\}\) a set of \(n\) vectors. Prove that \(S\) is a basis iff \(S\) is independent iff \(S\) spans.
+<details><summary>Solution</summary>Theorem 5(3). Independent \(\Rightarrow\) extends to a basis of size \(n\), so no vector is added, so \(S\) is a basis. Spanning \(\Rightarrow\) contains a basis of size \(n\), which is all of \(S\).</details></div>
+
+<div class="box ex"><b>Q4.</b> If \(W\) is a subspace of a finite-dimensional space \(V\), show \(\dim W\le\dim V\) and equality holds iff \(W=V\). Show also that there is a subspace \(W'\) with \(V=W\oplus W'\).
+<details><summary>Solution</summary>Theorem 5(4). For the complement: extend a basis \(w_1..w_k\) of \(W\) to \(w_1..w_k,x_1..x_m\) of \(V\); set \(W'=\operatorname{span}\{x_j\}\). Every \(v=\sum a_iw_i+\sum b_jx_j\) uniquely, so \(V=W\oplus W'\) (Theorem 5 of Ch. 01).</details></div>
+
+<div class="box ex"><b>Q5.</b> Show that \(\{1,\ 1+x,\ 1+x+x^2,\ 1+x+x^2+x^3\}\) is a basis of \(P_3\) and find the coordinates of \(x^3\).
+<details><summary>Solution</summary>In the monomial basis the vectors are the rows of \(\begin{pmatrix}1&0&0&0\\1&1&0&0\\1&1&1&0\\1&1&1&1\end{pmatrix}\), lower triangular, \(\det=1\), so a basis (\(\dim P_3=4\)). \(x^3=(1+x+x^2+x^3)-(1+x+x^2)\), so coordinates \((0,0,-1,1)\).</details></div>
+
+<div class="box ex"><b>Q6.</b> Let \(U,W\) be subspaces of \(\mathbb R^{8}\) with \(\dim U=5,\dim W=6\). What are the possible values of \(\dim(U\cap W)\)? Give an example realising the least value.
+<details><summary>Solution</summary>\(\dim(U+W)\le8\Rightarrow\dim(U\cap W)=11-\dim(U+W)\ge3\). Also \(\le\min(5,6)=5\). Possible: 3, 4, 5. Least value: \(U=\operatorname{span}(e_1..e_5)\), \(W=\operatorname{span}(e_3..e_8)\): intersection \(\operatorname{span}(e_3,e_4,e_5)\), dim 3.</details></div>
+
+<div class="box ex"><b>Q7.</b> Find a basis and the dimension of the subspace \(W=\{(a,b,c,d)\in\mathbb R^4: a+2b-c=0,\ b+c-d=0\}\); extend to a basis of \(\mathbb R^4\).
+<details><summary>Solution</summary>\(c=a+2b\), \(d=b+c=a+3b\). Free \(a,b\): \((a,b,a+2b,a+3b)=a(1,0,1,1)+b(0,1,2,3)\). Basis \(\{(1,0,1,1),(0,1,2,3)\}\), \(\dim=2\) (\(4-\)rank 2). Extend: add \(e_3,e_4\): the matrix \(\begin{pmatrix}1&0&1&1\\0&1&2&3\\0&0&1&0\\0&0&0&1\end{pmatrix}\) is upper triangular with det 1, so a basis of \(\mathbb R^4\).</details></div>
+
+<hr>
+<div class="nav">
+<a href="01-vector-spaces.html">&larr; Prev: 01. Vector spaces</a>
+<a href="03-linear-transformations.html">Next: 03. Linear transformations &rarr;</a>
+</div>
+</body></html>

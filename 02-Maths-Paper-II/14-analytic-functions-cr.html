@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14. Analytic Functions, Cauchy-Riemann Equations, Harmonic Functions</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>14. Analytic Functions: Cauchy-Riemann Equations and Harmonic Functions</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Limits, continuity and complex differentiability; analytic (holomorphic) and entire functions; Cauchy-Riemann equations (Cartesian and polar), necessary and sufficient conditions; consequences (constancy theorems); harmonic functions and harmonic conjugates; construction of an analytic function from its real or imaginary part (Milne-Thomson); elementary functions \(e^z,\sin z,\cos z,\sinh z,\log z,z^\alpha\) and their analyticity.</p>
+<p><b>Prerequisites:</b> Complex numbers (modulus, argument, polar form), partial derivatives and equality of mixed partials (Chapter 12), continuity of real functions of two variables.</p>
+<p><b>UPSC question style:</b> (i) "Show that \(f\) satisfies the Cauchy-Riemann equations at \(0\) but is not differentiable there"; (ii) determine where a given function is differentiable/analytic; (iii) prove that \(u\) is harmonic and find \(v\) and \(f\) (often given \(u\), \(v\), \(u-v\) or \(u+v\)); (iv) prove a function with constant modulus (or real part, or satisfying a relation) is constant; (v) solve \(\sin z=2\), compute \(i^i\), find where \(\log\) is analytic. Typically 10 to 20 marks every year.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>A complex number \(z=x+iy\) is a point of the plane, but the complex numbers carry <i>multiplication</i>, so "derivative" can be defined by the same quotient as in real analysis. Surprisingly, requiring that the quotient \(\frac{f(z+h)-f(z)}{h}\) has a limit as the complex number \(h\to0\) from <i>all</i> directions is much stronger than real differentiability of \((x,y)\mapsto(u,v)\): it forces two real partial differential equations (Cauchy-Riemann), makes \(u\) and \(v\) harmonic, and (Chapter 15) forces \(f\) to have derivatives of all orders and a convergent power series. Geometrically, a nonconstant analytic map acts locally as a rotation and scaling (Chapter 18). The theory explains why \(\mathrm{Re}\,f\) behaves like a steady-state temperature or potential, which is why harmonic functions occupy so much of the syllabus.</p>
+
+<h2>2. Definitions</h2>
+<div class="def">
+<p><b>Topology of \(\mathbb C\).</b> \(|z-w|\) is the metric of \(\mathbb R^2\); \(D(a,r)=\{|z-a|<r\}\) is an open disc. An open set is one containing a disc about each point. A <b>domain</b> (region) is a non-empty open connected set.</p>
+<p><b>Limit and continuity.</b> \(\lim_{z\to a}f(z)=L\) iff \(\forall\varepsilon\,\exists\delta:\ 0<|z-a|<\delta\Rightarrow|f(z)-L|<\varepsilon\). For \(f=u+iv\), \(\lim f=L_1+iL_2\) iff \(\lim u=L_1\) and \(\lim v=L_2\). \(f\) is continuous at \(a\) if \(\lim_{z\to a}f(z)=f(a)\); equivalently \(u,v\) are continuous.</p>
+<p><b>Derivative.</b> \(f\) is <i>(complex) differentiable at \(z_0\)</i> if
+\[ f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}{h}\quad(h\in\mathbb C\setminus\{0\})\]
+exists. \(f\) is <b>analytic (holomorphic) at \(z_0\)</b> if it is differentiable in some disc \(D(z_0,r)\); analytic on an open set \(G\) if analytic at every point of \(G\). An <b>entire</b> function is analytic on \(\mathbb C\). A point where \(f\) is not analytic but is analytic at some points arbitrarily near is a <i>singular point</i>.</p>
+<p><b>Harmonic.</b> A real function \(u\in C^2(G)\) is harmonic if \(\Delta u=u_{xx}+u_{yy}=0\) in \(G\). If \(u,v\) are harmonic on \(G\) and \(u+iv\) is analytic, \(v\) is a <b>harmonic conjugate</b> of \(u\).</p>
+<p><b>Wirtinger operators.</b> \(\dfrac{\partial}{\partial z}=\dfrac12\Big(\dfrac\partial{\partial x}-i\dfrac\partial{\partial y}\Big)\), \(\dfrac\partial{\partial\bar z}=\dfrac12\Big(\dfrac\partial{\partial x}+i\dfrac\partial{\partial y}\Big)\).</p>
+</div>
+
+<div class="note"><p><b>Differentiable at a point versus analytic at a point.</b> Analytic at \(z_0\) requires differentiability in a whole neighbourhood. \(f(z)=|z|^2\) is differentiable at \(0\) only, hence nowhere analytic. For open sets the two notions coincide.</p></div>
+
+<h2>3. Basic rules</h2>
+<p>The usual proofs from real calculus carry over word for word because they use only field operations and limits: if \(f,g\) are differentiable at \(z_0\) then so are \(f\pm g\), \(fg\), \(f/g\) (if \(g(z_0)\ne0\)) with the same formulas; chain rule \((g\circ f)'(z_0)=g'(f(z_0))f'(z_0)\); polynomials are entire with \(\frac d{dz}z^n=nz^{n-1}\); rational functions are analytic away from the zeros of the denominator. Differentiable at \(z_0\Rightarrow\) continuous at \(z_0\): \(f(z_0+h)-f(z_0)=\frac{f(z_0+h)-f(z_0)}h\cdot h\to f'(z_0)\cdot0\).</p>
+
+<h2>4. The Cauchy-Riemann equations</h2>
+<div class="thm"><p><b>Theorem 1 (necessary condition).</b> If \(f=u+iv\) is differentiable at \(z_0=x_0+iy_0\), then \(u_x,u_y,v_x,v_y\) exist at \((x_0,y_0)\) and
+\[ u_x=v_y,\qquad u_y=-v_x\qquad\text{(Cauchy-Riemann equations)},\]
+and \(f'(z_0)=u_x+iv_x=v_y-iu_y\).</p></div>
+<p><b>Proof.</b> Let \(h\to0\) through real values: \(\dfrac{f(z_0+h)-f(z_0)}h=\dfrac{u(x_0+h,y_0)-u(x_0,y_0)}h+i\dfrac{v(x_0+h,y_0)-v(x_0,y_0)}h\), and the limit is \(f'(z_0)\); so (taking real and imaginary parts) \(u_x\) and \(v_x\) exist and \(f'(z_0)=u_x+iv_x\). Let \(h=ik\) with \(k\to0\) real: \(\dfrac{f(z_0+ik)-f(z_0)}{ik}=\dfrac1i\Big(\dfrac{\Delta u}k+i\dfrac{\Delta v}k\Big)=\dfrac{\Delta v}k-i\dfrac{\Delta u}k\to v_y-iu_y\). The two limits are the same number \(f'(z_0)\); compare real and imaginary parts: \(u_x=v_y\), \(v_x=-u_y\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 2 (sufficient condition).</b> Suppose \(u,v\) are real-differentiable at \((x_0,y_0)\) (this holds, for instance, if \(u_x,u_y,v_x,v_y\) exist near the point and are continuous at it, by Chapter 12 Theorem 2) and satisfy the Cauchy-Riemann equations there. Then \(f=u+iv\) is complex differentiable at \(z_0\). Consequently, if \(u,v\) are \(C^1\) on an open set \(G\) and satisfy CR on \(G\), \(f\) is analytic on \(G\).</p></div>
+<p><b>Proof.</b> Write \(\Delta z=\Delta x+i\Delta y\). Real differentiability gives
+\(\Delta u=u_x\Delta x+u_y\Delta y+\varepsilon_1|\Delta z|\), \(\Delta v=v_x\Delta x+v_y\Delta y+\varepsilon_2|\Delta z|\) with \(\varepsilon_1,\varepsilon_2\to0\). Hence
+\[\Delta f=(u_x+iv_x)\Delta x+(u_y+iv_y)\Delta y+(\varepsilon_1+i\varepsilon_2)|\Delta z|.\]
+By CR, \(u_y+iv_y=-v_x+iu_x=i(u_x+iv_x)\). Therefore \(\Delta f=(u_x+iv_x)(\Delta x+i\Delta y)+(\varepsilon_1+i\varepsilon_2)|\Delta z|\), and
+\[\left|\frac{\Delta f}{\Delta z}-(u_x+iv_x)\right|=|\varepsilon_1+i\varepsilon_2|\to0.\ \blacksquare\]</p>
+
+<div class="note"><p><b>CR alone is not sufficient.</b> The partial derivatives may satisfy CR at a point while \(f\) is not even continuous there; some regularity (real differentiability) is essential. This is the content of a perennial UPSC question (Examples 3 and 4 below).</p></div>
+
+<div class="thm"><p><b>Theorem 3 (Cauchy-Riemann in polar form).</b> Let \(z=re^{i\theta}\ne0\), \(f=u(r,\theta)+iv(r,\theta)\). If \(f\) is differentiable at \(z\), then
+\[ u_r=\frac1rv_\theta,\qquad v_r=-\frac1ru_\theta,\qquad f'(z)=e^{-i\theta}(u_r+iv_r).\]
+Conversely, if \(u,v\) are \(C^1\) and these hold, then \(f\) is differentiable.</p></div>
+<p><b>Proof.</b> With \(x=r\cos\theta,\ y=r\sin\theta\), the chain rule gives \(u_r=u_x\cos\theta+u_y\sin\theta\), \(u_\theta=r(-u_x\sin\theta+u_y\cos\theta)\), and similarly for \(v\). Using CR (\(u_x=v_y,\ u_y=-v_x\)): \(v_\theta=r(-v_x\sin\theta+v_y\cos\theta)=r(u_y\sin\theta+u_x\cos\theta)=ru_r\) and \(v_r=v_x\cos\theta+v_y\sin\theta=-u_y\cos\theta+u_x\sin\theta=-u_\theta/r\). For the derivative: \(f'=u_x+iv_x\). Solving \(u_x=u_r\cos\theta-\frac{u_\theta}r\sin\theta\), \(v_x=v_r\cos\theta-\frac{v_\theta}r\sin\theta\) and using polar CR, \(f'=(u_r+iv_r)\cos\theta+(v_r-iu_r)\sin\theta\) (substituting \(u_\theta/r=-v_r,\ v_\theta/r=u_r\)), which equals \((u_r+iv_r)(\cos\theta-i\sin\theta)=e^{-i\theta}(u_r+iv_r)\). The converse reverses the computation (the transformation \((r,\theta)\mapsto(x,y)\) is a local diffeomorphism for \(r\ne0\), Chapter 12). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 4 (Wirtinger form).</b> If \(u,v\) are real-differentiable, then CR \(\iff\dfrac{\partial f}{\partial\bar z}=0\); in that case \(f'=\dfrac{\partial f}{\partial z}\).</p></div>
+<p><b>Proof.</b> \(\dfrac{\partial f}{\partial\bar z}=\dfrac12(f_x+if_y)=\dfrac12\big[(u_x-v_y)+i(v_x+u_y)\big]\), zero iff both brackets vanish. Then \(\partial f/\partial z=\frac12(f_x-if_y)=\frac12(f_x+f_x)=f_x=f'\). \(\blacksquare\)</p>
+<p>So an analytic function is one that "does not depend on \(\bar z\)": \(x^2+y^2=z\bar z\) involves \(\bar z\), \(\bar z\) itself has \(\partial_{\bar z}\bar z=1\ne0\) (nowhere differentiable); \(z^2\), \(e^z\) do not involve \(\bar z\).</p>
+
+<h2>5. Constancy theorems</h2>
+<div class="thm"><p><b>Theorem 5.</b> Let \(f=u+iv\) be analytic on a domain \(G\).<br>
+(a) If \(f'\equiv0\) on \(G\), \(f\) is constant.<br>
+(b) If \(\operatorname{Re}f\) (or \(\operatorname{Im}f\)) is constant, \(f\) is constant.<br>
+(c) If \(|f|\) is constant, \(f\) is constant.<br>
+(d) If \(f\) is real-valued, \(f\) is constant.<br>
+(e) If \(f\) and \(\bar f\) are both analytic, \(f\) is constant.</p></div>
+<p><b>Proof.</b> (a) \(f'=u_x+iv_x=0\) and \(f'=v_y-iu_y=0\) give \(u_x=u_y=v_x=v_y=0\), so \(\nabla u=\nabla v=0\); on a connected open set \(u,v\) are constant (join two points by a polygonal path, apply the mean value theorem on each segment).<br>
+(b) If \(u\equiv c\): \(u_x=u_y=0\Rightarrow v_y=0,\ v_x=0\Rightarrow f'=0\). Same if \(v\equiv c\).<br>
+(c) \(u^2+v^2=c^2\). If \(c=0\), \(f\equiv0\). Otherwise differentiate: \(uu_x+vv_x=0\), \(uu_y+vv_y=0\). Substituting CR (\(u_y=-v_x,\ v_y=u_x\)) the second becomes \(-uv_x+vu_x=0\). The linear system \(u\,u_x+v\,v_x=0,\ v\,u_x-u\,v_x=0\) has determinant \(-(u^2+v^2)=-c^2\ne0\), so \(u_x=v_x=0\), \(f'=0\); apply (a).<br>
+(d) \(v\equiv0\); apply (b). (e) \(\bar f=u-iv\) analytic gives CR for \((u,-v)\): \(u_x=-v_y,\ u_y=v_x\); combined with CR for \(f\): \(u_x=v_y=0\) and \(u_y=v_x=0\); apply (a). \(\blacksquare\)</p>
+
+<h2>6. Harmonic functions and conjugates</h2>
+<div class="thm"><p><b>Theorem 6.</b> If \(f=u+iv\) is analytic on a domain \(G\), then \(u\) and \(v\) are harmonic on \(G\). (Here we use the fact, proved in Chapter 15, that analytic functions are infinitely differentiable, so \(u,v\in C^\infty\).)</p></div>
+<p><b>Proof.</b> From \(u_x=v_y\) differentiate in \(x\): \(u_{xx}=v_{yx}\). From \(u_y=-v_x\) differentiate in \(y\): \(u_{yy}=-v_{xy}\). Mixed partials of a \(C^2\) function agree (Chapter 12 Theorem 4), so \(u_{xx}+u_{yy}=v_{yx}-v_{xy}=0\). Similarly \(v_{xx}=-u_{yx}\), \(v_{yy}=u_{xy}\), so \(\Delta v=0\). \(\blacksquare\)</p>
+
+<div class="thm"><p><b>Theorem 7 (existence of a conjugate on a disc).</b> If \(u\) is harmonic on a disc \(D(a,r)\) (more generally on any simply connected domain), then \(u\) has a harmonic conjugate \(v\), unique up to an additive constant; so \(u+iv\) is analytic on the disc.</p></div>
+<p><b>Proof (disc centred at \(a=0\)).</b> Define
+\[ v(x,y)=\int_0^x-u_y(t,0)\,dt+\int_0^yu_x(x,s)\,ds.\]
+Then \(v_y=u_x(x,y)\) by the fundamental theorem of calculus. Also \(v_x=-u_y(x,0)+\int_0^yu_{xx}(x,s)ds=-u_y(x,0)-\int_0^yu_{yy}(x,s)ds=-u_y(x,0)-[u_y(x,y)-u_y(x,0)]=-u_y(x,y)\), using \(u_{xx}=-u_{yy}\). Thus \(v\) satisfies CR with \(u\); its partials are continuous, so \(u+iv\) is analytic by Theorem 2. Uniqueness: two conjugates differ by a function \(w\) with \(w_x=w_y=0\), hence a constant. \(\blacksquare\)</p>
+
+<div class="note"><p><b>The conjugate may fail to exist on a non-simply-connected domain.</b> \(u=\ln|z|=\frac12\ln(x^2+y^2)\) is harmonic on \(\mathbb C\setminus\{0\}\), its "conjugate" would be \(\arg z\), which cannot be defined continuously on the whole punctured plane. Consistent with Theorem 7: on a slit plane (simply connected) it exists.</p></div>
+
+<div class="box"><p><b>Milne-Thomson method.</b> Since \(f'=u_x-iu_y=v_y+iv_x\), and the identity is between functions analytic in \(z\), one may put \(x=z,\ y=0\):
+\[ f'(z)=u_x(z,0)-i\,u_y(z,0)\quad\text{(given }u),\qquad f'(z)=v_y(z,0)+i\,v_x(z,0)\quad\text{(given }v).\]
+Integrate to get \(f(z)\) and fix the constant by the real or imaginary part of \(f(0)\) or from data. If \(u-v\) or \(u+v\) is given, use \((1+i)f=(u-v)+i(u+v)\) or \((1-i)f=(u+v)+i(v-u)\): the real part of \((1+i)f\) is \(u-v\); of \((1-i)f\) is \(u+v\); then apply the method to \(F=(1\pm i)f\).</p></div>
+
+<div class="thm"><p><b>Theorem 8 (further properties).</b> Let \(f=u+iv\) be analytic on \(G\). (a) If \(f'(z_0)\ne0\), the level curves \(u=c_1\) and \(v=c_2\) through \(z_0\) are orthogonal. (b) \(uv\) is harmonic (\(uv=\frac12\operatorname{Im}f^2\)). (c) If \(\varphi\) is harmonic on an open set containing \(f(G)\) then \(\varphi\circ f\) is harmonic and \(\Delta(\varphi\circ f)=|f'|^2(\Delta\varphi)\circ f\).</p></div>
+<p><b>Proof.</b> (a) \(\nabla u=(u_x,u_y)\) and \(\nabla v=(v_x,v_y)=(-u_y,u_x)\); the dot product is \(-u_xu_y+u_yu_x=0\), and neither gradient is zero when \(f'=u_x+iv_x\ne0\) (as \(|f'|^2=u_x^2+u_y^2=|\nabla u|^2\)). (b) \(f^2\) is analytic with imaginary part \(2uv\); Theorem 6. (c) Chain rule on \(\Phi(x,y)=\varphi(u,v)\): \(\Phi_{xx}+\Phi_{yy}=\varphi_{uu}(u_x^2+u_y^2)+2\varphi_{uv}(u_xv_x+u_yv_y)+\varphi_{vv}(v_x^2+v_y^2)+\varphi_u\Delta u+\varphi_v\Delta v\). By CR, \(u_xv_x+u_yv_y=0\), \(u_x^2+u_y^2=v_x^2+v_y^2=|f'|^2\), \(\Delta u=\Delta v=0\). So \(\Delta\Phi=|f'|^2(\varphi_{uu}+\varphi_{vv})\). \(\blacksquare\)</p>
+
+<h2>7. Elementary functions</h2>
+<div class="def">
+<p><b>Exponential.</b> \(e^z=e^x(\cos y+i\sin y)\). \(u=e^x\cos y,\ v=e^x\sin y\): \(u_x=e^x\cos y=v_y\), \(u_y=-e^x\sin y=-v_x\): CR hold everywhere, partials continuous, so \(e^z\) is entire with \((e^z)'=e^z\). \(e^{z+2\pi i}=e^z\); \(e^z\ne0\); \(|e^z|=e^x\); \(\arg e^z=y\).</p>
+<p><b>Trigonometric/hyperbolic.</b> \(\sin z=\dfrac{e^{iz}-e^{-iz}}{2i}\), \(\cos z=\dfrac{e^{iz}+e^{-iz}}2\), \(\sinh z=\dfrac{e^z-e^{-z}}2\), \(\cosh z=\dfrac{e^z+e^{-z}}2\). Entire, with the usual derivatives and identities. \(\sin(x+iy)=\sin x\cosh y+i\cos x\sinh y\), \(\cos(x+iy)=\cos x\cosh y-i\sin x\sinh y\), \(|\sin z|^2=\sin^2x+\sinh^2y\), \(|\cos z|^2=\cos^2x+\sinh^2y\). Zeros of \(\sin\) are exactly \(k\pi\); of \(\cos\) exactly \(\frac\pi2+k\pi\). They are unbounded (\(|\sin iy|=\sinh y\)).</p>
+<p><b>Logarithm.</b> \(\log z=\ln|z|+i(\operatorname{Arg}z+2k\pi)\), \(k\in\mathbb Z\) (multi-valued). Principal value \(\operatorname{Log}z=\ln|z|+i\operatorname{Arg}z\) with \(\operatorname{Arg}z\in(-\pi,\pi]\). \(\operatorname{Log}\) is analytic on \(\mathbb C\setminus(-\infty,0]\) with derivative \(1/z\); it is discontinuous across the negative real axis. (Verify via polar CR: \(u=\ln r,\ v=\theta\): \(u_r=\frac1r=\frac1rv_\theta\), \(v_r=0=-\frac1ru_\theta\); \(f'=e^{-i\theta}\frac1r=\frac1z\).)</p>
+<p><b>Powers.</b> \(z^\alpha=e^{\alpha\log z}\), multi-valued unless \(\alpha\in\mathbb Z\); principal branch \(e^{\alpha\operatorname{Log}z}\) analytic on the slit plane with derivative \(\alpha z^{\alpha-1}\) (same branch).</p>
+</div>
+
+<h2>8. Solved examples (easy to UPSC level)</h2>
+
+<div class="ex"><p><b>Example 1.</b> Show that \(f(z)=\bar z\) is nowhere differentiable and \(f(z)=|z|^2\) is differentiable only at \(z=0\).</p>
+<details><summary>Solution</summary>
+<p>\(\bar z=x-iy\): \(u=x,\ v=-y\), \(u_x=1\ne-1=v_y\). CR fails everywhere, so nowhere differentiable. \(|z|^2\): \(u=x^2+y^2,\ v=0\); CR requires \(2x=0\) and \(2y=0\): only at \(0\). At \(0\) the difference quotient is \(\dfrac{|h|^2}{h}=\bar h\to0\), so \(f'(0)=0\). (Theorem 2 applies since \(u,v\) are smooth.) Since the set \(\{0\}\) contains no disc, \(f\) is analytic nowhere.</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Find the points where \(f(z)=x^2+iy^2\) is differentiable and where it is analytic.</p>
+<details><summary>Solution</summary>
+<p>\(u=x^2,\ v=y^2\). \(u_x=2x,\ v_y=2y,\ u_y=0=-v_x\). CR \(\iff x=y\). \(u,v\) are \(C^1\) so \(f\) is differentiable exactly on the line \(y=x\), with \(f'=u_x+iv_x=2x\). A line contains no open disc: analytic nowhere.</p></details></div>
+
+<div class="ex"><p><b>Example 3 (CR holds, not differentiable: classic).</b> \(f(z)=\sqrt{|xy|}\), \(f(0)=0\). Show CR hold at the origin but \(f'(0)\) does not exist.</p>
+<details><summary>Solution</summary>
+<p>\(u=\sqrt{|xy|},\ v=0\). On the axes \(u=0\): \(u_x(0,0)=u_y(0,0)=0\), \(v_x=v_y=0\); so \(u_x=v_y\) and \(u_y=-v_x\) at \(0\). Now \(\dfrac{f(h)-f(0)}h=\dfrac{\sqrt{|xy|}}{x+iy}\). Along \(y=0\): \(0\). Along \(y=x>0\): \(\dfrac{x}{x(1+i)}=\dfrac1{1+i}\ne0\). The limit does not exist. Moral: \(u\) is not differentiable at \((0,0)\) as a real function (so Theorem 2 does not apply).</p></details></div>
+
+<div class="ex"><p><b>Example 4 (the standard UPSC example).</b> \(f(z)=\dfrac{x^3(1+i)-y^3(1-i)}{x^2+y^2}\) for \(z\ne0\), \(f(0)=0\). Show CR hold at the origin but \(f'(0)\) does not exist.</p>
+<details><summary>Solution</summary>
+<p>\(u=\dfrac{x^3-y^3}{x^2+y^2},\ v=\dfrac{x^3+y^3}{x^2+y^2}\). At the origin: \(u_x=\lim\frac{u(h,0)}h=\lim\frac{h^3/h^2}h=1\), \(u_y=\lim\frac{u(0,k)}k=\lim\frac{-k^3/k^2}k=-1\), \(v_x=\lim\frac{h}{h}=1\), \(v_y=\lim\frac k k=1\). So \(u_x=1=v_y\) and \(u_y=-1=-v_x\): CR hold.</p>
+<p>The quotient \(f(z)/z\): along the real axis \(f(x)=(1+i)x\), quotient \(=1+i\). Along the imaginary axis \(z=iy\): \(f=-y(1-i)\), \(\dfrac{-y(1-i)}{iy}=-\dfrac{1-i}i=-(1-i)(-i)=(1-i)i=1+i\). Along \(y=x\): \(f(x,x)=\dfrac{x^3[(1+i)-(1-i)]}{2x^2}=ix\), and \(z=(1+i)x\), so quotient \(=\dfrac i{1+i}=\dfrac{i(1-i)}2=\dfrac{1+i}2\ne1+i\). So the limit does not exist: \(f\) is not differentiable at \(0\).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> \(f(z)=\dfrac{z^5}{|z|^4}\) (\(z\ne0\)), \(f(0)=0\). CR at \(0\)? Differentiable at \(0\)?</p>
+<details><summary>Solution</summary>
+<p>On the real axis \(f(x)=x\); on the imaginary axis \(z=iy\): \(f=\dfrac{i^5y^5}{y^4}=iy\). So \(u_x=1,v_x=0,u_y=0,v_y=1\): CR hold. But \(\dfrac{f(z)}z=\dfrac{z^4}{|z|^4}=e^{4i\theta}\), which depends on the direction \(\theta\): along \(\theta=0\) it is \(1\), along \(\theta=\pi/4\) it is \(-1\). Not differentiable.</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Determine constants so that \(f=x^2+axy+by^2+i(cx^2+dxy+y^2)\) is analytic, and express \(f\) in terms of \(z\).</p>
+<details><summary>Solution</summary>
+<p>\(u_x=2x+ay\), \(v_y=dx+2y\): \(d=2,\ a=2\). \(u_y=ax+2by=2x+2by\), \(-v_x=-(2cx+dy)=-2cx-2y\): \(2=-2c\Rightarrow c=-1\), \(2b=-2\Rightarrow b=-1\). So \(u=x^2+2xy-y^2,\ v=-x^2+2xy+y^2\). Then \(f=(1-i)z^2\): \((1-i)(x^2-y^2+2ixy)=(x^2-y^2+2xy)+i(2xy-x^2+y^2)\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Prove \(u=x^3-3xy^2\) is harmonic; find a harmonic conjugate and \(f\).</p>
+<details><summary>Solution</summary>
+<p>\(u_x=3x^2-3y^2,\ u_{xx}=6x;\ u_y=-6xy,\ u_{yy}=-6x\): \(\Delta u=0\). \(v_y=u_x=3x^2-3y^2\Rightarrow v=3x^2y-y^3+\phi(x)\). \(v_x=6xy+\phi'(x)=-u_y=6xy\Rightarrow\phi'=0\). \(v=3x^2y-y^3+c\), \(f=u+iv=z^3+ic\). (Milne-Thomson: \(f'(z)=u_x(z,0)-iu_y(z,0)=3z^2\), \(f=z^3+C\).)</p></details></div>
+
+<div class="ex"><p><b>Example 8 (Milne-Thomson, given \(u\)).</b> \(u=e^x(x\cos y-y\sin y)\). Find analytic \(f\) with this real part, and \(v\).</p>
+<details><summary>Solution</summary>
+<p>\(u_x=e^x(x\cos y-y\sin y+\cos y)\), \(u_y=e^x(-x\sin y-\sin y-y\cos y)\). At \((z,0)\): \(u_x=e^z(z+1)\), \(u_y=0\). \(f'(z)=(z+1)e^z\), integrate: \(f(z)=ze^z+C\) (since \((ze^z)'=e^z+ze^z\)). \(ze^z=(x+iy)e^x(\cos y+i\sin y)\) has imaginary part \(v=e^x(x\sin y+y\cos y)+c\). (\(u\) is automatically harmonic, being \(\operatorname{Re}(ze^z)\).)</p></details></div>
+
+<div class="ex"><p><b>Example 9 (given \(v\)).</b> \(v=\ln(x^2+y^2)+x-2y\). Find \(f=u+iv\).</p>
+<details><summary>Solution</summary>
+<p>\(v_x=\dfrac{2x}{x^2+y^2}+1,\ v_y=\dfrac{2y}{x^2+y^2}-2\). \(f'=v_y+iv_x\), at \((z,0)\): \(v_y=-2\), \(v_x=\frac2z+1\). \(f'(z)=-2+i+\dfrac{2i}z\). Integrate: \(f(z)=(-2+i)z+2i\log z+C\), where \(C\) must be real for \(v\) to equal the given function exactly. Check: \(\operatorname{Im}[(-2+i)(x+iy)]=x-2y\); \(\operatorname{Im}(2i\operatorname{Log}z)=2\ln r=\ln(x^2+y^2)\). \(\checkmark\) And \(u=\operatorname{Re}f=-2x-y-2\theta+c\).</p></details></div>
+
+<div class="ex"><p><b>Example 10 (given \(u-v\)).</b> If \(u-v=(x-y)(x^2+4xy+y^2)\), find \(f=u+iv\) with \(f(0)=0\).</p>
+<details><summary>Solution</summary>
+<p>\((1+i)f=(u-v)+i(u+v)=U+iV\) with \(U=u-v=x^3+3x^2y-3xy^2-y^3\). \(U_x=3x^2+6xy-3y^2\), \(U_y=3x^2-6xy-3y^2\). \(F'(z)=U_x(z,0)-iU_y(z,0)=3z^2-3iz^2=3(1-i)z^2\). \(F=(1-i)z^3+C\). \(f=\dfrac{F}{1+i}=\dfrac{1-i}{1+i}z^3+C'=-iz^3+C'\) (since \(\frac{1-i}{1+i}=\frac{(1-i)^2}2=-i\)). \(f(0)=0\Rightarrow C'=0\). \(f=-iz^3\): \(u=3x^2y-y^3,\ v=-x^3+3xy^2\); check \(u-v=x^3+3x^2y-3xy^2-y^3\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 11.</b> Show that \(u=\ln\sqrt{x^2+y^2}\) is harmonic on \(\mathbb C\setminus\{0\}\), and that it has no harmonic conjugate there. Find a conjugate on the right half-plane.</p>
+<details><summary>Solution</summary>
+<p>\(u=\frac12\ln(x^2+y^2)\): \(u_x=\frac x{x^2+y^2}\), \(u_{xx}=\frac{y^2-x^2}{(x^2+y^2)^2}\), \(u_{yy}=\frac{x^2-y^2}{(x^2+y^2)^2}\). Sum \(=0\). A conjugate must satisfy \(v_x=-u_y=-\frac y{x^2+y^2}\), \(v_y=\frac x{x^2+y^2}\), so \(\nabla v=\nabla\theta\); along the unit circle \(\oint dv=2\pi\ne0\), impossible for a single-valued \(v\). On \(x>0\): \(v=\tan^{-1}(y/x)\) works.</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Find all real \(a,b\) such that \(u=ax^3+bxy^2\) is harmonic; for the case \(a=1\) find \(f\) with \(f(0)=0\) and \(\operatorname{Re}f=u\).</p>
+<details><summary>Solution</summary>
+<p>\(u_{xx}=6ax,\ u_{yy}=2bx\): \(\Delta u=(6a+2b)x=0\iff b=-3a\). For \(a=1\), \(u=x^3-3xy^2\) and \(f=z^3\) (Example 7); \(f(0)=0\) gives no extra constant (imaginary constant \(0\)).</p></details></div>
+
+<div class="ex"><p><b>Example 13 (elementary functions).</b> (a) Solve \(\sin z=2\). (b) Find all values of \(i^i\). (c) Find all values of \(\log(-1)\) and \(\operatorname{Log}(1-i)\).</p>
+<details><summary>Solution</summary>
+<p>(a) Put \(z=x+iy\): \(\sin x\cosh y+i\cos x\sinh y=2\). Imaginary part: \(\cos x\sinh y=0\). If \(\sinh y=0\) then \(y=0\) and \(\sin x=2\), impossible. So \(\cos x=0\), \(x=\frac\pi2+k\pi\), \(\sin x=(-1)^k\). Real part: \((-1)^k\cosh y=2\Rightarrow k\) even and \(\cosh y=2\), \(y=\pm\ln(2+\sqrt3)\) (as \(e^y=2\pm\sqrt3\)). Solutions: \(z=\frac\pi2+2k\pi\pm i\ln(2+\sqrt3)\), \(k\in\mathbb Z\).</p>
+<p>(b) \(i^i=e^{i\log i}\), \(\log i=i(\frac\pi2+2k\pi)\), so \(i^i=e^{-\pi/2-2k\pi}\): real, infinitely many values; principal \(e^{-\pi/2}\approx0.2079\).</p>
+<p>(c) \(\log(-1)=\ln1+i(\pi+2k\pi)=(2k+1)\pi i\). \(\operatorname{Log}(1-i)=\ln\sqrt2-\frac{\pi i}4=\frac12\ln2-\frac{i\pi}4\).</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Prove \(|\sin z|^2=\sin^2x+\sinh^2y\) and \(|\cos z|^2=\cos^2x+\sinh^2y\); deduce that \(\sin z\) is unbounded.</p>
+<details><summary>Solution</summary>
+<p>\(\sin z=\sin x\cosh y+i\cos x\sinh y\), so \(|\sin z|^2=\sin^2x\cosh^2y+\cos^2x\sinh^2y=\sin^2x(1+\sinh^2y)+\cos^2x\sinh^2y=\sin^2x+\sinh^2y\). Likewise \(\cos z=\cos x\cosh y-i\sin x\sinh y\): \(|\cos z|^2=\cos^2x\cosh^2y+\sin^2x\sinh^2y=\cos^2x+\sinh^2y\). Taking \(x=0\), \(|\sin iy|=|\sinh y|\to\infty\): unbounded (contrast with real \(\sin\); consistent with Liouville, Chapter 15).</p></details></div>
+
+<div class="ex"><p><b>Example 15 (polar CR).</b> Show \(f(z)=r^n(\cos n\theta+i\sin n\theta)\) is analytic and find \(f'\); show \(u=r^\alpha\cos\alpha\theta\) is harmonic for all real \(\alpha\).</p>
+<details><summary>Solution</summary>
+<p>\(u=r^n\cos n\theta,\ v=r^n\sin n\theta\): \(u_r=nr^{n-1}\cos n\theta=\frac1rv_\theta\), \(v_r=nr^{n-1}\sin n\theta=-\frac1ru_\theta\). \(f'=e^{-i\theta}(u_r+iv_r)=e^{-i\theta}nr^{n-1}e^{in\theta}=nz^{n-1}\). (Indeed \(f=z^n\).) Polar Laplacian \(u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}\): for \(u=r^\alpha\cos\alpha\theta\): \(\alpha(\alpha-1)r^{\alpha-2}+\alpha r^{\alpha-2}-\alpha^2r^{\alpha-2}=0\) times \(\cos\alpha\theta\). (A local statement away from the origin and on a sector where the branch is defined.)</p></details></div>
+
+<h2>8A. More worked examples</h2>
+
+<div class="ex"><p><b>Example 16 (the Jacobian of an analytic map).</b> Show that if \(f=u+iv\) is analytic, then the Jacobian determinant of \((x,y)\mapsto(u,v)\) equals \(|f'(z)|^2\). Deduce that a nonconstant analytic function with \(f'(z_0)\ne0\) is locally invertible near \(z_0\) with analytic inverse.</p>
+<details><summary>Solution</summary><p>\(\dfrac{\partial(u,v)}{\partial(x,y)}=u_xv_y-u_yv_x=u_x^2+v_x^2=|f'|^2\) (using CR \(v_y=u_x\), \(u_y=-v_x\)). If \(f'(z_0)\ne0\) the Jacobian is non-zero, so by the Inverse Function Theorem (Chapter 12) \(f\) has a local \(C^1\) inverse \(g\). Differentiating \(g(f(z))=z\) in the sense of the chain rule for real maps shows the derivative matrix of \(g\) is the inverse of \(\begin{pmatrix}u_x&-v_x\\v_x&u_x\end{pmatrix}\), which has the same CR form, hence \(g\) satisfies CR: it is analytic with \(g'=1/f'\). Example: \(e^z\) has \(f'=e^z\ne0\), is locally invertible everywhere (local inverses are the branches of \(\log\)), but is not injective on \(\mathbb C\).</p></details></div>
+
+<div class="ex"><p><b>Example 17 (principal square root).</b> Verify with polar CR that \(f(z)=\sqrt r\,(\cos\frac\theta2+i\sin\frac\theta2)\), \(-\pi<\theta<\pi\), is analytic, and find \(f'\).</p>
+<details><summary>Solution</summary><p>\(u=r^{1/2}\cos\frac\theta2,\ v=r^{1/2}\sin\frac\theta2\). \(u_r=\frac{\cos(\theta/2)}{2\sqrt r}\), \(v_\theta=\frac{\sqrt r}2\cos\frac\theta2\Rightarrow\frac1rv_\theta=\frac{\cos(\theta/2)}{2\sqrt r}=u_r\). \(v_r=\frac{\sin(\theta/2)}{2\sqrt r}\), \(u_\theta=-\frac{\sqrt r}2\sin\frac\theta2\Rightarrow-\frac1ru_\theta=\frac{\sin(\theta/2)}{2\sqrt r}=v_r\). CR hold. \(f'=e^{-i\theta}(u_r+iv_r)=\dfrac{e^{-i\theta}e^{i\theta/2}}{2\sqrt r}=\dfrac1{2\sqrt re^{i\theta/2}}=\dfrac1{2f(z)}\), as expected from \(f^2=z\).</p></details></div>
+
+<div class="ex"><p><b>Example 18.</b> For which real \(a,b\) is \(u=e^{ax}\cos by\) harmonic? Find the conjugate when \(a=b=1\).</p>
+<details><summary>Solution</summary><p>\(u_{xx}=a^2u\), \(u_{yy}=-b^2u\); \(\Delta u=(a^2-b^2)u=0\iff a^2=b^2\). For \(a=b=1\): \(u=\operatorname{Re}e^z\), \(v=e^x\sin y\).</p></details></div>
+
+<div class="ex"><p><b>Example 19 (CR for \(\cos z\)).</b> Check directly that \(\cos z=\cos x\cosh y-i\sin x\sinh y\) satisfies CR and \((\cos z)'=-\sin z\).</p>
+<details><summary>Solution</summary><p>\(u=\cos x\cosh y\), \(v=-\sin x\sinh y\). \(u_x=-\sin x\cosh y=v_y\). \(u_y=\cos x\sinh y\); \(v_x=-\cos x\sinh y\), so \(u_y=-v_x\). \(f'=u_x+iv_x=-\sin x\cosh y-i\cos x\sinh y=-\sin(x+iy)\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 20 (equations).</b> Solve (a) \(e^z=1+i\sqrt3\); (b) \(e^z=-1\); (c) \(\cosh z=0\); (d) \(\sinh z=i\).</p>
+<details><summary>Solution</summary><p>(a) \(|1+i\sqrt3|=2\), argument \(\pi/3\): \(z=\ln2+i(\frac\pi3+2k\pi)\). (b) \(z=i(2k+1)\pi\). (c) \(\cosh z=\cos(iz)=0\iff iz=\frac\pi2+k\pi\iff z=i(\frac\pi2+k\pi)\). (d) \(\sinh z=-i\sin(iz)=i\iff\sin(iz)=-1\iff iz=-\frac\pi2+2k\pi\iff z=i(\frac\pi2-2k\pi)\), i.e. \(z=i(\frac\pi2+2m\pi)\), \(m\in\mathbb Z\). Check: \(\sinh(i\pi/2)=i\sin(\pi/2)=i\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 21.</b> Show that \(f(z)=e^{x}(\cos y+i\sin y)\) equals \(e^z\) and that \(g(z)=e^{x}(\cos y-i\sin y)=e^{\bar z}\) fails CR; hence \(\bar f\) analytic \(\not\Leftarrow f\) analytic.</p>
+<details><summary>Solution</summary><p>\(g\) has \(u=e^x\cos y\), \(v=-e^x\sin y\): \(u_x=e^x\cos y\), \(v_y=-e^x\cos y\); CR needs \(\cos y=0\) and similarly \(\sin y=0\) (Practice P7). So \(g=\overline{e^z}\) is nowhere differentiable although \(e^z\) is entire: conjugation destroys analyticity (Theorem 5(e): if both were analytic, \(f\) would be constant).</p></details></div>
+
+<h2>9. Common mistakes and tricks</h2>
+<div class="note"><ul>
+<li><b>CR \(\ne\) differentiable.</b> Without real differentiability (or continuous partials) CR at a point prove nothing. Always check the hypotheses of Theorem 2 or compute \(f(z)/z\) along different paths, e.g. real axis, imaginary axis, \(y=x\), \(y=x^2\).</li>
+<li><b>Differentiable at one point \(\ne\) analytic.</b> For analyticity at \(z_0\) you need a disc of differentiability. A set where CR hold which is a curve or a point gives no analyticity.</li>
+<li><b>CR constants.</b> \(u_x=v_y\) (same sign) and \(u_y=-v_x\) (opposite sign). Polar: \(u_r=v_\theta/r\) and \(v_r=-u_\theta/r\).</li>
+<li><b>Milne-Thomson sign.</b> From \(u\): \(f'=u_x-iu_y\). From \(v\): \(f'=v_y+iv_x\). Always replace \((x,y)\to(z,0)\) <i>after</i> computing the partials. The constant of integration: complex if only \(u\) is given (it is purely imaginary, \(ic\)); real if only \(v\) is given.</li>
+<li><b>Harmonic does not mean analytic.</b> \(u\) and \(v\) both harmonic does not imply \(u+iv\) analytic (\(\bar z=x-iy\)). They must be conjugates.</li>
+<li><b>Harmonic check.</b> Verify \(u\in C^2\) and compute both \(u_{xx}\) and \(u_{yy}\) carefully; \(x^2+y^2\) is not harmonic, \(x^2-y^2\) and \(xy\) are.</li>
+<li><b>Branches.</b> \(\log\), \(z^{\alpha}\), \(\sqrt z\) require a branch; \(\operatorname{Log}\) is discontinuous across \((-\infty,0]\), so analytic on the slit plane only. \(i^i\) and \(1^{\sqrt2}\) are multi-valued.</li>
+<li><b>Constancy shortcuts.</b> Whenever a problem says \(|f|\), \(\operatorname{Re}f\), \(\arg f\), \(\bar f\), or \(f(G)\subseteq\) a line/circle is constant/special, expect "\(f\) constant" via Theorem 5.</li>
+<li><b>Trick.</b> To disprove analyticity quickly, express \(f\) with \(z\) and \(\bar z\): any visible \(\bar z\) (or \(|z|\)) means \(\partial_{\bar z}f\ne0\) except possibly on a small set.</li>
+</ul></div>
+
+<h2>10. Formula and summary sheet</h2>
+<div class="box">
+<ul>
+<li>Derivative \(f'(z)=\lim_{h\to0}\frac{f(z+h)-f(z)}h\); analytic = differentiable in a neighbourhood.</li>
+<li>CR: \(u_x=v_y,\ u_y=-v_x\); polar \(u_r=v_\theta/r,\ v_r=-u_\theta/r\). \(f'=u_x+iv_x=v_y-iu_y=e^{-i\theta}(u_r+iv_r)\). \(\partial f/\partial\bar z=0\).</li>
+<li>Necessary: differentiable \(\Rightarrow\) CR. Sufficient: CR + real-differentiable (e.g. continuous partials).</li>
+<li>\(f'\equiv0\), or \(\operatorname{Re}f\), \(\operatorname{Im}f\), \(|f|\) constant on a domain \(\Rightarrow\) \(f\) constant.</li>
+<li>Analytic \(\Rightarrow\) \(u,v\) harmonic; conjugate exists on simply connected domains, unique up to constant; \(\ln|z|\) has none on \(\mathbb C^*\).</li>
+<li>Milne-Thomson: \(f'(z)=u_x(z,0)-iu_y(z,0)=v_y(z,0)+iv_x(z,0)\).</li>
+<li>\(e^z=e^x(\cos y+i\sin y)\); \(|\sin z|^2=\sin^2x+\sinh^2y\); \(\operatorname{Log}z=\ln r+i\theta\) analytic off \((-\infty,0]\), \((\operatorname{Log}z)'=1/z\); \(z^\alpha=e^{\alpha\log z}\).</li>
+<li>Level curves of \(u\) and \(v\) are orthogonal where \(f'\ne0\); \(\Delta(\varphi\circ f)=|f'|^2(\Delta\varphi)\circ f\).</li>
+</ul></div>
+
+<h2>11. Practice problems</h2>
+<div class="ex"><p><b>P1.</b> Is \(f(z)=\operatorname{Re}z\) differentiable anywhere?</p>
+<details><summary>Answer</summary><p>\(u=x,\ v=0\): \(u_x=1\ne0=v_y\). Nowhere.</p></details></div>
+<div class="ex"><p><b>P2.</b> Discuss differentiability of \(f(z)=z|z|\).</p>
+<details><summary>Answer</summary><p>\(u=x\rho,\ v=y\rho\), \(\rho=\sqrt{x^2+y^2}\). \(u_x=\rho+x^2/\rho,\ v_y=\rho+y^2/\rho\): equal iff \(x^2=y^2\). \(u_y=xy/\rho,\ v_x=xy/\rho\): CR needs \(xy/\rho=-xy/\rho\), i.e. \(xy=0\). Both only at \(0\). At \(0\): \(f(h)/h=|h|\to0\), so \(f'(0)=0\). Differentiable only at the origin; analytic nowhere.</p></details></div>
+<div class="ex"><p><b>P3.</b> Show \(u=\sinh x\sin y\) is harmonic and find \(f\).</p>
+<details><summary>Answer</summary><p>\(u_{xx}=\sinh x\sin y=-u_{yy}\). \(f'=u_x(z,0)-iu_y(z,0)=0-i\sinh z\). \(f=-i\cosh z+C\). Check: \(-i\cosh(x+iy)=\sinh x\sin y-i\cosh x\cos y\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Given \(u+v=e^x(\cos y+\sin y)\), find \(f=u+iv\).</p>
+<details><summary>Answer</summary><p>\((1-i)f=(u+v)+i(v-u)\), so \(F=(1-i)f\) has real part \(U=e^x(\cos y+\sin y)\). \(F'=U_x(z,0)-iU_y(z,0)=e^z-ie^z=(1-i)e^z\), \(F=(1-i)e^z+C\), \(f=e^z+C'\). (Indeed \(u=e^x\cos y,v=e^x\sin y\).)</p></details></div>
+<div class="ex"><p><b>P5.</b> If \(f\) is analytic on a domain and \(v=ku\) for a real constant \(k\), show \(f\) is constant.</p>
+<details><summary>Answer</summary><p>CR: \(u_x=v_y=ku_y\), \(u_y=-v_x=-ku_x\). So \(u_x=-k^2u_x\Rightarrow u_x=0\) and then \(u_y=0\); \(u\) constant, \(v=ku\) constant.</p></details></div>
+<div class="ex"><p><b>P6.</b> Where is \(f(z)=z\operatorname{Re}z=x^2+ixy\) differentiable?</p>
+<details><summary>Answer</summary><p>\(u_x=2x,\ v_y=x\Rightarrow x=0\); \(u_y=0,\ -v_x=-y\Rightarrow y=0\). Only at \(0\); there \(f(h)/h=\operatorname{Re}h\to0\), \(f'(0)=0\). Nowhere analytic.</p></details></div>
+<div class="ex"><p><b>P7.</b> Show \(e^{\bar z}\) is nowhere differentiable.</p>
+<details><summary>Answer</summary><p>\(u=e^x\cos y,\ v=-e^x\sin y\). \(u_x=e^x\cos y,\ v_y=-e^x\cos y\Rightarrow\cos y=0\); \(u_y=-e^x\sin y,\ -v_x=e^x\sin y\Rightarrow\sin y=0\). Incompatible.</p></details></div>
+<div class="ex"><p><b>P8.</b> Find a harmonic conjugate of \(u=2x(1-y)\) and the analytic \(f\).</p>
+<details><summary>Answer</summary><p>\(\Delta u=0\). \(u_x=2-2y,\ u_y=-2x\). \(f'=2+2iz\), \(f=2z+iz^2+C\). \(v=2y+x^2-y^2+c\). Check: \(\operatorname{Re}(iz^2)=-2xy\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Show \(u=\dfrac x{x^2+y^2}\) is harmonic on \(\mathbb C\setminus\{0\}\) and find \(f\).</p>
+<details><summary>Answer</summary><p>\(u=\operatorname{Re}(1/z)\); \(f'(z)=u_x(z,0)-iu_y(z,0)=-1/z^2-0\), \(f=1/z+C\); \(v=-y/(x^2+y^2)+c\); \(u\) is harmonic as the real part of an analytic function (or by direct computation).</p></details></div>
+<div class="ex"><p><b>P10.</b> If \(f\) is analytic and never zero on \(G\), show \(\ln|f|\) is harmonic.</p>
+<details><summary>Answer</summary><p>\(\varphi(w)=\ln|w|\) is harmonic on \(\mathbb C\setminus\{0\}\) (Example 11). By Theorem 8(c), \(\Delta(\varphi\circ f)=|f'|^2(\Delta\varphi)\circ f=0\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Solve \(\cos z=2\).</p>
+<details><summary>Answer</summary><p>\(\cos z=\cos x\cosh y-i\sin x\sinh y=2\). Imaginary part: \(\sin x\sinh y=0\); \(y=0\) gives \(\cos x=2\), impossible; so \(x=k\pi\), \(\cos x=(-1)^k\), \(\cosh y=2(-1)^k>0\Rightarrow k\) even. \(z=2k\pi\pm i\ln(2+\sqrt3)\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Find \(\operatorname{Log}(-1+i)\) and all values of \((-1)^i\).</p>
+<details><summary>Answer</summary><p>\(|-1+i|=\sqrt2\), \(\operatorname{Arg}=3\pi/4\): \(\operatorname{Log}=\frac12\ln2+\frac{3\pi i}4\). \((-1)^i=e^{i\log(-1)}=e^{i(2k+1)\pi i}=e^{-(2k+1)\pi}\), \(k\in\mathbb Z\).</p></details></div>
+<div class="ex"><p><b>P13.</b> Prove that if \(u\) is harmonic on a disc and \(\varphi=uv\) where \(v\) is its conjugate, then \(\varphi\) is harmonic; compute for \(u=x^2-y^2\).</p>
+<details><summary>Answer</summary><p>\(\varphi=uv=\frac12\operatorname{Im}f^2\) (Theorem 8b). For \(u=x^2-y^2\), \(v=2xy\), \(uv=2xy(x^2-y^2)=2x^3y-2xy^3\): \(\Delta=12xy-12xy=0\).</p></details></div>
+
+<h2>12. PYQ-style questions with full solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> Let \(f(z)=\bar z^2/z\) for \(z\ne0\), \(f(0)=0\). Show that the Cauchy-Riemann equations are satisfied at the origin but \(f\) is not differentiable there.</p>
+<details><summary>Solution</summary><p>On the real axis \(f(x)=x^2/x=x\): \(u_x(0,0)=1,\ v_x(0,0)=0\). On the imaginary axis \(z=iy\): \(f=\dfrac{(-iy)^2}{iy}=\dfrac{-y^2}{iy}=iy\): \(u_y(0,0)=0,\ v_y(0,0)=1\). So \(u_x=v_y\), \(u_y=-v_x\). But \(\dfrac{f(z)}z=\dfrac{\bar z^2}{z^2}=e^{-4i\theta}\): along \(\theta=0\) the value is \(1\), along \(\theta=\pi/4\) it is \(-1\). No limit; not differentiable. (Not contradictory: \(u,v\) are not real-differentiable at \(0\).)</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> If \(f=u+iv\) is analytic in a domain and \(v=u^2\), show \(f\) is constant.</p>
+<details><summary>Solution</summary><p>CR: \(u_x=v_y=2uu_y\), \(u_y=-v_x=-2uu_x\). Substitute: \(u_x=2u(-2uu_x)=-4u^2u_x\Rightarrow(1+4u^2)u_x=0\Rightarrow u_x=0\). Then \(u_y=0\). So \(u\) is constant, hence \(v=u^2\) is constant, and \(f\) is constant.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> Show \(u=e^{-x}(x\sin y-y\cos y)\) is harmonic and find the analytic function \(f=u+iv\).</p>
+<details><summary>Solution</summary><p>\(u=\operatorname{Re}(ize^{-z})\) (shown below), so harmonic. Milne-Thomson: \(u_x=e^{-x}[-(x\sin y-y\cos y)+\sin y]\to0\) at \(y=0\); \(u_y=e^{-x}(x\cos y-\cos y+y\sin y)\to e^{-z}(z-1)\). \(f'=-i(z-1)e^{-z}\). Since \(\int(z-1)e^{-z}dz=-(z-1)e^{-z}-e^{-z}=-ze^{-z}\), \(f(z)=ize^{-z}+C\). Check: \(ize^{-z}=ie^{-x}(x+iy)(\cos y-i\sin y)=ie^{-x}[(x\cos y+y\sin y)+i(y\cos y-x\sin y)]\), whose real part is \(e^{-x}(x\sin y-y\cos y)=u\). \(\checkmark\) \(v=e^{-x}(x\cos y+y\sin y)+c\).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> Let \(f\) be analytic in a domain \(G\) with \(|f|\) constant. Prove \(f\) is constant (give two proofs).</p>
+<details><summary>Solution</summary><p>Proof 1: Theorem 5(c). Proof 2: if \(|f|=c\neq0\) then \(f\bar f=c^2\), so \(\bar f=c^2/f\) is analytic on \(G\) (\(f\ne0\)). Then \(f\) and \(\bar f\) are both analytic, so \(f\) is constant by Theorem 5(e). If \(c=0\), \(f\equiv0\).</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> Let \(u\) be a \(C^2\) real function on a domain. Show \(u\) is harmonic iff \(g=u_x-iu_y\) is analytic.</p>
+<details><summary>Solution</summary><p>\(g=U+iV\) with \(U=u_x\), \(V=-u_y\). CR for \(g\): \(U_x=V_y\iff u_{xx}=-u_{yy}\iff\Delta u=0\); \(U_y=-V_x\iff u_{xy}=u_{yx}\), which holds for \(C^2\) functions. The partials of \(U,V\) are continuous (\(u\in C^2\) gives \(C^1\) functions \(U,V\)), so by Theorem 2, \(g\) is analytic iff \(\Delta u=0\).</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> Determine the points where \(f(z)=x^3+i(1-y)^3\) is differentiable and where analytic; find \(f'\) at those points.</p>
+<details><summary>Solution</summary><p>\(u=x^3,\ v=(1-y)^3\). \(u_x=3x^2,\ v_y=-3(1-y)^2\): CR needs \(3x^2=-3(1-y)^2\), i.e. \(x^2+(1-y)^2=0\Rightarrow x=0,\ y=1\). \(u_y=0=v_x\) holds everywhere. So CR hold only at \(z=i\); partials are continuous, so \(f\) is differentiable at \(i\) with \(f'(i)=u_x+iv_x=0\). No neighbourhood of differentiability: \(f\) is analytic nowhere.</p></details></div>
+
+<h2>13. How to answer typical UPSC questions in this chapter</h2>
+<div class="box">
+<p><b>(A) "Show that \(f\) is (or is not) analytic."</b> Write \(f=u+iv\) in terms of \(x,y\), compute the four partials, state the CR equations as algebraic conditions in \(x,y\), solve them. If they hold only on a curve or a point: differentiable there, analytic nowhere. If they hold on an open set and the partials are continuous: analytic there, by Theorem 2. If CR hold at a point only, you must test differentiability directly via \(f(z)/z\) along two different paths.</p>
+<p><b>(B) "Show that \(u\) is harmonic and find the analytic \(f\) with real part \(u\)."</b> Compute \(u_{xx}+u_{yy}\) and display that it is zero; then either integrate the CR equations (find \(v\) from \(v_y=u_x\), fix the \(x\)-only function using \(v_x=-u_y\)) or use Milne-Thomson, whichever is shorter, and verify by taking the real part of your \(f\). Always add the integration constant (\(ic\) when \(u\) is given; real when \(v\) is given), or use \(f(z_0)\) if provided.</p>
+<p><b>(C) "Prove that \(f\) is constant."</b> Reduce to \(f'=0\) via CR: constant real part, imaginary part, modulus, or a functional relation \(\Phi(u,v)=0\) all give a homogeneous linear system for \((u_x,v_x)\) whose determinant is non-zero; then conclude on a domain.</p>
+<p><b>(D) "Solve a transcendental equation / evaluate a power."</b> Write \(z=x+iy\) and equate real and imaginary parts, using \(\sin(x+iy)=\sin x\cosh y+i\cos x\sinh y\), or convert to exponentials and solve the quadratic in \(e^{iz}\). For \(a^b\) use \(e^{b\log a}\) with all branches \(\log a=\ln|a|+i(\arg a+2k\pi)\).</p>
+</div>
+
+<p>
+<a href="13-metric-spaces.html">&larr; Previous: Metric spaces</a> |
+<a href="index.html">Index</a> |
+<a href="15-complex-integration.html">Next: Complex integration &rarr;</a></p>
+</body></html>

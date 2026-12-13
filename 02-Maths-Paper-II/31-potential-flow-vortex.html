@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31. Potential Flow, Sources, Sinks, Doublets and Vortex Motion</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>31. Potential Flow, Sources, Sinks, Doublets and Vortex Motion</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Irrotational incompressible flow, Laplace's equation; velocity potential and stream function; complex potential \(w=\phi+i\psi\); uniform stream, source, sink, doublet, line vortex; superposition; flow past a circular cylinder with and without circulation; Milne-Thomson circle theorem and images; Blasius theorem, Kutta-Joukowski lift; Kelvin's circulation theorem and Helmholtz vortex theorems; motion of point vortices; Rankine vortex; (3D) flow past a sphere.</p>
+<p><b>Prerequisites:</b> Chapter 30 (continuity, Bernoulli, \(\psi\)), analytic functions and Cauchy-Riemann equations (Chapter 14), Cauchy residue/contour integral (Chapters 15, 17), polar coordinates.</p>
+<p><b>UPSC question style:</b> (i) "Find the complex potential for (source and sink, source in a stream, doublet); locate stagnation points; find streamlines"; (ii) flow past a circular cylinder: velocity and pressure on the surface, drag, lift; (iii) state and prove the circle theorem or Blasius' theorem; (iv) Kelvin's theorem; (v) motion of two vortices, vortex pair, vortex near a wall; (vi) images in a rigid wall.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>For an irrotational, incompressible flow the velocity potential satisfies Laplace's equation, which is <i>linear</i>: solutions can be added. This is why one can build complicated flows from a small library of elementary ones. In two dimensions the machinery of analytic functions turns every flow into a single analytic function \(w(z)\), and the calculation of forces on bodies reduces to residues. The results explain lift (Kutta-Joukowski) and exhibit d'Alembert's paradox (no drag in ideal flow).</p>
+
+<h2>2. Two-dimensional Potential Flow and the Complex Potential</h2>
+<p>If \(\mathbf q=\nabla\phi\) and \(\nabla\cdot\mathbf q=0\) then \(\nabla^2\phi=0\). In 2D incompressible flow \(\mathbf q=(\psi_y,-\psi_x)\) exists, and irrotationality gives \(\nabla^2\psi=0\). Moreover \(\phi_x=u=\psi_y\), \(\phi_y=v=-\psi_x\): these are the <b>Cauchy-Riemann equations</b> for \(\phi,\psi\).</p>
+<div class="thm"><p><b>Theorem (complex potential).</b> \(w(z)=\phi+i\psi\), \(z=x+iy\), is an analytic function of \(z\) (where the flow is regular), and
+\[\frac{dw}{dz}=u-iv,\qquad|\mathbf q|=\Big|\frac{dw}{dz}\Big|.\]
+Conversely, every analytic function \(w(z)\) is the complex potential of a possible irrotational incompressible motion. Stagnation points are zeros of \(w'\). Curves \(\psi=\) const are streamlines; curves \(\phi=\) const (equipotentials) are orthogonal to them.</p>
+<p><b>Proof.</b> By the CR equations \(\phi,\psi\) have continuous first derivatives satisfying them, so \(w\) is analytic. Then \(w'=\partial_xw=\phi_x+i\psi_x=u-iv\). Conversely, real and imaginary parts of an analytic function are harmonic conjugates; define \(\mathbf q=\nabla\phi\), which is divergence free (\(\phi_{xx}+\phi_{yy}=0\)) and curl free. Orthogonality: \(\nabla\phi\cdot\nabla\psi=\phi_x\psi_x+\phi_y\psi_y=\phi_x(-\phi_y)+\phi_y\phi_x=0\). &#9632;</p></div>
+<p>In polar coordinates \(z=re^{i\theta}\): \(\dfrac{dw}{dz}=(q_r-iq_\theta)e^{-i\theta}\). (Check: \(u-iv=(q_r\cos\theta-q_\theta\sin\theta)-i(q_r\sin\theta+q_\theta\cos\theta)=(q_r-iq_\theta)(\cos\theta-i\sin\theta)\).)</p>
+<div class="note"><p><b>Superposition.</b> If \(w_1,w_2\) are complex potentials, so is \(w_1+w_2\), with velocities adding. Singularities (sources, vortices) give the flow its character. Rigid boundaries are streamlines \(\psi=\) const; flow only needs \(\mathbf q\cdot\mathbf n=0\) there (slip allowed, as the fluid is inviscid).</p></div>
+
+<h2>3. Elementary Flows</h2>
+<table>
+<tr><th>Flow</th><th>\(w(z)\)</th><th>\(\phi\)</th><th>\(\psi\)</th><th>Velocity</th></tr>
+<tr><td>Uniform stream \(U\) at angle \(\alpha\)</td><td>\(Ue^{-i\alpha}z\)</td><td>\(U(x\cos\alpha+y\sin\alpha)\)</td><td>\(U(y\cos\alpha-x\sin\alpha)\)</td><td>\((U\cos\alpha,U\sin\alpha)\)</td></tr>
+<tr><td>Source of strength \(m\) at origin (sink: \(m<0\))</td><td>\(\dfrac m{2\pi}\ln z\)</td><td>\(\dfrac m{2\pi}\ln r\)</td><td>\(\dfrac m{2\pi}\theta\)</td><td>\(q_r=\dfrac m{2\pi r}\)</td></tr>
+<tr><td>Point (line) vortex, circulation \(\Gamma\) anticlockwise</td><td>\(-\dfrac{i\Gamma}{2\pi}\ln z\)</td><td>\(\dfrac{\Gamma\theta}{2\pi}\)</td><td>\(-\dfrac\Gamma{2\pi}\ln r\)</td><td>\(q_\theta=\dfrac\Gamma{2\pi r}\)</td></tr>
+<tr><td>Doublet of moment \(2\pi\mu\), axis along \(-x\)</td><td>\(\dfrac\mu z\)</td><td>\(\dfrac{\mu\cos\theta}r\)</td><td>\(-\dfrac{\mu\sin\theta}r\)</td><td>\(q_r=-\dfrac{\mu\cos\theta}{r^2},\ q_\theta=-\dfrac{\mu\sin\theta}{r^2}\)</td></tr>
+<tr><td>Corner flow</td><td>\(Az^n\)</td><td>\(Ar^n\cos n\theta\)</td><td>\(Ar^n\sin n\theta\)</td><td>\(\lvert q\rvert=nAr^{n-1}\)</td></tr>
+</table>
+<p><b>Source.</b> A source of strength \(m\) emits volume \(m\) per unit time (per unit depth): the flux through any circle is \(2\pi r\cdot q_r=m\). For a source at \(z_0\): \(w=\dfrac m{2\pi}\ln(z-z_0)\). Velocity and potential finite everywhere but the singular point. <b>Vortex.</b> Circulation around any circuit enclosing the origin is \(\oint q_\theta r\,d\theta=\Gamma\) and zero around any circuit not enclosing it: the flow is irrotational except at the origin (Chapter 30, Example 6). <b>Doublet.</b> See the theorem below.</p>
+<div class="thm"><p><b>Theorem (doublet).</b> The limit of a source \(+m\) at \(z=-\varepsilon\) and an equal sink at \(z=+\varepsilon\) as \(\varepsilon\to0\) with \(2\varepsilon m=M\) fixed is \(w=\dfrac{M}{2\pi z}\).</p>
+<p><b>Proof.</b> \(w=\dfrac m{2\pi}[\ln(z+\varepsilon)-\ln(z-\varepsilon)]=\dfrac m{2\pi}\ln\dfrac{1+\varepsilon/z}{1-\varepsilon/z}=\dfrac m{2\pi}\Big(\dfrac{2\varepsilon}z+O(\varepsilon^3)\Big)\to\dfrac{M}{2\pi z}\). &#9632;</p></div>
+<p>The doublet axis points from the sink to the source (here along \(-x\)); streamlines of \(w=\mu/z\) are \(\psi=-\mu y/(x^2+y^2)=\) const, i.e. circles \(x^2+y^2=-\dfrac{\mu}{\psi}y\) all tangent to the \(x\)-axis at the origin.</p>
+
+<div class="ex"><p><b>Example 1.</b> The complex potential is \(w=z^2\). Find \(\phi,\psi\), the velocity, and describe the flow.</p>
+<details><summary>Solution</summary>
+<p>\(z^2=x^2-y^2+2ixy\): \(\phi=x^2-y^2\), \(\psi=2xy\). \(w'=2z=u-iv\Rightarrow u=2x,\ v=-2y\). Streamlines \(xy=\) const (hyperbolas); stagnation point at the origin; with the coordinate axes as streamlines (\(\psi=0\)), this is flow into a right-angle corner (fluid approaching along \(y\) and leaving along \(x\)). Speed \(2r\).</p></details></div>
+
+<div class="ex"><p><b>Example 2 (Rankine half-body).</b> A uniform stream \(U\) in the \(+x\) direction and a source \(m\) at the origin. Find the stagnation point and the dividing streamline.</p>
+<details><summary>Solution</summary>
+<p>\(w=Uz+\dfrac m{2\pi}\ln z\). \(w'=U+\dfrac m{2\pi z}=0\Rightarrow z=-\dfrac m{2\pi U}\): stagnation point on the negative \(x\)-axis. \(\psi=Ur\sin\theta+\dfrac m{2\pi}\theta\). At the stagnation point \(\theta=\pi\), \(\psi=m/2\). The dividing streamline \(\psi=m/2\) is \(r\sin\theta=\dfrac{m(\pi-\theta)}{2\pi U}\), i.e. \(y=\dfrac m{2\pi U}(\pi-\theta)\); as \(\theta\to0\) (downstream) \(y\to\dfrac m{2U}\), and by symmetry the body is asymptotically a strip of total width \(m/U\) (the source flux is carried between \(y=\pm m/2U\) at speed \(U\)). Fluid from the source stays inside this half-body.</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Source \(+m\) at \((a,0)\) and sink \(-m\) at \((-a,0)\) (so fluid passes from right to left between them). Find the complex potential, and the velocity at the origin.</p>
+<details><summary>Solution</summary>
+<p>\(w=\dfrac m{2\pi}[\ln(z-a)-\ln(z+a)]\). \(w'=\dfrac m{2\pi}\Big[\dfrac1{z-a}-\dfrac1{z+a}\Big]=\dfrac m{2\pi}\dfrac{2a}{z^2-a^2}\). At \(z=0\): \(w'=-\dfrac{m}{\pi a}=u-iv\Rightarrow u=-\dfrac m{\pi a}\), \(v=0\): leftward, from the source at \(+a\) to the sink at \(-a\). &#10003; (Each contributes \(\dfrac m{2\pi a}\) leftward.)</p></details></div>
+
+<div class="ex"><p><b>Example 4 (source near a rigid wall).</b> A source \(m\) at \((0,h)\) above the plane wall \(y=0\). Find the velocity on the wall, and the maximum wall speed.</p>
+<details><summary>Solution</summary>
+<p>Method of images: add an equal source at \((0,-h)\) so that \(v=0\) on \(y=0\) by symmetry. \(w=\dfrac m{2\pi}[\ln(z-ih)+\ln(z+ih)]=\dfrac m{2\pi}\ln(z^2+h^2)\). On the wall \(z=x\): \(w'=\dfrac m{2\pi}\dfrac{2x}{x^2+h^2}\) real, so \(v=0\) and \(u=\dfrac{mx}{\pi(x^2+h^2)}\). Maximise: \(\dfrac d{dx}\dfrac x{x^2+h^2}=0\Rightarrow x=h\), \(u_{\max}=\dfrac m{2\pi h}\).</p></details></div>
+
+<h2>4. Uniform Flow Past a Circular Cylinder</h2>
+<div class="thm"><p><b>Theorem.</b> The complex potential for a uniform stream \(U\) (along \(+x\)) past a fixed circular cylinder \(|z|=a\) is
+\[w=U\Big(z+\frac{a^2}z\Big).\]
+On the cylinder the speed is \(2U|\sin\theta|\), the pressure is \(p=p_\infty+\tfrac12\rho U^2(1-4\sin^2\theta)\), and the net force (drag and lift) is zero (d'Alembert's paradox).</p>
+<p><b>Proof.</b> \(w\) is the sum of a uniform stream and a doublet (\(\mu=Ua^2\)), so it is a possible flow. In polar coordinates \(\psi=\mathrm{Im}\,w=U\sin\theta\,(r-a^2/r)\), which vanishes on \(r=a\): the circle is a streamline, and so a possible rigid boundary. As \(r\to\infty\), \(w'\to U\), the uniform stream. Velocity on the surface: \(w'=U(1-a^2/z^2)\); at \(z=ae^{i\theta}\): \(w'=U(1-e^{-2i\theta})=2iU\sin\theta\,e^{-i\theta}\), so \(|\mathbf q|=2U|\sin\theta|\) and, from \((q_r-iq_\theta)e^{-i\theta}=w'\), \(q_r=0\), \(q_\theta=-2U\sin\theta\). Stagnation points at \(\theta=0,\pi\) (front and back), maximum speed \(2U\) at \(\theta=\pm\pi/2\). Bernoulli (irrotational): \(p+\tfrac12\rho q^2=p_\infty+\tfrac12\rho U^2\Rightarrow p=p_\infty+\tfrac12\rho U^2(1-4\sin^2\theta)\). The force on the cylinder per unit length: \(F_x=-\int_0^{2\pi}p\cos\theta\,a\,d\theta\), \(F_y=-\int_0^{2\pi}p\sin\theta\,a\,d\theta\). The constant part and \(\sin^2\theta\cos\theta,\ \sin^3\theta\) parts integrate to zero over a period, so \(F_x=F_y=0\). &#9632;</p></div>
+<div class="note"><p><b>Pressure coefficient:</b> \(C_p=\dfrac{p-p_\infty}{\tfrac12\rho U^2}=1-4\sin^2\theta\); \(C_p=1\) at the stagnation points, \(-3\) at the shoulders; \(p=p_\infty\) at \(\sin\theta=\pm\tfrac12\), i.e. \(\theta=30^\circ,150^\circ\). Real fluids have drag because of viscosity and separation (Chapter 32).</p></div>
+
+<h3>With circulation</h3>
+<div class="thm"><p><b>Theorem.</b> The potential \(w=U\Big(z+\dfrac{a^2}z\Big)+\dfrac{i\Gamma}{2\pi}\ln z\) (clockwise circulation \(\Gamma\) about the cylinder, \(\Gamma>0\)) represents flow past \(|z|=a\) with the same condition at infinity. On the surface \(|\mathbf q|=\Big|2U\sin\theta+\dfrac\Gamma{2\pi a}\Big|\). The force per unit length is purely transverse (lift) of magnitude \(\rho U\Gamma\), directed perpendicular to the stream (upwards for clockwise \(\Gamma\) and stream along \(+x\)), and there is no drag. (Kutta-Joukowski.)</p>
+<p><b>Proof.</b> The term \(\frac{i\Gamma}{2\pi}\ln z\) has imaginary part \(\frac\Gamma{2\pi}\ln r\), constant on \(r=a\), so \(\psi\) stays constant on the circle. \(w'=U(1-a^2/z^2)+\dfrac{i\Gamma}{2\pi z}\), and at \(z=ae^{i\theta}\) it equals \(2iU\sin\theta e^{-i\theta}+\dfrac{i\Gamma}{2\pi a}e^{-i\theta}=ie^{-i\theta}\Big(2U\sin\theta+\dfrac\Gamma{2\pi a}\Big)\). Hence \(q_r=0\) and \(q_\theta=-(2U\sin\theta+\kappa)\), \(\kappa=\Gamma/2\pi a\). Pressure: \(p=p_\infty+\tfrac12\rho(U^2-(2U\sin\theta+\kappa)^2)\). Force: \(F_x=-\int p\cos\theta\,a\,d\theta=0\) (all terms are odd or integrate to zero). \(F_y=-a\int_0^{2\pi}p\sin\theta\,d\theta=\tfrac12\rho a\int_0^{2\pi}(2U\sin\theta+\kappa)^2\sin\theta\,d\theta=\tfrac12\rho a\int(4U^2\sin^3\theta+4U\kappa\sin^2\theta+\kappa^2\sin\theta)d\theta=\tfrac12\rho a\cdot4U\kappa\pi=2\pi\rho aU\kappa=\rho U\Gamma\). &#9632;</p></div>
+<p><b>Stagnation points.</b> On the cylinder: \(\sin\theta=-\dfrac\Gamma{4\pi aU}\). For \(\Gamma<4\pi aU\) there are two, in the lower half (\(\theta<0\)) and moving together as \(\Gamma\) increases; they merge at \(\theta=-\pi/2\) when \(\Gamma=4\pi aU\); for \(\Gamma>4\pi aU\) a single stagnation point leaves the surface and lies on the negative \(y\)-axis at \(z=-is\), where \(Us^2-\dfrac\Gamma{2\pi}s+Ua^2=0\), \(s=\dfrac{\Gamma/2\pi+\sqrt{\Gamma^2/4\pi^2-4U^2a^2}}{2U}\) (the root with \(s>a\)). (Derivation: put \(z=-is\) in \(w'=0\): \(U(1+a^2/s^2)+\dfrac{i\Gamma}{2\pi(-is)}=U(1+a^2/s^2)-\dfrac\Gamma{2\pi s}=0\).)</p>
+
+<div class="ex"><p><b>Example 5.</b> A doublet \(w=\mu/z\) is placed in a stream \(U\). Show the combination gives flow past a circle and find its radius.</p>
+<details><summary>Solution</summary>
+<p>\(w=Uz+\mu/z\), \(\psi=\Big(Ur-\dfrac\mu r\Big)\sin\theta=0\) on \(r=\sqrt{\mu/U}\). So \(a=\sqrt{\mu/U}\), \(\mu=Ua^2\): Section 4.</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> A cylinder of radius 0.1 m is in an airstream \(U=10\) m/s, \(\rho=1.2\) kg/m\(^3\). Find the surface speed and pressure difference \(p-p_\infty\) at \(\theta=90^\circ\), and the lift if clockwise circulation \(\Gamma=4\pi aU\) is added.</p>
+<details><summary>Solution</summary>
+<p>No circulation: \(q=2U=20\) m/s; \(p-p_\infty=\tfrac12\rho(U^2-q^2)=0.6(100-400)=-180\) Pa. With \(\Gamma=4\pi aU=4\pi(0.1)(10)=4\pi\) m\(^2\)/s: lift per unit length \(=\rho U\Gamma=1.2\times10\times4\pi=48\pi\approx150.8\) N/m. The single stagnation point is on the surface at \(\theta=-\pi/2\) (bottom).</p></details></div>
+
+<div class="ex"><p><b>Example 12 (Rankine oval).</b> A source \(m\) at \((-a,0)\) and sink \(-m\) at \((a,0)\) in a uniform stream \(U\) along \(+x\). Find the stagnation points and the equation giving the half-width of the dividing streamline.</p>
+<details><summary>Solution</summary>
+<p>\(w=Uz+\dfrac m{2\pi}[\ln(z+a)-\ln(z-a)]\). \(w'=U+\dfrac m{2\pi}\Big[\dfrac1{z+a}-\dfrac1{z-a}\Big]=U-\dfrac{ma}{\pi(z^2-a^2)}\). Setting \(w'=0\): \(z^2=a^2+\dfrac{ma}{\pi U}\), so the stagnation points are at \(x=\pm\ell\), \(\ell=a\sqrt{1+\dfrac m{\pi Ua}}\) (outside the source-sink segment). \(\psi=Uy+\dfrac m{2\pi}[\arg(z+a)-\arg(z-a)]\) vanishes on the \(x\)-axis for \(|x|>a\) (both arguments equal), so the body boundary is \(\psi=0\). Where it cuts the \(y\)-axis (\(z=ib\)): \(\arg(ib+a)-\arg(ib-a)=\arctan\dfrac ba-\big(\pi-\arctan\dfrac ba\big)=-2\arctan\dfrac ab\), so \(Ub=\dfrac m\pi\arctan\dfrac ab\), i.e. \(\dfrac ba=\dfrac m{\pi Ua}\arctan\dfrac ab\) determines the half-width \(b\). The body is closed because the source and sink have equal strength (no net volume flux); a larger \(m/(Ua)\) gives a longer, fatter oval.</p></details></div>
+
+<h2>5. Milne-Thomson Circle Theorem</h2>
+<div class="thm"><p><b>Theorem.</b> Let \(f(z)\) be the complex potential of a 2D flow with no rigid boundaries, all of whose singularities lie in \(|z|>a\). If a fixed circular cylinder \(|z|=a\) is introduced, the new complex potential (with the same singularities outside the circle and the same behaviour at infinity) is
+\[w(z)=f(z)+\overline f\Big(\frac{a^2}z\Big),\qquad\overline f(z):=\overline{f(\bar z)}.\]
+</p><p><b>Proof.</b> \(\overline f(a^2/z)\) is analytic wherever \(f\) is analytic at \(a^2/z\); if \(|z|<a\) then \(|a^2/z|>a\), where \(f\) has no singularities, so the new term has its singularities only inside \(|z|<a\), and does not alter the singularities of the flow in the fluid region. On \(|z|=a\): \(a^2/z=\bar z\), so \(\overline f(a^2/z)=\overline f(\bar z)=\overline{f(z)}\). Hence \(w=f+\overline f\) is real on the circle: \(\psi=\mathrm{Im}\,w=0\), so the circle is a streamline. &#9632;</p></div>
+<p>For a uniform stream \(f=Uz\): \(\overline f(a^2/z)=Ua^2/z\): the cylinder result. For a vortex \(f=-\frac{i\Gamma}{2\pi}\ln(z-z_0)\) the image is \(+\frac{i\Gamma}{2\pi}\ln\big(\frac{a^2}z-\bar z_0\big)\).</p>
+<div class="ex"><p><b>Example 7 (source outside a cylinder).</b> A source \(m\) at \(z=c\) (\(c>a\) real) outside the cylinder \(|z|=a\). Find the complex potential.</p>
+<details><summary>Solution</summary>
+<p>\(f=\dfrac m{2\pi}\ln(z-c)\). \(\overline f(z)=\dfrac m{2\pi}\ln(z-c)\) (\(c\) real). \(\overline f(a^2/z)=\dfrac m{2\pi}\ln\Big(\dfrac{a^2}z-c\Big)=\dfrac m{2\pi}\Big[\ln\Big(z-\dfrac{a^2}c\Big)-\ln z+\ln(-c)\Big]\). Drop the constant: 
+\[w=\frac m{2\pi}\Big[\ln(z-c)+\ln\Big(z-\frac{a^2}c\Big)-\ln z\Big].\]
+So the image system is a source \(m\) at the inverse point \(a^2/c\) and a sink \(-m\) (equal strength) at the centre. The total outflow from the source is balanced by the sink, as the cylinder is impermeable.</p></details></div>
+<div class="ex"><p><b>Example 8 (vortex outside a cylinder).</b> A vortex \(\Gamma\) (anticlockwise) at \(z=c>a\). Find \(w\).</p>
+<details><summary>Solution</summary>
+<p>\(f=-\dfrac{i\Gamma}{2\pi}\ln(z-c)\). \(\overline f(z)=\overline{-\dfrac{i\Gamma}{2\pi}\ln(\bar z-c)}=\dfrac{i\Gamma}{2\pi}\ln(z-c)\). \(\overline f(a^2/z)=\dfrac{i\Gamma}{2\pi}\Big[\ln\Big(z-\dfrac{a^2}c\Big)-\ln z\Big]+\) const. So 
+\[w=-\frac{i\Gamma}{2\pi}\Big[\ln(z-c)-\ln\Big(z-\frac{a^2}c\Big)+\ln z\Big].\]
+Image system: a vortex \(-\Gamma\) at the inverse point \(a^2/c\) and a vortex \(+\Gamma\) at the centre The centre vortex \(+\Gamma\) and the image \(-\Gamma\) cancel, so the net circulation around the cylinder is zero (it was zero before the cylinder was inserted; Kelvin).</p></details></div>
+
+<h2>6. Blasius Theorem and Kutta-Joukowski Lift</h2>
+<div class="thm"><p><b>Theorem (Blasius).</b> For steady irrotational flow past a fixed cylinder with cross-section contour \(C\), the force \((F_x,F_y)\) on the body per unit length satisfies
+\[F_x-iF_y=\frac{i\rho}2\oint_C\Big(\frac{dw}{dz}\Big)^2dz,\]
+with \(C\) described anticlockwise, and the moment about the origin is \(M=-\dfrac\rho2\,\mathrm{Re}\oint_Cz\Big(\dfrac{dw}{dz}\Big)^2dz\).</p>
+<p><b>Proof (force).</b> On an element \(ds\) of \(C\) (anticlockwise) the outward normal (pointing into the fluid) is \(\mathbf n\,ds=(dy,-dx)\); pressure force on the body is \(-p\mathbf n\,ds\): \(dF_x=-p\,dy,\ dF_y=p\,dx\). So \(dF_x-i\,dF_y=-p(dy+i\,dx)=-ip(dx-i\,dy)=-ip\,d\bar z\). Bernoulli: \(p=p_0-\tfrac12\rho q^2\), and the constant \(p_0\) gives \(\oint d\bar z=0\). So \(F_x-iF_y=\dfrac{i\rho}2\oint q^2\,d\bar z\). On the body \(C\) is a streamline, so \(dw=w'\,dz\) is real, hence \(w'\,dz=\overline{w'}\,d\bar z\). With \(q^2=w'\overline{w'}\): \(q^2d\bar z=w'(\overline{w'}d\bar z)=w'(w'dz)=(w')^2dz\). &#9632; (Moment: the torque of \(d\mathbf F\) is \(x\,dF_y-y\,dF_x=-\mathrm{Im}[z\,(dF_x-i\,dF_y)]\); insert \(dF_x-i\,dF_y=\tfrac{i\rho}2(w')^2dz\) and use \(\mathrm{Im}(iX)=\mathrm{Re}\,X\) to get \(M=-\tfrac\rho2\mathrm{Re}\oint z(w')^2dz\).)</p></div>
+
+<div class="thm"><p><b>Corollary (Kutta-Joukowski).</b> If the flow far away tends to \(U\) (along \(x\)) and has net clockwise circulation \(\Gamma\) around the body, then \(F_x=0\) and \(F_y=\rho U\Gamma\).</p>
+<p><b>Proof.</b> Outside the body \(w'\) is analytic and has the Laurent expansion \(w'=U+\dfrac Az+\dfrac B{z^2}+\cdots\). The circulation \(-\Gamma\) (clockwise) is \(\oint w'\,dz=2\pi iA\) (note \(\oint w'dz=\oint d\phi+i\oint d\psi\); the flux \(\oint d\psi\) is zero for no net source). Since clockwise circulation \(\Gamma\) means \(\oint\mathbf q\cdot d\mathbf r=-\Gamma\) for the anticlockwise contour, \(2\pi iA=-\Gamma\Rightarrow A=\dfrac{i\Gamma}{2\pi}\). \((w')^2=U^2+\dfrac{2UA}z+O(z^{-2})\); by the residue theorem the contour integral picks up \(2UA\cdot2\pi i\) (the contour can be enlarged to a big circle as \((w')^2\) is analytic in between). So \(F_x-iF_y=\dfrac{i\rho}2\cdot2\pi i\cdot2UA=-2\pi\rho UA=-2\pi\rho U\dfrac{i\Gamma}{2\pi}=-i\rho U\Gamma\), giving \(F_x=0,\ F_y=\rho U\Gamma\). &#9632;</p></div>
+<div class="note"><p><b>Consequence.</b> Every steady irrotational flow past a closed body has zero drag (d'Alembert's paradox) and lift \(\rho U\Gamma\), regardless of shape. The circulation is fixed by the Kutta condition at a sharp trailing edge (flow leaves smoothly), a viscous effect.</p></div>
+
+<h2>7. Kelvin's Circulation Theorem and Helmholtz's Theorems</h2>
+<div class="thm"><p><b>Theorem (Kelvin).</b> For an inviscid, barotropic fluid under conservative body forces, the circulation \(\Gamma=\oint_{C(t)}\mathbf q\cdot d\mathbf r\) around a closed curve \(C(t)\) composed always of the same fluid particles is constant in time: \(\dfrac{D\Gamma}{Dt}=0\).</p>
+<p><b>Proof.</b> Let the curve be \(\mathbf r=\mathbf x(s,t)\). Then \(d\mathbf r=\dfrac{\partial\mathbf x}{\partial s}ds\) and \(\dfrac D{Dt}(d\mathbf r)=d\mathbf q\) (differential of velocity along the curve, because the points move with \(\partial\mathbf x/\partial t=\mathbf q\)). So
+\[\frac{D\Gamma}{Dt}=\oint\frac{D\mathbf q}{Dt}\cdot d\mathbf r+\oint\mathbf q\cdot d\mathbf q.\]
+\(\oint\mathbf q\cdot d\mathbf q=\oint d(\tfrac12q^2)=0\). By Euler's equation \(\dfrac{D\mathbf q}{Dt}=-\nabla\Omega-\nabla P\), the integrand of the first term is the exact differential \(-d(\Omega+P)\) (single valued), so the integral over a closed curve is zero. &#9632;</p></div>
+<div class="thm"><p><b>Consequences / Helmholtz's vortex theorems.</b> (1) A vortex tube (the tube formed by vortex lines through a small closed curve) has the same strength \(\iint\boldsymbol\zeta\cdot\mathbf n\,dS\) (= circulation around the tube) at every cross-section; hence vortex tubes cannot end in the fluid (they form closed loops or end on boundaries). <i>Proof:</i> \(\nabla\cdot\boldsymbol\zeta=\nabla\cdot(\nabla\times\mathbf q)=0\), and apply the divergence theorem over a piece of tube: flux through the sides is zero, so the fluxes through the two ends are equal. (2) By Kelvin, vortex lines move with the fluid (they are material lines) and the strength of each tube is constant in time. (3) A flow that is irrotational at one instant (e.g. starting from rest) remains irrotational for all time (vorticity cannot be created in an ideal fluid).</p></div>
+
+<h2>8. Motion of Point Vortices</h2>
+<p>A point vortex of circulation \(\Gamma\) at \(z_0\) induces at \(z\) the velocity \(u-iv=-\dfrac{i\Gamma}{2\pi(z-z_0)}\), of magnitude \(\dfrac{\Gamma}{2\pi|z-z_0|}\) perpendicular to the line joining them. A vortex is carried by the velocity induced by all <i>other</i> vortices (its own field is singular but exerts no self-velocity, by Helmholtz's theorem and symmetry).</p>
+<div class="thm"><p><b>Theorem (two vortices).</b> Vortices \(\Gamma_1\) at \(z_1(t)\) and \(\Gamma_2\) at \(z_2(t)\) obey \(\dot{\bar z}_1=-\dfrac{i\Gamma_2}{2\pi(z_1-z_2)}\), \(\dot{\bar z}_2=-\dfrac{i\Gamma_1}{2\pi(z_2-z_1)}\). Then (i) \(\Gamma_1z_1+\Gamma_2z_2\) is constant (the "centre of vorticity" is fixed); (ii) the separation \(d=|z_1-z_2|\) is constant; (iii) if \(\Gamma_1+\Gamma_2\ne0\) the vortices rotate about the centre of vorticity with angular velocity \(\dfrac{\Gamma_1+\Gamma_2}{2\pi d^2}\); if \(\Gamma_1=-\Gamma_2=\Gamma\) they translate together with speed \(\dfrac\Gamma{2\pi d}\) perpendicular to the line joining them.</p>
+<p><b>Proof.</b> (i) \(\Gamma_1\dot{\bar z}_1+\Gamma_2\dot{\bar z}_2=-\dfrac{i\Gamma_1\Gamma_2}{2\pi}\Big[\dfrac1{z_1-z_2}+\dfrac1{z_2-z_1}\Big]=0\); take the conjugate. (ii) \(Z=z_1-z_2\): \(\dot{\bar Z}=-\dfrac{i(\Gamma_1+\Gamma_2)}{2\pi Z}\). Then \(\dfrac d{dt}(Z\bar Z)=Z\dot{\bar Z}+\bar Z\dot Z=-iK+\overline{(-iK)}=-iK+iK=0\) with \(K=\dfrac{\Gamma_1+\Gamma_2}{2\pi}\) real. (iii) With \(|Z|=d\) constant, \(\dot{\bar Z}=-iK/Z=-iK\bar Z/d^2\); so \(\dot Z=iK Z/d^2\): \(Z=Z_0e^{iKt/d^2}\), rotating anticlockwise with angular velocity \(K/d^2=\dfrac{\Gamma_1+\Gamma_2}{2\pi d^2}\). The centre of vorticity \(\dfrac{\Gamma_1z_1+\Gamma_2z_2}{\Gamma_1+\Gamma_2}\) is fixed and both vortices circle it. If \(\Gamma_1+\Gamma_2=0\): \(\dot Z=0\) and \(\dot z_1=\dot z_2\), each with speed \(\dfrac{|\Gamma|}{2\pi d}\). &#9632;</p></div>
+<p><b>Vortex near a wall.</b> A vortex \(\Gamma\) at height \(h\) above a plane wall: the image is \(-\Gamma\) at the mirror point; the vortex moves parallel to the wall with speed \(\dfrac{\Gamma}{2\pi(2h)}=\dfrac\Gamma{4\pi h}\) (direction: for anticlockwise \(\Gamma\), toward \(-x\)), keeping the height constant.</p>
+
+<div class="ex"><p><b>Example 9.</b> Two vortices \(+\Gamma\) and \(-\Gamma\) are at \((0,\pm\tfrac d2)\) with \(\Gamma=2\) m\(^2\)/s, \(d=0.5\) m. Describe the motion and the speed.</p>
+<details><summary>Solution</summary>
+<p>A vortex pair; speed \(\dfrac\Gamma{2\pi d}=\dfrac2{2\pi\times0.5}=\dfrac2\pi\approx0.637\) m/s. The anticlockwise vortex (+\(\Gamma\)) at \((0,d/2)\): at the position of the other vortex (below it) it induces velocity in \(+x\). The pair translates in \(+x\) at 0.637 m/s (the vortex pair is the 2D vortex ring).</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Two like vortices \(\Gamma=3\) m\(^2\)/s each, separated by 2 m. Find the angular velocity and speed of each vortex.</p>
+<details><summary>Solution</summary>
+<p>\(\omega=\dfrac{\Gamma_1+\Gamma_2}{2\pi d^2}=\dfrac6{2\pi\cdot4}=\dfrac3{4\pi}\approx0.239\) rad/s about the midpoint; each vortex is 1 m from it so speed \(=0.239\) m/s. (Direct: \(\Gamma/2\pi d=3/4\pi\), same.)</p></details></div>
+
+<div class="ex"><p><b>Example 11 (Rankine vortex).</b> A vortex with rigid-body core \(r<a\): \(q_\theta=\dfrac{\Gamma r}{2\pi a^2}\), and irrotational outside, \(q_\theta=\dfrac\Gamma{2\pi r}\). Find the pressure field and the central pressure.</p>
+<details><summary>Solution</summary>
+<p>Radial equilibrium \(\dfrac{dp}{dr}=\rho\dfrac{q_\theta^2}r\) (circular streamlines). Outside: \(p=p_\infty-\dfrac{\rho\Gamma^2}{8\pi^2r^2}\) (Bernoulli; or integrate). At \(r=a\): \(p_a=p_\infty-\dfrac{\rho\Gamma^2}{8\pi^2a^2}\). Inside: \(\dfrac{dp}{dr}=\rho\dfrac{\Gamma^2r}{4\pi^2a^4}\Rightarrow p=p_c+\dfrac{\rho\Gamma^2r^2}{8\pi^2a^4}\). At \(r=a\): \(p_a=p_c+\dfrac{\rho\Gamma^2}{8\pi^2a^2}\). So \(p_c=p_\infty-\dfrac{\rho\Gamma^2}{4\pi^2a^2}\): the central pressure deficit is twice the deficit at the core edge. (Vorticity inside: \(\zeta=\dfrac{\Gamma}{\pi a^2}\), consistent with circulation \(\Gamma\).)</p></details></div>
+
+<h2>9. Three-dimensional Example: Flow Past a Sphere</h2>
+<div class="thm"><p><b>Theorem.</b> A uniform stream \(U\) along the \(z\)-axis past a fixed sphere \(r=a\) has velocity potential \(\phi=U\cos\theta\Big(r+\dfrac{a^3}{2r^2}\Big)\). Surface speed \(\tfrac32U\sin\theta\); pressure \(p=p_\infty+\tfrac12\rho U^2\big(1-\tfrac94\sin^2\theta\big)\); drag zero.</p>
+<p><b>Proof.</b> \(r\cos\theta=z\) and \(\cos\theta/r^2\) (a 3D doublet) are harmonic (axisymmetric solutions \(r^n\cos\theta\) hold for \(n=1\); \(r^{-2}\cos\theta\) for \(n=-2\), since \(\nabla^2=\frac1{r^2}\partial_r(r^2\partial_r)+\frac1{r^2\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)\): for \(r^n\cos\theta\) one gets \([n(n+1)-2]r^{n-2}\cos\theta\), which vanishes at \(n=1,-2\)). \(\partial_r\phi=U\cos\theta\big(1-\dfrac{a^3}{r^3}\big)=0\) at \(r=a\): no penetration. As \(r\to\infty\), \(\phi\to Uz\). Tangential velocity: \(q_\theta=\dfrac1r\partial_\theta\phi=-U\sin\theta\big(1+\dfrac{a^3}{2r^3}\big)\), at \(r=a\): \(-\tfrac32U\sin\theta\). Bernoulli gives \(p\). Drag \(=-\int p\cos\theta\,dS=-2\pi a^2\int_0^\pi p\cos\theta\sin\theta\,d\theta=0\) since terms are \(\int\cos\theta\sin\theta\,d\theta=0\) and \(\int\sin^3\theta\cos\theta\,d\theta=0\) over \([0,\pi]\). &#9632;</p></div>
+<p>Surface pressure coefficient \(C_p=1-\tfrac94\sin^2\theta\); maximum surface speed \(1.5U\) (compared with \(2U\) for a cylinder); \(p=p_\infty\) where \(\sin\theta=\tfrac23\).</p>
+
+<h2>10. Common Mistakes and Tricks</h2>
+<ul>
+<li><b>Sign conventions.</b> \(w'=u-iv\), not \(u+iv\). Vortex: \(w=-\dfrac{i\Gamma}{2\pi}\ln z\) is <i>anticlockwise</i>. Many UPSC solutions state the clockwise convention \(w=\dfrac{i\Gamma}{2\pi}\ln z\) (as used in the lift derivation above); state which you use.</li>
+<li><b>Strength of a source.</b> \(m\) is the <i>volume flux</i>, so \(w=\dfrac m{2\pi}\ln z\); some books define strength per \(2\pi\) (\(w=m\ln z\), flux \(2\pi m\)). Quote the convention.</li>
+<li><b>Images in a plane wall:</b> source \(\to\) equal source; vortex \(\to\) opposite vortex; doublet \(\to\) parallel doublet (axis perpendicular to wall) or reversed (axis parallel). In a circle: use the circle theorem, and remember the extra sink/vortex at the <i>centre</i>.</li>
+<li><b>Stagnation points:</b> solve \(w'=0\) in all of the \(z\)-plane, then check which lie in the fluid (outside the cylinder).</li>
+<li><b>Pressure from Bernoulli</b> requires the flow to be irrotational and steady. For a vortex the pressure is lowest at the centre.</li>
+<li><b>Lift needs circulation</b>; drag is zero regardless (d'Alembert).</li>
+<li><b>Blasius</b>: use the residue at infinity (or enclose all singularities inside the body). The contour integral of \((w')^2\) picks only the coefficient of \(1/z\).</li>
+<li><b>Vortex dynamics:</b> a vortex does not move under its own field; only the others' (and images') contribute.</li>
+<li><b>Trick:</b> to verify a boundary is a streamline compute \(\mathrm{Im}\,w\) there, not \(\mathrm{Re}\,w\).</li>
+<li><b>Trick:</b> to find where \(p=p_\infty\) on a cylinder set \(q=U\): \(|2\sin\theta|=1\).</li>
+</ul>
+
+<h2>11. Formula Sheet</h2>
+<table>
+<tr><th>Item</th><th>Formula</th></tr>
+<tr><td>Complex potential</td><td>\(w=\phi+i\psi\), \(w'=u-iv\), \(|\mathbf q|=|w'|\)</td></tr>
+<tr><td>Uniform stream</td><td>\(w=Ue^{-i\alpha}z\)</td></tr>
+<tr><td>Source/sink at \(z_0\)</td><td>\(w=\frac m{2\pi}\ln(z-z_0)\)</td></tr>
+<tr><td>Vortex at \(z_0\), anticlockwise \(\Gamma\)</td><td>\(w=-\frac{i\Gamma}{2\pi}\ln(z-z_0)\)</td></tr>
+<tr><td>Doublet</td><td>\(w=\mu/(z-z_0)\)</td></tr>
+<tr><td>Cylinder in stream</td><td>\(w=U(z+a^2/z)\); \(q_s=2U\sin\theta\); \(C_p=1-4\sin^2\theta\)</td></tr>
+<tr><td>With circulation (clockwise \(\Gamma\))</td><td>\(w=U(z+a^2/z)+\frac{i\Gamma}{2\pi}\ln z\); \(q_s=2U\sin\theta+\frac\Gamma{2\pi a}\); lift \(\rho U\Gamma\)</td></tr>
+<tr><td>Circle theorem</td><td>\(w=f(z)+\overline f(a^2/z)\)</td></tr>
+<tr><td>Blasius</td><td>\(F_x-iF_y=\frac{i\rho}2\oint(w')^2dz\)</td></tr>
+<tr><td>Kelvin</td><td>\(D\Gamma/Dt=0\)</td></tr>
+<tr><td>Vortex pair speed</td><td>\(\Gamma/(2\pi d)\)</td></tr>
+<tr><td>Two vortices rotation</td><td>\(\omega=(\Gamma_1+\Gamma_2)/(2\pi d^2)\)</td></tr>
+<tr><td>Vortex near wall</td><td>speed \(\Gamma/(4\pi h)\)</td></tr>
+<tr><td>Rankine vortex</td><td>\(p_c=p_\infty-\rho\Gamma^2/(4\pi^2a^2)\)</td></tr>
+<tr><td>Sphere in stream</td><td>\(\phi=U\cos\theta(r+a^3/2r^2)\); surface speed \(\tfrac32U\sin\theta\)</td></tr>
+</table>
+
+<h2>12. Practice Problems</h2>
+
+<div class="ex"><p><b>P1.</b> A uniform stream \(U=2\), source \(m=8\pi\) at the origin. Find the stagnation point and the total width of the half-body far downstream.</p>
+<details><summary>Answer</summary><p>\(z=-\dfrac m{2\pi U}=-\dfrac{8\pi}{4\pi}=-2\). Width \(=m/U=4\pi\).</p></details></div>
+
+<div class="ex"><p><b>P2.</b> Find \(u,v\) and the streamlines for \(w=\ln(z-1)-\ln(z+1)\).</p>
+<details><summary>Answer</summary><p>Source \(2\pi\) at \(z=1\) and sink \(2\pi\) at \(z=-1\) (in the convention \(w=\frac m{2\pi}\ln\)). \(w'=\dfrac1{z-1}-\dfrac1{z+1}=\dfrac2{z^2-1}\), so \(u-iv=\dfrac2{z^2-1}\). Streamlines \(\psi=\arg\dfrac{z-1}{z+1}=\) const: circular arcs through \(\pm1\).</p></details></div>
+
+<div class="ex"><p><b>P3.</b> A doublet of moment \(\mu\) in a stream \(U\) gives a cylinder; find its radius for \(\mu=9\), \(U=4\).</p>
+<details><summary>Answer</summary><p>\(a=\sqrt{\mu/U}=\sqrt{9/4}=1.5\).</p></details></div>
+
+<div class="ex"><p><b>P4.</b> For flow past a cylinder (\(U=10\) m/s, \(\rho=1.2\)), find \(p-p_\infty\) at \(\theta=90^\circ\), \(30^\circ\), \(0^\circ\).</p>
+<details><summary>Answer</summary><p>\(\tfrac12\rho U^2=60\) Pa; \(C_p=1-4\sin^2\theta\): \(90^\circ\): \(-3\Rightarrow-180\) Pa; \(30^\circ\): \(0\); \(0^\circ\): \(+60\) Pa.</p></details></div>
+
+<div class="ex"><p><b>P5.</b> With clockwise circulation \(\Gamma=2\pi Ua\) around the cylinder, find the stagnation points.</p>
+<details><summary>Answer</summary><p>\(\sin\theta=-\Gamma/(4\pi aU)=-\tfrac12\Rightarrow\theta=-30^\circ\) and \(-150^\circ\) (both on the lower half of the cylinder).</p></details></div>
+
+<div class="ex"><p><b>P6.</b> A cylinder of radius 0.1 m, \(U=10\) m/s, \(\rho=1.2\), \(\Gamma=4\pi aU\): find the lift per unit length.</p>
+<details><summary>Answer</summary><p>\(\rho U\Gamma=1.2\cdot10\cdot4\pi(0.1)(10)=48\pi\approx150.8\) N/m.</p></details></div>
+
+<div class="ex"><p><b>P7.</b> Two vortices of circulation \(+\Gamma\) and \(-\Gamma\) lie at \(z=+ia\) and \(z=-ia\) respectively. Find the velocity of the pair.</p>
+<details><summary>Answer</summary><p>Separation \(d=2a\). Speed \(\dfrac\Gamma{2\pi d}=\dfrac\Gamma{4\pi a}\). The anticlockwise vortex at \(+ia\) induces on the other (below it) a velocity in \(+x\); so the pair moves along \(+x\) with this speed.</p></details></div>
+
+<div class="ex"><p><b>P8.</b> A vortex \(\Gamma=1.5\) m\(^2\)/s lies 0.2 m above a plane wall. Speed of the vortex?</p>
+<details><summary>Answer</summary><p>\(\dfrac\Gamma{4\pi h}=\dfrac{1.5}{0.8\pi}\approx0.597\) m/s parallel to the wall.</p></details></div>
+
+<div class="ex"><p><b>P9.</b> Find the central pressure deficit of a Rankine vortex with \(\Gamma=4\pi\) m\(^2\)/s, \(a=1\) m in water (\(\rho=1000\)).</p>
+<details><summary>Answer</summary><p>\(\rho\Gamma^2/(4\pi^2a^2)=1000\cdot16\pi^2/(4\pi^2)=4000\) Pa.</p></details></div>
+
+<div class="ex"><p><b>P10.</b> Show that \(w=U\big(z+\dfrac{a^2}z\big)\) has \(\phi=U\cos\theta\,(r+a^2/r)\) and compute the velocity at the "shoulder" \(z=ia\).</p>
+<details><summary>Answer</summary><p>\(w'=U(1-a^2/z^2)\) at \(z=ia\): \(U(1+1)=2U\). So \(u-iv=2U\Rightarrow u=2U,v=0\): speed \(2U\) tangential, in the \(+x\) direction.</p></details></div>
+
+<div class="ex"><p><b>P11.</b> Find the pressure coefficient on the surface of a sphere in uniform flow and the location(s) where \(p=p_\infty\).</p>
+<details><summary>Answer</summary><p>\(C_p=1-\tfrac94\sin^2\theta\); \(p=p_\infty\) when \(\sin\theta=\tfrac23\) (\(\theta\approx41.8^\circ,138.2^\circ\)). Minimum \(C_p=-\tfrac54\) at \(\theta=90^\circ\).</p></details></div>
+
+<div class="ex"><p><b>P12.</b> For the corner flow \(w=Az^3\) find \(\psi\) and the angle between the two bounding streamlines \(\psi=0\) in the first sector.</p>
+<details><summary>Answer</summary><p>\(\psi=Ar^3\sin3\theta\); \(\psi=0\) on \(\theta=0\) and \(\theta=\pi/3\): flow in a \(60^\circ\) wedge. Speed \(=3Ar^2\).</p></details></div>
+
+<h2>13. UPSC-style Questions with Full Solutions</h2>
+
+<div class="ex"><p><b>Q1.</b> A circular cylinder of radius \(a\) is held fixed in a uniform stream \(U\). Find the complex potential, the velocity and pressure on the surface, and show that the resultant force is zero. (15 marks)</p>
+<details><summary>Solution</summary><p>See Section 4: \(w=U(z+a^2/z)\), \(q_\theta=-2U\sin\theta\), \(p=p_\infty+\tfrac12\rho U^2(1-4\sin^2\theta)\); \(F_x=-\int_0^{2\pi}pa\cos\theta\,d\theta=0\), \(F_y=-\int_0^{2\pi}pa\sin\theta\,d\theta=0\), because \(\int\cos\theta=\int\sin^2\theta\cos\theta=\int\sin\theta=\int\sin^3\theta=0\) over a full period.</p></details></div>
+
+<div class="ex"><p><b>Q2.</b> State and prove Milne-Thomson's circle theorem. Use it to find the complex potential when a source of strength \(m\) is placed at \(z=c\) outside a circular cylinder \(|z|=a\). (15 marks)</p>
+<details><summary>Solution</summary><p>Theorem and proof: Section 5. Application: Example 7: \(w=\dfrac m{2\pi}\Big[\ln(z-c)+\ln\Big(z-\dfrac{a^2}c\Big)-\ln z\Big]\); the images are an equal source at \(a^2/c\) and a sink of strength \(m\) at the origin.</p></details></div>
+
+<div class="ex"><p><b>Q3.</b> State and prove Blasius' theorem. Deduce the Kutta-Joukowski lift formula. (15 marks)</p>
+<details><summary>Solution</summary><p>Section 6. Summary: \(F_x-iF_y=\frac{i\rho}2\oint(w')^2dz\); with \(w'=U+\frac Az+\ldots\), \(A=\frac{i\Gamma}{2\pi}\) for clockwise circulation \(\Gamma\), the residue gives \(F_x-iF_y=-2\pi\rho UA=-i\rho U\Gamma\), so \(F_x=0\), \(F_y=\rho U\Gamma\).</p></details></div>
+
+<div class="ex"><p><b>Q4.</b> State and prove Kelvin's circulation theorem. Deduce that a flow which starts from rest remains irrotational. (10 marks)</p>
+<details><summary>Solution</summary><p>Proof: Section 7. Deduction: from rest, \(\Gamma=0\) for every closed material curve. By Stokes, \(\iint\boldsymbol\zeta\cdot\mathbf n\,dS=0\) for every material surface element \(\Rightarrow\boldsymbol\zeta=0\) at all later times.</p></details></div>
+
+<div class="ex"><p><b>Q5.</b> Two point vortices of strengths \(\Gamma_1,\Gamma_2\) lie at \(z_1,z_2\) in an infinite fluid. Show that they move so that the separation is constant. Find the motion when \(\Gamma_1=\Gamma,\Gamma_2=-\Gamma\), and when \(\Gamma_1=\Gamma_2\). (15 marks)</p>
+<details><summary>Solution</summary><p>Theorem in Section 8. Unlike strengths of equal magnitude: \(\dot Z=0\), pair translates at speed \(\Gamma/2\pi d\) perpendicular to the line joining them. Equal strengths: \(Z=Z_0e^{i\Gamma t/(\pi d^2)}\) (since \(K=(\Gamma_1+\Gamma_2)/2\pi=\Gamma/\pi\)): both vortices describe circles of radius \(d/2\) about the midpoint with angular velocity \(\Gamma/(\pi d^2)\) (anticlockwise if \(\Gamma>0\)).</p></details></div>
+
+<div class="ex"><p><b>Q6.</b> A fixed sphere of radius \(a\) is in a uniform stream \(U\). Obtain the velocity potential, verify the boundary condition, find the surface velocity and pressure, and the points where the speed is maximum. (15 marks)</p>
+<details><summary>Solution</summary><p>Section 9: \(\phi=U\cos\theta(r+a^3/2r^2)\), \(\partial_r\phi=0\) at \(r=a\), \(q_\theta=-\tfrac32U\sin\theta\), \(p=p_\infty+\tfrac12\rho U^2(1-\tfrac94\sin^2\theta)\). Maximum speed \(\tfrac32U\) at \(\theta=\pi/2\) (equator), where the pressure is lowest: \(p=p_\infty-\tfrac58\rho U^2\). Stagnation points at the poles \(\theta=0,\pi\) with \(p=p_\infty+\tfrac12\rho U^2\).</p></details></div>
+
+<hr>
+<p class="nav"><a href="30-fluid-kinematics-euler-bernoulli.html">&larr; Previous: 30. Fluid kinematics, Euler, Bernoulli</a> | <a href="index.html">Index</a> | <a href="32-viscous-flow-navier-stokes.html">Next: 32. Viscous flow, Navier-Stokes &rarr;</a></p>
+</body></html>

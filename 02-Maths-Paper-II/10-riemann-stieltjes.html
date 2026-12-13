@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10. Riemann and Riemann&ndash;Stieltjes Integrals</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>10. Riemann and Riemann&ndash;Stieltjes Integrals</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Partitions, upper and lower (Darboux) sums and integrals; Riemann's criterion; integrability of continuous, monotone and piecewise continuous functions; algebra of integrable functions; mean value theorems for integrals; fundamental theorems of calculus; Riemann sums as limits; the Riemann&ndash;Stieltjes integral \(\int f\,d\alpha\) with respect to a monotone integrator; reduction to Riemann integral; step integrators; integration by parts.</p>
+<p><b>Prerequisites:</b> Chapter 07 (sup, inf), Chapter 08 (sequences, Cauchy), Chapter 09 (continuity, uniform continuity, MVT).</p>
+<p><b>UPSC question style:</b> (i) "Prove that a continuous / monotone function is Riemann integrable"; (ii) Riemann's condition for integrability and its application to a given function (Dirichlet function, \(f\) with finitely many discontinuities); (iii) evaluate a limit of sums as an integral; (iv) FTC based problems (derivative of integral with variable limits); (v) define the R&ndash;S integral and evaluate \(\int f\,d\alpha\) for step/smooth \(\alpha\); (vi) "if \(f\in R\), show \(|f|,f^2\in R\)".</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Area under a curve, work, mass: all are limits of sums \(\sum f(t_i)\Delta x_i\). The Riemann integral formalises this for bounded functions on \([a,b]\). The Riemann&ndash;Stieltjes integral replaces the length \(\Delta x_i\) by an increment \(\Delta\alpha_i=\alpha(x_i)-\alpha(x_{i-1})\) of a monotone function \(\alpha\), so that one theory covers ordinary integrals (\(\alpha=x\)), sums (step \(\alpha\)), and mass/probability distributions with atoms and densities.</p>
+
+<h2>2. Darboux Sums and the Riemann Integral</h2>
+<div class="def">
+<p>A <b>partition</b> of \([a,b]\) is \(P=\{a=x_0<x_1<\cdots<x_n=b\}\); \(\Delta x_i=x_i-x_{i-1}\); \(\|P\|=\max\Delta x_i\) is the mesh. \(P'\) is a <b>refinement</b> of \(P\) if \(P\subseteq P'\). For bounded \(f\) put \(M_i=\sup_{[x_{i-1},x_i]}f\), \(m_i=\inf_{[x_{i-1},x_i]}f\) and
+\[U(P,f)=\sum M_i\Delta x_i,\qquad L(P,f)=\sum m_i\Delta x_i.\]
+<b>Upper and lower integrals:</b> \(\overline{\int}f=\inf_PU(P,f)\), \(\underline{\int}f=\sup_PL(P,f)\). \(f\) is <b>Riemann integrable</b>, \(f\in\mathcal R[a,b]\), if they are equal; the common value is \(\int_a^bf\). A <b>Riemann sum</b> is \(S(P,f,t)=\sum f(t_i)\Delta x_i\), \(t_i\in[x_{i-1},x_i]\).</p>
+</div>
+
+<div class="thm"><p><b>Lemma 1.</b> (a) If \(P\subseteq P'\) then \(L(P,f)\le L(P',f)\le U(P',f)\le U(P,f)\). (b) For any two partitions \(P_1,P_2\): \(L(P_1,f)\le U(P_2,f)\). Hence \(\underline\int f\le\overline\int f\).</p>
+<details><summary>Proof</summary>
+<p>(a) It suffices to add one point \(y\in(x_{k-1},x_k)\). The interval \([x_{k-1},x_k]\) splits into two; the new \(\sup\)'s \(M',M''\) satisfy \(M',M''\le M_k\), so \(M'(y-x_{k-1})+M''(x_k-y)\le M_k\Delta x_k\): upper sums can only decrease. Similarly lower sums can only increase. \(L\le U\) for the same partition is clear.</p>
+<p>(b) With \(P=P_1\cup P_2\): \(L(P_1)\le L(P)\le U(P)\le U(P_2)\). Taking sup over \(P_1\) and inf over \(P_2\) gives \(\underline\int\le\overline\int\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 2 (Riemann's criterion).</b> A bounded \(f\) is integrable iff for every \(\varepsilon>0\) there is a partition \(P\) with \(U(P,f)-L(P,f)<\varepsilon\). Moreover then every Riemann sum over partitions with \(\|P\|\to0\) tends to \(\int f\). (Equivalently: \(f\in\mathcal R\iff\sum(M_i-m_i)\Delta x_i\to0\) as \(\|P\|\to0\).)</p>
+<details><summary>Proof</summary>
+<p>(&rArr;) Let \(I=\int f\). Choose \(P_1\) with \(U(P_1)<I+\frac\varepsilon2\), \(P_2\) with \(L(P_2)>I-\frac\varepsilon2\). For \(P=P_1\cup P_2\), by Lemma 1, \(U(P)-L(P)<\varepsilon\).</p>
+<p>(&lArr;) \(L(P)\le\underline\int\le\overline\int\le U(P)\), so \(0\le\overline\int-\underline\int<\varepsilon\) for each \(\varepsilon\): equal.</p>
+<p>(Riemann sums.) For any tags, \(L(P)\le S(P,f,t)\le U(P)\), and \(L(P)\le\int f\le U(P)\); so \(|S-\int f|\le U(P)-L(P)\). That Riemann sums converge as \(\|P\|\to0\): let \(|f|\le K\), \(I=\int f\), and fix \(P^*\) with \(k\) points and \(U(P^*)-L(P^*)<\varepsilon\). For any \(P\), the partition \(P\cup P^*\) differs from \(P\) in at most \(k\) subintervals, each of which contributes at most \(2K\|P\|\) less to the upper sum, so \(U(P)\le U(P\cup P^*)+2Kk\|P\|\le U(P^*)+2Kk\|P\|<I+\varepsilon+2Kk\|P\|\); similarly \(L(P)>I-\varepsilon-2Kk\|P\|\). So for \(\|P\|<\varepsilon/(2Kk)\), \(|S-I|<2\varepsilon\). \(\square\)</p></details></div>
+
+<h2>3. Classes of Integrable Functions</h2>
+<div class="thm"><p><b>Theorem 3.</b> If \(f\) is continuous on \([a,b]\), then \(f\in\mathcal R[a,b]\).</p>
+<details><summary>Proof</summary>
+<p>\(f\) is uniformly continuous (Chapter 09, Theorem 6). Given \(\varepsilon>0\) choose \(\delta\) with \(|x-y|<\delta\Rightarrow|f(x)-f(y)|<\frac\varepsilon{b-a}\). For any \(P\) with \(\|P\|<\delta\), on each subinterval \(M_i-m_i\le\frac\varepsilon{b-a}\) (the max and min are attained, by Theorem 3 of Chapter 09). Therefore \(U-L\le\frac\varepsilon{b-a}\sum\Delta x_i=\varepsilon\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 4.</b> If \(f\) is monotone on \([a,b]\), then \(f\in\mathcal R[a,b]\).</p>
+<details><summary>Proof</summary>
+<p>Let \(f\) be increasing. Take the uniform partition \(\Delta x=\frac{b-a}n\). Then \(M_i=f(x_i)\), \(m_i=f(x_{i-1})\) and \(U-L=\Delta x\sum[f(x_i)-f(x_{i-1})]=\frac{b-a}n(f(b)-f(a))<\varepsilon\) for large \(n\). \(\square\)</p></details></div>
+<p>Monotone functions may have infinitely many (even dense countable) discontinuities, e.g. \(f(x)=\frac1n\) on \((\frac1{n+1},\frac1n]\), \(f(0)=0\), is integrable though discontinuous at every \(\frac1n\).</p>
+
+<div class="thm"><p><b>Theorem 5.</b> If \(f\) is bounded on \([a,b]\) and has only finitely many points of discontinuity, then \(f\in\mathcal R[a,b]\).</p>
+<details><summary>Proof</summary>
+<p>Let \(|f|\le K\) and let the discontinuities be \(c_1,\dots,c_k\). Given \(\varepsilon>0\), enclose them in disjoint open intervals of total length \(<\frac\varepsilon{4K}\). On the remaining finitely many closed intervals \(f\) is continuous, so uniformly continuous; partition each so fine that the oscillation \(M_i-m_i<\frac\varepsilon{2(b-a)}\). Let \(P\) consist of all these end points. Subintervals inside the enclosing intervals contribute \(\le2K\cdot\frac\varepsilon{4K}=\frac\varepsilon2\) to \(U-L\); the rest contribute \(\le\frac\varepsilon{2(b-a)}(b-a)=\frac\varepsilon2\). So \(U-L<\varepsilon\). \(\square\)</p></details></div>
+<div class="note"><p><b>Lebesgue criterion (statement).</b> A bounded \(f\) is Riemann integrable iff its set of discontinuities has measure zero (e.g. countable). Thus \(f=1\) at \(\frac1n\) and \(0\) elsewhere is integrable (integral 0) while the Dirichlet function (discontinuous everywhere) is not. Theorems 3&ndash;5 are the usable special cases.</p></div>
+
+<div class="ex"><p><b>Example 1 (non-integrable).</b> \(f=1\) on \(\mathbb Q\cap[0,1]\), \(f=0\) on the irrationals. Show \(f\notin\mathcal R[0,1]\).</p>
+<details><summary>Solution</summary><p>Every subinterval contains both a rational and an irrational (density), so \(M_i=1,m_i=0\), giving \(U(P)=1\) and \(L(P)=0\) for every \(P\). So \(\overline\int=1\neq0=\underline\int\).</p></details></div>
+
+<div class="ex"><p><b>Example 2 (from the definition).</b> Show \(\int_0^1x^2dx=\frac13\) via Darboux sums.</p>
+<details><summary>Solution</summary><p>Uniform partition \(x_k=\frac kn\); \(x^2\) is increasing so \(M_k=\frac{k^2}{n^2}\), \(m_k=\frac{(k-1)^2}{n^2}\). \(U_n=\frac1{n^3}\sum_{k=1}^nk^2=\frac{(n+1)(2n+1)}{6n^2}\to\frac13\); \(L_n=\frac1{n^3}\sum_{k=1}^{n-1}k^2=\frac{(n-1)(2n-1)}{6n^2}\to\frac13\). Since \(\underline\int\ge L_n\), \(\overline\int\le U_n\) for all \(n\), both equal \(\frac13\). Also \(U_n-L_n=\frac1n\to0\).</p></details></div>
+
+<h2>4. Properties of the Integral</h2>
+<div class="thm"><p><b>Theorem 6.</b> Let \(f,g\in\mathcal R[a,b]\). Then: (a) \(f+g\), \(cf\in\mathcal R\) with \(\int(f+g)=\int f+\int g\), \(\int cf=c\int f\). (b) \(f\le g\Rightarrow\int f\le\int g\). (c) \(f\in\mathcal R[a,c]\cap\mathcal R[c,b]\) iff \(f\in\mathcal R[a,b]\), and \(\int_a^b=\int_a^c+\int_c^b\). (d) \(|f|\in\mathcal R\) and \(|\int f|\le\int|f|\). (e) \(f^2\in\mathcal R\), and \(fg\in\mathcal R\). (f) If \(\varphi\) is Lipschitz (e.g. \(C^1\)) on the range of \(f\), then \(\varphi\circ f\in\mathcal R\).</p>
+<details><summary>Proof</summary>
+<p>(a) On any subinterval, \(\sup(f+g)\le\sup f+\sup g\), \(\inf(f+g)\ge\inf f+\inf g\), so \(U(P,f+g)-L(P,f+g)\le[U(P,f)-L(P,f)]+[U(P,g)-L(P,g)]\); choose a common partition (union of two) to make this \(<\varepsilon\). Values: \(U(P,f+g)\le U(P,f)+U(P,g)\) gives \(\int(f+g)\le\int f+\int g\) and the \(L\) inequality gives \(\ge\). For \(c\ge0\), sups and infs scale by \(c\); for \(c<0\) they swap, same conclusion.</p>
+<p>(b) \(L(P,f)\le L(P,g)\) for every \(P\); take sups. (c) Include \(c\) in the partition (refinement only helps); \(U(P)-L(P)\) splits into the two parts. (f) If \(|\varphi(s)-\varphi(t)|\le K|s-t|\), then on each subinterval \(\sup\varphi\circ f-\inf\varphi\circ f\le K(M_i-m_i)\), so \(U-L\) for \(\varphi\circ f\) is \(\le K(U-L)\) for \(f\). (d) is (f) with \(\varphi(t)=|t|\) (\(K=1\)); then \(\pm\int f\le\int|f|\) from (b). (e) \(\varphi(t)=t^2\) is Lipschitz on \([-K,K]\) (\(K=\sup|f|\)) with constant \(2K\); \(fg=\frac14[(f+g)^2-(f-g)^2]\). \(\square\)</p></details></div>
+<div class="note"><p>The converse of (d) is false: \(f=1\) on \(\mathbb Q\), \(-1\) on irrationals: \(|f|=1\) integrable but \(f\) not. Also the composition \(f\circ g\) of integrable functions need not be integrable (\(f\) integrable outer, \(g\) Thomae's function inner), though \(\varphi\circ f\) is integrable for <i>continuous</i> \(\varphi\).</p></div>
+
+<div class="thm"><p><b>Theorem 7 (mean value theorem for integrals).</b> If \(f\) is continuous on \([a,b]\) and \(g\ge0\) is integrable, there is \(\xi\in[a,b]\) with \(\int_a^bfg=f(\xi)\int_a^bg\). In particular \(\int_a^bf=f(\xi)(b-a)\).</p>
+<details><summary>Proof</summary>
+<p>Let \(m=\min f,M=\max f\). From \(mg\le fg\le Mg\): \(m\int g\le\int fg\le M\int g\). If \(\int g=0\) both sides are 0 and any \(\xi\) works. Else \(\frac{\int fg}{\int g}\in[m,M]\), which is attained by IVT. \(\square\)</p></details></div>
+
+<h2>5. Fundamental Theorems of Calculus</h2>
+<div class="thm"><p><b>Theorem 8 (FTC I).</b> Let \(f\in\mathcal R[a,b]\) and \(F(x)=\int_a^xf(t)\,dt\). Then \(F\) is (Lipschitz) continuous on \([a,b]\), and if \(f\) is continuous at \(x_0\), then \(F'(x_0)=f(x_0)\).</p>
+<details><summary>Proof</summary>
+<p>With \(|f|\le K\): \(|F(y)-F(x)|=|\int_x^yf|\le K|y-x|\). If \(f\) is continuous at \(x_0\), for \(h\ne0\): \(\frac{F(x_0+h)-F(x_0)}h-f(x_0)=\frac1h\int_{x_0}^{x_0+h}[f(t)-f(x_0)]dt\), whose absolute value is \(\le\sup_{|t-x_0|\le|h|}|f(t)-f(x_0)|\to0\). \(\square\)</p></details></div>
+<div class="thm"><p><b>Theorem 9 (FTC II).</b> If \(f\in\mathcal R[a,b]\) and \(F\) is differentiable on \([a,b]\) (one-sided at ends) with \(F'=f\), then \(\int_a^bf=F(b)-F(a)\).</p>
+<details><summary>Proof</summary>
+<p>For any partition, MVT gives \(t_i\in(x_{i-1},x_i)\) with \(F(x_i)-F(x_{i-1})=f(t_i)\Delta x_i\). Summing: \(F(b)-F(a)=\sum f(t_i)\Delta x_i=S(P,f,t)\), so \(L(P)\le F(b)-F(a)\le U(P)\) for all \(P\). Hence \(F(b)-F(a)=\int f\). \(\square\)</p></details></div>
+<p><b>Consequences.</b> Integration by parts: \(\int_a^bfg'=[fg]_a^b-\int_a^bf'g\) for \(f',g'\in\mathcal R\). Substitution: if \(\phi\) is \(C^1\) and \(f\) continuous, \(\int_{\phi(a)}^{\phi(b)}f=\int_a^bf(\phi(t))\phi'(t)dt\). Leibniz rule: if \(f\) is continuous, \(\frac d{dx}\int_{u(x)}^{v(x)}f(t)dt=f(v(x))v'(x)-f(u(x))u'(x)\) for differentiable \(u,v\) (chain rule applied to Theorem 8).</p>
+
+<h2>6. Riemann Sums as Limits</h2>
+<p>If \(f\in\mathcal R[0,1]\) (e.g. continuous): \(\displaystyle\lim_{n\to\infty}\frac1n\sum_{k=1}^nf\big(\tfrac kn\big)=\int_0^1f(x)dx\) (uniform partition, right end points; Theorem 2). More generally \(\lim\frac{b-a}n\sum f(a+k\frac{b-a}n)=\int_a^bf\). Recipe: pull out \(\frac1n\), express each term as \(f(k/n)\), identify \(f\), limits 0 and 1 (from \(k/n\) at \(k=1\) and \(k=n\), or the shifted range).</p>
+
+<h2>7. Worked Examples (Riemann Integral)</h2>
+<div class="ex"><p><b>Example 3.</b> Evaluate (a) \(\lim_{n\to\infty}\sum_{k=1}^n\frac n{n^2+k^2}\); (b) \(\lim\sum_{k=1}^n\frac1{\sqrt{n^2+k^2}}\); (c) \(\lim\big(\frac1{n+1}+\cdots+\frac1{2n}\big)\); (d) \(\lim\frac1n\sum_{k=1}^n\sin\frac{k\pi}n\).</p>
+<details><summary>Solution</summary><p>(a) \(\sum\frac1n\cdot\frac1{1+(k/n)^2}\to\int_0^1\frac{dx}{1+x^2}=\frac\pi4\). (b) \(\sum\frac1n\frac1{\sqrt{1+(k/n)^2}}\to\int_0^1\frac{dx}{\sqrt{1+x^2}}=\ln(1+\sqrt2)\). (c) \(\sum_{k=1}^n\frac1n\frac1{1+k/n}\to\int_0^1\frac{dx}{1+x}=\ln2\). (d) \(\int_0^1\sin\pi x\,dx=\frac2\pi\).</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> Evaluate \(\lim_{n\to\infty}\frac1n\big[(n+1)(n+2)\cdots(2n)\big]^{1/n}\).</p>
+<details><summary>Solution</summary><p>Let \(L_n=\frac1n[\cdots]^{1/n}\). \(\ln L_n=\frac1n\sum_{k=1}^n\ln\frac{n+k}n=\frac1n\sum\ln(1+\frac kn)\to\int_0^1\ln(1+x)dx=[(1+x)\ln(1+x)-x]_0^1=2\ln2-1\). So \(L=e^{2\ln2-1}=\frac4e\).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Find \(\lim_{n\to\infty}\frac1{n^{p+1}}\big(1^p+2^p+\cdots+n^p\big)\), \(p>0\).</p>
+<details><summary>Solution</summary><p>\(\frac1n\sum(k/n)^p\to\int_0^1x^pdx=\frac1{p+1}\).</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> Find (a) \(\frac d{dx}\int_x^{x^2}e^{-t^2}dt\); (b) \(\lim_{x\to0}\frac1{x^3}\int_0^x\sin(t^2)dt\); (c) \(\lim_{x\to0}\frac1x\int_0^x\cos(t^2)dt\).</p>
+<details><summary>Solution</summary><p>(a) \(e^{-x^4}\cdot2x-e^{-x^2}\cdot1\). (b) \(\frac00\): L'H&ocirc;pital with FTC: \(\frac{\sin x^2}{3x^2}\to\frac13\). (c) \(\frac00\): \(\cos(x^2)\to1\).</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Estimate \(I=\int_0^1\frac{dx}{\sqrt{4-x^2}}\) without computing, then compute.</p>
+<details><summary>Solution</summary><p>For \(x\in[0,1]\), \(\sqrt3\le\sqrt{4-x^2}\le2\), so \(\frac12\le\frac1{\sqrt{4-x^2}}\le\frac1{\sqrt3}\); hence \(0.5\le I\le0.5774\). Exact: \([\arcsin\frac x2]_0^1=\frac\pi6\approx0.5236\), inside the bounds.</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> If \(f\) is continuous on \([a,b]\), \(f\ge0\) and \(\int_a^bf=0\), show \(f\equiv0\).</p>
+<details><summary>Solution</summary><p>If \(f(x_0)>0\) at some \(x_0\), by continuity \(f>\frac{f(x_0)}2\) on an interval \(J\) of length \(\ell>0\) inside \([a,b]\); then \(\int_a^bf\ge\int_Jf\ge\frac{f(x_0)}2\ell>0\), contradiction. (Fails without continuity: \(f=1\) at one point, 0 elsewhere.)</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Let \(F(x)=\int_0^x[t]\,dt\) on \([0,3]\). Compute \(F\) and discuss differentiability.</p>
+<details><summary>Solution</summary><p>\([t]=0\) on \([0,1)\), 1 on \([1,2)\), 2 on \([2,3)\) (step function, integrable, finitely many jumps). \(F(x)=0\) for \(x\in[0,1]\); \(x-1\) on \([1,2]\); \(1+2(x-2)\) on \([2,3]\); so \(F(3)=3\). \(F\) is continuous, and differentiable except at 1 and 2 where \(f=[t]\) has jumps (one-sided derivatives differ: 0 vs 1 at \(x=1\); 1 vs 2 at \(x=2\)). Consistent with Theorem 8 (derivative exists where \(f\) continuous).</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Show that \(f(x)=\sin\frac1x\) (\(f(0)=0\)) is integrable on \([0,1]\).</p>
+<details><summary>Solution</summary><p>\(f\) is bounded, and discontinuous only at \(0\) (one point). By Theorem 5 it is integrable on \([0,1]\). (Direct: give \([0,\eta]\) oscillation \(\le2\), contributing \(\le2\eta\); on \([\eta,1]\) \(f\) is continuous.)</p></details></div>
+
+<h2>8. The Riemann&ndash;Stieltjes Integral</h2>
+<div class="def">
+<p>Let \(\alpha\) be an increasing (monotone non-decreasing) function on \([a,b]\); for a partition \(P\) put \(\Delta\alpha_i=\alpha(x_i)-\alpha(x_{i-1})\ge0\). For bounded \(f\):
+\[U(P,f,\alpha)=\sum M_i\Delta\alpha_i,\quad L(P,f,\alpha)=\sum m_i\Delta\alpha_i.\]
+\(\overline{\int}f\,d\alpha=\inf_PU\), \(\underline\int f\,d\alpha=\sup_PL\). If equal, \(f\in\mathcal R(\alpha)\) and the common value is \(\int_a^bf\,d\alpha\). (For \(\alpha(x)=x\) this is the Riemann integral.) Equivalently, \(\int f\,d\alpha\) is the limit of \(\sum f(t_i)\Delta\alpha_i\) as the partition is refined. For \(\alpha\) of bounded variation, write \(\alpha=\alpha_1-\alpha_2\) (both increasing) and set \(\int f\,d\alpha=\int f\,d\alpha_1-\int f\,d\alpha_2\).</p>
+</div>
+
+<div class="thm"><p><b>Theorem 10 (criterion).</b> Lemma 1 holds with \(\Delta\alpha_i\) in place of \(\Delta x_i\); and \(f\in\mathcal R(\alpha)\) iff \(\forall\varepsilon\ \exists P:\ U(P,f,\alpha)-L(P,f,\alpha)<\varepsilon\).</p>
+<details><summary>Proof</summary><p>The proofs of Lemma 1 and Theorem 2 used only \(\Delta x_i\ge0\) and additivity of lengths over a split subinterval; both properties hold for \(\Delta\alpha_i\) (since \(\alpha(x_k)-\alpha(x_{k-1})=[\alpha(y)-\alpha(x_{k-1})]+[\alpha(x_k)-\alpha(y)]\) and both pieces are \(\ge0\)). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 11.</b> If \(f\) is continuous on \([a,b]\) and \(\alpha\) is increasing, then \(f\in\mathcal R(\alpha)\). If \(f\) is monotone and \(\alpha\) is increasing and <i>continuous</i>, then \(f\in\mathcal R(\alpha)\).</p>
+<details><summary>Proof</summary>
+<p>(Continuous \(f\).) By uniform continuity pick \(\delta\) with \(|f(x)-f(y)|<\eta\) when \(|x-y|<\delta\), where \(\eta(\alpha(b)-\alpha(a))<\varepsilon\) (if \(\alpha(b)=\alpha(a)\) there is nothing to prove). For \(\|P\|<\delta\): \(U-L=\sum(M_i-m_i)\Delta\alpha_i\le\eta\sum\Delta\alpha_i=\eta(\alpha(b)-\alpha(a))<\varepsilon\).</p>
+<p>(Monotone \(f\), continuous \(\alpha\).) By the IVT, choose a partition with \(\Delta\alpha_i=\frac{\alpha(b)-\alpha(a)}n\) for all \(i\). If \(f\) is increasing, \(U-L=\frac{\alpha(b)-\alpha(a)}n\sum[f(x_i)-f(x_{i-1})]=\frac{[\alpha(b)-\alpha(a)][f(b)-f(a)]}n<\varepsilon\) for large \(n\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 12 (linearity).</b> If \(f,g\in\mathcal R(\alpha)\) then \(cf+g\in\mathcal R(\alpha)\) with the obvious integral; if \(f\in\mathcal R(\alpha_1)\cap\mathcal R(\alpha_2)\) then \(f\in\mathcal R(c_1\alpha_1+c_2\alpha_2)\) (\(c_i\ge0\)) and \(\int f\,d(c_1\alpha_1+c_2\alpha_2)=c_1\int f\,d\alpha_1+c_2\int f\,d\alpha_2\). Also \(\int_a^b=\int_a^c+\int_c^b\), and \(f\le g\Rightarrow\int f\,d\alpha\le\int g\,d\alpha\).</p>
+<details><summary>Proof</summary><p>Same as Theorem 6; for sums of integrators note \(\Delta(\alpha_1+\alpha_2)_i=\Delta\alpha_{1,i}+\Delta\alpha_{2,i}\), so \(U(P,f,\alpha_1+\alpha_2)=U(P,f,\alpha_1)+U(P,f,\alpha_2)\) (and likewise \(L\)); take a common refinement for \(P\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 13 (reduction to a Riemann integral).</b> Let \(\alpha\) be increasing and differentiable with \(\alpha'\in\mathcal R[a,b]\), and \(f\) bounded. Then \(f\in\mathcal R(\alpha)\iff f\alpha'\in\mathcal R[a,b]\), and \(\int_a^bf\,d\alpha=\int_a^bf(x)\alpha'(x)\,dx\).</p>
+<details><summary>Proof</summary>
+<p>Let \(|f|\le M\) and \(\varepsilon>0\). Choose \(P\) with \(U(P,\alpha')-L(P,\alpha')<\varepsilon\). By the MVT, \(\Delta\alpha_i=\alpha'(t_i)\Delta x_i\) for some \(t_i\in(x_{i-1},x_i)\). For any \(s_i\in[x_{i-1},x_i]\), \(|\alpha'(s_i)-\alpha'(t_i)|\le M_i'-m_i'\) (oscillation of \(\alpha'\) on the subinterval), hence \(\sum|\alpha'(s_i)-\alpha'(t_i)|\Delta x_i<\varepsilon\), and
+\[\Big|\sum f(s_i)\Delta\alpha_i-\sum f(s_i)\alpha'(s_i)\Delta x_i\Big|\le M\varepsilon.\]
+Taking sup over the \(s_i\): \(|U(P,f,\alpha)-U(P,f\alpha')|\le M\varepsilon\); likewise for \(L\). The same inequalities hold for any refinement of \(P\). Therefore the upper integrals \(\overline\int f\,d\alpha\) and \(\overline\int f\alpha'dx\) differ by at most \(M\varepsilon\), for every \(\varepsilon\); so they are equal; same for lower integrals. Hence one is integrable iff the other is, with equal integrals. \(\square\)</p></details></div>
+<p>In particular \(\int_a^bf\,d\alpha=\int_a^bf\alpha'\,dx\) whenever \(f\) is continuous and \(\alpha\in C^1\). For \(\alpha\) of bounded variation and \(C^1\) the same formula holds.</p>
+
+<div class="thm"><p><b>Theorem 14 (step integrators).</b> Let \(a<s<b\) (or \(s=b\)), \(\alpha(x)=0\) for \(x<s\) and \(1\) for \(x\ge s\), and let \(f\) be continuous at \(s\). Then \(f\in\mathcal R(\alpha)\) and \(\int_a^bf\,d\alpha=f(s)\). Consequently if \(\alpha(x)=\sum_jc_jI_{s_j}(x)\) (finite sum, \(c_j\ge0\), \(I_s\) the step above) and \(f\) is continuous at each \(s_j\), then \(\int_a^bf\,d\alpha=\sum_jc_jf(s_j)\). The same holds for \(\sum_{n=1}^\infty c_nI_{s_n}\) with \(\sum c_n<\infty\) and \(f\) continuous (the tail contributes \(\le\sup|f|\sum_{n>N}c_n\)).</p>
+<details><summary>Proof</summary>
+<p>Any partition can be refined to contain \(s=x_j\); refining makes \(U\) smaller and \(L\) larger. For such \(P\), \(\Delta\alpha_i=0\) except \(\Delta\alpha_j=\alpha(s)-\alpha(x_{j-1})=1\); so \(U=M_j=\sup_{[x_{j-1},s]}f\) and \(L=m_j\). As the partition is refined with \(x_{j-1}\to s\), continuity of \(f\) at \(s\) gives \(M_j,m_j\to f(s)\). Hence \(U-L\to0\) and the integral is \(f(s)\). If \(s\) is an interior point we can alternatively use \(\alpha(x)=I(x-s)\) with the jump just after \(s\); the answer \(f(s)\) is the same. The finite-sum case is Theorem 12. \(\square\)</p></details></div>
+<div class="note"><p><b>Key rule.</b> If \(\alpha\) is a step function with jumps \(c_j=\alpha(s_j^+)-\alpha(s_j^-)\) at \(s_j\) and \(f\) is continuous there, \(\int f\,d\alpha=\sum c_jf(s_j)\). In particular \(\int_a^bf\,d[x]=\sum_{a<k\le b}f(k)\) for continuous \(f\): the jump at \(a\) is not counted, the jump at \(b\) is. <b>Existence fails</b> if \(f\) and \(\alpha\) share a point of discontinuity (Example 16).</p></div>
+
+<div class="thm"><p><b>Theorem 15 (integration by parts).</b> If \(f\in\mathcal R(\alpha)\) then \(\alpha\in\mathcal R(f)\) and \(\int_a^bf\,d\alpha+\int_a^b\alpha\,df=f(b)\alpha(b)-f(a)\alpha(a)\).</p>
+<details><summary>Proof</summary>
+<p>For a partition \(P\) and tags \(t_i\in[x_{i-1},x_i]\), summation by parts gives, with \(t_0=a,t_{n+1}=b\),
+\[\sum_{i=1}^nf(t_i)[\alpha(x_i)-\alpha(x_{i-1})]=f(b)\alpha(b)-f(a)\alpha(a)-\sum_{i=0}^n\alpha(x_i)[f(t_{i+1})-f(t_i)].\]
+The last sum is a Riemann&ndash;Stieltjes sum for \(\int\alpha\,df\) over the partition \(\{t_0\le t_1\le\cdots\le t_{n+1}\}\) with tags \(x_i\in[t_i,t_{i+1}]\), and it tends to \(\int\alpha\,df\) as \(P\) is refined. The left side tends to \(\int f\,d\alpha\). \(\square\)</p></details></div>
+
+<h2>9. Worked Examples (Riemann&ndash;Stieltjes)</h2>
+<div class="ex"><p><b>Example 11.</b> Evaluate \(\int_0^3x\,d[x]\), \(\int_0^3(x^2+1)\,d[x]\), \(\int_0^3[x]\,dx\).</p>
+<details><summary>Solution</summary><p>\([x]\) jumps by 1 at \(1,2,3\) in \((0,3]\). \(\int_0^3x\,d[x]=1+2+3=6\). \(\int_0^3(x^2+1)d[x]=2+5+10=17\). \(\int_0^3[x]dx=0\cdot1+1\cdot1+2\cdot1=3\) (ordinary Riemann integral of a step function). Check of integration by parts (Theorem 15): \(\int_0^3x\,d[x]+\int_0^3[x]dx=6+3=9=3\cdot[3]-0\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Evaluate \(\int_0^1x\,d(x^2)\) and \(\int_0^2x^2\,d(x^3)\).</p>
+<details><summary>Solution</summary><p>\(\alpha'\) continuous: \(\int_0^1x\cdot2x\,dx=\frac23\); \(\int_0^2x^2\cdot3x^2dx=\frac{3\cdot32}5=\frac{96}5\).</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Let \(\alpha(x)=x\) for \(0\le x<1\) and \(\alpha(x)=x+2\) for \(1\le x\le2\). Compute \(\int_0^2x^2\,d\alpha\).</p>
+<details><summary>Solution</summary><p>\(\alpha=x+2I_1(x)\) (step at \(1\) of size 2). By Theorems 12, 13, 14: \(\int_0^2x^2dx+2\cdot1^2=\frac83+2=\frac{14}3\).</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Compute \(\int_0^2f\,d\alpha\) for \(\alpha(x)=[x]+x\) and \(f(x)=x\).</p>
+<details><summary>Solution</summary><p>\(\int x\,d[x]=1+2=3\) (jumps at \(1,2\)); \(\int x\,dx=2\). Sum \(=5\).</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Evaluate \(\int_0^\pi\sin x\,d(\cos x)\) and \(\int_0^1e^x\,d(x^2)\).</p>
+<details><summary>Solution</summary><p>\(\alpha=\cos x\) is of bounded variation with \(\alpha'=-\sin x\): \(\int_0^\pi\sin x(-\sin x)dx=-\frac\pi2\). \(\int_0^1e^x2x\,dx=2[(x-1)e^x]_0^1=2\).</p></details></div>
+
+<div class="ex"><p><b>Example 16 (non-existence).</b> Let \(f=\alpha=H\), \(H(x)=0\) for \(x<1\), \(H(x)=1\) for \(x\ge1\) on \([0,2]\). Show \(\int_0^2f\,d\alpha\) does not exist.</p>
+<details><summary>Solution</summary><p>For any partition: if \(1\) is a partition point \(x_j\), then \(\Delta\alpha_j=1\), \(\Delta\alpha_i=0\) otherwise, and on \([x_{j-1},1]\): \(\sup f=1\), \(\inf f=0\), so \(U-L=1\). If \(1\in(x_{j-1},x_j)\), again \(\Delta\alpha_j=1\) and \(M_j-m_j=1\). So \(U-L\ge1\) always: criterion fails. Intuition: the unit mass sits at 1 where \(f\) has a jump, so \(f(1)\) is ambiguous.</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> Let \(\alpha\) be increasing and \(f\ge0\) continuous with \(\int_a^bf\,d\alpha=0\). What can be concluded?</p>
+<details><summary>Solution</summary><p>\(f=0\) at every point of increase of \(\alpha\) (points \(x\) with \(\alpha(x+\delta)-\alpha(x-\delta)>0\) for all \(\delta>0\)); \(f\) may be non-zero where \(\alpha\) is constant. E.g. \(\alpha=I_{1/2}\) on \([0,1]\): \(\int f\,d\alpha=f(\frac12)\), so only \(f(\frac12)=0\) is forced.</p></details></div>
+
+<h2>10. Common Mistakes and Tricks</h2>
+<ul>
+<li>Integrable &rArr; bounded (by definition). An unbounded function is never Riemann integrable (improper integrals are another notion); \(\frac1{\sqrt x}\) on \((0,1]\) is improper, not Riemann.</li>
+<li>Integrable does <b>not</b> require continuity; but integrable &rArr; continuous at "most" points. A function altered at finitely many points keeps its integral.</li>
+<li>FTC II needs a primitive \(F\) with \(F'=f\) <i>everywhere</i>; FTC I gives \(F'=f\) only where \(f\) is continuous. \(F(x)=\int_0^x[t]dt\) is not differentiable at integers.</li>
+<li>\(|f|\in\mathcal R\not\Rightarrow f\in\mathcal R\); \(f\in\mathcal R,g\in\mathcal R\not\Rightarrow f\circ g\in\mathcal R\).</li>
+<li>In R&ndash;S: jumps of \(\alpha\) at the <b>left end</b> of \([a,b]\) are not counted, at the right end they are (for right-continuous \(\alpha\)). Never forget \(f\) must be continuous at the jumps.</li>
+<li>Riemann-sum limits: choose \(f(k/n)\) after factoring \(\frac1n\); if the sum runs \(k=n+1..2n\), rewrite \(\frac{k}{n}\) range as \(1..2\) or shift.</li>
+<li>Derivative of \(\int_{u(x)}^{v(x)}\): do not forget \(v'(x)\) and \(u'(x)\) factors; if the integrand depends on \(x\), split or use Leibniz's rule.</li>
+<li>To prove non-integrability exhibit \(\overline\int\ne\underline\int\) (usually \(U(P)-L(P)\ge c>0\) for all \(P\)).</li>
+</ul>
+
+<h2>11. Formula / Summary Sheet</h2>
+<div class="box"><ul>
+<li>\(U(P,f)=\sum M_i\Delta x_i,\ L(P,f)=\sum m_i\Delta x_i\); refinement: \(L\uparrow,\ U\downarrow\); \(L(P_1)\le U(P_2)\).</li>
+<li>\(f\in\mathcal R\iff\forall\varepsilon\ \exists P:\ U-L<\varepsilon\). Integrable: continuous, monotone, bounded with finitely many discontinuities (more: discontinuity set of measure zero).</li>
+<li>\(f,g\in\mathcal R\Rightarrow f\pm g,\ cf,\ fg,\ |f|,\ f^2\in\mathcal R\); \(|\int f|\le\int|f|\); additivity over intervals.</li>
+<li>FTC I: \(F=\int_a^xf\Rightarrow F'(x_0)=f(x_0)\) at continuity points. FTC II: \(\int_a^bF'=F(b)-F(a)\).</li>
+<li>MVT: \(\int_a^bf=f(\xi)(b-a)\) for continuous \(f\).</li>
+<li>\(\lim\frac1n\sum f(\frac kn)=\int_0^1f\).</li>
+<li>R&ndash;S: \(\int f\,d\alpha=\int f\alpha'\,dx\) (smooth \(\alpha\)); \(=\sum c_jf(s_j)\) (step \(\alpha\) with jumps \(c_j\)); \(\int f\,d\alpha+\int\alpha\,df=[f\alpha]_a^b\). Continuous \(f\) is in \(\mathcal R(\alpha)\) for every increasing \(\alpha\).</li>
+</ul></div>
+
+<h2>12. Practice Problems (with answers)</h2>
+<div class="ex"><p><b>P1.</b> For \(f(x)=x\) on \([0,2]\) and \(P=\{0,\frac12,1,2\}\) compute \(U(P,f)\) and \(L(P,f)\).</p><details><summary>Answer</summary><p>\(U=\frac12\cdot\frac12+1\cdot\frac12+2\cdot1=2.75\). \(L=0\cdot\frac12+\frac12\cdot\frac12+1\cdot1=1.25\). (The integral is 2, between them.)</p></details></div>
+<div class="ex"><p><b>P2.</b> Prove \(\int_0^1x^3dx=\frac14\) via sums.</p><details><summary>Answer</summary><p>\(U_n=\frac1{n^4}\sum_{k=1}^nk^3=\frac{(n+1)^2}{4n^2}\to\frac14\); \(L_n=\frac{(n-1)^2}{4n^2}\to\frac14\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Is \(f(x)=x\) (\(x\in\mathbb Q\)), \(0\) (\(x\notin\mathbb Q\)) integrable on \([0,1]\)?</p><details><summary>Answer</summary><p>No: \(L(P)=0\) always; \(U(P)\to\int_0^1x\,dx=\frac12\) for fine \(P\) (sup of \(f\) on each subinterval is its right end point). So \(\underline\int=0\ne\frac12=\overline\int\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Evaluate \(\lim\sum_{k=1}^n\frac k{n^2+k^2}\) and \(\lim\frac{(n!)^{1/n}}n\).</p><details><summary>Answer</summary><p>\(\frac1n\sum\frac{k/n}{1+(k/n)^2}\to\int_0^1\frac x{1+x^2}dx=\frac12\ln2\). Second: \(\ln=\frac1n\sum\ln\frac kn\to\int_0^1\ln x\,dx=-1\); limit \(\frac1e\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Find \(\frac d{dx}\int_0^{x^2}\sqrt{1+t^4}\,dt\) and \(\lim_{x\to0}\frac1{x^2}\int_0^x\frac t{1+t^2}dt\).</p><details><summary>Answer</summary><p>\(2x\sqrt{1+x^8}\). Second: \(\frac{x/(1+x^2)}{2x}\to\frac12\) (L'H&ocirc;pital with FTC).</p></details></div>
+<div class="ex"><p><b>P6.</b> Evaluate \(\int_0^4x\,d[x]\), \(\int_0^4x^2\,d[x]\), \(\int_0^1[2x]\,dx\).</p><details><summary>Answer</summary><p>\(1+2+3+4=10\); \(1+4+9+16=30\); \([2x]=0\) on \([0,\frac12)\), 1 on \([\frac12,1)\): integral \(\frac12\).</p></details></div>
+<div class="ex"><p><b>P7.</b> If \(f\in\mathcal R[a,b]\) and \(g\) equals \(f\) except at finitely many points, show \(g\in\mathcal R\) with the same integral.</p><details><summary>Answer</summary><p>\(h=g-f\) is zero except at finitely many points: integrable (Theorem 5) and each Riemann sum is bounded by \(k\cdot\sup|h|\cdot\|P\|\to0\), so \(\int h=0\); linearity.</p></details></div>
+<div class="ex"><p><b>P8.</b> If \(f\) is continuous on \([a,b]\) and \(\int_a^xf=0\) for all \(x\), show \(f\equiv0\).</p><details><summary>Answer</summary><p>Differentiate (FTC I): \(f(x)=F'(x)=0\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Show if \(f\ge0\) is continuous on \([a,b]\), \(\int f=0\Rightarrow f=0\) and deduce: \(\int_0^1 f^2=0\Rightarrow f\equiv0\) for continuous \(f\).</p><details><summary>Answer</summary><p>Example 8, applied to \(f^2\ge0\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Compute \(\int_{-1}^{1}x^2\,d|x|\) (BV integrator).</p><details><summary>Answer</summary><p>\(\alpha'=\operatorname{sgn}x\): \(\int_{-1}^0x^2(-1)dx+\int_0^1x^2dx=-\frac13+\frac13=0\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Show the Cauchy&ndash;Schwarz inequality \(\big(\int fg\big)^2\le\int f^2\int g^2\) for \(f,g\in\mathcal R\).</p><details><summary>Answer</summary><p>\(\int(f+\lambda g)^2\ge0\) for all real \(\lambda\): quadratic \(\lambda^2\int g^2+2\lambda\int fg+\int f^2\ge0\), so discriminant \(\le0\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Does \(\int_0^2f\,d\alpha\) exist for \(f(x)=[x]\), \(\alpha(x)=[x]\)?</p><details><summary>Answer</summary><p>No: both are discontinuous at \(x=1\) (and 2). Same argument as Example 16.</p></details></div>
+<div class="ex"><p><b>P13.</b> Evaluate \(\int_0^2x\,d\alpha\) for \(\alpha(x)=x^2\) on \([0,1]\), \(\alpha(x)=x^2+3\) on \((1,2]\).</p><details><summary>Answer</summary><p>\(\alpha=x^2+3I'\) with the jump just after 1: \(\int_0^22x^2dx+3\cdot1=\frac{16}3+3=\frac{25}3\).</p></details></div>
+<div class="ex"><p><b>P14.</b> Prove that if \(f\) is integrable and \(m\le f\le M\), then \(m(b-a)\le\int f\le M(b-a)\); apply to \(\int_0^1\frac{x^9}{1+x}dx\) to show \(\frac1{20}\le\ldots\le\frac1{10}\).</p><details><summary>Answer</summary><p>On \([0,1]\), \(\frac{x^9}2\le\frac{x^9}{1+x}\le x^9\); integrate: \(\frac1{20}\le I\le\frac1{10}\).</p></details></div>
+
+<h2>13. PYQ-style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> Define upper and lower Riemann integrals. State and prove the necessary and sufficient condition (Riemann's criterion) for integrability, and deduce that a continuous function on \([a,b]\) is integrable. (15 marks)</p><details><summary>Solution</summary><p>Definitions as in Section 2; Lemma 1 (refinement); Theorem 2 (criterion with common refinement); Theorem 3 (uniform continuity gives \(U-L\le\varepsilon\)).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Prove that a monotone function on \([a,b]\) is integrable. Give an example of an integrable function with infinitely many discontinuities and evaluate its integral. (12 marks)</p><details><summary>Solution</summary><p>Theorem 4. Example: \(f(x)=\frac1n\) for \(x\in(\frac1{n+1},\frac1n]\), \(f(0)=0\) on \([0,1]\) (increasing, discontinuous at each \(\frac1n\)). \(\int_0^1f=\sum_{n\ge1}\frac1n\big(\frac1n-\frac1{n+1}\big)=\sum\Big(\frac1{n^2}-\frac1{n(n+1)}\Big)=\frac{\pi^2}6-1\) (using \(\sum\frac1{n(n+1)}=1\)). Integrability on \([0,1]\): monotone. Justification of the sum: the integral over \([\frac1{N+1},1]\) is the finite sum, and the contribution of \([0,\frac1{N+1}]\) is \(\le\frac1{N+1}\cdot\frac1{N+1}\to0\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> State and prove the fundamental theorem of calculus (both parts). If \(f:[0,1]\to\mathbb R\) is continuous and \(f(x)=\int_0^xf(t)dt\) for all \(x\), prove \(f\equiv0\). (12 marks)</p><details><summary>Solution</summary><p>Theorems 8, 9. For the application, \(f\) is continuous so \(F(x)=\int_0^xf\) has \(F'=f\); the hypothesis says \(f=F\), so \(F'=F\), \((e^{-x}F)'=0\), \(e^{-x}F\) constant \(=F(0)=0\); hence \(F=0=f\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Evaluate (a) \(\lim_{n\to\infty}\Big[\frac1{\sqrt{n^2-1}}+\frac1{\sqrt{n^2-4}}+\cdots+\frac1{\sqrt{n^2-(n-1)^2}}\Big]\); (b) \(\lim\frac1{n}\Big(\sec^2\frac{\pi}{4n}+\sec^2\frac{2\pi}{4n}+\cdots+\sec^2\frac{n\pi}{4n}\Big)\). (10 marks)</p><details><summary>Solution</summary><p>(a) \(\frac1n\sum_{k=1}^{n-1}\frac1{\sqrt{1-(k/n)^2}}\to\int_0^1\frac{dx}{\sqrt{1-x^2}}=\frac\pi2\) (improper at \(1\) but the sum is a legitimate limit: the improper integral converges and the tail terms near \(k=n\) are controlled since \(\frac1{\sqrt{1-x^2}}\) is increasing, giving \(\int_0^{1-1/n}\le\text{sum}\le\int_0^{1}\); both \(\to\frac\pi2\)). (b) \(\frac1n\sum\sec^2\big(\frac\pi4\cdot\frac kn\big)\to\int_0^1\sec^2\frac{\pi x}4dx=\frac4\pi\tan\frac{\pi x}4\Big|_0^1=\frac4\pi\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Define the Riemann&ndash;Stieltjes integral. If \(\alpha\) is increasing with \(\alpha'\in\mathcal R\), prove \(\int f\,d\alpha=\int f\alpha'dx\). Hence evaluate \(\int_0^2x^2d(x^3)\) and \(\int_0^3(x^2+1)\,d[x]\). (15 marks)</p><details><summary>Solution</summary><p>Definition and Theorem 13 with proof. Values: \(\frac{96}5\) (Example 12) and \(17\) (Example 11, step integrator rule).</p></details></div>
+<div class="ex"><p><b>Q6.</b> If \(f,g\in\mathcal R[a,b]\), prove \(fg\), \(|f|\in\mathcal R[a,b]\) and \(\big|\int f\big|\le\int|f|\). Is the converse of the second statement true? (10 marks)</p><details><summary>Solution</summary><p>Theorem 6(d),(e). Converse false: \(f=1\) on \(\mathbb Q\), \(-1\) on \(\mathbb Q^c\) (Dirichlet-type): \(|f|\equiv1\) integrable, \(f\) not (\(U=1,L=-1\)).</p></details></div>
+<div class="ex"><p><b>Q7.</b> Prove: if \(\alpha=I_s\) is the unit step at \(s\in(a,b)\) and \(f\) is continuous at \(s\), then \(\int_a^bf\,d\alpha=f(s)\); hence evaluate \(\int_0^3\cos(\pi x)\,d[x]\). Verify integration by parts. (10 marks)</p><details><summary>Solution</summary><p>Theorem 14. \(\int_0^3\cos\pi x\,d[x]=\cos\pi+\cos2\pi+\cos3\pi=-1+1-1=-1\). Parts: \(\int_0^3[x]\,d(\cos\pi x)=\int_0^3[x](-\pi\sin\pi x)dx=-\pi\big[0+\int_1^2\sin\pi x\,dx+2\int_2^3\sin\pi x\,dx\big]\). \(\int_1^2\sin\pi x\,dx=\frac{-\cos2\pi+\cos\pi}\pi=-\frac2\pi\); \(\int_2^3\sin\pi x\,dx=\frac{-\cos3\pi+\cos2\pi}\pi=\frac2\pi\). So the integral is \(-\pi\big[-\frac2\pi+\frac4\pi\big]=-2\). Sum: \(-1+(-2)=-3=[\cos\pi x\cdot[x]]_0^3=(-1)(3)-1\cdot0=-3\). \(\checkmark\)</p></details></div>
+
+<hr>
+<p class="nav"><a href="09-continuity-differentiability-real.html">&larr; Previous: 09. Continuity, differentiability</a> | <a href="index.html">Index</a> | <a href="11-uniform-convergence-power-fourier.html">Next: 11. Uniform convergence, power series, Fourier series &rarr;</a></p>
+</body></html>

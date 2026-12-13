@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. Uniform Convergence, Power Series, Fourier Series</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>11. Uniform Convergence, Power Series and Fourier Series</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Pointwise and uniform convergence of sequences and series of functions; Cauchy criterion; Weierstrass M-test; Dini's theorem; continuity, integrability and differentiability of the limit; power series, radius and interval of convergence (Cauchy&ndash;Hadamard), termwise operations, Abel's theorem; Fourier series on \([-\pi,\pi]\) and \([-L,L]\), Euler formulas, even/odd and half-range series, Bessel's inequality, Parseval's identity, Dirichlet's theorem, applications to sums of series.</p>
+<p><b>Prerequisites:</b> Chapters 08 (series, tests), 09 (continuity, uniform continuity, MVT), 10 (Riemann integral, FTC).</p>
+<p><b>UPSC question style:</b> (i) test uniform convergence of a given sequence/series (compute \(\sup|f_n-f|\) or use M-test); (ii) prove "uniform limit of continuous functions is continuous" and the interchange theorems; (iii) find the radius/interval of convergence and sum of a power series; (iv) expand a given function in a Fourier series and deduce \(\sum\frac1{n^2}\) and similar; (v) true/false with counter-example (e.g. \(x^n\) on \([0,1]\), \(\frac{\sin nx}{n}\)).</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>For a sequence of functions \(f_n\to f\) pointwise, nothing good is guaranteed: the limit of continuous functions can be discontinuous, \(\int\lim f_n\) can differ from \(\lim\int f_n\), and \(\lim f_n'\) can differ from \((\lim f_n)'\). <b>Uniform convergence</b> is the right strength of convergence that repairs all three. Power series and Fourier series are the two great examples: power series converge uniformly on compact subsets of their disc of convergence, which is why they can be differentiated and integrated termwise; Fourier series represent periodic and even discontinuous functions.</p>
+
+<h2>2. Pointwise and Uniform Convergence</h2>
+<div class="def">
+<p>Let \(f_n,f:E\to\mathbb R\). <b>Pointwise:</b> \(f_n(x)\to f(x)\) for each \(x\in E\), i.e. \(\forall x\,\forall\varepsilon\,\exists N=N(\varepsilon,x)\) with \(n\ge N\Rightarrow|f_n(x)-f(x)|<\varepsilon\). <b>Uniform:</b> \(\forall\varepsilon\,\exists N=N(\varepsilon)\) (independent of \(x\)) such that \(n\ge N\Rightarrow|f_n(x)-f(x)|<\varepsilon\) for <i>all</i> \(x\in E\). The series \(\sum u_n(x)\) converges (uniformly) iff its partial sums \(s_n=\sum_{k\le n}u_k\) do.</p>
+</div>
+
+<div class="thm"><p><b>Theorem 1 (criteria).</b> (a) \(f_n\to f\) uniformly on \(E\) iff \(M_n=\sup_{x\in E}|f_n(x)-f(x)|\to0\). (b) (Cauchy) \((f_n)\) converges uniformly iff \(\forall\varepsilon\,\exists N:\ m,n\ge N\Rightarrow|f_m(x)-f_n(x)|<\varepsilon\ \forall x\in E\). (c) For series: \(\sum u_n\) converges uniformly iff \(\forall\varepsilon\,\exists N:\ n>m\ge N\Rightarrow\big|\sum_{k=m+1}^nu_k(x)\big|<\varepsilon\ \forall x\). (d) If \(f_n\to f\) pointwise and there are points \(x_n\in E\) with \(|f_n(x_n)-f(x_n)|\not\to0\), then the convergence is not uniform.</p>
+<details><summary>Proof</summary>
+<p>(a) Immediate from the definition (\(|f_n-f|<\varepsilon\) for all \(x\) iff \(\sup\le\varepsilon\); use \(\varepsilon/2\) to convert \(\le\) to \(<\)). (b) (&rArr;) \(|f_m-f_n|\le|f_m-f|+|f-f_n|\). (&lArr;) For each fixed \(x\), \((f_n(x))\) is Cauchy hence converges to \(f(x)\); let \(m\to\infty\) in \(|f_m(x)-f_n(x)|<\varepsilon\) to get \(|f(x)-f_n(x)|\le\varepsilon\) for all \(x\), \(n\ge N\). (c) is (b) for \(s_n\). (d) \(M_n\ge|f_n(x_n)-f(x_n)|\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 2 (Weierstrass M-test).</b> If \(|u_n(x)|\le M_n\) for all \(x\in E\) and \(\sum M_n<\infty\), then \(\sum u_n\) converges absolutely and uniformly on \(E\).</p>
+<details><summary>Proof</summary>
+<p>For \(n>m\), \(\big|\sum_{k=m+1}^nu_k(x)\big|\le\sum_{k=m+1}^nM_k<\varepsilon\) for \(m\ge N\), since \(\sum M_k\) is Cauchy (Chapter 08). Apply Theorem 1(c). \(\square\)</p></details></div>
+
+<h2>3. Consequences of Uniform Convergence</h2>
+<div class="thm"><p><b>Theorem 3 (continuity).</b> If \(f_n\to f\) uniformly on \(E\) and each \(f_n\) is continuous at \(x_0\in E\), then \(f\) is continuous at \(x_0\). Hence a uniformly convergent series of continuous functions has a continuous sum.</p>
+<details><summary>Proof</summary>
+<p>Given \(\varepsilon\), pick \(n\) with \(\sup|f_n-f|<\frac\varepsilon3\), then \(\delta\) with \(|x-x_0|<\delta\Rightarrow|f_n(x)-f_n(x_0)|<\frac\varepsilon3\). Then \(|f(x)-f(x_0)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(x_0)|+|f_n(x_0)-f(x_0)|<\varepsilon\). \(\square\)</p></details></div>
+<p><b>Contrapositive use.</b> If the pointwise limit of continuous functions is discontinuous, the convergence is not uniform (\(x^n\) on \([0,1]\)). The converse is false: \(f_n(x)=nxe^{-nx^2}\) has continuous limit 0 on \([0,1]\) but not uniformly; Dini's theorem below gives a partial converse.</p>
+
+<div class="thm"><p><b>Theorem 4 (integration).</b> Let \(f_n\in\mathcal R[a,b]\) and \(f_n\to f\) uniformly. Then \(f\in\mathcal R[a,b]\) and \(\int_a^bf_n\to\int_a^bf\). For series: \(\int\sum u_n=\sum\int u_n\) if \(\sum u_n\) converges uniformly.</p>
+<details><summary>Proof</summary>
+<p>Let \(M_n=\sup|f_n-f|\to0\). On any subinterval, \(\operatorname{osc}f\le\operatorname{osc}f_n+2M_n\), so \(U(P,f)-L(P,f)\le U(P,f_n)-L(P,f_n)+2M_n(b-a)\). Given \(\varepsilon\), pick \(n\) with \(2M_n(b-a)<\frac\varepsilon2\) and then a partition making the first difference \(<\frac\varepsilon2\): \(f\in\mathcal R\). Finally \(\big|\int f_n-\int f\big|\le\int|f_n-f|\le M_n(b-a)\to0\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 5 (differentiation).</b> Let \(f_n\) be continuously differentiable on \([a,b]\), \(f_n(x_0)\) converge for some \(x_0\), and \(f_n'\to g\) uniformly on \([a,b]\). Then \(f_n\to f\) uniformly, \(f\) is differentiable and \(f'=g\), i.e. \((\lim f_n)'=\lim f_n'\). (The same holds without continuity of \(f_n'\), via the MVT.)</p>
+<details><summary>Proof</summary>
+<p>\(g\) is continuous (Theorem 3). By FTC, \(f_n(x)=f_n(x_0)+\int_{x_0}^xf_n'\). Let \(c=\lim f_n(x_0)\) and \(f(x)=c+\int_{x_0}^xg\). Then \(|f_n(x)-f(x)|\le|f_n(x_0)-c|+(b-a)\sup|f_n'-g|\to0\) uniformly in \(x\). By FTC I, \(f'=g\). \(\square\)</p></details></div>
+<div class="note"><p><b>Warning.</b> Uniform convergence of \(f_n\) alone does <b>not</b> give \(f_n'\to f'\): \(f_n(x)=\frac{\sin nx}n\to0\) uniformly, \(f_n'=\cos nx\) does not converge. Uniform convergence of the derivatives (plus convergence at one point) is what is needed.</p></div>
+
+<div class="thm"><p><b>Theorem 6 (Dini).</b> Let \(K\) be compact (closed and bounded), \(f_n\) continuous on \(K\), \(f_n\to f\) pointwise with \(f\) continuous, and \((f_n(x))\) monotone in \(n\) for each \(x\). Then \(f_n\to f\) uniformly on \(K\).</p>
+<details><summary>Proof</summary>
+<p>Let \(g_n=|f_n-f|\); it is continuous, \(g_n(x)\downarrow0\) for each \(x\). Fix \(\varepsilon>0\). The sets \(K_n=\{x\in K:g_n(x)\ge\varepsilon\}\) are closed, bounded, nested decreasing (\(g_n\) decreasing), with \(\bigcap K_n=\emptyset\) (pointwise convergence to 0). If all \(K_n\) were non-empty, picking \(x_n\in K_n\) and a convergent subsequence \(x_{n_k}\to x^*\in K\), closedness gives \(x^*\in K_m\) for every \(m\) (since \(x_{n_k}\in K_m\) for \(n_k\ge m\)), contradicting \(\bigcap K_n=\emptyset\). So \(K_N=\emptyset\) for some \(N\): \(g_n<\varepsilon\) for \(n\ge N\) on all of \(K\). \(\square\)</p></details></div>
+<p>Dini fails if \(K\) is not compact (\(x^n\) on \([0,1)\): monotone, continuous limit 0, but \(\sup=1\)) or the limit is not continuous (\(x^n\) on \([0,1]\)).</p>
+
+<h2>4. Worked Examples: Uniform Convergence</h2>
+<div class="ex"><p><b>Example 1.</b> Discuss uniform convergence of \(f_n(x)=x^n\) on (a) \([0,1]\), (b) \([0,a]\), \(a<1\), (c) \([0,1)\).</p>
+<details><summary>Solution</summary><p>Pointwise limit: \(f=0\) for \(0\le x<1\), \(f(1)=1\). (a) \(f\) discontinuous but each \(f_n\) continuous &rArr; not uniform (Theorem 3). (b) \(\sup|x^n-0|=a^n\to0\): uniform. (c) \(\sup_{[0,1)}x^n=1\not\to0\): not uniform (take \(x_n=2^{-1/n}\to1\) with \(f_n(x_n)=\frac12\)).</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> \(f_n(x)=\dfrac x{1+nx^2}\) on \(\mathbb R\). Is \(f_n\to f\) uniformly? Is \(f_n'\to f'\)?</p>
+<details><summary>Solution</summary><p>\(f=0\). \(f_n'(x)=\frac{1-nx^2}{(1+nx^2)^2}=0\) at \(x=\pm\frac1{\sqrt n}\), \(\sup|f_n|=\frac{1/\sqrt n}{2}=\frac1{2\sqrt n}\to0\): uniform. But \(f_n'(0)=1\) for all \(n\) while \(f'(0)=0\): \(f_n'\not\to f'\) at 0. The derivative sequence converges to \(g(x)=0\) for \(x\ne0\) and \(1\) at \(0\), not uniformly (discontinuous limit).</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> \(f_n(x)=nxe^{-nx^2}\) on \([0,1]\).</p>
+<details><summary>Solution</summary><p>Pointwise \(\to0\) (\(x=0\): 0; \(x>0\): \(nxe^{-nx^2}\to0\)). \(f_n'=ne^{-nx^2}(1-2nx^2)=0\) at \(x=\frac1{\sqrt{2n}}\), where \(f_n=\frac{n}{\sqrt{2n}}e^{-1/2}=\sqrt{\frac n2}e^{-1/2}\to\infty\). Not uniform. Also \(\int_0^1f_n=\frac12(1-e^{-n})\to\frac12\ne\int_0^10\): interchange of limit and integral fails.</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> \(f_n(x)=nx(1-x^2)^n\) on \([0,1]\): show limit and integral cannot be interchanged.</p>
+<details><summary>Solution</summary><p>For \(0<x\le1\), \((1-x^2)^n\) decays geometrically so \(f_n\to0\); \(f_n(0)=0\). \(\int_0^1nx(1-x^2)^ndx=n\Big[-\frac{(1-x^2)^{n+1}}{2(n+1)}\Big]_0^1=\frac n{2(n+1)}\to\frac12\ne0\). Hence the convergence cannot be uniform on \([0,1]\) (Theorem 4).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> Test \(\sum_{n\ge1}\frac{\sin nx}{n^2}\), \(\sum\frac{\cos nx}{n^{3/2}}\) on \(\mathbb R\).</p>
+<details><summary>Solution</summary><p>\(|u_n|\le\frac1{n^2}\), resp. \(\frac1{n^{3/2}}\); both \(\sum M_n\) converge. M-test: absolutely and uniformly convergent on \(\mathbb R\); the sums are continuous (Theorem 3).</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> \(\sum_{n\ge0}x^n\) on \((-1,1)\) and on \([-r,r]\), \(r<1\).</p>
+<details><summary>Solution</summary><p>Sum \(\frac1{1-x}\). Tail \(\big|\frac{1}{1-x}-s_n\big|=\frac{|x|^{n+1}}{1-x}\) is unbounded on \((-1,1)\) (let \(x\to1\)): not uniform. On \([-r,r]\): \(|x^n|\le r^n\), \(\sum r^n<\infty\): uniform by M-test.</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> \(\sum_{n\ge0}\dfrac{x^2}{(1+x^2)^n}\) on \(\mathbb R\): sum? uniform convergence?</p>
+<details><summary>Solution</summary><p>For \(x\ne0\), geometric with ratio \(\frac1{1+x^2}<1\): sum \(=\frac{x^2}{1-\frac1{1+x^2}}=1+x^2\). At \(x=0\) every term is 0. So \(S(x)=1+x^2\) (\(x\ne0\)), \(S(0)=0\): discontinuous at 0 while partial sums are continuous &rArr; not uniformly convergent on any interval containing 0.</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Show \(f_n(x)=\frac{nx}{1+n^2x^2}\) converges non-uniformly on \([0,1]\); on \([a,1]\), \(a>0\) it is uniform.</p>
+<details><summary>Solution</summary><p>Limit 0. At \(x_n=\frac1n\): \(f_n(x_n)=\frac12\not\to0\): not uniform on \([0,1]\). On \([a,1]\): \(f_n(x)\le\frac{nx}{n^2x^2}=\frac1{nx}\le\frac1{na}\to0\): uniform.</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Does \(\sum_{n\ge1}\frac{x}{n(1+nx^2)}\) converge uniformly on \(\mathbb R\)? (Use the sup of each term.)</p>
+<details><summary>Solution</summary><p>\(\big|\frac x{1+nx^2}\big|\le\frac1{2\sqrt n}\) (Example 2), so \(|u_n|\le\frac1{2n^{3/2}}\); M-test with \(\sum n^{-3/2}\): uniform.</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> Show that \(f_n(x)=\frac{x}{1+nx}\) on \([0,1]\) converges uniformly, and that \(\int_0^1f_n\to0\).</p>
+<details><summary>Solution</summary><p>Limit 0; \(0\le\frac x{1+nx}\le\frac1n\) for \(x\ge0\) (since \(\frac{x}{1+nx}<\frac1n\)). Uniform. Hence \(\int_0^1f_n\le\frac1n\to0\).</p></details></div>
+
+<h2>5. Power Series</h2>
+<div class="def"><p>A <b>power series</b> about \(c\) is \(\sum_{n\ge0}a_n(x-c)^n\). Its <b>radius of convergence</b> is \(R=\sup\{|x-c|:\sum a_n(x-c)^n\text{ converges}\}\in[0,\infty]\); the series converges for \(|x-c|<R\), diverges for \(|x-c|>R\), and the <b>interval of convergence</b> is \((c-R,c+R)\) plus whichever end points converge.</p></div>
+
+<div class="thm"><p><b>Theorem 7 (Cauchy&ndash;Hadamard).</b> \(R=\dfrac1{\limsup|a_n|^{1/n}}\) (with \(1/0=\infty\), \(1/\infty=0\)). If \(\lim\big|\frac{a_{n+1}}{a_n}\big|\) exists then it equals \(\frac1R\).</p>
+<details><summary>Proof</summary>
+<p>Apply the root test (Chapter 08, Theorem 16) to \(\sum|a_n||x-c|^n\): \(\limsup(|a_n||x-c|^n)^{1/n}=|x-c|\limsup|a_n|^{1/n}=\frac{|x-c|}R\). Converges (absolutely) if \(<1\), terms do not tend to 0 if \(>1\). The ratio statement follows from \(\liminf\frac{|a_{n+1}|}{|a_n|}\le\liminf|a_n|^{1/n}\le\limsup|a_n|^{1/n}\le\limsup\frac{|a_{n+1}|}{|a_n|}\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 8 (uniform convergence and termwise operations).</b> Let \(f(x)=\sum a_nx^n\) have radius \(R>0\). (a) The series converges absolutely and uniformly on \([-r,r]\) for every \(r<R\); so \(f\) is continuous on \((-R,R)\). (b) \(\int_0^xf=\sum\frac{a_n}{n+1}x^{n+1}\) for \(|x|<R\). (c) \(f\) is differentiable on \((-R,R)\) with \(f'(x)=\sum na_nx^{n-1}\); the new series has the same radius \(R\). Hence \(f\in C^\infty\), \(f^{(k)}(0)=k!a_k\) (so \(a_k=\frac{f^{(k)}(0)}{k!}\): the series is the Taylor series), and a power series is determined by its sum.</p>
+<details><summary>Proof</summary>
+<p>(a) For \(|x|\le r<R\), \(|a_nx^n|\le|a_n|r^n\) and \(\sum|a_n|r^n<\infty\) (absolute convergence inside the radius). M-test; continuity by Theorem 3. (b) Theorem 4 on \([0,x]\subset[-r,r]\). (c) \(\limsup|na_n|^{1/n}=\limsup n^{1/n}|a_n|^{1/n}=\limsup|a_n|^{1/n}\) since \(n^{1/n}\to1\), so \(\sum na_nx^{n-1}\) (equivalently \(\sum na_nx^n\)) has radius \(R\); it converges uniformly on \([-r,r]\) by (a), and so Theorem 5 applies to the partial sums. Iterate for higher derivatives; setting \(x=0\) in \(f^{(k)}(x)=\sum_{n\ge k}\frac{n!}{(n-k)!}a_nx^{n-k}\) gives \(k!a_k\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 9 (Abel).</b> If \(\sum a_nx^n\) has radius \(R=1\) and \(\sum a_n\) converges, then \(\lim_{x\to1^-}\sum a_nx^n=\sum a_n\). (Same at \(x=-1\) by \(x\to-x\); general \(R\) by scaling.)</p>
+<details><summary>Proof</summary>
+<p>Let \(s_n=a_0+\cdots+a_n\to s\). For \(|x|<1\), multiplying the series by \(1-x\) in the sense of Cauchy product with \(\sum x^n\): \(\sum a_nx^n=(1-x)\sum s_nx^n\), and \(1=(1-x)\sum x^n\). Hence \(\sum a_nx^n-s=(1-x)\sum(s_n-s)x^n\). Given \(\varepsilon\), choose \(N\) with \(|s_n-s|<\frac\varepsilon2\) for \(n>N\). For \(0<x<1\): \(\Big|(1-x)\sum_{n\le N}(s_n-s)x^n\Big|\le(1-x)C_N\), \(C_N=\sum_{n\le N}|s_n-s|\), and \(\Big|(1-x)\sum_{n>N}(s_n-s)x^n\Big|\le(1-x)\frac\varepsilon2\sum x^n\le\frac\varepsilon2\). For \(x\) close to 1, \((1-x)C_N<\frac\varepsilon2\); total \(<\varepsilon\). \(\square\)</p></details></div>
+<p><b>Consequences of Abel.</b> \(\ln(1+x)=\sum_{n\ge1}\frac{(-1)^{n-1}x^n}n\) for \(-1<x\le1\), so \(\ln2=1-\frac12+\frac13-\cdots\); \(\arctan x=\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}\) for \(|x|\le1\), so \(\frac\pi4=1-\frac13+\frac15-\cdots\). (The identities on \((-1,1)\) come from integrating \(\frac1{1+x}\) and \(\frac1{1+x^2}\) termwise (Theorem 8b); Abel's theorem extends them to the end point \(x=1\).)</p>
+
+<h2>6. Worked Examples: Power Series</h2>
+<div class="ex"><p><b>Example 11.</b> Find the radius and interval of convergence: (a) \(\sum\frac{x^n}n\); (b) \(\sum\frac{n!}{n^n}x^n\); (c) \(\sum\frac{(n!)^2}{(2n)!}x^n\); (d) \(\sum\frac{(x-2)^n}{n3^n}\); (e) \(\sum\frac{x^{2n}}{2^n}\); (f) \(\sum n!x^n\); (g) \(\sum(3^n+(-2)^n)x^n\).</p>
+<details><summary>Solution</summary><p>(a) \(\frac{a_{n+1}}{a_n}=\frac n{n+1}\to1\): \(R=1\); \(x=1\) diverges, \(x=-1\) converges: \([-1,1)\). (b) ratio \(\to\frac1e\), so \(R=e\); at \(x=\pm e\) terms \(\frac{n!e^n}{n^n}\sim\sqrt{2\pi n}\to\infty\) (shown increasing, see Chapter 08 P9): diverges. \((-e,e)\). (c) \(\frac{a_{n+1}}{a_n}=\frac{(n+1)^2}{(2n+1)(2n+2)}=\frac{n+1}{2(2n+1)}\to\frac14\): \(R=4\). At \(x=4\): \(a_n4^n\approx\sqrt{\pi n}\to\infty\); more simply \(\frac{a_{n+1}4^{n+1}}{a_n4^n}=\frac{2(n+1)}{2n+1}>1\): terms increase: diverges. \((-4,4)\). (d) \(R=3\) about \(c=2\): \(|x-2|<3\). \(x=5\): \(\sum\frac1n\) diverges; \(x=-1\): \(\sum\frac{(-1)^n}n\) converges. \([-1,5)\). (e) substitute \(y=x^2\): \(\sum(y/2)^n\), \(|y|<2\): \(|x|<\sqrt2\), ends diverge (terms \(=1\)). (f) \(\frac{a_{n+1}}{a_n}=n+1\to\infty\): \(R=0\), converges only at \(x=0\). (g) \(|a_n|^{1/n}\to3\): \(R=\frac13\); at \(x=\pm\frac13\) terms \(1+(-\frac23)^n\ldots\) do not tend to 0 (\(\to1\) or alternate with \(\to\pm1\)): diverges. \((-\frac13,\frac13)\).</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Sum \(\sum_{n\ge1}nx^n\), \(\sum n^2x^n\), and evaluate \(\sum\frac n{2^n}\), \(\sum\frac{n^2}{2^n}\).</p>
+<details><summary>Solution</summary><p>\(\sum x^n=\frac1{1-x}\) \((|x|<1)\); differentiate: \(\sum nx^{n-1}=\frac1{(1-x)^2}\), so \(\sum nx^n=\frac x{(1-x)^2}\). Apply \(x\frac d{dx}\): \(\sum n^2x^n=x\cdot\frac{(1-x)^2+2x(1-x)}{(1-x)^4}=\frac{x(1+x)}{(1-x)^3}\). At \(x=\frac12\): \(\sum\frac n{2^n}=\frac{1/2}{1/4}=2\); \(\sum\frac{n^2}{2^n}=\frac{(1/2)(3/2)}{1/8}=6\).</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Show \(\sum_{n\ge1}\frac{x^n}n=-\ln(1-x)\) for \(|x|<1\), and find \(\sum_{n\ge1}\frac1{n2^n}\).</p>
+<details><summary>Solution</summary><p>Integrate \(\frac1{1-t}=\sum t^{n-1}\) from 0 to \(x\) termwise (Theorem 8b): \(-\ln(1-x)=\sum\frac{x^n}n\). At \(x=\frac12\): \(\sum\frac1{n2^n}=-\ln\frac12=\ln2\).</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Find the sum of \(\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{2n+1}\) and deduce \(\frac\pi4\).</p>
+<details><summary>Solution</summary><p>\(\sum(-1)^nt^{2n}=\frac1{1+t^2}\) for \(|t|<1\); integrate termwise: \(\arctan x\). The series at \(x=1\) converges (Leibniz), so by Abel's theorem \(\arctan1=\frac\pi4=1-\frac13+\frac15-\cdots\).</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Prove \(e^x\) equals its Maclaurin series for all \(x\), and \(e^xe^y=e^{x+y}\) from the series.</p>
+<details><summary>Solution</summary><p>\(E(x)=\sum\frac{x^n}{n!}\) has \(R=\infty\), \(E'=E\), \(E(0)=1\). Then \(\frac d{dx}[E(x)e^{-x}]=0\), so \(E(x)=e^x\). Alternatively the Cauchy product of two absolutely convergent series: \(E(x)E(y)=\sum_n\sum_{k}\frac{x^ky^{n-k}}{k!(n-k)!}=\sum\frac{(x+y)^n}{n!}\) (binomial theorem).</p></details></div>
+
+<div class="ex"><p><b>Example 16.</b> Use a power series to find \(\lim_{x\to0}\frac{e^x-1-x-\frac{x^2}2}{x^3}\) and \(\sum_{n\ge0}\frac{n+1}{n!}\).</p>
+<details><summary>Solution</summary><p>Series: \(\frac{x^3/6+x^4/24+\cdots}{x^3}\to\frac16\). \(\sum\frac{n+1}{n!}=\sum\frac n{n!}+\sum\frac1{n!}=\sum_{n\ge1}\frac1{(n-1)!}+e=e+e=2e\).</p></details></div>
+
+<h2>7. Fourier Series</h2>
+<div class="def">
+<p>Let \(f\) be \(2\pi\)-periodic and Riemann integrable on \([-\pi,\pi]\). Its <b>Fourier coefficients</b> are
+\[a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos nx\,dx\ (n\ge0),\qquad b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin nx\,dx\ (n\ge1),\]
+and its <b>Fourier series</b> is \(f(x)\sim\dfrac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx)\). The "\(\sim\)" records only that the series is <i>formed</i> from \(f\); whether it converges, and to what, is the content of Dirichlet's theorem. Partial sum: \(S_N(x)=\frac{a_0}2+\sum_{n\le N}(a_n\cos nx+b_n\sin nx)\).</p>
+</div>
+
+<div class="thm"><p><b>Theorem 10 (orthogonality; Euler&ndash;Fourier formulas).</b> For integers \(m,n\ge0\):
+\(\int_{-\pi}^\pi\cos mx\cos nx\,dx=\begin{cases}0&m\ne n\\\pi&m=n\ge1\\2\pi&m=n=0\end{cases}\), \(\int_{-\pi}^\pi\sin mx\sin nx\,dx=\begin{cases}0&m\ne n\\\pi&m=n\ge1\end{cases}\), \(\int_{-\pi}^\pi\sin mx\cos nx\,dx=0\). Consequently, if \(f(x)=\frac{a_0}2+\sum(a_n\cos nx+b_n\sin nx)\) with uniform convergence, the coefficients are given by the formulas above.</p>
+<details><summary>Proof</summary>
+<p>Product-to-sum: \(\cos mx\cos nx=\frac12[\cos(m-n)x+\cos(m+n)x]\), \(\sin mx\sin nx=\frac12[\cos(m-n)x-\cos(m+n)x]\), \(\sin mx\cos nx=\frac12[\sin(m+n)x+\sin(m-n)x]\). Since \(\int_{-\pi}^\pi\cos kx\,dx=0\) for integer \(k\ne0\) and \(=2\pi\) for \(k=0\), \(\int\sin kx=0\), the values follow.</p>
+<p>For the coefficients: multiply the uniformly convergent series by \(\cos mx\) (still uniformly convergent, as \(|\cos mx|\le1\)) and integrate termwise (Theorem 4): \(\int f\cos mx=\frac{a_0}2\int\cos mx+\sum_n[a_n\int\cos nx\cos mx+b_n\int\sin nx\cos mx]=\pi a_m\) (only the term \(n=m\) survives; for \(m=0\) the constant term gives \(\frac{a_0}2\cdot2\pi=\pi a_0\)). Likewise with \(\sin mx\) giving \(\pi b_m\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 11 (symmetry; other periods; half-range series).</b> (a) If \(f\) is even, \(b_n=0\) and \(a_n=\frac2\pi\int_0^\pi f\cos nx\,dx\); if odd, \(a_n=0\) and \(b_n=\frac2\pi\int_0^\pi f\sin nx\,dx\). (b) For period \(2L\): \(f\sim\frac{a_0}2+\sum\big(a_n\cos\frac{n\pi x}L+b_n\sin\frac{n\pi x}L\big)\), \(a_n=\frac1L\int_{-L}^Lf\cos\frac{n\pi x}L\), \(b_n=\frac1L\int_{-L}^Lf\sin\frac{n\pi x}L\). (c) A function on \((0,L)\) has a cosine series (even extension) and a sine series (odd extension): \(a_n=\frac2L\int_0^Lf\cos\frac{n\pi x}L\,dx\), \(b_n=\frac2L\int_0^Lf\sin\frac{n\pi x}L\,dx\).</p>
+<details><summary>Proof</summary>
+<p>(a) \(f(x)\cos nx\) is even/odd according as \(f\) is even/odd (cos is even), and \(f\sin nx\) the opposite; integrals of odd functions over \([-\pi,\pi]\) vanish and those of even functions double. (b) Substitute \(x=\frac L\pi t\), which maps \([-L,L]\) onto \([-\pi,\pi]\), \(g(t)=f(\frac L\pi t)\), \(dx=\frac L\pi dt\). (c) Apply (a),(b) to the even/odd extension. \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 12 (Bessel's inequality; Riemann&ndash;Lebesgue).</b> For integrable \(f\): \(\dfrac{a_0^2}2+\sum_{n\ge1}(a_n^2+b_n^2)\le\dfrac1\pi\int_{-\pi}^\pi f^2\,dx\). Consequently \(a_n,b_n\to0\). (Parseval: equality holds, for every Riemann integrable \(f\); this expresses completeness of the trigonometric system.)</p>
+<details><summary>Proof</summary>
+<p>\(0\le\int(f-S_N)^2=\int f^2-2\int fS_N+\int S_N^2\). By definition of coefficients \(\int fS_N=\pi\big[\frac{a_0^2}2+\sum_{n\le N}(a_n^2+b_n^2)\big]\), and by orthogonality \(\int S_N^2=\pi\big[\frac{a_0^2}2+\sum_{n\le N}(a_n^2+b_n^2)\big]\). Hence \(0\le\int f^2-\pi\big[\frac{a_0^2}2+\sum_{n\le N}(a_n^2+b_n^2)\big]\). Let \(N\to\infty\). Convergence of the series of squares forces \(a_n,b_n\to0\). \(\square\)</p></details></div>
+<p>Note that the \(S_N\) are the <i>best</i> trigonometric approximation in the mean-square sense: the same computation shows \(\int(f-T)^2\) is minimised over trigonometric polynomials \(T\) of degree \(\le N\) by \(T=S_N\).</p>
+
+<div class="thm"><p><b>Theorem 13 (Dirichlet's pointwise convergence theorem).</b> Let \(f\) be \(2\pi\)-periodic, piecewise \(C^1\) (i.e. \(f\) and \(f'\) are continuous except at finitely many points per period, with finite one-sided limits there). Then for every \(x\), the Fourier series converges to \(\frac{f(x^+)+f(x^-)}2\); in particular to \(f(x)\) at points of continuity. If moreover \(f\) is continuous everywhere, the convergence is absolute and uniform.</p>
+<details><summary>Proof</summary>
+<p><i>Dirichlet kernel.</i> \(D_N(u)=\frac12+\sum_{n=1}^N\cos nu=\frac{\sin(N+\frac12)u}{2\sin\frac u2}\), because \(2\sin\frac u2\cos nu=\sin(n+\frac12)u-\sin(n-\frac12)u\) telescopes. Also \(\frac1\pi\int_0^\pi D_N=\frac12\).</p>
+<p><i>Partial sum as an integral.</i> Using \(\cos nx\cos nt+\sin nx\sin nt=\cos n(t-x)\): \(S_N(x)=\frac1\pi\int_{-\pi}^\pi f(t)D_N(t-x)dt=\frac1\pi\int_{-\pi}^\pi f(x+u)D_N(u)du\) (periodicity), and as \(D_N\) is even, \(S_N(x)=\frac1\pi\int_0^\pi[f(x+u)+f(x-u)]D_N(u)du\).</p>
+<p><i>Compare with the mean.</i> Put \(m=\frac{f(x^+)+f(x^-)}2\). Then \(m=\frac1\pi\int_0^\pi[f(x^+)+f(x^-)]D_N(u)du\). Hence
+\[S_N(x)-m=\frac1\pi\int_0^\pi h(u)\sin\big(N+\tfrac12\big)u\,du,\quad h(u)=\frac{[f(x+u)-f(x^+)]+[f(x-u)-f(x^-)]}{2\sin\frac u2}.\]
+<i>\(h\) is bounded and piecewise continuous on \((0,\pi]\).</i> Near \(u=0^+\), \(f(x+u)-f(x^+)=O(u)\) by the mean value theorem (since \(f'\) is bounded on each piece), and \(2\sin\frac u2\sim u\); away from 0 the denominator is bounded below.</p>
+<p><i>Riemann&ndash;Lebesgue.</i> \(\sin(N+\frac12)u=\sin Nu\cos\frac u2+\cos Nu\sin\frac u2\). So \(\frac1\pi\int_0^\pi h\sin(N+\frac12)u\,du=\frac1\pi\int_0^\pi[h\cos\tfrac u2]\sin Nu\,du+\frac1\pi\int_0^\pi[h\sin\tfrac u2]\cos Nu\,du\), the Fourier sine/cosine coefficients (Bessel/R&ndash;L, Theorem 12, applied to the bounded integrable functions \(h\cos\frac u2\), \(h\sin\frac u2\) extended by zero) which tend to 0. Hence \(S_N(x)\to m\).</p>
+<p><i>Uniform convergence.</i> If \(f\) is continuous and periodic, integrating by parts gives \(a_n(f)=-\frac{b_n(f')}n\), \(b_n(f)=\frac{a_n(f')}n\). By Cauchy&ndash;Schwarz and Bessel for \(f'\): \(\sum(|a_n|+|b_n|)\le\big(\sum\frac2{n^2}\big)^{1/2}\big(\sum(a_n(f')^2+b_n(f')^2)\big)^{1/2}<\infty\). M-test gives uniform convergence; the limit is \(f\) by the first part. \(\square\)</p></details></div>
+<p>At a jump the series converges to the midpoint; at the end points \(\pm\pi\) to \(\frac{f(\pi^-)+f(-\pi^+)}2\). Near a jump the partial sums overshoot by about 9% of the jump (<b>Gibbs phenomenon</b>), so convergence cannot be uniform there.</p>
+
+<h2>8. Worked Examples: Fourier Series</h2>
+<div class="ex"><p><b>Example 17.</b> Expand \(f(x)=x\) on \((-\pi,\pi)\). Deduce \(\frac\pi4=1-\frac13+\frac15-\cdots\).</p>
+<details><summary>Solution</summary><p>\(f\) is odd: \(a_n=0\), \(b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=\frac2\pi\Big[-\frac{x\cos nx}n+\frac{\sin nx}{n^2}\Big]_0^\pi=\frac2\pi\cdot\frac{-\pi(-1)^n}n=\frac{2(-1)^{n+1}}n\). So \(x=2\sum_{n\ge1}\frac{(-1)^{n+1}}n\sin nx\) for \(-\pi<x<\pi\); at \(x=\pm\pi\) the sum is 0, the mean of \(\pi\) and \(-\pi\). Put \(x=\frac\pi2\): \(\sin\frac{n\pi}2=1,0,-1,0,\dots\), \(\frac\pi2=2\big(1-\frac13+\frac15-\cdots\big)\), so \(\frac\pi4=1-\frac13+\frac15-\cdots\).</p></details></div>
+
+<div class="ex"><p><b>Example 18.</b> Expand \(f(x)=x^2\) on \([-\pi,\pi]\). Deduce \(\sum\frac1{n^2}\), \(\sum\frac{(-1)^{n+1}}{n^2}\), \(\sum\frac1{n^4}\).</p>
+<details><summary>Solution</summary><p>Even: \(b_n=0\). \(a_0=\frac2\pi\int_0^\pi x^2=\frac{2\pi^2}3\). \(a_n=\frac2\pi\int_0^\pi x^2\cos nx\,dx=\frac2\pi\Big[\frac{x^2\sin nx}n+\frac{2x\cos nx}{n^2}-\frac{2\sin nx}{n^3}\Big]_0^\pi=\frac2\pi\cdot\frac{2\pi(-1)^n}{n^2}=\frac{4(-1)^n}{n^2}\). Hence \(x^2=\frac{\pi^2}3+4\sum\frac{(-1)^n}{n^2}\cos nx\) on \([-\pi,\pi]\) (continuous periodic extension: converges everywhere, uniformly).</p><p>\(x=\pi\): \(\pi^2=\frac{\pi^2}3+4\sum\frac1{n^2}\Rightarrow\sum\frac1{n^2}=\frac{\pi^2}6\). \(x=0\): \(0=\frac{\pi^2}3+4\sum\frac{(-1)^n}{n^2}\Rightarrow\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}\).</p><p>Parseval: \(\frac1\pi\int_{-\pi}^\pi x^4=\frac{2\pi^4}5=\frac{a_0^2}2+\sum a_n^2=\frac{2\pi^4}9+16\sum\frac1{n^4}\), so \(16\sum\frac1{n^4}=2\pi^4\big(\frac15-\frac19\big)=\frac{8\pi^4}{45}\), \(\sum\frac1{n^4}=\frac{\pi^4}{90}\).</p></details></div>
+
+<div class="ex"><p><b>Example 19.</b> Expand \(f(x)=|x|\) on \([-\pi,\pi]\); deduce \(\sum_{k\ge1}\frac1{(2k-1)^2}=\frac{\pi^2}8\).</p>
+<details><summary>Solution</summary><p>Even. \(a_0=\frac2\pi\int_0^\pi x\,dx=\pi\). \(a_n=\frac2\pi\Big[\frac{x\sin nx}n+\frac{\cos nx}{n^2}\Big]_0^\pi=\frac{2((-1)^n-1)}{\pi n^2}\): \(=-\frac4{\pi n^2}\) for odd \(n\), \(0\) for even. \(|x|=\frac\pi2-\frac4\pi\sum_{k\ge1}\frac{\cos(2k-1)x}{(2k-1)^2}\). At \(x=0\): \(0=\frac\pi2-\frac4\pi\sum\frac1{(2k-1)^2}\), so \(\sum\frac1{(2k-1)^2}=\frac{\pi^2}8\). (Consistency: \(\sum\frac1{n^2}=\sum_{odd}+\frac14\sum\frac1{n^2}\Rightarrow\sum\frac1{n^2}=\frac43\cdot\frac{\pi^2}8=\frac{\pi^2}6\).) Parseval gives \(\sum\frac1{(2k-1)^4}=\frac{\pi^4}{96}\).</p></details></div>
+
+<div class="ex"><p><b>Example 20.</b> Square wave: \(f(x)=-1\) on \((-\pi,0)\), \(+1\) on \((0,\pi)\). Expand and discuss convergence at \(0\); deduce \(\frac\pi4\).</p>
+<details><summary>Solution</summary><p>Odd: \(b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-(-1)^n)}{n\pi}=\frac4{n\pi}\) (odd \(n\)), 0 (even). \(f\sim\frac4\pi\sum_{k\ge1}\frac{\sin(2k-1)x}{2k-1}\). At \(x=0\) (a jump) the series sums to \(0=\frac{f(0^+)+f(0^-)}2\). At \(x=\frac\pi2\): \(1=\frac4\pi\big(1-\frac13+\frac15-\cdots\big)\). Parseval: \(\frac1\pi\int f^2=2=\sum b_n^2=\frac{16}{\pi^2}\sum\frac1{(2k-1)^2}=\frac{16}{\pi^2}\cdot\frac{\pi^2}8=2\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 21.</b> Expand \(f(x)=0\) on \((-\pi,0)\), \(f(x)=x\) on \((0,\pi)\). Find the sum of the series at \(x=0\) and \(x=\pi\), and deduce \(\sum\frac1{(2k-1)^2}\).</p>
+<details><summary>Solution</summary><p>\(a_0=\frac1\pi\int_0^\pi x\,dx=\frac\pi2\). \(a_n=\frac1\pi\int_0^\pi x\cos nx\,dx=\frac1\pi\Big[\frac{x\sin nx}n+\frac{\cos nx}{n^2}\Big]_0^\pi=\frac{(-1)^n-1}{\pi n^2}\). \(b_n=\frac1\pi\int_0^\pi x\sin nx\,dx=\frac1\pi\Big[-\frac{x\cos nx}n+\frac{\sin nx}{n^2}\Big]_0^\pi=\frac{(-1)^{n+1}}n\). So \(f\sim\frac\pi4+\sum\Big[\frac{(-1)^n-1}{\pi n^2}\cos nx+\frac{(-1)^{n+1}}n\sin nx\Big]\). At \(x=0\) (where \(f\) is continuous, \(f(0^\pm)=0\)): sum \(=0\): \(\frac\pi4-\frac2\pi\sum\frac1{(2k-1)^2}=0\Rightarrow\sum=\frac{\pi^2}8\). At \(x=\pi\): periodic extension has a jump (\(f(\pi^-)=\pi\), \(f(-\pi^+)=0\)), sum \(=\frac\pi2\): check \(\frac\pi4+\frac2\pi\cdot\frac{\pi^2}8=\frac\pi2\). \(\checkmark\)</p></details></div>
+
+<div class="ex"><p><b>Example 22.</b> Expand \(f(x)=e^x\) on \((-\pi,\pi)\) and deduce \(\sum_{n\ge1}\frac{(-1)^n}{n^2+1}\).</p>
+<details><summary>Solution</summary><p>\(a_n=\frac1\pi\int_{-\pi}^\pi e^x\cos nx\,dx=\frac1\pi\Big[\frac{e^x(\cos nx+n\sin nx)}{1+n^2}\Big]_{-\pi}^\pi=\frac{2\sinh\pi}\pi\frac{(-1)^n}{1+n^2}\) (\(n\ge0\)); \(b_n=\frac1\pi\Big[\frac{e^x(\sin nx-n\cos nx)}{1+n^2}\Big]_{-\pi}^\pi=-\frac{2\sinh\pi}\pi\frac{n(-1)^n}{1+n^2}\). So \(e^x=\frac{\sinh\pi}\pi\Big[1+2\sum_{n\ge1}\frac{(-1)^n}{1+n^2}(\cos nx-n\sin nx)\Big]\) for \(-\pi<x<\pi\). At \(x=0\): \(1=\frac{\sinh\pi}\pi\big[1+2\sum\frac{(-1)^n}{1+n^2}\big]\), hence \(\sum_{n\ge1}\frac{(-1)^n}{n^2+1}=\frac12\big(\frac\pi{\sinh\pi}-1\big)\approx-0.3640\). At \(x=\pm\pi\) the sum is \(\cosh\pi\) (mean of \(e^\pi,e^{-\pi}\)); this gives \(\sum\frac1{n^2+1}=\frac12\big(\pi\coth\pi-1\big)\).</p></details></div>
+
+<div class="ex"><p><b>Example 23.</b> (i) With period \(2L\), \(L=1\), expand \(f(x)=x\) on \((-1,1)\). (ii) Expand \(f(x)=x\) on \((0,\pi)\) in a half-range sine series and in a half-range cosine series.</p>
+<details><summary>Solution</summary><p>\(L=1\): \(b_n=\int_{-1}^1x\sin n\pi x\,dx=2\Big[-\frac{x\cos n\pi x}{n\pi}+\frac{\sin n\pi x}{n^2\pi^2}\Big]_0^1=\frac{2(-1)^{n+1}}{n\pi}\): \(x=\frac2\pi\sum\frac{(-1)^{n+1}}n\sin n\pi x\), \(|x|<1\). Half-range on \((0,\pi)\): sine series (odd extension) \(x=2\sum\frac{(-1)^{n+1}}n\sin nx\) (Example 17), valid on \((0,\pi)\); cosine series (even extension \(|x|\)): \(x=\frac\pi2-\frac4\pi\sum\frac{\cos(2k-1)x}{(2k-1)^2}\) valid on \([0,\pi]\) (Example 19). The cosine series converges faster (terms \(O(n^{-2})\)) because the even extension is continuous.</p></details></div>
+
+<div class="ex"><p><b>Example 24.</b> By integrating the series of Example 17 term-by-term, obtain the series of \(x^2\).</p>
+<details><summary>Solution</summary><p>Integrating \(x=2\sum\frac{(-1)^{n+1}}n\sin nt\) from 0 to \(x\) (termwise integration of a Fourier series is always legitimate): \(\frac{x^2}2=2\sum\frac{(-1)^{n+1}}{n^2}(1-\cos nx)\). So \(x^2=4\sum\frac{(-1)^{n+1}}{n^2}-4\sum\frac{(-1)^{n+1}}{n^2}\cos nx=\frac{\pi^2}3+4\sum\frac{(-1)^n}{n^2}\cos nx\), using \(\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}\). This matches Example 18. (Termwise <i>differentiation</i> is not allowed in general: differentiating gives \(2\sum(-1)^{n+1}\cos nx\), which diverges.)</p></details></div>
+
+<h2>9. Common Mistakes and Tricks</h2>
+<ul>
+<li>Pointwise limit first; then compute \(\sup|f_n-f|\) (find critical points of \(f_n-f\)) or exhibit \(x_n\) with \(|f_n(x_n)-f(x_n)|\not\to0\). Uniform convergence depends on the <b>set</b>: \(x^n\) is uniform on \([0,a]\) but not on \([0,1)\).</li>
+<li>Uniform convergence of \(f_n\) does not give convergence of \(f_n'\); the correct hypothesis is uniform convergence of \(f_n'\).</li>
+<li>Interchange of limit and integral can fail without uniformity (\(nxe^{-nx^2}\), \(nx(1-x^2)^n\)), but uniformity is sufficient, not necessary.</li>
+<li>Radius of convergence: use the ratio/root test on coefficients; for gaps like \(x^{2n}\) substitute \(y=x^2\). End points need a separate test (Chapter 08). Radius for the centre \(c\ne0\): interval is \((c-R,c+R)\).</li>
+<li>Abel's theorem requires convergence of \(\sum a_n\) at the end point; it does not say the converse.</li>
+<li>Fourier coefficients: \(a_0\) uses \(\frac1\pi\int f\) and the constant term is \(\frac{a_0}2\). Odd/even symmetry halves the work. Always state the value of the series at jump points (mean) and at \(\pm\pi\).</li>
+<li>For deductions of numerical series, choose \(x\) where \(\cos nx\) or \(\sin nx\) become \(\pm1\) or 0 (\(x=0,\frac\pi2,\pi\)), or use Parseval.</li>
+<li>Do not differentiate a Fourier series termwise unless \(f\) is continuous, periodic and \(f'\) is piecewise smooth; integrating is always safe.</li>
+</ul>
+
+<h2>10. Formula / Summary Sheet</h2>
+<div class="box"><ul>
+<li>Uniform: \(\sup_E|f_n-f|\to0\). M-test: \(|u_n|\le M_n,\ \sum M_n<\infty\Rightarrow\) uniform and absolute. Cauchy criterion uniform in \(x\).</li>
+<li>Uniform limit: preserves continuity; allows \(\int\lim=\lim\int\); \(f_n'\to g\) uniformly (and \(f_n(x_0)\) converges) \(\Rightarrow f'=g\). Dini: monotone + compact + continuous limit \(\Rightarrow\) uniform.</li>
+<li>\(R=\dfrac1{\limsup|a_n|^{1/n}}=\lim\Big|\dfrac{a_n}{a_{n+1}}\Big|\). Uniform on \([-r,r]\), \(r<R\); termwise \(\frac d{dx},\int\) keep \(R\); \(a_n=\frac{f^{(n)}(0)}{n!}\). Abel: \(\lim_{x\to R^-}\) equals the sum if the series converges at \(R\).</li>
+<li>\(\frac1{1-x}=\sum x^n,\ \ln(1+x)=\sum\frac{(-1)^{n-1}x^n}n,\ \arctan x=\sum\frac{(-1)^nx^{2n+1}}{2n+1},\ e^x=\sum\frac{x^n}{n!},\ \sum nx^n=\frac x{(1-x)^2}\).</li>
+<li>\(a_n=\frac1\pi\int_{-\pi}^\pi f\cos nx,\ b_n=\frac1\pi\int_{-\pi}^\pi f\sin nx\); even: cosine series, odd: sine series. Period \(2L\): replace \(nx\) by \(\frac{n\pi x}L\), \(\frac1\pi\to\frac1L\).</li>
+<li>Dirichlet: converges to \(\frac{f(x^+)+f(x^-)}2\). Parseval: \(\frac{a_0^2}2+\sum(a_n^2+b_n^2)=\frac1\pi\int f^2\).</li>
+<li>Standard sums: \(\sum\frac1{n^2}=\frac{\pi^2}6\), \(\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}\), \(\sum\frac1{(2k-1)^2}=\frac{\pi^2}8\), \(\sum\frac1{n^4}=\frac{\pi^4}{90}\), \(1-\frac13+\frac15-\cdots=\frac\pi4\).</li>
+</ul></div>
+
+<h2>11. Practice Problems (with answers)</h2>
+<div class="ex"><p><b>P1.</b> Discuss uniform convergence of \(f_n(x)=\sin\frac xn\) on \([0,A]\) and on \(\mathbb R\).</p><details><summary>Answer</summary><p>Limit 0. On \([0,A]\): \(|f_n|\le\frac An\to0\): uniform. On \(\mathbb R\): \(x_n=\frac{n\pi}2\) gives \(f_n=1\): not uniform.</p></details></div>
+<div class="ex"><p><b>P2.</b> \(f_n(x)=e^{-nx}\) on \([0,\infty)\) and on \([a,\infty)\), \(a>0\).</p><details><summary>Answer</summary><p>Limit \(0\) for \(x>0\), \(1\) at \(0\). Not uniform on \([0,\infty)\) (discontinuous limit). On \([a,\infty)\): \(\sup=e^{-na}\to0\): uniform.</p></details></div>
+<div class="ex"><p><b>P3.</b> Show \(f_n(x)=x^n(1-x)\) converges uniformly on \([0,1]\).</p><details><summary>Answer</summary><p>Max at \(x=\frac n{n+1}\): \(\big(\frac n{n+1}\big)^n\frac1{n+1}\le\frac1{n+1}\to0\).</p></details></div>
+<div class="ex"><p><b>P4.</b> Is \(\sum_{n\ge0}x^n(1-x)\) uniformly convergent on \([0,1]\)? Find its sum.</p><details><summary>Answer</summary><p>Partial sums \(1-x^{n+1}\to1\) for \(x<1\), \(0\) at \(x=1\). Discontinuous limit: not uniform. (Compare P3: the terms tend to 0 uniformly, yet the series does not converge uniformly.)</p></details></div>
+<div class="ex"><p><b>P5.</b> Show \(\sum\frac1{n^2+x^2}\) converges uniformly on \(\mathbb R\) and its sum is continuous.</p><details><summary>Answer</summary><p>\(\frac1{n^2+x^2}\le\frac1{n^2}\); M-test; Theorem 3.</p></details></div>
+<div class="ex"><p><b>P6.</b> Find \(R\) for \(\sum\big(\frac{n+1}{2n+3}\big)^nx^n\) and \(\sum\frac{n^2}{3^n}(x+1)^n\).</p><details><summary>Answer</summary><p>First: root \(\to\frac12\), \(R=2\) (end points: terms \(\big(\frac{2(n+1)}{2n+3}\big)^n=\big(1-\frac1{2n+3}\big)^n\to e^{-1/2}\ne0\): diverge); second \(R=3\) about \(-1\): \((-4,2)\) (terms \(n^2(\pm1)^n\) do not tend to 0 at the ends).</p></details></div>
+<div class="ex"><p><b>P7.</b> Sum \(\sum_{n\ge1}\frac{x^n}{n(n+1)}\) for \(|x|<1\); deduce \(\sum\frac1{n(n+1)}\) via Abel.</p><details><summary>Answer</summary><p>\(\sum\frac{x^n}n-\sum\frac{x^n}{n+1}=-\ln(1-x)-\frac1x[-\ln(1-x)-x]=1+\frac{1-x}x\ln(1-x)\) (\(x\ne0\)). As \(x\to1^-\): \(\to1\) (since \((1-x)\ln(1-x)\to0\)); Abel gives \(\sum\frac1{n(n+1)}=1\).</p></details></div>
+<div class="ex"><p><b>P8.</b> Sum \(\sum_{n\ge1}n(n+1)x^n\) and evaluate at \(x=\frac13\).</p><details><summary>Answer</summary><p>\(\frac{2x}{(1-x)^3}\); at \(\frac13\): \(\frac{2/3}{8/27}=\frac{9}4\).</p></details></div>
+<div class="ex"><p><b>P9.</b> Expand \(f(x)=\pi-|x|\) in \((-\pi,\pi)\).</p><details><summary>Answer</summary><p>\(\frac\pi2+\frac4\pi\sum\frac{\cos(2k-1)x}{(2k-1)^2}\) (from Example 19).</p></details></div>
+<div class="ex"><p><b>P10.</b> Expand \(|\sin x|\) in \((-\pi,\pi)\) and deduce \(\sum\frac1{4k^2-1}\).</p><details><summary>Answer</summary><p>\(a_0=\frac4\pi\), \(a_{2k}=-\frac4{\pi(4k^2-1)}\), others 0: \(|\sin x|=\frac2\pi-\frac4\pi\sum\frac{\cos2kx}{4k^2-1}\). At \(x=0\): \(\sum\frac1{4k^2-1}=\frac12\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Half-range sine series of \(f=1\) on \((0,\pi)\).</p><details><summary>Answer</summary><p>\(b_n=\frac2\pi\int_0^\pi\sin nx=\frac{2(1-(-1)^n)}{n\pi}\): \(1=\frac4\pi\sum\frac{\sin(2k-1)x}{2k-1}\) on \((0,\pi)\).</p></details></div>
+<div class="ex"><p><b>P12.</b> Use Parseval on Example 19 to find \(\sum\frac1{(2k-1)^4}\).</p><details><summary>Answer</summary><p>\(\frac1\pi\int x^2=\frac{2\pi^2}3=\frac{\pi^2}2+\frac{16}{\pi^2}S\Rightarrow S=\frac{\pi^4}{96}\).</p></details></div>
+<div class="ex"><p><b>P13.</b> If \(f_n\to f\) uniformly and each \(f_n\) is bounded, show \(f\) is bounded and \(\{f_n\}\) is uniformly bounded.</p><details><summary>Answer</summary><p>Take \(N\) with \(|f_n-f|<1\) for \(n\ge N\). Then \(|f|\le|f_N|+1\), and for \(n\ge N\), \(|f_n|\le|f|+1\le|f_N|+2\); include the finitely many \(f_1,\dots,f_{N-1}\).</p></details></div>
+<div class="ex"><p><b>P14.</b> Prove \(\sum\frac{x^n}{n^2}\) has a continuous sum on \([-1,1]\) and find \(R\).</p><details><summary>Answer</summary><p>\(R=1\); at \(|x|=1\) terms \(\frac1{n^2}\): M-test with \(M_n=\frac1{n^2}\) gives uniform convergence on all of \([-1,1]\), hence continuity.</p></details></div>
+<div class="ex"><p><b>P15.</b> Evaluate \(\lim\int_0^1\frac{nx}{1+n^2x^2}dx\) and compare with \(\int_0^1\lim\).</p><details><summary>Answer</summary><p>\(\int=\frac1{2n}\ln(1+n^2)\to0\); the limit function is 0, so they agree even though the convergence is not uniform (Example 8): uniformity is sufficient, not necessary.</p></details></div>
+
+<h2>12. PYQ-style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> If \(f_n\to f\) uniformly on \(E\) and each \(f_n\) is continuous, prove that \(f\) is continuous. Show by an example that the converse is false. (8 marks)</p><details><summary>Solution</summary><p>Theorem 3 (the \(\frac\varepsilon3\) proof). Converse false: \(f_n(x)=nxe^{-nx^2}\to0\) on \([0,1]\), limit continuous, but \(\sup f_n\to\infty\) (Example 3).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Test the uniform convergence of (a) \(f_n(x)=\frac{nx}{1+n^2x^2}\) on \([0,1]\), (b) \(\sum\frac{x}{n(1+nx^2)}\) on \(\mathbb R\), (c) \(\sum\frac{(-1)^n}{n+x^2}\) on \(\mathbb R\). (12 marks)</p><details><summary>Solution</summary><p>(a) Not uniform: \(f_n(\frac1n)=\frac12\not\to0\) (Example 8). (b) Uniform: \(|u_n|\le\frac1{2n^{3/2}}\) (Example 9). (c) Alternating with \(\frac1{n+x^2}\downarrow0\) for each \(x\); Leibniz remainder: \(|R_n(x)|\le\frac1{n+1+x^2}\le\frac1{n+1}\to0\) uniformly in \(x\): uniformly convergent on \(\mathbb R\) (though not absolutely convergent).</p></details></div>
+<div class="ex"><p><b>Q3.</b> State and prove the theorem on term-by-term differentiation of a sequence of functions. Apply to prove that a power series can be differentiated termwise inside its interval of convergence. (12 marks)</p><details><summary>Solution</summary><p>Theorem 5; Theorem 8(c): derived series has the same radius since \(n^{1/n}\to1\), converges uniformly on \([-r,r]\), and the partial sums are polynomials with \(S_N(0)\) convergent; hence \(f'=\sum na_nx^{n-1}\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Find the radius and the interval of convergence of \(\sum\frac{n!}{n^n}x^n\) and of \(\sum\frac{(x-1)^n}{n2^n}\); find the sum of the second one. (10 marks)</p><details><summary>Solution</summary><p>First: \(R=e\), interval \((-e,e)\) (Example 11b). Second: \(\sum\frac{y^n}n=-\ln(1-y)\) with \(y=\frac{x-1}2\), \(|y|<1\) i.e. \(-1<x<3\); at \(x=3\) (\(y=1\)) diverges; at \(x=-1\) (\(y=-1\)) converges conditionally. Interval \([-1,3)\), sum \(-\ln\frac{3-x}2=\ln\frac2{3-x}\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> Obtain the Fourier series of \(f(x)=x^2\) in \((-\pi,\pi)\) and deduce \(\sum\frac1{n^2}=\frac{\pi^2}6\) and \(\sum\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}\). (15 marks)</p><details><summary>Solution</summary><p>Example 18: \(x^2=\frac{\pi^2}3+4\sum\frac{(-1)^n\cos nx}{n^2}\); put \(x=\pi\), \(x=0\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Expand \(f(x)=\begin{cases}0&-\pi<x<0\\x&0<x<\pi\end{cases}\) in a Fourier series, state the sum at \(x=0,\pm\pi\) and deduce \(\sum\frac1{(2k-1)^2}=\frac{\pi^2}8\). (15 marks)</p><details><summary>Solution</summary><p>Example 21: \(\frac\pi4+\sum\big[\frac{(-1)^n-1}{\pi n^2}\cos nx+\frac{(-1)^{n+1}}n\sin nx\big]\). Sum at \(0\): \(0\); at \(\pm\pi\): \(\frac\pi2\). Deduction from \(x=0\).</p></details></div>
+<div class="ex"><p><b>Q7.</b> State and prove Bessel's inequality. Deduce that \(a_n,b_n\to0\) and, using the Fourier series of \(x\) on \((-\pi,\pi)\) with Parseval's identity, find \(\sum\frac1{n^2}\). (12 marks)</p><details><summary>Solution</summary><p>Theorem 12. Parseval for \(f(x)=x\): \(\frac1\pi\int_{-\pi}^\pi x^2dx=\frac{2\pi^2}3=\sum b_n^2=4\sum\frac1{n^2}\), so \(\sum\frac1{n^2}=\frac{\pi^2}6\).</p></details></div>
+<div class="ex"><p><b>Q8.</b> State and prove Abel's theorem on power series. Hence show \(\ln2=1-\frac12+\frac13-\cdots\) and \(\sum_{n\ge1}\frac1{n(n+1)}=1\) from the power series. (12 marks)</p><details><summary>Solution</summary><p>Theorem 9. \(\ln(1+x)=\sum\frac{(-1)^{n-1}x^n}n\) for \(|x|<1\) (integrate \(\frac1{1+t}\)); the series at \(x=1\) converges (Leibniz), so Abel gives \(\ln2\). The second: P7.</p></details></div>
+<div class="ex"><p><b>Q9.</b> Show that \(f_n(x)=nx(1-x^2)^n\) converges pointwise to a continuous function on \([0,1]\) but \(\int_0^1f_n\not\to\int_0^1f\). What does this say about uniform convergence? (8 marks)</p><details><summary>Solution</summary><p>Example 4: \(f=0\) but \(\int f_n=\frac n{2(n+1)}\to\frac12\). By Theorem 4, \(f_n\not\to f\) uniformly (despite continuity of the limit).</p></details></div>
+
+<hr>
+<p class="nav"><a href="10-riemann-stieltjes.html">&larr; Previous: 10. Riemann&ndash;Stieltjes</a> | <a href="index.html">Index</a> | <a href="12-several-variables-implicit-inverse.html">Next: 12. Several variables, implicit and inverse function theorems &rarr;</a></p>
+</body></html>

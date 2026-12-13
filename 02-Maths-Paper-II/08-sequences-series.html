@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08. Sequences and Series of Real Numbers</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper II index</a></p>
+<h1>08. Sequences, Cauchy Criterion, Series and Convergence Tests</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Convergence of sequences; algebra of limits; monotone convergence; subsequences; Bolzano&ndash;Weierstrass for sequences; \(\limsup,\liminf\); Cauchy sequences and the Cauchy criterion; infinite series; comparison, ratio, root, Raabe, integral, condensation tests; alternating series (Leibniz); absolute and conditional convergence; Abel/Dirichlet tests; rearrangement and Cauchy product.</p>
+<p><b>Prerequisites:</b> Chapter 07 (completeness, sup/inf, Archimedean property, Bolzano&ndash;Weierstrass for sets).</p>
+<p><b>UPSC question style:</b> (i) "Prove that a sequence is convergent iff it is Cauchy" (10 marks); (ii) test the convergence of a given series (3&ndash;4 series in one question, usually ratio/Raabe/comparison/Leibniz); (iii) show a recursively defined sequence converges and find its limit; (iv) true/false with reason: "a bounded sequence is convergent", "\(\sum a_n\) convergent &rArr; \(\sum a_n^2\) convergent"; (v) \(\limsup/\liminf\) of a given sequence.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>An infinite process is meaningful only if it has a limit. Decimal expansions, \(e\), \(\pi\), solutions of equations by iteration, sums of series, and integrals are all limits of sequences. We need (a) a precise definition, (b) criteria that decide convergence <i>without</i> knowing the limit in advance (monotone convergence, Cauchy criterion), and (c) practical tests for series.</p>
+
+<h2>2. Sequences: Definitions</h2>
+<div class="def">
+<p>A <b>sequence</b> is a function \(a:\mathbb N\to\mathbb R\), written \((a_n)\). It <b>converges</b> to \(L\), written \(a_n\to L\), if
+\[\forall\varepsilon>0\ \exists N\in\mathbb N:\ n\ge N\Rightarrow|a_n-L|<\varepsilon.\]
+It <b>diverges to \(+\infty\)</b> if \(\forall M\,\exists N:\ n\ge N\Rightarrow a_n>M\). A sequence that does not converge is <i>divergent</i> (including oscillating ones). \((a_n)\) is <b>bounded</b> if \(|a_n|\le M\) for all \(n\); <b>increasing</b> if \(a_n\le a_{n+1}\); <b>decreasing</b> similarly; <b>monotone</b> if either.</p>
+<p>A <b>subsequence</b> is \((a_{n_k})\) with \(n_1<n_2<\cdots\). A sequence is <b>Cauchy</b> if \(\forall\varepsilon>0\ \exists N:\ m,n\ge N\Rightarrow|a_m-a_n|<\varepsilon\).</p>
+</div>
+
+<h2>3. Basic Theorems on Limits</h2>
+<div class="thm"><p><b>Theorem 1.</b> (a) A limit is unique. (b) Every convergent sequence is bounded. (c) Every subsequence of a convergent sequence converges to the same limit.</p>
+<details><summary>Proof</summary>
+<p>(a) If \(a_n\to L\) and \(a_n\to L'\), given \(\varepsilon\) choose \(N\) with both \(|a_n-L|,|a_n-L'|<\varepsilon/2\) for \(n\ge N\). Then \(|L-L'|<\varepsilon\) for every \(\varepsilon\), so \(L=L'\) (Chapter 07, Example 8).</p>
+<p>(b) Take \(\varepsilon=1\): for \(n\ge N\), \(|a_n|<|L|+1\). So \(|a_n|\le\max(|a_1|,\dots,|a_{N-1}|,|L|+1)\).</p>
+<p>(c) \(n_k\ge k\), so \(k\ge N\Rightarrow n_k\ge N\Rightarrow|a_{n_k}-L|<\varepsilon\). \(\square\)</p></details></div>
+<p>Consequences: a bounded sequence need not converge (\((-1)^n\)); two subsequences with different limits imply divergence; unbounded &rArr; divergent.</p>
+
+<div class="thm"><p><b>Theorem 2 (algebra of limits).</b> If \(a_n\to a\), \(b_n\to b\) then \(a_n+b_n\to a+b\), \(ca_n\to ca\), \(a_nb_n\to ab\), \(|a_n|\to|a|\), and if \(b\neq0\) (and \(b_n\ne0\)), \(a_n/b_n\to a/b\).</p>
+<details><summary>Proof</summary>
+<p><i>Sum.</i> \(|(a_n+b_n)-(a+b)|\le|a_n-a|+|b_n-b|<\varepsilon\) for \(n\ge\max(N_1,N_2)\) taking \(\varepsilon/2\) each.</p>
+<p><i>Product.</i> By Theorem 1, \(|b_n|\le B\). \(|a_nb_n-ab|\le|a_n-a||b_n|+|a||b_n-b|\le B|a_n-a|+|a||b_n-b|\), and each term can be made \(<\varepsilon/2\).</p>
+<p><i>Quotient.</i> Since \(b\ne0\), for large \(n\), \(|b_n|>|b|/2\) (take \(\varepsilon=|b|/2\)). Then \(\big|\frac1{b_n}-\frac1b\big|=\frac{|b-b_n|}{|b_n||b|}\le\frac{2}{|b|^2}|b_n-b|\to0\); combine with the product rule. The statement for \(|a_n|\) follows from \(\big||a_n|-|a|\big|\le|a_n-a|\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 3 (squeeze; order).</b> (a) If \(a_n\le b_n\le c_n\) and \(a_n,c_n\to L\) then \(b_n\to L\). (b) If \(a_n\to a\), \(b_n\to b\), \(a_n\le b_n\) for all large \(n\), then \(a\le b\). (Strict inequalities may become equalities in the limit.)</p>
+<details><summary>Proof</summary>
+<p>(a) \(L-\varepsilon<a_n\le b_n\le c_n<L+\varepsilon\) for large \(n\). (b) If \(a>b\), take \(\varepsilon=(a-b)/2\): eventually \(a_n>a-\varepsilon=b+\varepsilon>b_n\), contradiction. \(\square\)</p></details></div>
+
+<h2>4. Monotone Convergence and Bolzano&ndash;Weierstrass</h2>
+<div class="thm"><p><b>Theorem 4 (Monotone Convergence Theorem).</b> A bounded monotone sequence converges: an increasing sequence bounded above converges to \(\sup a_n\); a decreasing sequence bounded below converges to \(\inf a_n\). An unbounded increasing sequence diverges to \(+\infty\).</p>
+<details><summary>Proof</summary>
+<p>Let \(a_n\) increase, bounded above, \(s=\sup\{a_n\}\) (completeness). Given \(\varepsilon>0\) there is \(N\) with \(a_N>s-\varepsilon\). For \(n\ge N\): \(s-\varepsilon<a_N\le a_n\le s\), so \(|a_n-s|<\varepsilon\). The decreasing case follows by applying this to \(-a_n\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 5 (monotone subsequence).</b> Every sequence has a monotone subsequence.</p>
+<details><summary>Proof</summary>
+<p>Call \(m\) a <i>peak</i> if \(a_m\ge a_n\) for all \(n>m\). If there are infinitely many peaks \(m_1<m_2<\cdots\), then \(a_{m_1}\ge a_{m_2}\ge\cdots\): a decreasing subsequence. If finitely many, let \(n_1\) exceed all peaks. As \(n_1\) is not a peak, there is \(n_2>n_1\) with \(a_{n_2}>a_{n_1}\); \(n_2\) is not a peak either, so \(n_3>n_2\) with \(a_{n_3}>a_{n_2}\); etc. This gives an increasing subsequence. \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 6 (Bolzano&ndash;Weierstrass for sequences).</b> Every bounded sequence has a convergent subsequence.</p>
+<details><summary>Proof</summary><p>By Theorem 5 it has a monotone subsequence, which is bounded; by Theorem 4 it converges. \(\square\)</p></details></div>
+
+<h2>5. Cauchy Sequences and the Cauchy Criterion</h2>
+<div class="thm"><p><b>Theorem 7 (Cauchy general principle of convergence).</b> A sequence of real numbers converges iff it is Cauchy.</p>
+<details><summary>Proof</summary>
+<p>(&rArr;) If \(a_n\to L\), choose \(N\) with \(|a_n-L|<\varepsilon/2\) for \(n\ge N\). For \(m,n\ge N\): \(|a_m-a_n|\le|a_m-L|+|L-a_n|<\varepsilon\).</p>
+<p>(&lArr;) <i>Step 1: bounded.</i> With \(\varepsilon=1\) there is \(N\) such that \(|a_n-a_N|<1\) for \(n\ge N\); so the sequence is bounded.</p>
+<p><i>Step 2: a convergent subsequence.</i> By Theorem 6 some \(a_{n_k}\to L\).</p>
+<p><i>Step 3.</i> Given \(\varepsilon>0\), choose \(N\) with \(|a_m-a_n|<\varepsilon/2\) for \(m,n\ge N\), and choose \(k\) with \(n_k\ge N\) and \(|a_{n_k}-L|<\varepsilon/2\). For \(n\ge N\): \(|a_n-L|\le|a_n-a_{n_k}|+|a_{n_k}-L|<\varepsilon\). \(\square\)</p></details></div>
+<div class="note"><p>This is where completeness enters: in \(\mathbb Q\) the Cauchy sequence \(1,1.4,1.41,1.414,\dots\) does not converge. The Cauchy criterion lets us prove convergence without knowing the limit. <b>Warning:</b> \(|a_{n+1}-a_n|\to0\) is <i>not</i> sufficient: \(a_n=\sqrt n\) or \(H_n=1+\frac12+\cdots+\frac1n\) satisfy it but diverge.</p></div>
+
+<div class="thm"><p><b>Theorem 8 (contractive sequences).</b> If \(|a_{n+2}-a_{n+1}|\le c|a_{n+1}-a_n|\) for some \(0\le c<1\), then \((a_n)\) is Cauchy, hence convergent.</p>
+<details><summary>Proof</summary>
+<p>By induction \(|a_{n+1}-a_n|\le c^{n-1}|a_2-a_1|\). For \(m>n\): \(|a_m-a_n|\le\sum_{k=n}^{m-1}c^{k-1}|a_2-a_1|\le\frac{c^{n-1}}{1-c}|a_2-a_1|\to0\) as \(n\to\infty\). Hence Cauchy. \(\square\)</p></details></div>
+
+<h2>6. Limit Superior and Limit Inferior</h2>
+<div class="def"><p>For a bounded sequence put \(M_n=\sup\{a_k:k\ge n\}\) (decreasing) and \(m_n=\inf\{a_k:k\ge n\}\) (increasing). Then \(\limsup a_n=\lim M_n=\inf_nM_n\) and \(\liminf a_n=\lim m_n=\sup_nm_n\). (For unbounded sequences the values \(\pm\infty\) are allowed.)</p></div>
+<div class="thm"><p><b>Theorem 9.</b> (a) \(\liminf a_n\le\limsup a_n\). (b) \(\limsup a_n\) is the largest and \(\liminf\) the smallest subsequential limit. (c) \(a_n\to L\iff\limsup a_n=\liminf a_n=L\). (d) \(\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n\).</p>
+<details><summary>Proof</summary>
+<p>(a) \(m_n\le a_n\le M_n\) for all \(n\); let \(n\to\infty\). (b) Let \(\ell=\limsup a_n\). Since \(M_k=\sup_{j\ge k}a_j\), we can choose inductively \(n_k\ge k\), \(n_k>n_{k-1}\), with \(M_k-\frac1k<a_{n_k}\le M_k\); as \(M_k\to\ell\), \(a_{n_k}\to\ell\). Conversely if \(a_{n_k}\to t\), then \(a_{n_k}\le M_{n_k}\) and \(M_{n_k}\to\ell\), so \(t\le\ell\). (c) If \(\limsup=\liminf=L\), then \(m_n\le a_n\le M_n\) and squeeze. Conversely if \(a_n\to L\), \(L-\varepsilon<a_k<L+\varepsilon\) for \(k\ge N\) so \(m_n,M_n\in[L-\varepsilon,L+\varepsilon]\). (d) \(\sup_{k\ge n}(a_k+b_k)\le\sup_{k\ge n}a_k+\sup_{k\ge n}b_k\); let \(n\to\infty\). \(\square\)</p></details></div>
+<p><b>Example.</b> \(a_n=(-1)^n(1+\frac1n)\): subsequential limits are \(\pm1\); \(\limsup=1\), \(\liminf=-1\). For \(a_n=\sin\frac{n\pi}2\): \(\limsup=1\), \(\liminf=-1\). For \(a_n=(-1)^n+\frac{1}{n}\): limsup \(1\), liminf \(-1\).</p>
+
+<h2>7. Standard Limits (with proofs)</h2>
+<div class="thm"><p><b>Theorem 10.</b> (a) \(x^n\to0\) if \(|x|<1\); \(n^p x^n\to0\) for \(|x|<1\), all \(p\). (b) \(a^{1/n}\to1\) for \(a>0\). (c) \(n^{1/n}\to1\). (d) \((1+\tfrac1n)^n\) converges (to \(e\)) and is increasing, bounded by 3. (e) \(\frac{x^n}{n!}\to0\). (f) \(\frac1n\to0\) and \(\frac{1}{n^p}\to0\) for \(p>0\).</p>
+<details><summary>Proof</summary>
+<p>(a) For \(0<|x|<1\), \(|x|=\frac1{1+h}\), \(h>0\); Bernoulli \((1+h)^n\ge1+nh\), so \(|x|^n\le\frac1{1+nh}\to0\). For \(n^p|x|^n\): with \(k>p\), \((1+h)^n\ge\binom nk h^k\), and \(\binom nk\sim n^k/k!\), so \(n^p|x|^n\le\frac{n^p}{\binom nkh^k}\to0\).</p>
+<p>(b) If \(a>1\), write \(a^{1/n}=1+h_n\), \(h_n>0\): \(a=(1+h_n)^n\ge1+nh_n\), so \(0<h_n\le\frac{a-1}n\to0\). If \(a<1\), apply to \(1/a\) and invert.</p>
+<p>(c) \(n^{1/n}=1+h_n\), \(h_n\ge0\). For \(n\ge2\): \(n=(1+h_n)^n\ge\binom n2h_n^2=\frac{n(n-1)}2h_n^2\), so \(h_n^2\le\frac2{n-1}\to0\); thus \(h_n\to0\).</p>
+<p>(d) Let \(a_n=(1+\frac1n)^n\). By AM&ndash;GM applied to the \(n+1\) numbers \(1+\frac1n\) (\(n\) times) and \(1\): \(\sqrt[n+1]{(1+\frac1n)^n\cdot1}\le\frac{n(1+\frac1n)+1}{n+1}=1+\frac1{n+1}\), i.e. \(a_n\le a_{n+1}\). Bound: by the binomial theorem \(a_n=\sum_{k=0}^n\binom nk n^{-k}\le\sum_{k=0}^n\frac1{k!}\le1+1+\frac12+\frac14+\cdots<3\). By Theorem 4 it converges; the limit is called \(e\), and \(2\le e\le3\).</p>
+<p>(e) Choose integer \(M>2|x|\). For \(n>M\): \(\frac{|x|^n}{n!}\le\frac{|x|^M}{M!}\big(\frac{|x|}{M+1}\big)\cdots\le\frac{|x|^M}{M!}\big(\frac12\big)^{n-M}\to0\).</p>
+<p>(f) Archimedean property. \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 11 (Ces&agrave;ro, and ratio-to-root).</b> (a) If \(a_n\to L\) then \(\sigma_n=\frac{a_1+\cdots+a_n}n\to L\). (b) If \(a_n>0\) and \(a_{n+1}/a_n\to L\) then \(a_n^{1/n}\to L\). (c) If \(a_n>0\), \(a_n\to L\ge0\), then \((a_1\cdots a_n)^{1/n}\to L\).</p>
+<details><summary>Proof</summary>
+<p>(a) Given \(\varepsilon\), choose \(N\) with \(|a_n-L|<\varepsilon/2\) for \(n>N\). Then \(|\sigma_n-L|\le\frac{\sum_{k\le N}|a_k-L|}n+\frac{n-N}n\cdot\frac\varepsilon2\), and the first term \(\to0\); so \(<\varepsilon\) for large \(n\).</p>
+<p>(c) If \(L>0\): \(\ln a_n\to\ln L\), so by (a) \(\frac1n\sum\ln a_k\to\ln L\); exponentiate (continuity of \(\exp\)). If \(L=0\): AM&ndash;GM gives \(0<(a_1\cdots a_n)^{1/n}\le\frac{a_1+\cdots+a_n}n\to0\) by (a).</p>
+<p>(b) Put \(b_1=a_1\), \(b_n=a_n/a_{n-1}\ (n\ge2)\), so \(b_n\to L\) and \(a_n=b_1b_2\cdots b_n\). Then \(a_n^{1/n}=(b_1\cdots b_n)^{1/n}\to L\) by (c). \(\square\)</p></details></div>
+
+<h2>8. Worked Examples: Sequences</h2>
+<div class="ex"><p><b>Example 1.</b> Prove from the definition that \(\frac{3n+1}{n+2}\to3\).</p>
+<details><summary>Solution</summary><p>\(\big|\frac{3n+1}{n+2}-3\big|=\frac{5}{n+2}<\frac5n<\varepsilon\) once \(n>5/\varepsilon\). Take \(N>5/\varepsilon\).</p></details></div>
+
+<div class="ex"><p><b>Example 2.</b> Evaluate \(\lim\dfrac{3n^2+2n}{n^2+1}\), \(\lim(\sqrt{n^2+n}-n)\).</p>
+<details><summary>Solution</summary><p>First: divide by \(n^2\): \(\frac{3+2/n}{1+1/n^2}\to3\). Second: multiply by conjugate: \(\frac{n}{\sqrt{n^2+n}+n}=\frac1{\sqrt{1+1/n}+1}\to\frac12\).</p></details></div>
+
+<div class="ex"><p><b>Example 3.</b> Find \(\lim\Big(\dfrac1{\sqrt{n^2+1}}+\dfrac1{\sqrt{n^2+2}}+\cdots+\dfrac1{\sqrt{n^2+n}}\Big)\).</p>
+<details><summary>Solution</summary><p>Each of the \(n\) terms lies between \(\frac1{\sqrt{n^2+n}}\) and \(\frac1{\sqrt{n^2+1}}\). So the sum lies between \(\frac n{\sqrt{n^2+n}}=\frac1{\sqrt{1+1/n}}\) and \(\frac n{\sqrt{n^2+1}}=\frac1{\sqrt{1+1/n^2}}\). Both \(\to1\); by squeeze the limit is \(1\).</p></details></div>
+
+<div class="ex"><p><b>Example 4.</b> \(x_1=\sqrt2,\ x_{n+1}=\sqrt{2+x_n}\). Show convergence; find the limit.</p>
+<details><summary>Solution</summary><p>Claim \(x_n<2\): \(x_1<2\); if \(x_n<2\) then \(x_{n+1}<\sqrt4=2\). Increasing: \(x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)>0\), so \(x_{n+1}>x_n\). By MCT, \(x_n\to L\le2\). Passing to the limit in \(x_{n+1}^2=2+x_n\): \(L^2=L+2\), \((L-2)(L+1)=0\), and \(L>0\) gives \(L=2\).</p></details></div>
+
+<div class="ex"><p><b>Example 5.</b> \(a_1=1,\ a_{n+1}=\frac12\big(a_n+\frac2{a_n}\big)\). Show \(a_n\to\sqrt2\).</p>
+<details><summary>Solution</summary><p>All \(a_n>0\). By AM&ndash;GM, \(a_{n+1}\ge\sqrt{a_n\cdot2/a_n}=\sqrt2\) for \(n\ge1\). Then \(a_{n+1}-a_n=\frac{2-a_n^2}{2a_n}\le0\) for \(n\ge2\) (since \(a_n\ge\sqrt2\)): decreasing from \(n=2\), bounded below by \(\sqrt2\). So \(a_n\to L\ge\sqrt2\) with \(L=\frac12(L+2/L)\), \(L^2=2\), \(L=\sqrt2\). (Terms: 1, 1.5, 1.41667, 1.414216, ...)</p></details></div>
+
+<div class="ex"><p><b>Example 6.</b> \(a_1=\tfrac12\), \(a_{n+1}=\tfrac{1}{3-a_n}\). Show the sequence converges and find the limit.</p>
+<details><summary>Solution</summary><p>Fixed points: \(L(3-L)=1\Rightarrow L^2-3L+1=0\), \(L=\frac{3\pm\sqrt5}2\). Let \(\ell=\frac{3-\sqrt5}2\approx0.382\). Compute: \(a_2=0.4,\ a_3=0.3846,\ a_4=0.3824\): decreasing. Show: if \(a_n\in[\ell,\frac12]\), then \(a_{n+1}=\frac1{3-a_n}\) is an increasing function of \(a_n\), so \(a_{n+1}\in[\ell,\,0.4]\subset[\ell,\frac12]\); and \(a_{n+1}-a_n=\frac{1-3a_n+a_n^2}{3-a_n}<0\) when \(a_n\in(\ell,\frac12]\) (the quadratic is negative between its roots \(\ell\approx0.382\) and \(2.618\)). Thus decreasing and bounded below by \(\ell\): converges to a fixed point in \([\ell,\frac12]\), namely \(\ell=\frac{3-\sqrt5}2\).</p></details></div>
+
+<div class="ex"><p><b>Example 7.</b> Show \(\big(1+\tfrac1n\big)^{n}\to e\) implies \(\big(\frac{n!}{n^n}\big)^{1/n}\to\frac1e\).</p>
+<details><summary>Solution</summary><p>Let \(a_n=n!/n^n>0\). \(\frac{a_{n+1}}{a_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\Big(\frac n{n+1}\Big)^n=\frac1{(1+1/n)^n}\to\frac1e\). By Theorem 11(b), \(a_n^{1/n}\to1/e\).</p></details></div>
+
+<div class="ex"><p><b>Example 8.</b> Prove \(a_n=1+\frac12+\cdots+\frac1n\) is not Cauchy; and \(b_n=\sum_{k=1}^n\frac1{k^2}\) is Cauchy.</p>
+<details><summary>Solution</summary><p>\(a_{2n}-a_n=\sum_{k=n+1}^{2n}\frac1k\ge n\cdot\frac1{2n}=\frac12\), so \(\varepsilon=\frac12\) fails for every \(N\) (take \(m=2n\), \(n\ge N\)). For \(b_n\): \(0<b_m-b_n=\sum_{k=n+1}^m\frac1{k^2}<\sum_{k=n+1}^m\big(\frac1{k-1}-\frac1k\big)=\frac1n-\frac1m<\frac1n<\varepsilon\) for \(n>1/\varepsilon\). So Cauchy and convergent.</p></details></div>
+
+<div class="ex"><p><b>Example 9.</b> Find \(\limsup\) and \(\liminf\) of \(a_n=\big(1+\frac1n\big)\cos\frac{n\pi}{2}\).</p>
+<details><summary>Solution</summary><p>\(\cos\frac{n\pi}2\) is \(0,-1,0,1\) for \(n\equiv1,2,3,0\pmod4\). Subsequence \(n=4k\): \(1+\frac1{4k}\to1\); \(n=4k+2\): \(-(1+\frac1{4k+2})\to-1\); others 0. Subsequential limits \(\{-1,0,1\}\). \(\limsup=1\), \(\liminf=-1\).</p></details></div>
+
+<div class="ex"><p><b>Example 10.</b> If \(a_n\to L\), prove \(\frac{a_1+2a_2+\cdots+na_n}{n^2}\to\frac L2\).</p>
+<details><summary>Solution</summary><p>Stolz&ndash;Ces&agrave;ro with denominator \(n^2\) increasing to \(\infty\): ratio of differences \(\frac{na_n}{n^2-(n-1)^2}=\frac{na_n}{2n-1}\to\frac L2\). (Direct proof: write \(a_n=L+\delta_n\), \(\delta_n\to0\); \(\sum k=\frac{n(n+1)}2\), so the expression equals \(\frac L2(1+\frac1n)+\frac{\sum k\delta_k}{n^2}\), and \(\frac{\sum k\delta_k}{n^2}\to0\) by the Ces&agrave;ro argument.)</p></details></div>
+
+<h2>9. Infinite Series: Basic Facts</h2>
+<div class="def"><p>For a sequence \((a_n)\), the <b>series</b> \(\sum a_n\) has partial sums \(s_n=a_1+\cdots+a_n\). It <b>converges</b> to \(s\) if \(s_n\to s\). It is <b>absolutely convergent</b> if \(\sum|a_n|\) converges, and <b>conditionally convergent</b> if \(\sum a_n\) converges but \(\sum|a_n|\) diverges.</p></div>
+
+<div class="thm"><p><b>Theorem 12.</b> (a) (Cauchy criterion) \(\sum a_n\) converges iff \(\forall\varepsilon\,\exists N:\ n>m\ge N\Rightarrow|a_{m+1}+\cdots+a_n|<\varepsilon\). (b) (Necessary condition) If \(\sum a_n\) converges then \(a_n\to0\). (c) Absolute convergence implies convergence. (d) A series of non-negative terms converges iff its partial sums are bounded above.</p>
+<details><summary>Proof</summary>
+<p>(a) \(a_{m+1}+\cdots+a_n=s_n-s_m\); apply Theorem 7 to \((s_n)\). (b) Take \(n=m+1\) in (a): \(|a_{m+1}|<\varepsilon\). (c) \(|a_{m+1}+\cdots+a_n|\le|a_{m+1}|+\cdots+|a_n|\), which is \(<\varepsilon\) by (a) for \(\sum|a_n|\). (d) \((s_n)\) is increasing; use Theorem 4. \(\square\)</p></details></div>
+<p><b>Geometric series.</b> \(\sum_{n\ge0}r^n\) has \(s_n=\frac{1-r^{n+1}}{1-r}\); it converges to \(\frac1{1-r}\) iff \(|r|<1\) (for \(|r|\ge1\), \(r^n\not\to0\)). Convergence is unaffected by changing finitely many terms.</p>
+
+<h2>10. Tests for Series of Positive Terms</h2>
+<div class="thm"><p><b>Theorem 13 (comparison tests).</b> Let \(a_n,b_n\ge0\). (a) If \(a_n\le b_n\) for \(n\ge N\) and \(\sum b_n\) converges, then \(\sum a_n\) converges; if \(\sum a_n\) diverges, so does \(\sum b_n\). (b) (Limit form) If \(a_n/b_n\to c\) with \(0<c<\infty\), then \(\sum a_n\) and \(\sum b_n\) converge or diverge together. If \(c=0\) and \(\sum b_n\) converges, so does \(\sum a_n\).</p>
+<details><summary>Proof</summary>
+<p>(a) Partial sums of \(\sum a_n\) are bounded by those of \(\sum b_n\) (plus a constant for the first \(N\) terms); apply Theorem 12(d). (b) For large \(n\), \(\frac c2<\frac{a_n}{b_n}<\frac{3c}2\), so \(\frac c2b_n<a_n<\frac{3c}2b_n\); apply (a) both ways. If \(c=0\), \(a_n<b_n\) eventually. \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 14 (Cauchy condensation).</b> Let \(a_n\ge0\) be decreasing. Then \(\sum a_n\) converges iff \(\sum_{k\ge0}2^ka_{2^k}\) converges.</p>
+<details><summary>Proof</summary>
+<p>Let \(s_n=\sum_{j\le n}a_j\), \(t_k=\sum_{j\le k}2^ja_{2^j}\). For \(n<2^k\): grouping terms in blocks \(1;\,2,3;\,4..7;\dots\) and using monotonicity, \(s_n\le a_1+(a_2+a_3)+\cdots+(a_{2^k}+\cdots+a_{2^{k+1}-1})\le a_1+2a_2+\cdots+2^ka_{2^k}=t_k\). For \(n>2^k\): \(s_n\ge a_1+a_2+(a_3+a_4)+\cdots+(a_{2^{k-1}+1}+\cdots+a_{2^k})\ge\frac12a_1+a_2+2a_4+\cdots+2^{k-1}a_{2^k}=\frac12t_k\). So \((s_n)\) bounded iff \((t_k)\) bounded. \(\square\)</p></details></div>
+<p><b>p-series.</b> \(\sum\frac1{n^p}\): condensed series \(\sum2^k2^{-kp}=\sum(2^{1-p})^k\) is geometric, converging iff \(2^{1-p}<1\), i.e. \(p>1\). So \(\sum n^{-p}\) converges iff \(p>1\). Likewise \(\sum\frac1{n(\ln n)^p}\) converges iff \(p>1\) (condensed: \(\sum\frac1{(k\ln2)^p}\)).</p>
+
+<div class="thm"><p><b>Theorem 15 (integral test).</b> If \(f:[1,\infty)\to(0,\infty)\) is decreasing, \(\sum f(n)\) converges iff \(\int_1^\infty f\) converges.</p>
+<details><summary>Proof</summary>
+<p>For \(x\in[n,n+1]\), \(f(n+1)\le f(x)\le f(n)\), so \(f(n+1)\le\int_n^{n+1}f\le f(n)\). Summing: \(s_{N+1}-f(1)\le\int_1^{N+1}f\le s_N\). Thus the partial sums are bounded iff the integrals are bounded (both monotone). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 16 (Cauchy root test and d'Alembert ratio test).</b> Let \(a_n\ge0\). (a) If \(\limsup a_n^{1/n}=\alpha\): \(\alpha<1\Rightarrow\)converges; \(\alpha>1\Rightarrow\)diverges. (b) If \(a_n>0\) and \(a_{n+1}/a_n\to\rho\): \(\rho<1\Rightarrow\)converges; \(\rho>1\Rightarrow\)diverges. (Both inconclusive when the value is 1.) More generally, if \(a_{n+1}/a_n\le r<1\) for all large \(n\) the series converges.</p>
+<details><summary>Proof</summary>
+<p>(a) If \(\alpha<1\), choose \(r\) with \(\alpha<r<1\). Eventually \(a_n^{1/n}<r\) (else infinitely many terms \(\ge r\), forcing \(\limsup\ge r\)). So \(a_n<r^n\): compare with geometric. If \(\alpha>1\), infinitely many \(n\) have \(a_n^{1/n}>1\), i.e. \(a_n>1\); then \(a_n\not\to0\).</p>
+<p>(b) If \(\rho<1\), pick \(r\in(\rho,1)\): for \(n\ge N\), \(a_{n+1}<ra_n\), so \(a_{N+k}<r^ka_N\); compare with geometric. If \(\rho>1\), \(a_{n+1}>a_n\) eventually, so \(a_n\not\to0\). Inconclusive at 1: \(\sum\frac1n\) (diverges) and \(\sum\frac1{n^2}\) (converges) both have \(\rho=1\) and root-limit 1. \(\square\)</p></details></div>
+<p>The root test is stronger than the ratio test (if the ratio test works, so does the root test), because \(\liminf\frac{a_{n+1}}{a_n}\le\liminf a_n^{1/n}\le\limsup a_n^{1/n}\le\limsup\frac{a_{n+1}}{a_n}\).</p>
+
+<div class="thm"><p><b>Theorem 17 (Raabe's test).</b> Let \(a_n>0\) and \(\displaystyle\lim n\Big(\frac{a_n}{a_{n+1}}-1\Big)=l\). If \(l>1\), \(\sum a_n\) converges; if \(l<1\), it diverges. (\(l=1\): inconclusive.)</p>
+<details><summary>Proof</summary>
+<p>\(l>1\): choose \(1<q<p<l\). Eventually \(n(\frac{a_n}{a_{n+1}}-1)>p\), i.e. \(\frac{a_n}{a_{n+1}}>1+\frac pn\). Since \(n\big[(1+\frac1n)^q-1\big]\to q<p\), eventually \((1+\frac1n)^q<1+\frac pn\). Hence \(\frac{a_n}{a_{n+1}}>\big(\frac{n+1}n\big)^q\), i.e. \(n^qa_n>(n+1)^qa_{n+1}\): the sequence \(n^qa_n\) is eventually decreasing, hence bounded by some \(C\). So \(a_n\le C/n^q\) with \(q>1\); converges by comparison.</p>
+<p>\(l<1\): eventually \(n(\frac{a_n}{a_{n+1}}-1)<1\), i.e. \(\frac{a_n}{a_{n+1}}<\frac{n+1}n\), so \(na_n<(n+1)a_{n+1}\): \(na_n\) is increasing and \(a_n\ge\frac c n\) with \(c=Na_N>0\). Compare with \(\sum\frac1n\): diverges. \(\square\)</p></details></div>
+<div class="note"><p><b>When to use what.</b> Factorials/exponentials: ratio. \(n\)-th powers \((\ )^n\): root. Ratio \(\to1\) with rational-function-like ratio (products \(\frac{1\cdot3\cdots}{2\cdot4\cdots}\)): Raabe. Terms like \(\frac1{n^p}\), \(\sin\frac1n\), \(\sqrt{n+1}-\sqrt n\): limit comparison. Logarithms: condensation/integral test.</p></div>
+
+<h2>11. Alternating Series, Absolute and Conditional Convergence</h2>
+<div class="thm"><p><b>Theorem 18 (Leibniz).</b> If \(b_n\ge0\) is decreasing with \(b_n\to0\), then \(\sum(-1)^{n-1}b_n\) converges, and \(|s-s_n|\le b_{n+1}\) (the error is no more than the first neglected term, and has its sign).</p>
+<details><summary>Proof</summary>
+<p>\(s_{2n}=(b_1-b_2)+\cdots+(b_{2n-1}-b_{2n})\) is increasing; \(s_{2n}=b_1-(b_2-b_3)-\cdots-b_{2n}\le b_1\) is bounded. So \(s_{2n}\to s\). Then \(s_{2n+1}=s_{2n}+b_{2n+1}\to s+0=s\). Even and odd partial sums converge to the same limit, so \(s_n\to s\). Also \(s_{2n}\le s\le s_{2n+1}\), so \(0\le s-s_{2n}\le s_{2n+1}-s_{2n}=b_{2n+1}\), and \(0\le s_{2n+1}-s\le b_{2n+2}\). \(\square\)</p></details></div>
+
+<div class="thm"><p><b>Theorem 19 (Dirichlet's test; Abel's test).</b> (a) If the partial sums \(A_n=\sum_{k\le n}a_k\) are bounded, and \(b_n\ge0\) decreases to 0, then \(\sum a_nb_n\) converges. (b) (Abel) If \(\sum a_n\) converges and \((b_n)\) is monotone and bounded, then \(\sum a_nb_n\) converges.</p>
+<details><summary>Proof</summary>
+<p>(a) Let \(|A_n|\le K\). Abel's summation by parts: for \(m<n\), \(\sum_{k=m+1}^na_kb_k=A_nb_n-A_mb_{m+1}+\sum_{k=m+1}^{n-1}A_k(b_k-b_{k+1})\). Therefore \(\big|\sum_{k=m+1}^na_kb_k\big|\le Kb_n+Kb_{m+1}+K(b_{m+1}-b_n)=2Kb_{m+1}\), which is \(<\varepsilon\) for large \(m\) since \(b_m\to0\). Apply the Cauchy criterion.</p>
+<p>(b) \(b_n\to b\); write \(b_n=b+c_n\) with \(c_n\to0\) monotone. \(\sum a_nb\) converges, and \(\sum a_nc_n\) converges by (a) (partial sums of \(\sum a_n\) are bounded since it converges; if \(c_n\) is increasing use \(-c_n\)). \(\square\)</p></details></div>
+<p><b>Corollaries.</b> With \(a_n=(-1)^n\) we recover Leibniz. With \(a_n=\sin n\theta\) or \(\cos n\theta\) (\(\theta\ne2k\pi\)), partial sums are bounded (e.g. \(\big|\sum_{k\le n}\sin k\theta\big|\le\frac1{|\sin(\theta/2)|}\)), so \(\sum\frac{\sin n\theta}n\) and \(\sum\frac{\cos n\theta}n\) converge for \(\theta\ne2k\pi\).</p>
+
+<div class="thm"><p><b>Theorem 20 (rearrangements).</b> (a) (Dirichlet) Every rearrangement of an absolutely convergent series converges to the same sum. (b) (Riemann) If \(\sum a_n\) is conditionally convergent, then for every real \(\alpha\) (and \(\pm\infty\)) there is a rearrangement converging to \(\alpha\).</p>
+<details><summary>Proof of (a); idea of (b)</summary>
+<p>(a) Let \(\sum a_n=s\) with \(\sum|a_n|<\infty\) and \(\sum a_{\sigma(n)}\) a rearrangement. Given \(\varepsilon\) choose \(N\) with \(\sum_{n>N}|a_n|<\varepsilon\). Choose \(M\) so that \(\{1,\dots,N\}\subseteq\{\sigma(1),\dots,\sigma(M)\}\). For \(n\ge M\): the partial sum \(\sum_{k\le n}a_{\sigma(k)}\) contains \(a_1,\dots,a_N\) plus some terms with index \(>N\), so \(\big|\sum_{k\le n}a_{\sigma(k)}-s_N\big|\le\sum_{j>N}|a_j|<\varepsilon\) and \(|s-s_N|\le\varepsilon\). Hence the difference from \(s\) is \(<2\varepsilon\).</p>
+<p>(b) Conditional convergence forces \(\sum a_n^+=\sum a_n^-=\infty\) (positive/negative parts) while \(a_n\to0\). Add positive terms until the sum first exceeds \(\alpha\), then negative terms until it first drops below \(\alpha\), and so on; since terms \(\to0\), the oscillation about \(\alpha\) shrinks to 0. \(\square\)</p></details></div>
+<p><b>Illustration.</b> \(1-\frac12+\frac13-\cdots=\ln2\). The rearrangement \(1-\frac12-\frac14+\frac13-\frac16-\frac18+\cdots\) (one positive, two negative terms) sums to \(\frac12\ln2\), because each group equals \(\frac1{2k-1}-\frac1{4k-2}-\frac1{4k}=\frac1{4k-2}-\frac1{4k}=\frac12\big(\frac1{2k-1}-\frac1{2k}\big)\).</p>
+
+<div class="thm"><p><b>Theorem 21 (Cauchy product).</b> If \(\sum a_n=A\) and \(\sum b_n=B\) both converge absolutely (indices from 0), then \(\sum c_n\), \(c_n=\sum_{i=0}^na_ib_{n-i}\), converges (absolutely) to \(AB\). (Mertens: it suffices that one of them converges absolutely and the other converges.)</p>
+<details><summary>Proof</summary>
+<p>Let \(A_n,B_n,C_n\) be partial sums. \(A_nB_n-C_n=\sum a_ib_j\) over \(i,j\le n\), \(i+j>n\). Then \(i>n/2\) or \(j>n/2\), so \(|A_nB_n-C_n|\le\big(\sum_{i>n/2}|a_i|\big)\sum|b_j|+\sum|a_i|\big(\sum_{j>n/2}|b_j|\big)\to0\). Since \(A_nB_n\to AB\), \(C_n\to AB\). \(\square\)</p></details></div>
+<p>Example: \(\big(\sum_{n\ge0}x^n\big)^2=\sum(n+1)x^n=\frac1{(1-x)^2}\) for \(|x|<1\). The product of the conditionally convergent \(\sum\frac{(-1)^n}{\sqrt{n+1}}\) with itself <i>diverges</i>, showing absolute convergence cannot be dropped.</p>
+
+<h2>12. Worked Examples: Series</h2>
+<div class="ex"><p><b>Example 11.</b> Sum \(\sum_{n\ge1}\frac1{n(n+1)}\) and \(\sum_{n\ge1}\frac n{(n+1)!}\).</p>
+<details><summary>Solution</summary><p>\(\frac1{n(n+1)}=\frac1n-\frac1{n+1}\), so \(s_N=1-\frac1{N+1}\to1\). Next \(\frac n{(n+1)!}=\frac{(n+1)-1}{(n+1)!}=\frac1{n!}-\frac1{(n+1)!}\), so \(s_N=1-\frac1{(N+1)!}\to1\).</p></details></div>
+
+<div class="ex"><p><b>Example 12.</b> Test \(\sum\big(\sqrt{n+1}-\sqrt n\big)\frac1n\) and \(\sum\big(\sqrt{n^2+1}-n\big)\).</p>
+<details><summary>Solution</summary><p>\(\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}\), so the first term \(a_n\) satisfies \(a_n\cdot n^{3/2}=\frac{\sqrt n}{\sqrt{n+1}+\sqrt n}\to\frac12\). Limit comparison with \(\sum n^{-3/2}\) (converges): converges. For the second, \(b_n=\frac1{\sqrt{n^2+1}+n}\) and \(nb_n\to\frac12\); compare with \(\sum\frac1n\): diverges.</p></details></div>
+
+<div class="ex"><p><b>Example 13.</b> Test \(\sum\frac{n!}{n^n}\) and \(\sum\frac{n^n}{n!}\).</p>
+<details><summary>Solution</summary><p>\(\frac{a_{n+1}}{a_n}=\big(\frac n{n+1}\big)^n\to\frac1e<1\): first converges. For the second the ratio is \((1+\frac1n)^n\to e>1\): diverges (terms \(\to\infty\)).</p></details></div>
+
+<div class="ex"><p><b>Example 14.</b> Test \(\sum a_n\) with \(a_n=\frac{1\cdot3\cdots(2n-1)}{2\cdot4\cdots(2n)}\) and \(\sum a_n^3\).</p>
+<details><summary>Solution</summary><p>\(\frac{a_n}{a_{n+1}}=\frac{2n+2}{2n+1}\), ratio \(\to1\): ratio test fails. Raabe: \(n\big(\frac{2n+2}{2n+1}-1\big)=\frac n{2n+1}\to\frac12<1\): \(\sum a_n\) diverges. For \(a_n^3\): \(\frac{a_n^3}{a_{n+1}^3}=\big(1+\frac1{2n+1}\big)^3\), \(n\big[(1+\frac1{2n+1})^3-1\big]\to\frac32>1\): converges.</p></details></div>
+
+<div class="ex"><p><b>Example 15.</b> Test \(\sum\big(1+\frac1n\big)^{-n^2}\) and \(\sum(n^{1/n}-1)^n\).</p>
+<details><summary>Solution</summary><p>Root test: first \(a_n^{1/n}=(1+\frac1n)^{-n}\to\frac1e<1\): converges. Second \(a_n^{1/n}=n^{1/n}-1\to0<1\): converges.</p></details></div>
+
+<div class="ex"><p><b>Example 16.</b> Discuss \(\sum\frac1{n\ln n}\) and \(\sum\frac1{n(\ln n)^2}\) (\(n\ge2\)).</p>
+<details><summary>Solution</summary><p>Integral test: \(\int_2^\infty\frac{dx}{x\ln x}=[\ln\ln x]\to\infty\): diverges. \(\int_2^\infty\frac{dx}{x\ln^2x}=\frac1{\ln2}<\infty\): converges.</p></details></div>
+
+<div class="ex"><p><b>Example 17.</b> Test \(\sum_{n\ge2}\frac1{(\ln n)^{\ln n}}\).</p>
+<details><summary>Solution</summary><p>\((\ln n)^{\ln n}=e^{\ln n\cdot\ln\ln n}=n^{\ln\ln n}\). For \(n>e^{e^2}\) we have \(\ln\ln n>2\), so \(a_n<\frac1{n^2}\): converges by comparison.</p></details></div>
+
+<div class="ex"><p><b>Example 18.</b> Test \(\sum(n^{1/n}-1)\) and \(\sum(1-\cos\frac1n)\).</p>
+<details><summary>Solution</summary><p>\(n^{1/n}-1=e^{\ln n/n}-1\ge\frac{\ln n}n\ge\frac1n\) for \(n\ge3\): diverges. \(1-\cos\frac1n=2\sin^2\frac1{2n}\), and \(\frac{1-\cos(1/n)}{1/n^2}\to\frac12\): converges by limit comparison with \(\sum n^{-2}\).</p></details></div>
+
+<div class="ex"><p><b>Example 19.</b> Classify \(\sum\frac{(-1)^n}{n^p}\) for real \(p\).</p>
+<details><summary>Solution</summary><p>\(p\le0\): terms do not tend to 0, diverges. \(0<p\le1\): \(\frac1{n^p}\) decreases to 0, Leibniz gives convergence; \(\sum n^{-p}\) diverges: conditional. \(p>1\): absolute.</p></details></div>
+
+<div class="ex"><p><b>Example 20.</b> Find the exact set of \(x\) for which \(\sum\frac{x^n}n\) converges, with the type of convergence.</p>
+<details><summary>Solution</summary><p>Ratio: \(\big|\frac{x^{n+1}/(n+1)}{x^n/n}\big|=|x|\frac n{n+1}\to|x|\). So absolute for \(|x|<1\), divergence for \(|x|>1\). \(x=1\): harmonic, diverges. \(x=-1\): \(\sum\frac{(-1)^n}n\) converges conditionally (Leibniz). Exact set \([-1,1)\).</p></details></div>
+
+<div class="ex"><p><b>Example 21 (trap).</b> Does \(\sum\frac{(-1)^n}{\sqrt n+(-1)^n}\) (\(n\ge2\)) converge?</p>
+<details><summary>Solution</summary><p>Terms are alternating and \(\to0\), but not monotone, so Leibniz does not apply directly. Rationalise: \(\frac{(-1)^n}{\sqrt n+(-1)^n}=\frac{(-1)^n(\sqrt n-(-1)^n)}{n-1}=\frac{(-1)^n\sqrt n}{n-1}-\frac1{n-1}\). The first series converges (Leibniz: \(\frac{\sqrt x}{x-1}\) is decreasing for \(x>1\), tends to 0); \(\sum\frac1{n-1}\) diverges. Hence the sum of a convergent and a divergent series: it <b>diverges</b>.</p></details></div>
+
+<div class="ex"><p><b>Example 22.</b> Does \(\sum a_n\) convergent imply \(\sum a_n^2\) convergent? What if \(a_n\ge0\)?</p>
+<details><summary>Solution</summary><p>No: \(a_n=\frac{(-1)^n}{\sqrt n}\) converges but \(\sum a_n^2=\sum\frac1n\) diverges. If \(a_n\ge0\) (or \(\sum|a_n|<\infty\)): \(a_n\to0\), so \(a_n^2\le a_n\) eventually, comparison gives convergence.</p></details></div>
+
+<div class="ex"><p><b>Example 23.</b> If \(a_n>0\) and \(\sum a_n\) converges, show \(\sum\sqrt{a_na_{n+1}}\) converges; what about \(\sum\frac{\sqrt{a_n}}n\)?</p>
+<details><summary>Solution</summary><p>AM&ndash;GM: \(\sqrt{a_na_{n+1}}\le\frac{a_n+a_{n+1}}2\); compare. Second: Cauchy&ndash;Schwarz, \(\sum\frac{\sqrt{a_n}}n\le\big(\sum a_n\big)^{1/2}\big(\sum\frac1{n^2}\big)^{1/2}<\infty\) (for partial sums, hence converges).</p></details></div>
+
+<h2>13. Common Mistakes and Tricks</h2>
+<ul>
+<li>\(a_n\to0\) is necessary, <b>not</b> sufficient (\(\sum\frac1n\)). Always check it first for a quick divergence verdict.</li>
+<li>Ratio/root tests give no information when the limit is 1; use Raabe/comparison/integral test.</li>
+<li>The Leibniz test needs <b>monotone decrease</b> to 0; without it conclusions fail (Example 21).</li>
+<li>Comparison tests apply only to non-negative terms (or absolute values). Limit comparison with a constant \(c\in(0,\infty)\) only.</li>
+<li>Do not rearrange conditionally convergent series, and do not multiply them naively.</li>
+<li>A bounded sequence need not converge; a monotone <b>bounded</b> one does. A sequence with \(|a_{n+1}-a_n|\to0\) need not be Cauchy.</li>
+<li>For recursively defined sequences: (1) show boundedness by induction, (2) monotonicity by comparing \(a_{n+1}-a_n\), (3) pass to the limit in the recursion; solve for the limit and reject roots outside the bounds.</li>
+<li>Useful expansions for limit comparison: \(\sin\frac1n\sim\frac1n\), \(1-\cos\frac1n\sim\frac1{2n^2}\), \(\ln(1+\frac1n)\sim\frac1n\), \(\sqrt{n+1}-\sqrt n\sim\frac1{2\sqrt n}\).</li>
+</ul>
+
+<h2>14. Formula / Summary Sheet</h2>
+<div class="box"><ul>
+<li>\(a_n\to L\): \(\forall\varepsilon\exists N\ |a_n-L|<\varepsilon\). Convergent &rArr; bounded; bounded monotone &rArr; convergent; bounded &rArr; convergent subsequence.</li>
+<li>Cauchy criterion: convergent \(\iff\) Cauchy (uses completeness). Series: \(|a_{m+1}+\cdots+a_n|<\varepsilon\).</li>
+<li>Standard limits: \(n^{1/n}\to1\), \(a^{1/n}\to1\), \((1+\frac1n)^n\to e\), \(x^n/n!\to0\), \(n^px^n\to0\ (|x|<1)\), \((n!)^{1/n}/n\to1/e\).</li>
+<li>\(a_{n+1}/a_n\to L\Rightarrow a_n^{1/n}\to L\); Ces&agrave;ro: \(a_n\to L\Rightarrow\frac{a_1+\cdots+a_n}n\to L\).</li>
+<li>\(\sum n^{-p}\) conv iff \(p>1\); \(\sum\frac1{n(\ln n)^p}\) conv iff \(p>1\); \(\sum r^n\) conv iff \(|r|<1\).</li>
+<li>Ratio: \(\rho<1\) conv, \(>1\) div. Root: \(\limsup a_n^{1/n}\). Raabe: \(l=\lim n(\frac{a_n}{a_{n+1}}-1)\): \(>1\) conv, \(<1\) div.</li>
+<li>Leibniz: \(b_n\downarrow0\Rightarrow\sum(-1)^nb_n\) converges, error \(\le\) first omitted term. Dirichlet: bounded partial sums \(\times\) monotone null sequence.</li>
+<li>Absolute &rArr; convergent &rArr; \(a_n\to0\). Absolute convergence is stable under rearrangement and Cauchy product; conditional is not.</li>
+</ul></div>
+
+<h2>15. Practice Problems (with answers)</h2>
+<div class="ex"><p><b>P1.</b> Find \(\lim\frac{1+2+\cdots+n}{n^2}\) and \(\lim\frac1n\big(1+\frac12+\cdots+\frac1n\big)\).</p><details><summary>Answer</summary><p>\(\frac{n(n+1)}{2n^2}\to\frac12\). Second: with \(a_k=\frac1k\to0\), the quantity is \(\frac{a_1+\cdots+a_n}n\to0\) by Ces&agrave;ro.</p></details></div>
+<div class="ex"><p><b>P2.</b> \(x_1=\sqrt6\), \(x_{n+1}=\sqrt{6+x_n}\). Limit?</p><details><summary>Answer</summary><p>Increasing, bounded by 3 (\(x_n<3\Rightarrow x_{n+1}<\sqrt9\)); limit \(L^2=6+L\), \(L=3\).</p></details></div>
+<div class="ex"><p><b>P3.</b> Find \(\lim(n+1)^{1/n}\) and \(\lim\big(\frac{n!}{n^n}\big)^{1/n}\).</p><details><summary>Answer</summary><p>\(n^{1/n}\le(n+1)^{1/n}\le(2n)^{1/n}=2^{1/n}n^{1/n}\): limit 1. Second: \(1/e\) (Example 7).</p></details></div>
+<div class="ex"><p><b>P4.</b> Show \(a_n=\sum_{k=1}^n\frac{\sin k}{2^k}\) is Cauchy.</p><details><summary>Answer</summary><p>For \(m>n\): \(|a_m-a_n|\le\sum_{k>n}2^{-k}=2^{-n}\to0\).</p></details></div>
+<div class="ex"><p><b>P5.</b> Test \(\sum\frac{n^2}{2^n}\), \(\sum\frac{2^n}{n^2}\).</p><details><summary>Answer</summary><p>Ratio \(\frac12\big(\frac{n+1}n\big)^2\to\frac12\): converges. Second: ratio \(\to2\): diverges.</p></details></div>
+<div class="ex"><p><b>P6.</b> Test \(\sum\frac{(2n)!}{4^n(n!)^2}\).</p><details><summary>Answer</summary><p>\(\frac{a_n}{a_{n+1}}=\frac{2n+2}{2n+1}\); Raabe \(l=\frac12<1\): diverges.</p></details></div>
+<div class="ex"><p><b>P7.</b> Test \(\sum\frac{n^2+1}{n^3+2}\) and \(\sum\frac1{n^{1+1/n}}\).</p><details><summary>Answer</summary><p>Both compare with \(\frac1n\) (ratios \(\to1\)): both diverge. (For the second, \(n^{1/n}\to1\).)</p></details></div>
+<div class="ex"><p><b>P8.</b> Discuss \(\sum(-1)^n\frac n{n^2+1}\).</p><details><summary>Answer</summary><p>\(\frac n{n^2+1}\) decreasing for \(n\ge2\) (derivative of \(\frac x{x^2+1}\) is \(\frac{1-x^2}{(x^2+1)^2}\)), tends to 0: converges (Leibniz). \(\sum\frac n{n^2+1}\) diverges (compare \(\frac1n\)): conditional.</p></details></div>
+<div class="ex"><p><b>P9.</b> For which real \(x\) does \(\sum\frac{n!\,x^n}{n^n}\) converge?</p><details><summary>Answer</summary><p>Ratio \(\to|x|/e\): converges for \(|x|<e\). At \(|x|=e\): \(\frac{a_{n+1}}{a_n}=\frac{e}{(1+1/n)^n}>1\) (as \((1+\frac1n)^n<e\)), terms increase in absolute value, do not tend to 0: diverges. Set: \(|x|<e\).</p></details></div>
+<div class="ex"><p><b>P10.</b> Prove: if \(\sum|a_n|<\infty\) then \(\sum a_n^2<\infty\) and \(\sum\frac{a_n}{1+n}\) converges.</p><details><summary>Answer</summary><p>\(|a_n|\to0\Rightarrow a_n^2\le|a_n|\) eventually. Also \(\big|\frac{a_n}{1+n}\big|\le|a_n|\).</p></details></div>
+<div class="ex"><p><b>P11.</b> Find \(\limsup,\liminf\) of \(a_n=(-1)^n\frac{n}{n+1}\).</p><details><summary>Answer</summary><p>Even: \(\frac n{n+1}\to1\); odd: \(\to-1\). \(\limsup=1,\ \liminf=-1\). The sequence diverges.</p></details></div>
+<div class="ex"><p><b>P12.</b> If \(a_n\to a\) and \(b_n\to b\), prove \(\frac1n\sum_{k=1}^na_kb_{n+1-k}\to ab\).</p><details><summary>Answer</summary><p>Write \(b_{n+1-k}=b+\delta_{n+1-k}\) and apply Ces&agrave;ro twice, or note \(\frac1n\sum a_kb_{n+1-k}=b\cdot\frac{\sum a_k}n+\frac1n\sum a_k\delta_{n+1-k}\); the first \(\to ab\); for the second, \(|a_k|\le M\) and \(\frac1n\sum_k|\delta_{n+1-k}|\to0\) by Ces&agrave;ro applied to \(|\delta_j|\to0\).</p></details></div>
+<div class="ex"><p><b>P13.</b> Show \(\sum_{n\ge1}\frac{(-1)^{n-1}}n\) partial sums satisfy \(s_{100}<\ln2<s_{101}\) and bound \(\ln2\) to within \(\frac1{101}\).</p><details><summary>Answer</summary><p>By Theorem 18, \(s_{2n}\le s\le s_{2n+1}\) and \(0\le s_{2n+1}-s\le b_{2n+2}\); take \(n=50\): \(s_{100}<\ln2<s_{101}\), with error \(<\frac1{101}\).</p></details></div>
+<div class="ex"><p><b>P14.</b> Show \(\sum\frac{\sin n}{n}\) converges.</p><details><summary>Answer</summary><p>\(\big|\sum_{k\le n}\sin k\big|=\big|\frac{\sin(n/2)\sin((n+1)/2)}{\sin(1/2)}\big|\le\frac1{\sin(1/2)}\), bounded; \(\frac1n\downarrow0\); Dirichlet.</p></details></div>
+
+<h2>16. PYQ-style Questions with Full Solutions</h2>
+<div class="ex"><p><b>Q1.</b> State and prove Cauchy's general principle of convergence for sequences of real numbers. (10 marks)</p><details><summary>Solution</summary><p>Theorem 7 with the three steps: Cauchy &rArr; bounded &rArr; (Bolzano&ndash;Weierstrass) convergent subsequence &rArr; whole sequence converges; and the easy converse by the \(\varepsilon/2\) argument.</p></details></div>
+<div class="ex"><p><b>Q2.</b> Show that \(\big\{(1+\frac1n)^n\big\}\) is convergent and its limit lies between 2 and 3. (8 marks)</p><details><summary>Solution</summary><p>Theorem 10(d): increasing by AM&ndash;GM, bounded above by \(\sum\frac1{k!}<3\); \(a_1=2\) and increasing gives limit \(\ge2\). Then \(2\le e\le3\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Test for convergence: (a) \(\sum\frac{1}{n}\sin\frac1n\); (b) \(\sum\frac{n^n}{(n+1)^{n+1}}\); (c) \(\sum\frac{n!\,2^n}{n^n}\). (15 marks)</p><details><summary>Solution</summary><p>(a) \(\frac{\frac1n\sin\frac1n}{1/n^2}\to1\): converges (compare \(n^{-2}\)). (b) \(a_n=\frac1{n+1}\big(\frac n{n+1}\big)^n\), and \(\big(\frac n{n+1}\big)^n\to\frac1e\), so \(n a_n\to\frac1e\): limit comparison with \(\sum\frac1n\): diverges. (c) Ratio: \(\frac{(n+1)!2^{n+1}/(n+1)^{n+1}}{n!2^n/n^n}=\frac2{(1+1/n)^n}\to\frac2e<1\): converges.</p></details></div>
+<div class="ex"><p><b>Q4.</b> Examine the convergence of \(\displaystyle1+\frac{1}{2}x+\frac{1\cdot3}{2\cdot4}x^2+\frac{1\cdot3\cdot5}{2\cdot4\cdot6}x^3+\cdots\) for \(x>0\). (10 marks)</p><details><summary>Solution</summary><p>\(\frac{a_n}{a_{n+1}}=\frac{2n+2}{(2n+1)x}\to\frac1x\). So converges for \(x<1\), diverges for \(x>1\). At \(x=1\): \(n\big(\frac{a_n}{a_{n+1}}-1\big)=\frac n{2n+1}\to\frac12<1\): diverges (Raabe).</p></details></div>
+<div class="ex"><p><b>Q5.</b> State and prove Leibniz's test. Show that \(\sum\frac{(-1)^{n}}{\sqrt n}\) converges conditionally, and find how many terms give \(\sum\frac{(-1)^{n-1}}{n}\) to within \(10^{-3}\). (10 marks)</p><details><summary>Solution</summary><p>Theorem 18. Conditional: \(\frac1{\sqrt n}\downarrow0\), and \(\sum n^{-1/2}\) diverges (\(p=\frac12\le1\)). Error \(\le b_{n+1}=\frac1{n+1}<10^{-3}\) when \(n\ge1000\): 1000 terms suffice.</p></details></div>
+<div class="ex"><p><b>Q6.</b> Prove that a monotone increasing sequence bounded above converges; hence prove that every bounded sequence of reals has a convergent subsequence. (10 marks)</p><details><summary>Solution</summary><p>Theorems 4, 5, 6: MCT via sup; peak argument gives a monotone subsequence; bounded and monotone &rArr; convergent.</p></details></div>
+<div class="ex"><p><b>Q7.</b> Show \(\sum a_n\) with \(a_n=\frac{(-1)^{n}}{n}\) converges to \(-\ln2\) and that a rearrangement can sum to a different value. (10 marks)</p><details><summary>Solution</summary><p>Convergence by Leibniz, sum \(-\ln2\) from \(\ln(1+x)=\sum\frac{(-1)^{n-1}x^n}n\) at \(x=1\) (Abel's theorem, Chapter 11). Rearrangement: see the Illustration after Theorem 20: groups \(\frac1{2k-1}-\frac1{4k-2}-\frac1{4k}\) give \(\frac12\ln2\) for the alternating harmonic series (sign-reversed here gives \(-\frac12\ln2\)). The change of sum is possible because the series is only conditionally convergent.</p></details></div>
+
+<hr>
+<p class="nav"><a href="07-real-number-system.html">&larr; Previous: 07. Real number system</a> | <a href="index.html">Index</a> | <a href="09-continuity-differentiability-real.html">Next: 09. Continuity, differentiability &rarr;</a></p>
+</body></html>

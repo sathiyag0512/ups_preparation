@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14. Three-Dimensional Coordinates, the Plane, the Straight Line, Shortest Distance</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>14. Three-Dimensional Coordinates, the Plane, the Straight Line, Shortest Distance</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics:</b> Rectangular coordinates in 3-D; direction cosines and ratios; projections; angle between lines; the plane (all standard forms, angle, distance, bisectors, systems of planes); the straight line (symmetric, parametric and two-plane forms); coplanarity; line and plane; skew lines and the shortest distance (length and equation); change of axes; volume of a tetrahedron.</p>
+<p><b>Prerequisites:</b> Vector algebra (dot and cross product), determinants (Chapter 04), 2-D coordinate geometry.</p>
+<p><b>UPSC weightage / style:</b> Analytic geometry carries about 25-30 marks together with Chapters 15-16. Typical: shortest distance between two skew lines with the equation of the S.D., coplanarity and the plane containing two lines, image of a line/point in a plane, line meeting two given lines, and locus problems from variable planes.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Linear objects in space - planes (one linear equation) and lines (two linear equations) - are the building blocks for spheres, cones and quadrics. The tools are vector-style: normal vectors for planes, direction vectors for lines, and the scalar triple product for coplanarity and distances.</p>
+
+<h2>2. Coordinates, Direction Cosines, Angles</h2>
+<div class="def">
+<p>Point \(P=(x,y,z)\); distance \(PQ=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}\). <b>Section formula:</b> the point dividing \(P_1P_2\) in the ratio \(m:n\) internally is \(\Big(\frac{mx_2+nx_1}{m+n},\frac{my_2+ny_1}{m+n},\frac{mz_2+nz_1}{m+n}\Big)\) (externally, replace \(n\) by \(-n\)). Centroid of a triangle/tetrahedron: mean of the vertices.</p>
+<p><b>Direction cosines</b> of a directed line making angles \(\alpha,\beta,\gamma\) with the axes: \(l=\cos\alpha,m=\cos\beta,n=\cos\gamma\). <b>Direction ratios</b> \(a,b,c\) are any numbers proportional to \(l,m,n\).</p>
+</div>
+<div class="thm">
+<p><b>Theorem 1.</b> (i) \(l^2+m^2+n^2=1\); from direction ratios \(l=\frac a{\sqrt{a^2+b^2+c^2}}\) etc. (ii) The line joining \((x_1,y_1,z_1),(x_2,y_2,z_2)\) has direction ratios \(x_2-x_1,y_2-y_1,z_2-z_1\). (iii) The angle \(\theta\) between lines with direction cosines \((l_1,m_1,n_1),(l_2,m_2,n_2)\): \(\cos\theta=l_1l_2+m_1m_2+n_1n_2\); in direction ratios \(\cos\theta=\frac{a_1a_2+b_1b_2+c_1c_2}{\sqrt{\sum a_1^2}\sqrt{\sum a_2^2}}\). Perpendicular iff \(a_1a_2+b_1b_2+c_1c_2=0\); parallel iff ratios proportional. (iv) \(\sin^2\theta=\sum(m_1n_2-m_2n_1)^2\).</p>
+<p><i>Proof.</i> For a unit vector along the line, \(\hat u=(l,m,n)\) (the coordinates of the end point at distance 1 from the origin along the line are \((\cos\alpha,\cos\beta,\cos\gamma)\)), so \(|\hat u|=1\) gives (i). (iii) is \(\hat u_1\cdot\hat u_2=\cos\theta\). (iv) is Lagrange's identity \(|u_1\times u_2|^2=|u_1|^2|u_2|^2-(u_1\cdot u_2)^2\). \(\square\)</p>
+</div>
+<p><b>Projection</b> of the segment \(P_1P_2\) on a line with dcs \((l,m,n)\) is \(l(x_2-x_1)+m(y_2-y_1)+n(z_2-z_1)\).</p>
+<div class="ex"><p><b>Example 1.</b> Direction cosines of the line through \((1,2,3)\) and \((4,6,15)\); angle between lines with ratios \((1,2,2)\) and \((2,3,6)\).</p>
+<details><summary>Solution</summary><p>Ratios \((3,4,12)\), \(\sqrt{9+16+144}=13\): dcs \(\frac3{13},\frac4{13},\frac{12}{13}\). \(\cos\theta=\frac{2+6+12}{3\cdot7}=\frac{20}{21}\).</p></details></div>
+<div class="ex"><p><b>Example 2.</b> If a line makes angles \(\alpha,\beta,\gamma,\delta\) with the four diagonals of a cube, show \(\sum\cos^2=\frac43\).</p>
+<details><summary>Solution</summary><p>Cube vertices \((\pm1,\pm1,\pm1)\); diagonals have direction cosines \(\frac1{\sqrt3}(\pm1,\pm1,\pm1)\): \((1,1,1),(-1,1,1),(1,-1,1),(1,1,-1)\). For a line with dcs \((l,m,n)\): \(3\sum\cos^2=(l+m+n)^2+(-l+m+n)^2+(l-m+n)^2+(l+m-n)^2=4(l^2+m^2+n^2)=4\), since cross terms cancel. So \(\sum\cos^2=\frac43\).</p></details></div>
+
+<h2>3. The Plane</h2>
+<div class="thm">
+<p><b>Theorem 2 (forms of the plane).</b></p>
+<ol>
+<li><b>General:</b> \(ax+by+cz+d=0\); \((a,b,c)\) are direction ratios of the normal.</li>
+<li><b>Through \((x_1,y_1,z_1)\) with normal \((a,b,c)\):</b> \(a(x-x_1)+b(y-y_1)+c(z-z_1)=0\).</li>
+<li><b>Normal form:</b> \(lx+my+nz=p\), \((l,m,n)\) dcs of the normal, \(p\ge0\) the distance from the origin.</li>
+<li><b>Intercept form:</b> \(\frac xa+\frac yb+\frac zc=1\).</li>
+<li><b>Through three points:</b> \(\begin{vmatrix}x-x_1&y-y_1&z-z_1\\x_2-x_1&y_2-y_1&z_2-z_1\\x_3-x_1&y_3-y_1&z_3-z_1\end{vmatrix}=0\).</li>
+</ol>
+<p><i>Proof.</i> A point \(P\) lies on the plane through \(P_1\) with normal \(\vec n\) iff \(\overrightarrow{P_1P}\perp\vec n\), which is (2); expanding gives (1). For (3), the foot of the perpendicular from the origin is \(p(l,m,n)\) and \(P\) is on the plane iff the projection of \(OP\) on the normal equals \(p\). (4) follows by dividing \(ax+by+cz=-d\). (5): the three vectors \(\overrightarrow{P_1P},\overrightarrow{P_1P_2},\overrightarrow{P_1P_3}\) are coplanar iff their triple product vanishes. \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Theorem 3 (distance and angle).</b> (i) The distance of \((x_1,y_1,z_1)\) from \(ax+by+cz+d=0\) is \(\dfrac{|ax_1+by_1+cz_1+d|}{\sqrt{a^2+b^2+c^2}}\). (ii) Distance between parallel planes \(ax+by+cz+d_1=0,\ ax+by+cz+d_2=0\): \(\dfrac{|d_1-d_2|}{\sqrt{a^2+b^2+c^2}}\). (iii) Angle between planes \(a_1x+\dots=0\), \(a_2x+\dots=0\) is the angle between normals: \(\cos\theta=\frac{a_1a_2+b_1b_2+c_1c_2}{\sqrt{\sum a_1^2}\sqrt{\sum a_2^2}}\). (iv) Angle \(\theta\) between a line (direction \(d\)) and a plane (normal \(n\)): \(\sin\theta=\frac{|d\cdot n|}{|d||n|}\). Line parallel to plane iff \(d\cdot n=0\); line in the plane iff additionally a point of the line satisfies the plane equation.</p>
+<p><i>Proof of (i).</i> Let \(Q\) be any point of the plane and \(\hat n\) the unit normal; the distance is the length of the projection of \(\overrightarrow{QP}\) on \(\hat n\): \(|\overrightarrow{QP}\cdot\hat n|=\frac{|a(x_1-x_Q)+b(y_1-y_Q)+c(z_1-z_Q)|}{\sqrt{\sum a^2}}\), and \(ax_Q+by_Q+cz_Q=-d\). \(\square\)</p>
+</div>
+<div class="thm">
+<p><b>Systems of planes.</b> The plane \(P_1+\lambda P_2=0\) (with \(P_1=0,P_2=0\) two planes) passes through their line of intersection, and every plane through that line has this form. <b>Bisectors:</b> the planes bisecting the angles between \(a_1x+b_1y+c_1z+d_1=0\) and \(a_2x+\dots+d_2=0\) are \(\frac{a_1x+b_1y+c_1z+d_1}{\sqrt{\sum a_1^2}}=\pm\frac{a_2x+b_2y+c_2z+d_2}{\sqrt{\sum a_2^2}}\) (points on a bisector are equidistant from both planes). If \(d_1,d_2>0\), the sign \(+\) gives the bisector of the angle containing the origin, which is the acute angle when \(a_1a_2+b_1b_2+c_1c_2<0\) and obtuse when \(>0\).</p>
+</div>
+
+<div class="ex"><p><b>Example 3.</b> Equation of the plane through \(A(1,2,3),B(0,1,-1),C(2,0,1)\).</p>
+<details><summary>Solution</summary><p>\(\overrightarrow{AB}=(-1,-1,-4)\), \(\overrightarrow{AC}=(1,-2,-2)\). Normal \(=\overrightarrow{AB}\times\overrightarrow{AC}=\big((-1)(-2)-(-4)(-2),\,(-4)(1)-(-1)(-2),\,(-1)(-2)-(-1)(1)\big)=(-6,-6,3)\parallel(2,2,-1)\). Plane: \(2(x-1)+2(y-2)-(z-3)=0\), i.e. \(2x+2y-z-3=0\). Check \(B\): \(0+2+1-3=0\); \(C\): \(4+0-1-3=0\).</p></details></div>
+<div class="ex"><p><b>Example 4.</b> Distance of \((1,2,3)\) from \(2x+3y-6z=5\); distance between \(2x-2y+z+3=0\) and \(4x-4y+2z+5=0\).</p>
+<details><summary>Solution</summary><p>First: \(\frac{|2+6-18-5|}{\sqrt{4+9+36}}=\frac{15}7\). Second: rewrite as \(2x-2y+z+\frac52=0\); distance \(\frac{|3-\frac52|}{\sqrt{4+4+1}}=\frac{1/2}3=\frac16\).</p></details></div>
+<div class="ex"><p><b>Example 5.</b> Bisector planes of \(2x-y+2z-3=0\) and \(3x+2y-6z-1=0\); which bisects the acute angle?</p>
+<details><summary>Solution</summary><p>Norms \(3\) and \(7\). \(\frac{2x-y+2z-3}3=\pm\frac{3x+2y-6z-1}7\). With \(+\): \(14x-7y+14z-21=9x+6y-18z-3\Rightarrow5x-13y+32z-18=0\). With \(-\): \(14x-7y+14z-21=-9x-6y+18z+3\Rightarrow23x-y-4z-24=0\). To decide, make the constants positive: \(-2x+y-2z+3=0\) and \(-3x-2y+6z+1=0\); normals' dot product \(6-2-12=-8<0\), so the origin-side bisector (the \(+\) sign in these signs, equivalent to the first plane above) bisects the acute angle: \(5x-13y+32z-18=0\).</p></details></div>
+<div class="ex"><p><b>Example 6.</b> Plane through the line of intersection of \(x+y+z=1\) and \(2x+3y-z+4=0\) and the point \((1,1,1)\).</p>
+<details><summary>Solution</summary><p>Plane: \((x+y+z-1)+\lambda(2x+3y-z+4)=0\). At \((1,1,1)\): \(2+\lambda\cdot8=0\Rightarrow\lambda=-\frac14\). Then \(4(x+y+z-1)-(2x+3y-z+4)=0\Rightarrow2x+y+5z-8=0\).</p></details></div>
+<div class="ex"><p><b>Example 7.</b> Plane through \((-1,3,2)\) perpendicular to both \(x+2y+3z=5\) and \(3x+3y+z=0\).</p>
+<details><summary>Solution</summary><p>Normal \(=(1,2,3)\times(3,3,1)=(2-9,\,9-1,\,3-6)=(-7,8,-3)\). Plane: \(-7(x+1)+8(y-3)-3(z-2)=0\Rightarrow7x-8y+3z+25=0\). Check: \(-7-24+6+25=0\).</p></details></div>
+<div class="ex"><p><b>Example 8.</b> Variable plane at constant distance \(p\) from the origin meets the axes at \(A,B,C\). Find the locus of the centroid of \(\triangle ABC\).</p>
+<details><summary>Solution</summary><p>Plane \(\frac xa+\frac yb+\frac zc=1\): distance from origin \(p\): \(\frac1{a^2}+\frac1{b^2}+\frac1{c^2}=\frac1{p^2}\). Centroid \((x,y,z)=(\frac a3,\frac b3,\frac c3)\). Substituting \(a=3x\), etc.: \(\frac1{x^2}+\frac1{y^2}+\frac1{z^2}=\frac9{p^2}\).</p></details></div>
+<div class="ex"><p><b>Example 9.</b> Image of the point \((1,2,3)\) in the plane \(x+y+z=3\); volume of the tetrahedron with vertices \((1,1,1),(2,1,3),(3,2,2),(3,3,4)\).</p>
+<details><summary>Solution</summary><p>The plane value at the point is \(6\); \(\vec n=(1,1,1)\), \(|n|^2=3\). Foot \(=P-\frac{6-3}{3}\vec n=(0,1,2)\); image \(P-2\cdot\frac{6-3}3\vec n=(-1,0,1)\). Tetrahedron: \(\vec{AB}=(1,0,2)\), \(\vec{AC}=(2,1,1)\), \(\vec{AD}=(2,2,3)\): triple product \(=1(3-2)-0+2(4-2)=5\), volume \(=\frac56\).</p></details></div>
+<div class="note"><p><b>Change of axes.</b> Translation to a new origin \((h,k,l)\): \(x=x'+h\) etc. Rotation to new axes with direction cosines \((l_1,m_1,n_1),(l_2,m_2,n_2),(l_3,m_3,n_3)\) (an orthonormal triple): \(x=l_1x'+l_2y'+l_3z'\), \(y=m_1x'+m_2y'+m_3z'\), \(z=n_1x'+n_2y'+n_3z'\), and the inverse is the transpose. Invariants: \(x^2+y^2+z^2\), and the sum of coefficients of \(x^2,y^2,z^2\) in a quadratic expression; these are used to simplify second-degree equations.</p></div>
+
+<h2>4. The Straight Line</h2>
+<div class="thm">
+<p><b>Forms.</b> (i) <b>Symmetric:</b> through \((x_1,y_1,z_1)\) with direction ratios \((a,b,c)\): \(\frac{x-x_1}a=\frac{y-y_1}b=\frac{z-z_1}c=r\) (parametric \(x=x_1+ar\), ...). (ii) <b>Through two points:</b> \(\frac{x-x_1}{x_2-x_1}=\frac{y-y_1}{y_2-y_1}=\frac{z-z_1}{z_2-z_1}\). (iii) <b>Two-plane (general) form:</b> \(a_1x+b_1y+c_1z+d_1=0=a_2x+b_2y+c_2z+d_2\); direction ratios are \(n_1\times n_2=(b_1c_2-b_2c_1,\ c_1a_2-c_2a_1,\ a_1b_2-a_2b_1)\); a point is found by fixing one coordinate (e.g. \(z=0\)). (iv) The planes through the line (iii) form the pencil \(P_1+\lambda P_2=0\).</p>
+</div>
+<div class="ex"><p><b>Example 10.</b> Symmetric form of the line \(x+2y-z=3,\ 2x-y+z=1\).</p>
+<details><summary>Solution</summary><p>Direction \(n_1\times n_2=(1,2,-1)\times(2,-1,1)=(2-1,\,-2-1,\,-1-4)=(1,-3,-5)\). Put \(z=0\): \(x+2y=3,2x-y=1\Rightarrow x=1,y=1\). Line: \(\frac{x-1}1=\frac{y-1}{-3}=\frac z{-5}\).</p></details></div>
+<div class="ex"><p><b>Example 11.</b> Distance of \(P(1,2,3)\) from the line \(\frac x1=\frac{y-1}2=\frac{z-2}2\); point of intersection of \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) with \(x+y+z=15\).</p>
+<details><summary>Solution</summary><p>Line through \(A(0,1,2)\), \(d=(1,2,2)\), \(|d|=3\). \(\overrightarrow{AP}=(1,1,1)\); \(\overrightarrow{AP}\times d=(1\cdot2-1\cdot2,\ 1\cdot1-1\cdot2,\ 1\cdot2-1\cdot1)=(0,-1,1)\). Distance \(=\frac{\sqrt2}3\). Second: \((1+2s)+(2+3s)+(3+4s)=6+9s=15\Rightarrow s=1\): point \((3,5,7)\).</p></details></div>
+<div class="ex"><p><b>Example 12.</b> Plane containing the line \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and parallel to the line with direction \((1,-1,2)\).</p>
+<details><summary>Solution</summary><p>Normal \(=(2,3,4)\times(1,-1,2)=(6+4,\,4-4,\,-2-3)=(10,0,-5)\parallel(2,0,-1)\). Through \((1,2,3)\): \(2(x-1)-(z-3)=0\Rightarrow2x-z+1=0\).</p></details></div>
+<div class="ex"><p><b>Example 13.</b> Image of the line \(\frac{x-1}3=\frac{y-3}1=\frac{z-4}{-5}\) in the plane \(2x-y+z+3=0\).</p>
+<details><summary>Solution</summary><p>\(d\cdot n=(3,1,-5)\cdot(2,-1,1)=6-1-5=0\): the line is parallel to the plane, so the image is parallel to \(d\). For \(A(1,3,4)\): plane value \(2-3+4+3=6\), \(|n|^2=6\). Image \(A'=A-2\cdot\frac66n=(1,3,4)-2(2,-1,1)=(-3,5,2)\). Image line: \(\frac{x+3}3=\frac{y-5}1=\frac{z-2}{-5}\).</p></details></div>
+
+<h2>5. Coplanarity and Shortest Distance</h2>
+<div class="thm">
+<p><b>Theorem 4.</b> Let \(L_1:\ \vec r=\vec a_1+s\vec d_1\) and \(L_2:\ \vec r=\vec a_2+t\vec d_2\), with \(\vec d_1\not\parallel\vec d_2\).</p>
+<ol>
+<li><b>Coplanar</b> iff \((\vec a_2-\vec a_1)\cdot(\vec d_1\times\vec d_2)=0\), i.e. \(\begin{vmatrix}x_2-x_1&y_2-y_1&z_2-z_1\\a_1&b_1&c_1\\a_2&b_2&c_2\end{vmatrix}=0\). Then they intersect, and the plane containing both has normal \(\vec d_1\times\vec d_2\).</li>
+<li>The <b>shortest distance</b> (skew case) is \(\displaystyle\delta=\frac{|(\vec a_2-\vec a_1)\cdot(\vec d_1\times\vec d_2)|}{|\vec d_1\times\vec d_2|}\).</li>
+<li>The line of shortest distance is the intersection of the plane through \(L_1\) containing \(\vec n=\vec d_1\times\vec d_2\) and the plane through \(L_2\) containing \(\vec n\). For parallel lines, the distance is \(\frac{|(\vec a_2-\vec a_1)\times\vec d|}{|\vec d|}\).</li>
+</ol>
+<p><i>Proof.</i> (1) The vectors \(\vec a_2-\vec a_1,\vec d_1,\vec d_2\) are coplanar iff the triple product vanishes; if so the lines lie in one plane and (being non-parallel) meet. (2) For points \(P=\vec a_1+s\vec d_1\) and \(Q=\vec a_2+t\vec d_2\) the vector \(\overrightarrow{PQ}=(\vec a_2-\vec a_1)+t\vec d_2-s\vec d_1\). Its component along the common perpendicular direction \(\hat n=\frac{\vec d_1\times\vec d_2}{|\vec d_1\times\vec d_2|}\) is \((\vec a_2-\vec a_1)\cdot\hat n\), independent of \(s,t\) because \(\vec d_1\cdot\hat n=\vec d_2\cdot\hat n=0\). Hence \(|PQ|\ge|(\vec a_2-\vec a_1)\cdot\hat n|\), with equality when \(\overrightarrow{PQ}\parallel\hat n\); such \(s,t\) exist since \(\vec d_1,\vec d_2,\hat n\) form a basis. (3) The common perpendicular lies in the plane spanned by \(L_1\) and \(\hat n\), and also in the plane spanned by \(L_2\) and \(\hat n\); two non-parallel planes intersect in exactly this line. \(\square\)</p>
+</div>
+<div class="ex"><p><b>Example 14.</b> Show that \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and \(\frac{x-2}3=\frac{y-3}4=\frac{z-4}5\) are coplanar; find the plane.</p>
+<details><summary>Solution</summary><p>\(\vec a_2-\vec a_1=(1,1,1)\), \(d_1=(2,3,4)\), \(d_2=(3,4,5)\). \(\begin{vmatrix}1&1&1\\2&3&4\\3&4&5\end{vmatrix}=1(15-16)-1(10-12)+1(8-9)=-1+2-1=0\): coplanar. \(d_1\times d_2=(15-16,\,12-10,\,8-9)=(-1,2,-1)\). Plane through \((1,2,3)\): \(-(x-1)+2(y-2)-(z-3)=0\Rightarrow x-2y+z=0\). (Check \((2,3,4)\): \(2-6+4=0\).)</p></details></div>
+<div class="ex"><p><b>Example 15.</b> Shortest distance and the line of shortest distance between \(L_1:\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and \(L_2:\frac{x-2}3=\frac{y-4}4=\frac{z-5}5\).</p>
+<details><summary>Solution</summary><p>\(d_1=(2,3,4)\), \(d_2=(3,4,5)\), \(n=d_1\times d_2=(-1,2,-1)\), \(|n|=\sqrt6\). \(\vec a_2-\vec a_1=(1,2,2)\): \((1,2,2)\cdot n=-1+4-2=1\). So \(\delta=\frac1{\sqrt6}\) (nonzero: skew). <br>Line of S.D.: Plane through \(L_1\) containing \(n\): normal \(d_1\times n=(2,3,4)\times(-1,2,-1)=(-3-8,\,-4+2,\,4+3)=(-11,-2,7)\); through \((1,2,3)\): \(11x+2y-7z+6=0\) (check: \(11+4-21+6=0\)). Plane through \(L_2\) containing \(n\): normal \(d_2\times n=(3,4,5)\times(-1,2,-1)=(-4-10,\,-5+3,\,6+4)=(-14,-2,10)\parallel(7,1,-5)\); through \((2,4,5)\): \(7x+y-5z+7=0\) (check: \(14+4-25+7=0\)). S.D. line: \(11x+2y-7z+6=0=7x+y-5z+7\).</p></details></div>
+<div class="ex"><p><b>Example 16.</b> Shortest distance between the \(z\)-axis and the line \(\frac{x-1}1=\frac y1=\frac z1\).</p>
+<details><summary>Solution</summary><p>\(a_1=(0,0,0),d_1=(0,0,1)\); \(a_2=(1,0,0),d_2=(1,1,1)\). \(d_1\times d_2=(0\cdot1-1\cdot1,\,1\cdot1-0,\,0)=(-1,1,0)\), \(|\cdot|=\sqrt2\). \((a_2-a_1)\cdot(d_1\times d_2)=-1\). \(\delta=\frac1{\sqrt2}\).</p></details></div>
+<div class="ex"><p><b>Example 17.</b> Line through \(P(0,1,0)\) meeting both \(L_1:\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and \(L_2:\frac{x-2}3=\frac{y-4}4=\frac{z-5}5\).</p>
+<details><summary>Solution</summary><p>The required line is the intersection of the plane \(\Pi_1\) through \(P\) and \(L_1\) and the plane \(\Pi_2\) through \(P\) and \(L_2\). \(\Pi_1\): \(\overrightarrow{PA_1}=(1,1,3)\), \(d_1=(2,3,4)\): normal \((4-9,\,6-4,\,3-2)=(-5,2,1)\): \(-5x+2(y-1)+z=0\Rightarrow5x-2y-z+2=0\) (check \(A_1(1,2,3)\): \(5-4-3+2=0\)). \(\Pi_2\): \(\overrightarrow{PA_2}=(2,3,5)\), \(d_2=(3,4,5)\): normal \((15-20,\,15-10,\,8-9)=(-5,5,-1)\): \(-5x+5(y-1)-z=0\Rightarrow5x-5y+z+5=0\) (check \(A_2(2,4,5)\): \(10-20+5+5=0\)). The line is \(5x-2y-z+2=0=5x-5y+z+5\). (It meets each given line since each lies in the corresponding plane and the line is not parallel to either: direction \((-5,2,1)\times(-5,5,-1)=(-7,-10,-15)\).)</p></details></div>
+
+<h2>6. Common Mistakes and Tricks</h2>
+<ul>
+<li>Direction ratios are not direction cosines; normalise before using \(l^2+m^2+n^2=1\). The sign (direction) matters for the angle between directed lines: \(\theta\) vs \(\pi-\theta\).</li>
+<li>For the angle between planes, state whether acute or obtuse as asked; the plane/line angle uses \(\sin\), not \(\cos\).</li>
+<li>For S.D., verify the denominator \(d_1\times d_2\ne0\); if it is zero the lines are parallel and the formula for parallel lines applies.</li>
+<li>Equation of the S.D. line: use two planes (each containing one line and the common perpendicular direction); do not forget that the line is the pair of equations.</li>
+<li>Pencil \(P_1+\lambda P_2=0\) misses \(P_2=0\) itself (\(\lambda=\infty\)); check it when imposing a condition.</li>
+<li>Line meeting two lines: plane method (Example 17) avoids solving for parameters; the parameter method (take points \(P(s)\in L_1\), \(Q(t)\in L_2\), collinear with the third point or parallel to a direction) is an alternative.</li>
+<li>Checking: substitute a known point into every derived plane equation.</li>
+</ul>
+
+<h2>7. Summary / Formula Sheet</h2>
+<div class="box">
+<ul>
+<li>\(\cos\theta=\frac{a_1a_2+b_1b_2+c_1c_2}{\sqrt{\sum a_1^2}\sqrt{\sum a_2^2}}\); \(\sin\theta_{\text{line,plane}}=\frac{|d\cdot n|}{|d||n|}\).</li>
+<li>Plane: \(ax+by+cz+d=0\); distance \(\frac{|ax_1+by_1+cz_1+d|}{\sqrt{\sum a^2}}\); pencil \(P_1+\lambda P_2=0\); bisectors \(\frac{P_1}{|n_1|}=\pm\frac{P_2}{|n_2|}\).</li>
+<li>Line: direction \(n_1\times n_2\) for two-plane form. Distance of \(P\) from line: \(\frac{|\overrightarrow{AP}\times d|}{|d|}\).</li>
+<li>Coplanar: \([\,\vec a_2-\vec a_1,\ \vec d_1,\ \vec d_2\,]=0\). S.D. \(=\frac{|[\vec a_2-\vec a_1,\vec d_1,\vec d_2]|}{|\vec d_1\times\vec d_2|}\).</li>
+<li>Tetrahedron volume \(=\frac16|[\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD}]|\). Image of \(P\) in a plane \(\Pi(x)=0\): \(P-\frac{2\Pi(P)}{|n|^2}n\).</li>
+</ul>
+</div>
+
+<h2>8. Practice Problems</h2>
+<ol>
+<li>Distance between \((1,2,3)\) and \((4,6,15)\); direction cosines of the joining line.<details><summary>Answer</summary>\(13\); \(\frac3{13},\frac4{13},\frac{12}{13}\).</details></li>
+<li>Ratio in which the plane \(x=0\) divides the join of \((2,-1,3)\) and \((-3,2,5)\).<details><summary>Answer</summary>If the plane divides the join in the ratio \(\lambda:1\) (from the first point), the \(x\)-coordinate is \(\frac{-3\lambda+2}{\lambda+1}=0\Rightarrow\lambda=\frac23\): internally in the ratio \(2:3\).</details></li>
+<li>Angle between the planes \(2x-y+z=6\) and \(x+y+2z=7\).<details><summary>Answer</summary>\(\cos\theta=\frac{2-1+2}{\sqrt6\sqrt6}=\frac12\); \(60^\circ\).</details></li>
+<li>Foot of the perpendicular from \((1,2,3)\) to \(x+y+z=3\).<details><summary>Answer</summary>\((0,1,2)\).</details></li>
+<li>Plane through \((2,2,1),(9,3,6)\) perpendicular to \(2x+6y+6z=9\).<details><summary>Answer</summary>Normal \((7,1,5)\times(2,6,6)=(-24,-32,40)\parallel(3,4,-5)\): \(3x+4y-5z-9=0\).</details></li>
+<li>Plane through the line \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and the origin.<details><summary>Answer</summary>\(x-2y+z=0\).</details></li>
+<li>Lines \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and \(\frac{x-2}3=\frac{y-4}4=\frac{z-5}5\): are they coplanar?<details><summary>Answer</summary>No (Example 15): triple product \(=1\ne0\).</details></li>
+<li>Find the point of intersection of the lines \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and \(\frac{x-4}5=\frac{y-1}2=z\).<details><summary>Answer</summary>\((1+2s,2+3s,3+4s)=(4+5t,1+2t,t)\): from \(z\): \(t=3+4s\); then \(2+3s=1+2(3+4s)=7+8s\Rightarrow s=-1\), \(t=-1\); first coordinate \(-1\) vs \(4-5=-1\) \(\checkmark\). Point \((-1,-1,-1)\).</details></li>
+<li>Distance between the parallel planes \(x+2y-2z=4\) and \(x+2y-2z=13\).<details><summary>Answer</summary>\(\frac{|4-13|}3=3\).</details></li>
+<li>Find the angle between the line \(\frac{x-1}2=\frac{y+1}{-1}=\frac z2\) and the plane \(x+y+z=5\).<details><summary>Answer</summary>\(\sin\theta=\frac{|2-1+2|}{3\sqrt3}=\frac1{\sqrt3}\).</details></li>
+<li>Shortest distance between the \(x\)-axis and the line through \((0,1,0)\) with direction ratios \((1,0,1)\).<details><summary>Answer</summary>\(d_1=(1,0,0),d_2=(1,0,1)\); \(d_1\times d_2=(0,-1,0)\); \(a_2-a_1=(0,1,0)\); \(\delta=\frac{|-1|}1=1\).</details></li>
+<li>Volume of the tetrahedron bounded by the coordinate planes and \(\frac x2+\frac y3+\frac z6=1\).<details><summary>Answer</summary>\(\frac16\cdot2\cdot3\cdot6=6\).</details></li>
+<li>If \(l,m,n\) are dcs of a line, show that \(\sin^2\alpha+\sin^2\beta+\sin^2\gamma=2\).<details><summary>Answer</summary>\(3-(l^2+m^2+n^2)=2\).</details></li>
+<li>Equation of the plane which cuts equal intercepts on the axes and passes through \((1,2,3)\).<details><summary>Answer</summary>\(x+y+z=6\).</details></li>
+</ol>
+
+<h2>9. UPSC-Style (PYQ-type) Questions</h2>
+<p><i>Written in the style of past Paper I questions; not reproductions and no year is claimed.</i></p>
+<div class="ex"><p><b>Q1.</b> Find the shortest distance between the lines \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and \(\frac{x-2}3=\frac{y-4}4=\frac{z-5}5\) and the equations of the line of shortest distance. (15 marks)</p>
+<details><summary>Solution</summary><p>Example 15: \(\frac1{\sqrt6}\); line \(11x+2y-7z+6=0=7x+y-5z+7\).</p></details></div>
+<div class="ex"><p><b>Q2.</b> Prove that the lines \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and \(\frac{x-2}3=\frac{y-3}4=\frac{z-4}5\) are coplanar and find the equation of the plane in which they lie. Also find their point of intersection. (12 marks)</p>
+<details><summary>Solution</summary><p>Example 14 gives the plane \(x-2y+z=0\). Intersection: \((1+2s,2+3s,3+4s)=(2+3t,3+4t,4+5t)\): \(2s-3t=1\), \(3s-4t=1\): from the first \(s=\frac{1+3t}2\); substituting in the second: \(\frac{3+9t}2-4t=1\Rightarrow3+t=2\Rightarrow t=-1,s=-1\). Third: \(4s-5t=1\): \(-4+5=1\) \(\checkmark\). Point \((-1,-1,-1)\).</p></details></div>
+<div class="ex"><p><b>Q3.</b> Find the equations of the line through \((0,1,0)\) which intersects the lines \(\frac{x-1}2=\frac{y-2}3=\frac{z-3}4\) and \(\frac{x-2}3=\frac{y-4}4=\frac{z-5}5\). (12 marks)</p>
+<details><summary>Solution</summary><p>Example 17: \(5x-2y-z+2=0=5x-5y+z+5\).</p></details></div>
+<div class="ex"><p><b>Q4.</b> Find the image of the line \(\frac{x-1}3=\frac{y-3}1=\frac{z-4}{-5}\) in the plane \(2x-y+z+3=0\). (10 marks)</p>
+<details><summary>Solution</summary><p>Example 13: \(\frac{x+3}3=\frac{y-5}1=\frac{z-2}{-5}\).</p></details></div>
+<div class="ex"><p><b>Q5.</b> A variable plane is at a constant distance \(p\) from the origin and meets the axes in \(A,B,C\). Show that the locus of the centroid of the tetrahedron \(OABC\) is \(\frac1{x^2}+\frac1{y^2}+\frac1{z^2}=\frac{16}{p^2}\). (8 marks)</p>
+<details><summary>Solution</summary><p>As in Example 8 but the centroid of the tetrahedron \(OABC\) is \((\frac a4,\frac b4,\frac c4)\), so \(a=4x\), etc., and \(\frac1{16x^2}+\frac1{16y^2}+\frac1{16z^2}=\frac1{p^2}\), giving \(\frac1{x^2}+\frac1{y^2}+\frac1{z^2}=\frac{16}{p^2}\).</p></details></div>
+<div class="ex"><p><b>Q6.</b> Find the plane through \((-1,3,2)\) perpendicular to the planes \(x+2y+3z=5\) and \(3x+3y+z=0\); and show that the plane bisecting the acute angle between \(2x-y+2z-3=0\) and \(3x+2y-6z-1=0\) is \(5x-13y+32z-18=0\). (12 marks)</p>
+<details><summary>Solution</summary><p>Examples 7 and 5: \(7x-8y+3z+25=0\); and the acute-angle bisector as shown.</p></details></div>
+
+<hr>
+<p class="nav"><a href="13-multiple-integrals-applications.html">&larr; Previous: 13. Multiple integrals and applications</a> | <a href="index.html">Index</a> | <a href="15-sphere-cone-cylinder.html">Next: 15. Sphere, cone, cylinder &rarr;</a></p>
+</body></html>

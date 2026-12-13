@@ -1,0 +1,179 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>21. Laplace and inverse Laplace transforms, IVPs</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>21. Laplace and inverse Laplace transforms, IVPs</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Laplace transform: definition, existence, linearity, shifting theorems, transforms of derivatives and integrals, multiplication by $t^n$, division by $t$, periodic functions, unit step and impulse; inverse transforms (partial fractions, convolution); solution of initial value problems for linear ODEs with constant (and simple variable) coefficients.</p>
+<p><b>Prerequisites:</b> Chapter 19, improper integrals (Chapter 12), partial fractions.</p>
+<p><b>UPSC weightage / style:</b> Appears most years: "Find the inverse Laplace transform of ...", "Solve the IVP using Laplace transforms", or evaluate an integral through $\mathcal L\{f/t\}$. Typically 8–10 marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>The Laplace transform converts differentiation into multiplication by $s$, so a linear ODE with constant coefficients becomes an algebraic equation; initial conditions are built in, and discontinuous or impulsive forcing is handled easily.</p>
+
+<h2>2. Definition and existence</h2>
+<div class='box def'>For $f:[0,\infty)\to\mathbb R$, $\ \mathcal L\{f\}(s)=F(s)=\displaystyle\int_0^\infty e^{-st}f(t)\,dt$ wherever the integral converges. $f$ is <b>of exponential order $c$</b> if $|f(t)|\le Me^{ct}$ for $t\ge T$.</div>
+<div class='box thm'><b>Existence theorem.</b> If $f$ is piecewise continuous on every $[0,T]$ and of exponential order $c$, then $\mathcal L\{f\}(s)$ exists for all $s>c$ (and $F(s)\to0$ as $s\to\infty$).
+<p><i>Proof.</i> On $[0,T_0]$ $f$ is bounded, so $\int_0^{T_0}e^{-st}|f|dt<\infty$. For $t\ge T_0$: $|e^{-st}f(t)|\le Me^{-(s-c)t}$, and $\int_{T_0}^\infty Me^{-(s-c)t}dt=\dfrac{Me^{-(s-c)T_0}}{s-c}<\infty$ for $s>c$. Absolute convergence gives existence; the bound $|F(s)|\le\dfrac{M'}{s-c}$ gives $F\to0$. $\blacksquare$</p>
+The conditions are sufficient, not necessary: $t^{-1/2}$ is unbounded at 0 but has transform $\sqrt{\pi/s}$. The function $e^{t^2}$ has no transform. <b>Lerch's theorem:</b> if two continuous functions have the same transform they are equal, so $\mathcal L^{-1}$ is well defined.</div>
+
+<h2>3. Basic transforms and properties</h2>
+<table>
+<tr><th>$f(t)$</th><th>$F(s)$</th><th>Condition</th></tr>
+<tr><td>$1$</td><td>$\dfrac1s$</td><td>$s>0$</td></tr>
+<tr><td>$t^n$ ($n$ integer, or $\Gamma(n+1)$)</td><td>$\dfrac{n!}{s^{n+1}}$</td><td>$s>0$</td></tr>
+<tr><td>$e^{at}$</td><td>$\dfrac1{s-a}$</td><td>$s>a$</td></tr>
+<tr><td>$\sin at$</td><td>$\dfrac a{s^2+a^2}$</td><td>$s>0$</td></tr>
+<tr><td>$\cos at$</td><td>$\dfrac s{s^2+a^2}$</td><td>$s>0$</td></tr>
+<tr><td>$\sinh at$</td><td>$\dfrac a{s^2-a^2}$</td><td>$s>|a|$</td></tr>
+<tr><td>$\cosh at$</td><td>$\dfrac s{s^2-a^2}$</td><td>$s>|a|$</td></tr>
+</table>
+<p><i>Derivations.</i> $\int_0^\infty e^{-(s-a)t}dt=\dfrac1{s-a}$. $\mathcal L\{e^{iat}\}=\dfrac1{s-ia}=\dfrac{s+ia}{s^2+a^2}$; real and imaginary parts give $\cos,\sin$. $\mathcal L\{t^n\}=\int_0^\infty t^ne^{-st}dt=\dfrac{\Gamma(n+1)}{s^{n+1}}$ (substituting $u=st$). Hyperbolic ones from $\cosh at=\frac12(e^{at}+e^{-at})$.</p>
+
+<div class='box thm'><b>Theorem (properties).</b> Let $\mathcal L\{f\}=F$.
+<ol>
+<li><b>Linearity:</b> $\mathcal L\{af+bg\}=aF+bG$.</li>
+<li><b>First shifting:</b> $\mathcal L\{e^{at}f(t)\}=F(s-a)$.</li>
+<li><b>Change of scale:</b> $\mathcal L\{f(at)\}=\dfrac1aF\big(\dfrac sa\big)$, $a>0$.</li>
+<li><b>Derivatives:</b> $\mathcal L\{f'\}=sF-f(0)$; $\mathcal L\{f''\}=s^2F-sf(0)-f'(0)$; in general $\mathcal L\{f^{(n)}\}=s^nF-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0)$.</li>
+<li><b>Integral:</b> $\mathcal L\Big\{\displaystyle\int_0^tf(u)du\Big\}=\dfrac{F(s)}s$.</li>
+<li><b>Multiplication by $t^n$:</b> $\mathcal L\{t^nf(t)\}=(-1)^n\dfrac{d^nF}{ds^n}$.</li>
+<li><b>Division by $t$:</b> if $\lim_{t\to0}f/t$ exists, $\mathcal L\Big\{\dfrac{f(t)}t\Big\}=\displaystyle\int_s^\infty F(u)du$.</li>
+<li><b>Second shifting:</b> with the Heaviside step $u_a(t)=u(t-a)$ ($0$ for $t<a$, $1$ for $t>a$): $\mathcal L\{u(t-a)f(t-a)\}=e^{-as}F(s)$.</li>
+<li><b>Periodic $f$</b> of period $T$: $\mathcal L\{f\}=\dfrac1{1-e^{-sT}}\displaystyle\int_0^Te^{-st}f(t)dt$.</li>
+<li><b>Convolution:</b> $\mathcal L\{f*g\}=F\,G$, where $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)d\tau$.</li>
+</ol>
+<p><i>Proofs.</i> (2) $\int e^{-st}e^{at}f=\int e^{-(s-a)t}f=F(s-a)$. (4) Integrate by parts: $\int_0^\infty e^{-st}f'dt=[e^{-st}f]_0^\infty+s\int e^{-st}f=-f(0)+sF$; apply twice for $f''$. (5) $g(t)=\int_0^tf$ has $g'=f$, $g(0)=0$, so $F=sG$. (6) $F'(s)=\int-te^{-st}f\,dt$; repeat. (7) $\int_s^\infty F(u)du=\int_0^\infty f(t)\int_s^\infty e^{-ut}du\,dt=\int_0^\infty\dfrac{f(t)}te^{-st}dt$ (Fubini). (8) $\int_a^\infty e^{-st}f(t-a)dt=e^{-as}\int_0^\infty e^{-s\tau}f(\tau)d\tau$ with $\tau=t-a$. (9) $\int_0^\infty=\sum_{k\ge0}\int_{kT}^{(k+1)T}$; substituting $t=kT+\tau$ gives $\sum e^{-ksT}\int_0^Te^{-s\tau}f=\dfrac{\int_0^T}{1-e^{-sT}}$. (10) $FG=\int_0^\infty\!\!\int_0^\infty e^{-s(x+y)}f(x)g(y)dx\,dy$; put $t=x+y$: $=\int_0^\infty e^{-st}\int_0^tf(x)g(t-x)dx\,dt$. $\blacksquare$</p></div>
+<div class='box def'><b>Impulse (Dirac delta).</b> $\mathcal L\{\delta(t-a)\}=e^{-as}$ ($a\ge0$), as $\delta(t-a)$ acts by $\int g(t)\delta(t-a)dt=g(a)$.</div>
+
+<h2>4. Worked examples: forward transforms</h2>
+<div class='box ex'><b>Example 1.</b> Find $\mathcal L\{\sin^2t\}$, $\mathcal L\{e^{-3t}\sin2t\}$, $\mathcal L\{t\cos at\}$.
+<details><summary>Solution</summary>(a) $\sin^2t=\frac{1-\cos2t}2$: $\dfrac1{2s}-\dfrac s{2(s^2+4)}=\dfrac2{s(s^2+4)}$. (b) Shift $s\to s+3$: $\dfrac2{(s+3)^2+4}$. (c) $-\dfrac d{ds}\dfrac s{s^2+a^2}=\dfrac{s^2-a^2}{(s^2+a^2)^2}$.</details></div>
+<div class='box ex'><b>Example 2 (division by $t$).</b> Find $\mathcal L\{\dfrac{\sin t}t\}$ and evaluate $\int_0^\infty\dfrac{\sin t}tdt$ and $\int_0^\infty\dfrac{e^{-t}\sin t}tdt$.
+<details><summary>Solution</summary>$\int_s^\infty\dfrac{du}{u^2+1}=\dfrac\pi2-\tan^{-1}s$. Put $s\to0$: $\int_0^\infty\dfrac{\sin t}tdt=\dfrac\pi2$. Put $s=1$: $\int_0^\infty\dfrac{e^{-t}\sin t}tdt=\dfrac\pi2-\dfrac\pi4=\dfrac\pi4$.</details></div>
+<div class='box ex'><b>Example 3 (evaluating integrals).</b> Evaluate $\int_0^\infty te^{-2t}\cos t\,dt$.
+<details><summary>Solution</summary>$\mathcal L\{t\cos t\}=\dfrac{s^2-1}{(s^2+1)^2}$; at $s=2$: $\dfrac3{25}$.</details></div>
+<div class='box ex'><b>Example 4 (periodic).</b> Square wave: $f=1$ on $(0,a)$, $-1$ on $(a,2a)$, period $2a$. Find $\mathcal L\{f\}$.
+<details><summary>Solution</summary>$\int_0^{2a}e^{-st}f=\dfrac{1-e^{-as}}s-\dfrac{e^{-as}-e^{-2as}}s=\dfrac{(1-e^{-as})^2}s$. Divide by $1-e^{-2as}=(1-e^{-as})(1+e^{-as})$: $F=\dfrac{1-e^{-as}}{s(1+e^{-as})}=\dfrac1s\tanh\dfrac{as}2$.</details></div>
+<div class='box ex'><b>Example 5.</b> $f(t)=(t-1)^2$ for $t>1$, $0$ for $t<1$. Find $F$; also $\mathcal L\{\sin t\,[1-u(t-\pi)]\}$.
+<details><summary>Solution</summary>$f=u(t-1)(t-1)^2$: $F=\dfrac{2e^{-s}}{s^3}$. $\sin t\,u(t-\pi)=-u(t-\pi)\sin(t-\pi)$ has transform $-\dfrac{e^{-\pi s}}{s^2+1}$, so the second is $\dfrac{1+e^{-\pi s}}{s^2+1}$ (also $=\int_0^\pi e^{-st}\sin t\,dt$).</details></div>
+
+<h2>5. Inverse transforms</h2>
+<p>Methods: (i) table and shifting; (ii) partial fractions; (iii) completing the square; (iv) convolution; (v) differentiation/integration in $s$ ($\mathcal L^{-1}\{F'\}=-tf$); (vi) second shifting for $e^{-as}$ factors.</p>
+<div class='box ex'><b>Example 6.</b> Find $\mathcal L^{-1}\Big\{\dfrac1{s(s+1)(s+2)}\Big\}$.
+<details><summary>Solution</summary>$\dfrac A s+\dfrac B{s+1}+\dfrac C{s+2}$: $A=\dfrac1{1\cdot2}=\dfrac12$, $B=\dfrac1{(-1)(1)}=-1$, $C=\dfrac1{(-2)(-1)}=\dfrac12$. $f=\tfrac12-e^{-t}+\tfrac12e^{-2t}$.</details></div>
+<div class='box ex'><b>Example 7.</b> $\mathcal L^{-1}\Big\{\dfrac{s+3}{s^2+2s+5}\Big\}$.
+<details><summary>Solution</summary>$\dfrac{(s+1)+2}{(s+1)^2+4}$: $e^{-t}(\cos2t+\sin2t)$.</details></div>
+<div class='box ex'><b>Example 8 (convolution).</b> $\mathcal L^{-1}\Big\{\dfrac1{(s^2+a^2)^2}\Big\}$.
+<details><summary>Solution</summary>$\dfrac{\sin at}a*\dfrac{\sin at}a=\dfrac1{a^2}\int_0^t\sin a\tau\sin a(t-\tau)d\tau=\dfrac1{2a^2}\int_0^t[\cos a(2\tau-t)-\cos at]d\tau=\dfrac1{2a^2}\Big[\dfrac{\sin at}a-t\cos at\Big]=\dfrac{\sin at-at\cos at}{2a^3}$.</details></div>
+<div class='box ex'><b>Example 9.</b> $\mathcal L^{-1}\Big\{\dfrac{e^{-\pi s}}{s^2+1}\Big\}$ and $\mathcal L^{-1}\Big\{\ln\dfrac{s+1}s\Big\}$.
+<details><summary>Solution</summary>(a) $u(t-\pi)\sin(t-\pi)=-u(t-\pi)\sin t$. (b) $F'=\dfrac1{s+1}-\dfrac1s=\mathcal L\{e^{-t}-1\}=\mathcal L\{-tf\}$, so $f=\dfrac{1-e^{-t}}t$ (and $F\to0$ at $\infty$ fixes the constant).</details></div>
+
+<h2>6. Solving initial value problems</h2>
+<div class='box thm'><b>Method.</b> Transform both sides using derivative rules (initial values enter automatically), solve for $Y(s)$ algebraically, invert.</div>
+<div class='box ex'><b>Example 10.</b> $y''-3y'+2y=4e^{2t}$, $y(0)=-3$, $y'(0)=5$.
+<details><summary>Solution</summary>$(s^2Y+3s-5)-3(sY+3)+2Y=\dfrac4{s-2}$, so $(s-1)(s-2)Y=\dfrac4{s-2}-3s+14$ and $Y=\dfrac{-3s^2+20s-24}{(s-1)(s-2)^2}=\dfrac{-7}{s-1}+\dfrac4{s-2}+\dfrac4{(s-2)^2}$. $y=-7e^t+4e^{2t}+4te^{2t}$. (Check: $y(0)=-3$, $y'(0)=-7+12=5$, and substituting gives $4e^{2t}$ ✓.)</details></div>
+<div class='box ex'><b>Example 11.</b> $y''+4y=\sin t$, $y(0)=y'(0)=0$.
+<details><summary>Solution</summary>$Y=\dfrac1{(s^2+1)(s^2+4)}=\dfrac13\Big[\dfrac1{s^2+1}-\dfrac1{s^2+4}\Big]$; $y=\dfrac{\sin t}3-\dfrac{\sin2t}6$.</details></div>
+<div class='box ex'><b>Example 12 (discontinuous forcing).</b> $y'+y=u(t-2)$, $y(0)=0$.
+<details><summary>Solution</summary>$(s+1)Y=\dfrac{e^{-2s}}s$, $Y=e^{-2s}\Big(\dfrac1s-\dfrac1{s+1}\Big)$, $y=u(t-2)\big(1-e^{-(t-2)}\big)$.</details></div>
+<div class='box ex'><b>Example 13.</b> $y''+2y'+y=e^{-t}$, $y(0)=1$, $y'(0)=-1$.
+<details><summary>Solution</summary>$(s^2+2s+1)Y=\dfrac1{s+1}+s-1+2=\dfrac1{s+1}+s+1$. $Y=\dfrac1{(s+1)^3}+\dfrac1{s+1}$. $y=\dfrac{t^2}2e^{-t}+e^{-t}$.</details></div>
+<div class='box ex'><b>Example 14 (impulse).</b> $y''+y=\delta(t-\pi)$, $y(0)=y'(0)=0$.
+<details><summary>Solution</summary>$Y=\dfrac{e^{-\pi s}}{s^2+1}$; $y=u(t-\pi)\sin(t-\pi)=-u(t-\pi)\sin t$.</details></div>
+<div class='box ex'><b>Example 15 (integral equation).</b> $y(t)=t+\displaystyle\int_0^ty(\tau)\sin(t-\tau)d\tau$.
+<details><summary>Solution</summary>$Y=\dfrac1{s^2}+Y\cdot\dfrac1{s^2+1}$, $Y\dfrac{s^2}{s^2+1}=\dfrac1{s^2}$, $Y=\dfrac{s^2+1}{s^4}=\dfrac1{s^2}+\dfrac1{s^4}$, $y=t+\dfrac{t^3}6$.</details></div>
+<div class='box ex'><b>Example 16 (variable coefficient).</b> $ty''+y'+ty=0$, $y(0)=1$.
+<details><summary>Solution</summary>$\mathcal L\{ty''\}=-\dfrac d{ds}(s^2Y-s-y'(0))=-2sY-s^2Y'+1$; $\mathcal L\{y'\}=sY-1$; $\mathcal L\{ty\}=-Y'$. Sum: $-(s^2+1)Y'-sY=0\Rightarrow Y=\dfrac C{\sqrt{s^2+1}}$; $Y\sim\frac1s$ gives $C=1$. So $y=J_0(t)$ (Bessel function of order 0).</details></div>
+
+<h2>7. IVP checklist (exam workflow)</h2>
+<div class='box thm'><b>Standard pipeline.</b>
+<ol>
+<li>Transform the ODE using derivative theorems; substitute initial values at $t=0^+$ (watch derivatives of discontinuous $f$ at jumps — treat via generalized functions or split the interval).</li>
+<li>Algebra: solve for $Y(s)$; factor the denominator; partial fractions into shifts of $\dfrac1s$, $\dfrac1{s-a}$, $\dfrac{As+B}{s^2+bs+c}$.</li>
+<li>Invert: table + first/second shifting; for repeated quadratics use convolution or differentiate the basic sine/cosine entry.</li>
+<li>Check: ICs, and (for $t&gt;0$ away from jumps) substitute into the ODE.</li>
+</ol></div>
+<div class='box ex'><b>Example 17 (ramp and step).</b> $y''+y=f(t)$ with $f(t)=t$ for $0\le t&lt;1$, $f(t)=0$ for $t\ge1$, and $y(0)=y'(0)=0$.
+<details><summary>Solution</summary>Write $f=t\big(1-u(t-1)\big)$. $\mathcal L\{f\}=\dfrac1{s^2}-\dfrac{e^{-s}}s-\dfrac{e^{-s}}{s^2}$. $(s^2+1)Y=\dfrac1{s^2}-\dfrac{e^{-s}}s-\dfrac{e^{-s}}{s^2}$, $Y=\dfrac1{s^2(s^2+1)}-e^{-s}\Big(\dfrac1{s(s^2+1)}+\dfrac1{s^2(s^2+1)}\Big)$. $\dfrac1{s^2(s^2+1)}=\dfrac1{s^2}-\dfrac1{s^2+1}\Rightarrow t-\sin t$. Also $\dfrac1{s(s^2+1)}=\dfrac1s-\dfrac s{s^2+1}\Rightarrow 1-\cos t$. For $0\le t&lt;1$: $y=t-\sin t$. For $t\ge1$: $y=(t-\sin t)-\big(1-\cos(t-1)+(t-1)-\sin(t-1)\big)=\cos(t-1)-\sin(t-1)-1+\sin t$ (continuous at $t=1$ ✓).</details></div>
+<div class='box ex'><b>Example 18 (beam, $y''$ with jump in slope).</b> $y''=u(t-1)$, $y(0)=0$, $y'(0)=0$.
+<details><summary>Solution</summary>$s^2Y=\dfrac{e^{-s}}s$, $Y=\dfrac{e^{-s}}{s^3}$, $y=\dfrac{(t-1)^2}2\,u(t-1)$ (parabolic ramp from $t=1$).</details></div>
+<table>
+<tr><th>$F(s)$</th><th>$f(t)$</th></tr>
+<tr><td>$\dfrac1{(s^2+a^2)^n}$</td><td>Use convolution: $\dfrac{\sin at}a*\cdots*\dfrac{\sin at}a$ ($n-1$ times) or differentiate $\dfrac1{s^2+a^2}$ w.r.t. $a$</td></tr>
+<tr><td>$\dfrac{s}{(s^2+a^2)^2}$</td><td>$\dfrac{t\sin at}{2a}$</td></tr>
+<tr><td>$\dfrac{e^{-as}}{s^n}$</td><td>$\dfrac{(t-a)^{n-1}}{(n-1)!}\,u(t-a)$</td></tr>
+<tr><td>$\tan^{-1}\dfrac as$</td><td>$\dfrac{\sin at}t$</td></tr>
+</table>
+
+<h2>8. Common mistakes</h2>
+<ul class='box note'>
+<li>Dropping the initial-condition terms: $\mathcal L\{y''\}=s^2Y-sy(0)-y'(0)$.</li>
+<li>Shift direction: $e^{at}f\to F(s-a)$; inverse $F(s+a)\to e^{-at}f$.</li>
+<li>Second shift: $e^{-as}F(s)$ corresponds to $f(t-a)u(t-a)$, not $f(t)u(t-a)$; first rewrite $f(t)$ in terms of $(t-a)$.</li>
+<li>Sign in $\mathcal L\{tf\}=-F'(s)$, and applying the division rule when $f(0)/0$ limit does not exist.</li>
+<li>Partial fractions with repeated or irreducible quadratic factors: use the correct number of terms ($\frac{As+B}{s^2+\dots}$).</li>
+<li>Forgetting that evaluating $\int_0^\infty$ via $F(s_0)$ requires $s_0$ within the region of convergence.</li>
+</ul>
+
+<h2>9. Summary / formula sheet</h2>
+<ul>
+<li>$\mathcal L\{t^n\}=\dfrac{n!}{s^{n+1}}$, $\mathcal L\{e^{at}\}=\dfrac1{s-a}$, $\mathcal L\{\sin at\}=\dfrac a{s^2+a^2}$, $\mathcal L\{\cos at\}=\dfrac s{s^2+a^2}$.</li>
+<li>Shift: $e^{at}f\leftrightarrow F(s-a)$; $u(t-a)f(t-a)\leftrightarrow e^{-as}F$.</li>
+<li>$\mathcal L\{f'\}=sF-f(0)$; $\mathcal L\{f''\}=s^2F-sf(0)-f'(0)$.</li>
+<li>$\mathcal L\{t^nf\}=(-1)^nF^{(n)}$; $\mathcal L\{f/t\}=\int_s^\infty F$; $\mathcal L\{\int_0^tf\}=F/s$.</li>
+<li>Periodic: $\frac1{1-e^{-sT}}\int_0^Te^{-st}f$; convolution $\leftrightarrow FG$; $\mathcal L\{\delta(t-a)\}=e^{-as}$.</li>
+<li>Useful inverses: $\dfrac{1}{(s^2+a^2)^2}\to\dfrac{\sin at-at\cos at}{2a^3}$; $\dfrac s{(s^2+a^2)^2}\to\dfrac{t\sin at}{2a}$.</li>
+</ul>
+
+<h2>10. Practice problems</h2>
+<ol>
+<li>Find $\mathcal L\{\cos^23t\}$.
+<details><summary>Answer</summary>$\tfrac12(1+\cos6t)\to\dfrac1{2s}+\dfrac s{2(s^2+36)}$.</details></li>
+<li>Find $\mathcal L\{t^2e^{-t}\}$.
+<details><summary>Answer</summary>$\dfrac2{(s+1)^3}$.</details></li>
+<li>Find $\mathcal L\{\dfrac{\sin2t}t\}$.
+<details><summary>Answer</summary>$\int_s^\infty\dfrac2{u^2+4}du=\dfrac\pi2-\tan^{-1}\dfrac s2$.</details></li>
+<li>Find $\mathcal L^{-1}\Big\{\dfrac1{s^2(s^2+1)}\Big\}$.
+<details><summary>Answer</summary>$\dfrac1{s^2}-\dfrac1{s^2+1}\to t-\sin t$.</details></li>
+<li>Find $\mathcal L^{-1}\Big\{\dfrac s{(s^2+1)(s^2+4)}\Big\}$.
+<details><summary>Answer</summary>$\dfrac13\Big[\dfrac s{s^2+1}-\dfrac s{s^2+4}\Big]\to\dfrac{\cos t-\cos2t}3$.</details></li>
+<li>Find $\mathcal L^{-1}\Big\{\dfrac{2s+3}{s^2+4s+13}\Big\}$.
+<details><summary>Answer</summary>$\dfrac{2(s+2)-1}{(s+2)^2+9}\to e^{-2t}\big(2\cos3t-\tfrac13\sin3t\big)$.</details></li>
+<li>Solve $y''+2y'+5y=0$, $y(0)=2$, $y'(0)=-1$.
+<details><summary>Answer</summary>$Y=\dfrac{2s+3}{s^2+2s+5}=\dfrac{2(s+1)+1}{(s+1)^2+4}$; $y=e^{-t}\big(2\cos2t+\tfrac12\sin2t\big)$.</details></li>
+<li>Solve $y''+y=t$, $y(0)=0$, $y'(0)=2$.
+<details><summary>Answer</summary>$Y=\dfrac1{s^2}+\dfrac1{s^2+1}$; $y=t+\sin t$.</details></li>
+<li>Find $\mathcal L\{f\}$ for $f=\sin t$ ($0<t<\pi$), $0$ ($t>\pi$).
+<details><summary>Answer</summary>$\dfrac{1+e^{-\pi s}}{s^2+1}$.</details></li>
+<li>Use convolution to find $\mathcal L^{-1}\Big\{\dfrac1{s(s^2+1)}\Big\}$.
+<details><summary>Answer</summary>$1*\sin t=\int_0^t\sin\tau\,d\tau=1-\cos t$.</details></li>
+<li>Evaluate $\int_0^\infty e^{-t}t\sin t\,dt$.
+<details><summary>Answer</summary>$\mathcal L\{t\sin t\}=\dfrac{2s}{(s^2+1)^2}$ at $s=1$: $\dfrac12$.</details></li>
+<li>Find $\mathcal L^{-1}\Big\{\ln\Big(1+\dfrac1{s^2}\Big)\Big\}$.
+<details><summary>Answer</summary>$F'=\dfrac{2s}{s^2+1}-\dfrac2s\to2\cos t-2=-tf$; $f=\dfrac{2(1-\cos t)}t$.</details></li>
+<li>Solve $y''+y=\delta(t-\pi)$ with zero initial data.
+<details><summary>Answer</summary>Example 14: $y=-u(t-\pi)\sin t$.</details></li>
+<li>Find $\mathcal L\{t^2\sin t\}$.
+<details><summary>Answer</summary>$\dfrac{d^2}{ds^2}\dfrac1{s^2+1}$: first derivative $-\dfrac{2s}{(s^2+1)^2}$, second $\dfrac{6s^2-2}{(s^2+1)^3}$. So $\mathcal L\{t^2\sin t\}=\dfrac{6s^2-2}{(s^2+1)^3}$.</details></li>
+</ol>
+
+<h2>11. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>Using Laplace transforms solve $y''-3y'+2y=4e^{2t}$, $y(0)=-3$, $y'(0)=5$.
+<details><summary>Solution</summary>Example 10.</details></li>
+<li>Find $\mathcal L^{-1}\Big\{\dfrac1{(s^2+a^2)^2}\Big\}$ using the convolution theorem.
+<details><summary>Solution</summary>Example 8.</details></li>
+<li>Find $\mathcal L\{\sin t/t\}$ and hence evaluate $\int_0^\infty\dfrac{\sin t}tdt$.
+<details><summary>Solution</summary>Example 2.</details></li>
+<li>Solve the integral equation $y(t)=t+\int_0^ty(\tau)\sin(t-\tau)d\tau$.
+<details><summary>Solution</summary>Example 15: $y=t+t^3/6$.</details></li>
+<li>Find the Laplace transform of the square wave and verify it equals $\frac1s\tanh\frac{as}2$.
+<details><summary>Solution</summary>Example 4.</details></li>
+<li>Solve $y'+y=u(t-2)$, $y(0)=0$, and sketch the solution.
+<details><summary>Solution</summary>Example 12: $y=0$ for $t<2$, $y=1-e^{-(t-2)}$ for $t>2$ (continuous, rises to 1).</details></li>
+<li>Solve $y''+2y'+y=e^{-t}$, $y(0)=1$, $y'(0)=-1$.
+<details><summary>Solution</summary>Example 13: $y=e^{-t}\big(1+\tfrac{t^2}2\big)$.</details></li>
+<li>Find $\mathcal L^{-1}\Big\{\dfrac{s+3}{s^2+2s+5}\Big\}$ and $\mathcal L^{-1}\Big\{\ln\dfrac{s+1}s\Big\}$.
+<details><summary>Solution</summary>Examples 7 and 9.</details></li>
+</ol>
+
+<div class='nav'><a href='20-variable-coefficients.html'>← Variable coefficients, Cauchy–Euler, variation of parameters, known solution</a><a href='22-rectilinear-motion-shm.html'>Rectilinear motion, simple harmonic motion →</a></div></body></html>

@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analytical Reasoning: Arrangements, Puzzles, Directions, Blood Relations, Series, Coding, Clocks, Calendars</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<p><a href="index.html">&larr; CSAT index</a></p>
+<h1>3. Analytical Reasoning: Arrangements, Puzzles, Directions, Blood Relations, Series, Coding, Clocks, Calendars</h1>
+<div class="box"><b>Exam pattern and weightage.</b><br>
+<b>Paper:</b> Prelims Paper II (CSAT) has 80 questions, 200 marks, 2 hours, 2.5 marks per question, and one-third negative marking (about 0.83 marks lost per wrong answer). The paper is qualifying only: you need <b>33% = 66 marks</b>. Its marks are not counted in the merit rank, but if you miss 66 marks, your General Studies Paper I is not evaluated.<br>
+<b>What 66 marks means:</b> about 27 net correct answers (27 x 2.5 = 67.5). If you attempt 40 questions with 32 correct and 8 wrong, you score 80 - 6.67 = 73.3. So accuracy matters more than volume.<br>
+<b>Weightage of this chapter:</b> The syllabus lists "logical reasoning and analytical ability". In recent papers, questions from this area (arrangements, directions, series, blood relations, puzzles, statement-conclusion, clocks, calendars) have come in modest numbers, roughly a handful to about a dozen per paper, and the mix changes every year. Do not treat these numbers as official; check the last 8-10 papers yourself and count. Pure-pattern topics like coding-decoding and blood relations appear less often than arrangement-style sets and logic-based questions, but they are the cheapest marks if you practise them.<br>
+<b>Your position:</b> You are strong in mathematics, so the risk is not ability but speed, over-thinking, and reading-comprehension weakness. This chapter trains you to draw a diagram within 20 seconds, to use fixed conventions, and to skip a set that is eating time.<br>
+<b>Note on questions:</b> All practice questions in this chapter are original and UPSC-style. They are not copied from past papers and carry no year tags.</div>
+
+<h2>Part A &ndash; Concepts, Methods and Shortcuts</h2>
+
+<h3>1. Direction sense</h3>
+<div class="def"><b>Basics.</b> Four main directions: North (N), East (E), South (S), West (W). Four intermediate: NE, SE, SW, NW. A right turn is a 90&deg; clockwise turn; a left turn is 90&deg; anticlockwise. Standard map: N up, E right.</div>
+<ul>
+<li><b>Coordinate method:</b> Put the start at (0,0). East = +x, North = +y. Add every leg. The final answer is the straight-line distance sqrt(x^2 + y^2) and the direction from the signs of x and y. This never fails and is faster than redrawing a figure.</li>
+<li><b>Turn tracking:</b> Keep a "facing" variable. Facing N: right turn gives E, left turn gives W. Facing E: right gives S, left gives N. Facing S: right gives W, left gives E. Facing W: right gives N, left gives S. Memory aid: right turns go N, E, S, W, N (clockwise); left turns go the other way round.</li>
+<li><b>Angles:</b> For a turn of angle theta clockwise from North, N = 0, E = 90, S = 180, W = 270, NE = 45, SE = 135, SW = 225, NW = 315. Add clockwise turns, subtract anticlockwise turns, reduce mod 360.</li>
+<li><b>Shadows:</b> The Sun rises in the east, so in the morning shadows fall towards the west. In the evening shadows fall towards the east. At noon in India (north of the Tropic of Cancer or at most places) the shadow points north. If a person's shadow falls to his right in the morning, his right is west, so he faces north. If you stand with your back to the sun in the morning, you face west; in the evening you face east.</li>
+<li><b>Pythagorean triples:</b> 3-4-5, 5-12-13, 8-15-17, 7-24-25, 9-12-15, 6-8-10, 20-21-29. Question setters choose legs so that the answer is a whole number. If you see 3, 4 or 5, 12, 13 in distances, expect a triple.</li>
+<li><b>Two persons moving:</b> Find each final position separately in the same coordinate system, then subtract.</li>
+</ul>
+<div class="note"><b>Trap:</b> "Turns to his left" depends on the direction he is facing, not on the page. The most common error is treating "left" as west always.</div>
+
+<h3>2. Blood relations</h3>
+<div class="def"><b>Core idea.</b> Convert the story to a family tree. Use a square or "M" for male, circle or "F" for female, a horizontal "=" for a married couple, a vertical line for a child. Work backward from the person being described.</div>
+<table>
+<tr><th>Phrase</th><th>Meaning</th></tr>
+<tr><td>Father's / mother's father</td><td>Paternal / maternal grandfather</td></tr>
+<tr><td>Father's / mother's sister</td><td>Paternal aunt (bua) / maternal aunt (mausi)</td></tr>
+<tr><td>Father's brother / Mother's brother</td><td>Paternal uncle (chacha, tau) / maternal uncle (mama)</td></tr>
+<tr><td>Mother's or father's son (other than self)</td><td>Brother (full sibling)</td></tr>
+<tr><td>Brother's wife; wife's sister</td><td>Sister-in-law (both)</td></tr>
+<tr><td>Sister's husband; wife's brother</td><td>Brother-in-law (both)</td></tr>
+<tr><td>Son's wife / daughter's husband</td><td>Daughter-in-law / son-in-law</td></tr>
+<tr><td>Father's father's only son</td><td>Father (if the grandfather has only one son, that son is the speaker's father)</td></tr>
+<tr><td>My mother's only daughter</td><td>Myself (if I am female) or my sister (if I am male). If it says "only daughter of my mother" and I am the speaker, the person is me (female)</td></tr>
+<tr><td>Cousin</td><td>Child of uncle or aunt; gender unknown unless stated</td></tr>
+</table>
+<ul>
+<li><b>Gender trap:</b> Words like "cousin", "spouse", "child", "sibling", "friend", "person" do not reveal gender. If the answer needs gender and the data does not give it, the correct option is often "cannot be determined".</li>
+<li><b>Generation counting:</b> Count generations up (+) and down (-). "Father's father" = +2. "Son's son" = -2. "Sister's husband" = same generation (0). Answer options are then limited by generation.</li>
+<li><b>Coded relations:</b> Questions define symbols such as A + B = A is the father of B. Convert each symbol to a word, chain from left to right, and watch the gender of each person.</li>
+<li><b>Pointing-photograph questions:</b> "Pointing to a man, she said, he is the son of my father's only son." Evaluate the inner phrase first (the speaker's father's only son = the speaker's brother, or the speaker herself if male); then the son of that person.</li>
+</ul>
+
+<h3>3. Number, letter and mixed series</h3>
+<ul>
+<li><b>Difference test:</b> Take differences. If constant, arithmetic. If differences themselves form AP (2, 4, 6...) then second-order; if the second differences are constant, the nth term is quadratic.</li>
+<li><b>Ratio test:</b> If successive ratios are constant (2, 6, 18, 54), geometric. Mixed: x2 + 1, x3 - 2, etc.</li>
+<li><b>Known sequences to recognise instantly:</b> squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225; cubes 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000; primes 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47; triangular numbers 1, 3, 6, 10, 15, 21, 28, 36; factorials 1, 2, 6, 24, 120, 720; Fibonacci 1, 1, 2, 3, 5, 8, 13, 21; n^2 + 1: 2, 5, 10, 17, 26, 37, 50; n^2 - 1: 0, 3, 8, 15, 24, 35, 48; n^3 +/- n; n(n+1) = 2, 6, 12, 20, 30, 42, 56.</li>
+<li><b>Alternate (interleaved) series:</b> If the single-sequence tests fail, separate odd-position and even-position terms and test each.</li>
+<li><b>Letter series:</b> Number the letters A = 1 ... Z = 26. Opposite letter: position p and 27 - p (A-Z, B-Y, C-X). Apply the same difference tests. Wrap around after Z.</li>
+<li><b>Missing number in figures:</b> Check row sums, column sums, products, squares of corners. Try the same rule in all rows.</li>
+</ul>
+
+<h3>4. Coding and decoding</h3>
+<ul>
+<li><b>Letter shifting:</b> Each letter moves by a fixed number (+1, -2, etc.), possibly alternating (+1, -1, +1...). Write the positions to be sure.</li>
+<li><b>Reverse alphabet:</b> A&harr;Z, B&harr;Y and so on; the sum of the two positions is 27.</li>
+<li><b>Sum-of-positions code:</b> CAT = 3 + 1 + 20 = 24. Also product, or sum multiplied by the number of letters.</li>
+<li><b>Substitution:</b> A word is replaced by another word (sky is called water). Answer the question using the code word, not the real meaning.</li>
+<li><b>Sentence codes:</b> Given three coded sentences with overlapping words, the common code in two sentences must be the common word. Use intersection to isolate each word.</li>
+<li><b>Number-to-letter and mixed codes:</b> Write a lookup table, because you will need it for more than one question in the same set.</li>
+</ul>
+
+<h3>5. Clocks</h3>
+<div class="def"><b>Key facts.</b> The minute hand moves 6&deg; per minute. The hour hand moves 0.5&deg; per minute (30&deg; per hour). The minute hand gains 5.5&deg; per minute on the hour hand. In 12 hours the hands coincide 11 times and are opposite 11 times; they are at right angles 22 times. In 24 hours: coincide 22 times, opposite 22 times, right angle 44 times.</div>
+<ul>
+<li><b>Angle formula:</b> At H hours M minutes, angle = |30H - 5.5M|. If the result exceeds 180&deg;, subtract it from 360&deg;.</li>
+<li><b>Overlap time:</b> Hands overlap at M = 60H / 11 minutes after H o'clock, i.e. 5.4545 H minutes. For 12 use H = 0.</li>
+<li><b>Hands at angle theta:</b> M = (30H +/- theta) / 5.5.</li>
+<li><b>Mirror image:</b> Real time = 11:60 - shown time (use 23:60 for a 24-hour reading). Example: mirror shows 3:25, real time is 8:35.</li>
+<li><b>Faulty clocks:</b> A clock that gains or loses x minutes in 24 hours gives displayed time elapsed / true time elapsed = (1440 + x) / 1440. Convert the clock's reading to true time by proportion.</li>
+<li><b>Hour hand in 1 minute:</b> 0.5&deg;; minute hand: 6&deg;; relative 5.5&deg;. Hands are 180&deg; apart at 6:00; 90&deg; at 3:00 and 9:00.</li>
+</ul>
+
+<h3>6. Calendars</h3>
+<div class="def"><b>Odd days.</b> Odd days = remainder when the number of days is divided by 7. Ordinary year: 365 = 52 weeks + 1 odd day. Leap year: 366 = 52 weeks + 2 odd days. 100 years have 5 odd days, 200 years 3, 300 years 1, 400 years 0 (the Gregorian calendar repeats every 400 years).</div>
+<ul>
+<li><b>Leap year:</b> divisible by 4, but century years must be divisible by 400. So 1900 is not leap; 2000 is leap; 2100 will not be leap; 2024 is leap.</li>
+<li><b>Day of week:</b> Count odd days from a known reference date. Sunday = 0, Monday = 1, ... Saturday = 6.</li>
+<li><b>Month odd days (non-leap):</b> Jan 3, Feb 0, Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 3, Sep 2, Oct 3, Nov 2, Dec 3 (days mod 7). Feb is 1 in a leap year.</li>
+<li><b>Same calendar:</b> A non-leap year repeats after 6, 11 or 12 years depending on leap years in between (e.g., 2023 repeats in 2034). A leap year repeats after 28 years in most cases.</li>
+<li><b>Quick jump:</b> From a date in one year to the same date next year: +1 weekday if the intervening 29 Feb is not included; +2 if it is.</li>
+<li><b>Large intervals:</b> N days later = day + (N mod 7). 100 days = +2; 365 days = +1; 1000 days = +6.</li>
+</ul>
+
+<h3>7. Arrangements: linear, circular, and ranking</h3>
+<ul>
+<li><b>Draw first:</b> Make blank slots (1 to n) and write fixed information in them. Put only definite information in the figure; keep "either/or" information on the side with both options.</li>
+<li><b>Linear facing north:</b> Left of the figure is the person's left. If they face south, the person's left is on your right. Always check facing direction.</li>
+<li><b>Circular facing centre:</b> The right of a person is the anticlockwise neighbour; the left is the clockwise neighbour (viewed from above). If they face outward, left and right swap. Opposite of position k in a circle of n (n even) is k + n/2.</li>
+<li><b>Ranking:</b> Total = (rank from top) + (rank from bottom) - 1. If the person moves p places right in a row, his position from the left increases by p.</li>
+<li><b>Order in a row:</b> "X is between Y and Z", "X is second to right of Y", "X is immediate left of Y". Use inequalities to build chains such as A &gt; B &gt; C for height or age.</li>
+<li><b>Order of making deductions:</b> Start with the most definite clue (fixed positions, extremes, "opposite" in circles), then adjacency, then negative clues ("not adjacent").</li>
+</ul>
+
+<h3>8. Puzzles and logic: truth-tellers and liars, counting, schedules</h3>
+<ul>
+<li><b>Truth-teller/liar:</b> Assume a person is truthful, trace the statements, and look for contradictions. With three speakers there are only eight cases; test them systematically.</li>
+<li><b>Handshakes:</b> n persons, each pair once: n(n-1)/2.</li>
+<li><b>Adjacency counting:</b> For n people in a row with two chosen persons always together: (n-1)! x 2.</li>
+<li><b>Day schedules:</b> Draw a table of days versus entities and fill each cell. Eliminate cells using negative clues.</li>
+<li><b>Venn logic:</b> Use total = A + B - both + neither.</li>
+<li><b>Distribution puzzles:</b> Use variables only when counting is needed; otherwise a grid is faster.</li>
+</ul>
+<p>This chapter does not cover syllogisms and statement-conclusion reasoning; those are in <a href="02-logical-reasoning.html">chapter 2</a>.</p>
+
+<h2>Part B &ndash; Worked Examples (easy to UPSC level)</h2>
+<h3>Directions</h3>
+<div class="ex"><b>Example 1 (easy).</b> A man walks 5 km north, 3 km east, then 5 km south. How far is he from the start, and in which direction?<br>
+<b>Solution.</b> North 5 and south 5 cancel. He is 3 km east of the start. <b>Answer: 3 km east.</b></div>
+<div class="ex"><b>Example 2.</b> A walks 10 km west, 6 km north, 2 km east and 6 km south. Find his final position.<br>
+<b>Solution.</b> x = -10 + 2 = -8; y = +6 - 6 = 0. <b>8 km west of the start.</b></div>
+<div class="ex"><b>Example 3.</b> A man goes 9 km north then 12 km east. Shortest distance from start?<br>
+<b>Solution.</b> sqrt(81 + 144) = sqrt(225) = 15 km. Direction: north-east side (more east than north), so roughly NE. <b>15 km.</b></div>
+<div class="ex"><b>Example 4.</b> Ravi's shadow falls to his right in the morning. Which direction does he face?<br>
+<b>Solution.</b> In the morning the Sun is in the east, so shadows fall west. His right hand points west. Facing south, the right hand points west. <b>He faces south.</b> (Check: facing north, the right hand points east, which would put the shadow east, an evening situation.)</div>
+<div class="ex"><b>Example 5.</b> A person faces north. He turns 135&deg; clockwise, then 90&deg; anticlockwise, then 180&deg; clockwise. Which direction does he face now?<br>
+<b>Solution.</b> Net = 135 - 90 + 180 = 225&deg; clockwise from north = south-west. <b>South-west.</b></div>
+<div class="ex"><b>Example 6.</b> A walks 15 m west, turns right and walks 20 m. How far is he from the start?<br>
+<b>Solution.</b> Facing west, right turn gives north. Legs 15 and 20 are at right angles: sqrt(225 + 400) = 25 m. <b>25 m</b> (north-west of start).</div>
+<div class="ex"><b>Example 7 (UPSC-level).</b> From P, Rohan walks 6 km south, 8 km east, 3 km north, then turns and walks 8 km west. Where is he relative to P?<br>
+<b>Solution.</b> x = 8 - 8 = 0; y = -6 + 3 = -3. <b>3 km south of P.</b> (The east and west legs cancel; the net of north-south legs is 3 south.)</div>
+<div class="ex"><b>Example 8.</b> Asha starts from home and walks 4 km east, turns left walks 3 km, turns left walks 8 km, turns left walks 3 km. Where is she relative to home?<br>
+<b>Solution.</b> East 4: (4,0). Left from east = north: (4,3). Left from north = west: (-4,3). Left from west = south: (-4,0). She is 4 km west of home. <b>4 km west.</b> (Four left turns with equal first and third legs: she ends at the same y; here 4 east and 8 west give 4 west.)</div>
+
+<h3>Blood relations</h3>
+<div class="ex"><b>Example 9.</b> Pointing to a man, a woman says, "His mother is the only daughter of my mother." How is the woman related to the man?<br>
+<b>Solution.</b> The woman's mother's only daughter is the woman herself. So the man's mother is the woman. <b>The woman is his mother.</b></div>
+<div class="ex"><b>Example 10.</b> P x Q means P is the daughter of Q; Q - R means Q is the mother of R. What is P x Q - R?<br>
+<b>Solution.</b> P is the daughter of Q; Q is the mother of R. P and R are children of Q. P is female, so <b>P is the sister of R.</b></div>
+<div class="ex"><b>Example 11.</b> Pointing to a photograph, Nisha says, "He is the son of the only son of my grandfather." Who is he?<br>
+<b>Solution.</b> The only son of my grandfather is my father. His son is my brother. <b>Brother.</b> (Nisha's own brother, since my father's son is my brother.)</div>
+<div class="ex"><b>Example 12.</b> A is B's sister; C is B's mother; D is C's father; E is D's mother. How is A related to D?<br>
+<b>Solution.</b> D is the father of C, who is the mother of A. So D is A's maternal grandfather and A is D's granddaughter. (E is great-grandmother.) <b>Granddaughter.</b></div>
+<div class="ex"><b>Example 13.</b> A is the mother of B; B is the brother of C; C is the father of D. How is A related to D?<br>
+<b>Solution.</b> A is mother of both B and C (siblings). C is D's father, so A is D's paternal grandmother. <b>Grandmother.</b></div>
+<div class="ex"><b>Example 14.</b> Vinod says, "My mother's brother's wife is the mother of Gita." How is Gita related to Vinod?<br>
+<b>Solution.</b> My mother's brother is my maternal uncle; his wife is my aunt; her daughter is my cousin. <b>Cousin (maternal), gender female.</b></div>
+<div class="ex"><b>Example 15 (UPSC-level).</b> A and B are a married couple. A is the mother of D, and F is D's brother. C is the wife of F; E is the daughter of C. Which persons are certainly female?<br>
+<b>Solution.</b> A (mother), C (wife) and E (daughter) are female. B is A's husband, so male; F is called a brother, so male. D is F's sibling, but D's gender is not stated. <b>Certainly female: A, C, E. D cannot be determined.</b> This is the gender trap: never assume.</div>
+
+<h3>Series</h3>
+<div class="ex"><b>Example 16.</b> 2, 6, 12, 20, 30, ?<br>
+<b>Solution.</b> n(n+1): 1x2, 2x3, 3x4, 4x5, 5x6; next 6x7 = <b>42</b>.</div>
+<div class="ex"><b>Example 17.</b> 3, 8, 18, 38, 78, ?<br>
+<b>Solution.</b> Differences 5, 10, 20, 40, so next difference 80: 78 + 80 = <b>158</b>. (Also 2x + 2: 3x2+2 = 8, 8x2+2 = 18, ...)</div>
+<div class="ex"><b>Example 18.</b> 2, 3, 5, 7, 11, 13, ?<br>
+<b>Solution.</b> Primes. Next prime after 13 is <b>17</b>.</div>
+<div class="ex"><b>Example 19.</b> A, C, F, J, O, ?<br>
+<b>Solution.</b> Positions 1, 3, 6, 10, 15; differences 2, 3, 4, 5; next difference 6: 21 = <b>U</b>.</div>
+<div class="ex"><b>Example 20.</b> 7, 10, 16, 28, 52, ?<br>
+<b>Solution.</b> Differences 3, 6, 12, 24; next 48: 52 + 48 = <b>100</b>.</div>
+<div class="ex"><b>Example 21.</b> 1, 2, 6, 24, 120, ?<br>
+<b>Solution.</b> Multipliers 2, 3, 4, 5, so next x6: 120 x 6 = <b>720</b> (factorials).</div>
+<div class="ex"><b>Example 22 (UPSC-level).</b> 5, 3, 10, 9, 20, 27, 40, ?<br>
+<b>Solution.</b> Odd places: 5, 10, 20, 40 (x2). Even places: 3, 9, 27 (x3), so next 81. <b>81.</b></div>
+
+<h3>Coding</h3>
+<div class="ex"><b>Example 23.</b> If CAT is coded as 24, what is DOG?<br>
+<b>Solution.</b> CAT: 3 + 1 + 20 = 24 (sum of positions). DOG: 4 + 15 + 7 = <b>26</b>.</div>
+<div class="ex"><b>Example 24.</b> If SPORT is coded TQPSU, how is DRIVE coded?<br>
+<b>Solution.</b> Each letter +1. D-E, R-S, I-J, V-W, E-F: <b>ESJWF</b>.</div>
+<div class="ex"><b>Example 25.</b> If A&harr;Z reversal is used, what is CAT?<br>
+<b>Solution.</b> C (3) &rarr; 24 = X; A &rarr; Z; T (20) &rarr; 7 = G. <b>XZG.</b></div>
+<div class="ex"><b>Example 26.</b> "sun is hot" = ab cd ef; "hot day" = ef gh; "day is long" = gh cd ij. What is the code for "sun"?<br>
+<b>Solution.</b> First and second share "hot" and ef. First and third share "is" and cd. So the remaining word in the first, "sun", is <b>ab</b>.</div>
+
+<h3>Clocks</h3>
+<div class="ex"><b>Example 27.</b> Angle between the hands at 3:40.<br>
+<b>Solution.</b> |30 x 3 - 5.5 x 40| = |90 - 220| = 130&deg;. <b>130&deg;.</b></div>
+<div class="ex"><b>Example 28.</b> At what time after 3:00 do the hands overlap?<br>
+<b>Solution.</b> M = 60 x 3 / 11 = 180/11 = 16 4/11 minutes. <b>3:16 4/11.</b></div>
+<div class="ex"><b>Example 29.</b> A clock gains 5 minutes in 24 hours. It is set right at 8 AM Monday. What does it show at true 8 PM Monday?<br>
+<b>Solution.</b> In 12 hours it gains 2.5 minutes. <b>8:02:30 PM.</b></div>
+<div class="ex"><b>Example 30.</b> The mirror image of a clock shows 3:25. What is the real time?<br>
+<b>Solution.</b> 11:60 - 3:25 = <b>8:35</b>.</div>
+<div class="ex"><b>Example 31.</b> How many times do the hands of a clock coincide in a day?<br>
+<b>Solution.</b> 11 times in 12 hours, so <b>22 times</b> in 24 hours.</div>
+
+<h3>Calendars</h3>
+<div class="ex"><b>Example 32.</b> 26 January 1950 was a Thursday. What day was 15 August 1947?<br>
+<b>Solution.</b> Count days from 15 Aug 1947 to 15 Aug 1949: 365 + 366 (the span includes 29 Feb 1948) = 731 days. From 15 Aug 1949 to 26 Jan 1950: 16 (rest of Aug) + 30 + 31 + 30 + 31 + 26 = 164 days. Total 895 days; 895 = 7 x 127 + 6, so 6 odd days. 15 Aug 1947 is 6 days before a Thursday: Thursday - 6 = <b>Friday</b>. (Checked by software.)</div>
+<div class="ex"><b>Example 33.</b> 5 March 2024 was Tuesday. What day is 5 March 2027?<br>
+<b>Solution.</b> 5 Mar 2024 to 5 Mar 2025: +1 (no 29 Feb in the interval, as 29 Feb 2024 is before 5 March). 2025-26: +1. 2026-27: +1. Total +3: Tuesday + 3 = <b>Friday</b>.</div>
+<div class="ex"><b>Example 34.</b> The calendar of 2023 will repeat in which year?<br>
+<b>Solution.</b> 2023 is ordinary. Each ordinary year shifts the weekday of 1 January by 1, each leap year by 2 (shift is by the year just ended). Start 2023 = 0. 2024: +1; 2025: +2 (2024 leap) = 3; 2026: +1 = 4; 2027: +1 = 5; 2028: +1 = 6; 2029: +2 = 8 = 1; 2030: +1 = 2; 2031: +1 = 3; 2032: +1 = 4; 2033: +2 = 6; 2034: +1 = 7 = 0. 2034 is ordinary, so the calendar repeats in <b>2034</b>. (Checked by software.)</div>
+
+<h3>Arrangements and puzzles</h3>
+<div class="ex"><b>Example 35.</b> Five persons P, Q, R, S, T sit in a row facing north. R is at the left end. Q is second to the right of R. S sits immediately to the left of T. Find the order.<br>
+<b>Solution.</b> Slots 1 to 5. R = 1; second to the right of R is slot 3, so Q = 3. Free slots 2, 4, 5. S and T must be adjacent with S on the left, so S = 4, T = 5 (slots 2 and 4 are not adjacent). P = 2. Order: <b>R P Q S T</b>. The person at the right end is T.</div>
+<div class="ex"><b>Example 36.</b> Six persons A to F sit around a circular table facing the centre. A is opposite D. B is second to the right of A. C is immediately right of D. E sits between A and C. Find the arrangement.<br>
+<b>Solution.</b> Place A at slot 0 (clockwise numbering), D at 3. Right of a person facing the centre is the anticlockwise neighbour. Right of A is slot 5, second right is slot 4 = B. Right of D is slot 2 = C. E is between A and C: free slots are 1 and 5; slot 1 is adjacent to A (0) and C (2), so E = 1, F = 5. Clockwise order from A: A, E, C, D, B, F. (Computer check shows this is unique.) <b>Answer: A E C D B F clockwise.</b></div>
+<div class="ex"><b>Example 37.</b> Rohit is 12th from the top and 29th from the bottom in a class. How many students?<br>
+<b>Solution.</b> 12 + 29 - 1 = <b>40</b>.</div>
+<div class="ex"><b>Example 38.</b> In a row of 40, A is 12th from the left. If he moves 4 places right, what is his position from the right?<br>
+<b>Solution.</b> New position from left = 16. From right = 40 - 16 + 1 = <b>25th</b>.</div>
+<div class="ex"><b>Example 39 (UPSC-level).</b> A says "B is a liar". B says "C is a liar". C says "A and B are both liars." Who tells the truth?<br>
+<b>Solution.</b> Suppose C is truthful: then A and B are liars. But B (a liar) says C is a liar, which would then be true, a contradiction. So C lies. Hence at least one of A or B is truthful. If A is truthful, B is a liar; B says "C is a liar", which is then false, so C is truthful: contradiction. So A lies. A lies means B is not a liar: B is truthful, and B's statement (C is a liar) is consistent. <b>Only B is truthful.</b></div>
+<div class="ex"><b>Example 40.</b> Ten people at a party shake hands once with each other. How many handshakes?<br>
+<b>Solution.</b> 10 x 9 / 2 = <b>45</b>.</div>
+
+<h2>Part C &ndash; Common Traps</h2>
+<ul>
+<li><b>Left and right:</b> A turn is relative to the walker's present facing. After one turn the old "left" is no longer west.</li>
+<li><b>Circular tables:</b> "Facing the centre" versus "facing outward" swaps left and right. Read the facing line before every clue.</li>
+<li><b>Gender assumption:</b> "Cousin", "sibling", "spouse" and "child" carry no gender. Do not give an option that needs gender unless the data supplies it.</li>
+<li><b>Only son / only daughter:</b> These phrases often point back to the speaker or the speaker's parent. Resolve them first.</li>
+<li><b>Series with two patterns:</b> If differences do not settle after 2 tries, split into odd-even positions.</li>
+<li><b>Letter series wrap-around:</b> After Z comes A. Count 27 = A, 28 = B.</li>
+<li><b>Clock angle above 180&deg;:</b> The angle between hands is always the smaller one (at most 180&deg;), unless the question asks for the reflex angle.</li>
+<li><b>Century years:</b> 1900 and 2100 are not leap years; 2000 is leap. 2024, 2028 are leap.</li>
+<li><b>Calendar counting:</b> Whether 29 February lies inside the interval decides +1 or +2. Check the two dates relative to 29 February.</li>
+<li><b>Ranks:</b> Total = top + bottom - 1, not top + bottom.</li>
+<li><b>Unstated information:</b> If a set does not determine the answer, "cannot be determined" may be correct; do not guess a fixed order by habit.</li>
+<li><b>Time sink:</b> A 5-person, 6-clue puzzle can burn 4 minutes. Leave it, mark, and return only if time remains.</li>
+</ul>
+
+<h2>Part D &ndash; Timed Practice Set</h2>
+<div class="box"><b>Instructions.</b> 38 original, UPSC-style questions. Target time: 40 minutes (about 63 seconds each). Each carries 2.5 marks, with 1/3 negative marking. Cover the answers, attempt, then open each explanation. Score = 2.5 x correct - 0.83 x wrong. The 33% line for this set is 31.4 marks out of 95, roughly 12.5 net correct; aim for 60% or more (23 correct).</div>
+
+<p><b>Q1.</b> A man walks 6 km north and then 8 km east. His straight-line distance from the start is:<br>(a) 8 km (b) 10 km (c) 12 km (d) 14 km</p>
+<details><summary>Answer</summary><p><b>(b)</b> sqrt(36 + 64) = sqrt(100) = 10 km.</p></details>
+
+<p><b>Q2.</b> Rita faces east. She turns left 90&deg;, then right 180&deg;, then left 90&deg;. Which direction does she face now?<br>(a) North (b) East (c) South (d) West</p>
+<details><summary>Answer</summary><p><b>(b)</b> East &rarr; left = North &rarr; right 180&deg; = South &rarr; left 90&deg; from south = East. Net: left 90 + right 180 + left 90 = 0 net rotation.</p></details>
+
+<p><b>Q3.</b> Rahul walks 4 km south, turns left and walks 3 km, turns left again and walks 4 km, then turns right and walks 2 km. How far and in which direction is he from the starting point?<br>(a) 3 km west (b) 5 km east (c) 7 km east (d) 5 km west</p>
+<details><summary>Answer</summary><p><b>(b)</b> South 4: (0,-4). Facing south, left is east: (3,-4). Facing east, left is north: (3,0). Facing north, right is east: (5,0). He is 5 km east.</p></details>
+
+<p><b>Q4.</b> In the morning, Amit stands with his back to the Sun. Which direction does he face?<br>(a) East (b) West (c) North (d) South</p>
+<details><summary>Answer</summary><p><b>(b)</b> The morning Sun is in the east, which is behind him, so he faces west.</p></details>
+
+<p><b>Q5.</b> A is the father of B. C is the sister of A. D is the mother of C. How is D related to B?<br>(a) Mother (b) Aunt (c) Paternal grandmother (d) Maternal grandmother</p>
+<details><summary>Answer</summary><p><b>(c)</b> C is A's sister, so D (C's mother) is also A's mother. A is B's father, so D is B's paternal grandmother.</p></details>
+
+<p><b>Q6.</b> Pointing to a woman, Ram says, "She is the daughter of my grandfather's only son." How is the woman related to Ram?<br>(a) Cousin (b) Sister (c) Niece (d) Aunt</p>
+<details><summary>Answer</summary><p><b>(b)</b> My grandfather's only son is my father, and his daughter is my sister.</p></details>
+
+<p><b>Q7.</b> P is the brother of Q. Q is the sister of R. R is the father of S. How is P related to S?<br>(a) Paternal uncle (b) Maternal uncle (c) Father (d) Cousin</p>
+<details><summary>Answer</summary><p><b>(a)</b> P, Q and R are siblings. R is S's father, so P is the brother of S's father: paternal uncle.</p></details>
+
+<p><b>Q8.</b> In a code, "P x Q" means P is the daughter of Q, and "P - Q" means P is the mother of Q. What does "P x Q - R" mean?<br>(a) P is the mother of R (b) P is the sister of R (c) P is the daughter of R (d) P is the aunt of R</p>
+<details><summary>Answer</summary><p><b>(b)</b> P is the daughter of Q; Q is the mother of R. So P and R are children of Q; P is female: sister of R.</p></details>
+
+<p><b>Q9.</b> Find the next term: 4, 9, 19, 39, 79, ?<br>(a) 129 (b) 149 (c) 159 (d) 169</p>
+<details><summary>Answer</summary><p><b>(c)</b> Each term = 2 x previous + 1: 79 x 2 + 1 = 159. (Differences 5, 10, 20, 40, 80 also give 79 + 80.)</p></details>
+
+<p><b>Q10.</b> 1, 3, 7, 13, 21, 31, ?<br>(a) 41 (b) 43 (c) 45 (d) 47</p>
+<details><summary>Answer</summary><p><b>(b)</b> Differences 2, 4, 6, 8, 10, so next 12: 31 + 12 = 43.</p></details>
+
+<p><b>Q11.</b> 2, 5, 10, 17, 26, 37, ?<br>(a) 48 (b) 49 (c) 50 (d) 51</p>
+<details><summary>Answer</summary><p><b>(c)</b> n squared + 1: 7 squared + 1 = 50.</p></details>
+
+<p><b>Q12.</b> 6, 11, 21, 36, 56, ?<br>(a) 76 (b) 78 (c) 81 (d) 86</p>
+<details><summary>Answer</summary><p><b>(c)</b> Differences 5, 10, 15, 20, so next 25: 56 + 25 = 81.</p></details>
+
+<p><b>Q13.</b> 120, 99, 80, 63, 48, ?<br>(a) 33 (b) 35 (c) 36 (d) 37</p>
+<details><summary>Answer</summary><p><b>(b)</b> 11^2 - 1, 10^2 - 1, 9^2 - 1, 8^2 - 1, 7^2 - 1, next 6^2 - 1 = 35.</p></details>
+
+<p><b>Q14.</b> B, E, I, N, T, ?<br>(a) Y (b) Z (c) A (d) B</p>
+<details><summary>Answer</summary><p><b>(c)</b> Positions 2, 5, 9, 14, 20; differences 3, 4, 5, 6; next 7: 27, which wraps to A.</p></details>
+
+<p><b>Q15.</b> If SPORT is written TQPSU, how is PATH written?<br>(a) QBUI (b) QCUI (c) OZSG (d) QBTI</p>
+<details><summary>Answer</summary><p><b>(a)</b> Each letter +1: P-Q, A-B, T-U, H-I.</p></details>
+
+<p><b>Q16.</b> If CLOCK is coded as 44 (sum of letter positions), what is the code for WATCH?<br>(a) 53 (b) 54 (c) 55 (d) 56</p>
+<details><summary>Answer</summary><p><b>(c)</b> CLOCK: 3 + 12 + 15 + 3 + 11 = 44. WATCH: 23 + 1 + 20 + 3 + 8 = 55.</p></details>
+
+<p><b>Q17.</b> In a code, "pen red nib" is "xy za bc", "red ink" is "za de", and "ink nib pot" is "de bc fg". What is the code for "pen"?<br>(a) za (b) bc (c) xy (d) fg</p>
+<details><summary>Answer</summary><p><b>(c)</b> Common to sentences 1 and 2: red = za. Common to 1 and 3: nib = bc. The remaining code in sentence 1 is xy = pen.</p></details>
+
+<p><b>Q18.</b> The angle between the hands of a clock at 7:20 is:<br>(a) 90&deg; (b) 100&deg; (c) 110&deg; (d) 120&deg;</p>
+<details><summary>Answer</summary><p><b>(b)</b> |30 x 7 - 5.5 x 20| = |210 - 110| = 100&deg;.</p></details>
+
+<p><b>Q19.</b> The angle between the hands at 10:10 is:<br>(a) 105&deg; (b) 115&deg; (c) 120&deg; (d) 125&deg;</p>
+<details><summary>Answer</summary><p><b>(b)</b> |300 - 55| = 245&deg;; 360 - 245 = 115&deg;.</p></details>
+
+<p><b>Q20.</b> After 5 o'clock, the hands of a clock first coincide at:<br>(a) 5:25 (b) 5:27 3/11 (c) 5:27 (d) 5:28 3/11</p>
+<details><summary>Answer</summary><p><b>(b)</b> M = 60 x 5 / 11 = 300/11 = 27 3/11 minutes.</p></details>
+
+<p><b>Q21.</b> A clock gains 2 minutes every hour. It is set right at 6 AM. What time does it show at the true time 6 PM the same day?<br>(a) 6:12 PM (b) 6:24 PM (c) 6:30 PM (d) 6:48 PM</p>
+<details><summary>Answer</summary><p><b>(b)</b> 12 hours x 2 = 24 minutes gained: 6:24 PM.</p></details>
+
+<p><b>Q22.</b> The image of a clock in a mirror shows 4:50. The real time is:<br>(a) 7:10 (b) 7:50 (c) 8:10 (d) 6:50</p>
+<details><summary>Answer</summary><p><b>(a)</b> 11:60 - 4:50 = 7:10.</p></details>
+
+<p><b>Q23.</b> 1 January 2001 was a Monday. What day was 1 January 2003?<br>(a) Tuesday (b) Wednesday (c) Thursday (d) Friday</p>
+<details><summary>Answer</summary><p><b>(b)</b> 2001 and 2002 are both ordinary: 730 days = 104 weeks + 2. Monday + 2 = Wednesday.</p></details>
+
+<p><b>Q24.</b> 12 December 2026 is a Saturday. What day is 25 December 2026?<br>(a) Wednesday (b) Thursday (c) Friday (d) Saturday</p>
+<details><summary>Answer</summary><p><b>(c)</b> 13 days = 1 week + 6. Saturday + 6 = Friday.</p></details>
+
+<p><b>Q25.</b> The number of odd days in 300 years is:<br>(a) 0 (b) 1 (c) 3 (d) 5</p>
+<details><summary>Answer</summary><p><b>(b)</b> 100 years = 5 odd days, so 300 years = 15 odd days; 15 mod 7 = 1.</p></details>
+
+<p><b>Q26.</b> Anita ranks 7th from the top and 28th from the bottom in a class. How many students are in the class?<br>(a) 33 (b) 34 (c) 35 (d) 36</p>
+<details><summary>Answer</summary><p><b>(b)</b> 7 + 28 - 1 = 34.</p></details>
+
+<p><b>Q27.</b> In a row of 45 children, Ravi is 18th from the left. His position from the right is:<br>(a) 26th (b) 27th (c) 28th (d) 29th</p>
+<details><summary>Answer</summary><p><b>(c)</b> 45 - 18 + 1 = 28.</p></details>
+
+<p><b>Directions for Q28-Q29.</b> Six persons A, B, C, D, E, F sit in a row facing north. B is at the left end. D is third to the right of B. E sits immediately to the right of A. F is adjacent neither to B nor to D.</p>
+<p><b>Q28.</b> Who sits at the right end?<br>(a) A (b) C (c) E (d) F</p>
+<details><summary>Answer</summary><p><b>(d)</b> B = 1, D = 4. A and E occupy adjacent slots in the order A, E: (2,3) or (5,6). If they take (5,6), C and F share slots 2 and 3, but F cannot be in 2 (next to B) or 3 (next to D): impossible. So A = 2, E = 3, and C, F share 5 and 6. F cannot be 5 (next to D), so F = 6, C = 5. Order: B A E D C F (a computer check confirmed it is the only arrangement). F is at the right end.</p></details>
+<p><b>Q29.</b> Who sits immediately to the left of D?<br>(a) A (b) C (c) E (d) F</p>
+<details><summary>Answer</summary><p><b>(c)</b> In B A E D C F, the person at slot 3, E, is immediately to the left of D.</p></details>
+
+<p><b>Directions for Q30-Q31.</b> Six persons P, Q, R, S, T, U sit around a circular table facing the centre. T sits opposite P. S is immediately to the right of Q. U is immediately to the right of P. R sits opposite S.</p>
+<p><b>Q30.</b> Who sits between R and P?<br>(a) Q (b) S (c) T (d) U</p>
+<details><summary>Answer</summary><p><b>(d)</b> Place P at 0 and T at 3 (clockwise). U is to P's right (anticlockwise neighbour): slot 5. R is opposite S, S is right of Q: the remaining slots 1, 2, 4 for Q, R, S. R and S are opposite: slots 1 and 4. S right of Q means S is anticlockwise of Q: Q = 2, S = 1, R = 4. Order clockwise: P, S, Q, T, R, U. U sits between R and P.</p></details>
+<p><b>Q31.</b> Who sits second to the left of Q?<br>(a) R (b) T (c) U (d) P</p>
+<details><summary>Answer</summary><p><b>(a)</b> Left is clockwise. From Q: first left = T, second left = R.</p></details>
+
+<p><b>Q32.</b> X says "Y is lying." Y says "Z is lying." Z says "X and Y are both truthful." Who is truthful?<br>(a) X only (b) Y only (c) Z only (d) X and Z</p>
+<details><summary>Answer</summary><p><b>(b)</b> If Z were truthful, X and Y both truthful, but X truthful means Y lies: contradiction. So Z lies. Then Y's statement is true, so Y is truthful. Then X's statement is false, so X lies. Only Y.</p></details>
+
+<p><b>Q33.</b> At a conference 12 people each shake hands once with everyone else. Number of handshakes?<br>(a) 66 (b) 72 (c) 132 (d) 144</p>
+<details><summary>Answer</summary><p><b>(a)</b> 12 x 11 / 2 = 66.</p></details>
+
+<p><b>Q34.</b> In how many ways can 5 people sit in a row if two particular people must sit together?<br>(a) 24 (b) 48 (c) 60 (d) 120</p>
+<details><summary>Answer</summary><p><b>(b)</b> Treat the pair as one block: 4! = 24 arrangements, times 2 for the order inside the pair = 48.</p></details>
+
+<p><b>Q35.</b> Today is Tuesday. What day will it be after 100 days?<br>(a) Wednesday (b) Thursday (c) Friday (d) Saturday</p>
+<details><summary>Answer</summary><p><b>(b)</b> 100 = 14 x 7 + 2. Tuesday + 2 = Thursday.</p></details>
+
+<p><b>Q36.</b> In 12 hours, the hands of a clock are at right angles to each other how many times?<br>(a) 11 (b) 22 (c) 24 (d) 44</p>
+<details><summary>Answer</summary><p><b>(b)</b> 22 times in 12 hours (44 in a day).</p></details>
+
+<p><b>Q37.</b> A person faces north-east. He turns 90&deg; anticlockwise. He now faces:<br>(a) North-west (b) South-east (c) South-west (d) North</p>
+<details><summary>Answer</summary><p><b>(a)</b> NE = 45&deg;. 45 - 90 = -45, i.e. 315&deg; = north-west.</p></details>
+
+<p><b>Q38.</b> 2, 3, 5, 9, 17, ?<br>(a) 31 (b) 32 (c) 33 (d) 34</p>
+<details><summary>Answer</summary><p><b>(c)</b> Differences 1, 2, 4, 8, so next 16: 17 + 16 = 33.</p></details>
+
+<h2>Part E &ndash; Strategy</h2>
+<ul>
+<li><b>Order of attack:</b> First pass: series, coding, clocks, calendars, direction sense, ranking (each under 60 seconds). Second pass: blood relations. Third pass: arrangement sets, only if the set has 3 or more questions and the clues look direct.</li>
+<li><b>Time budget:</b> You have 1.5 minutes per question overall. Spend about 50 seconds on quick types, and cap any single question at 2 minutes.</li>
+<li><b>Qualifying target:</b> You need about 27 net correct. If quantitative and reading comprehension give you 20, reasoning topics of this chapter must provide the rest. Aim to get 80% of the quick types right.</li>
+<li><b>Negative marking:</b> Guess only after eliminating at least two options; with 1/3 negative marking and four options, a blind guess has an expected gain of roughly 0.</li>
+<li><b>Diagram discipline:</b> Always draw. Use the same convention each time (north up, circular numbering clockwise, right = anticlockwise neighbour for centre-facing).</li>
+<li><b>Practice routine:</b> Two timed sets per week of 20 questions. Keep an error log with three columns: concept, cause (speed, reading, trap), fix. Review the log weekly.</li>
+<li><b>Mathematician's trap:</b> Do not derive formulas during the exam. Use stored shortcuts (angle = |30H - 5.5M|, odd days). Brute-force reasoning wastes time that you need for comprehension passages.</li>
+</ul>
+
+<h2>Part F &ndash; Formula and Shortcut Revision Sheet</h2>
+<table>
+<tr><th>Topic</th><th>Key rule</th></tr>
+<tr><td>Distance</td><td>sqrt(x^2 + y^2); triples 3-4-5, 5-12-13, 8-15-17, 7-24-25</td></tr>
+<tr><td>Turns</td><td>Right: N&rarr;E&rarr;S&rarr;W&rarr;N. Left: reverse. Angle clockwise from North: N0 E90 S180 W270</td></tr>
+<tr><td>Shadow</td><td>Morning: shadow west. Evening: shadow east. Back to the morning Sun = facing west</td></tr>
+<tr><td>Rank</td><td>Total = top + bottom - 1</td></tr>
+<tr><td>Circle, n seats</td><td>Opposite = k + n/2; facing centre: right = anticlockwise neighbour</td></tr>
+<tr><td>Handshakes</td><td>n(n-1)/2</td></tr>
+<tr><td>Two together in a row</td><td>(n-1)! x 2</td></tr>
+<tr><td>Clock angle</td><td>|30H - 5.5M|; use 360 minus it if above 180</td></tr>
+<tr><td>Overlap</td><td>60H/11 minutes past H</td></tr>
+<tr><td>Hands in 12 h / 24 h</td><td>Coincide 11 / 22; right angle 22 / 44; opposite 11 / 22</td></tr>
+<tr><td>Mirror clock</td><td>11:60 minus shown time</td></tr>
+<tr><td>Faulty clock</td><td>Shown / true = (1440 + x) / 1440 for x gained per day</td></tr>
+<tr><td>Odd days</td><td>Ordinary year 1, leap year 2; 100 yrs 5, 200 yrs 3, 300 yrs 1, 400 yrs 0</td></tr>
+<tr><td>Leap year</td><td>Divisible by 4; century years by 400</td></tr>
+<tr><td>Series</td><td>Differences, ratios, squares, cubes, primes, n(n+1), alternate terms</td></tr>
+<tr><td>Letters</td><td>A=1 ... Z=26; opposite letter = 27 - position</td></tr>
+</table>
+
+<p>&larr; <a href="02-logical-reasoning.html">Previous: Logical reasoning, syllogisms</a> | <a href="index.html">Index</a> | <a href="04-basic-numeracy.html">Next: Basic numeracy</a> &rarr;</p>
+</body></html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07. Symmetric, Hermitian, Orthogonal, Unitary Matrices – Maths Paper I</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>07. Symmetric, Skew-symmetric, Hermitian, Orthogonal and Unitary Matrices and their Eigenvalues</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics covered:</b> Real symmetric and skew-symmetric matrices; Hermitian and skew-Hermitian matrices; orthogonal and unitary matrices; normal matrices; reality/modulus of eigenvalues; orthogonality of eigenvectors; spectral theorem and orthogonal/unitary diagonalization; Cayley transform; quadratic forms (reduction to principal axes).</p>
+<p><b>Prerequisites:</b> Chapters 04&ndash;06; dot product in \(\mathbb R^n\); complex numbers and conjugation; Gram&ndash;Schmidt idea (orthonormal bases).</p>
+<p><b>UPSC weightage / style:</b> Frequently asked as short proofs ("prove that eigenvalues of a Hermitian matrix are real", "eigenvalues of a unitary matrix have modulus 1", "if \(A\) is skew-symmetric then \(I+A\) is invertible and \((I-A)(I+A)^{-1}\) is orthogonal") and as computations (orthogonal diagonalization of a symmetric \(3\times3\) matrix; checking whether a matrix is orthogonal/unitary; completing an orthogonal matrix). Typically 5&ndash;12 marks.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Real symmetric matrices appear as Hessians, covariance matrices, quadratic forms and inertia tensors; their Hermitian analogues are observables in quantum mechanics. Orthogonal/unitary matrices are the rigid motions (rotations/reflections): they preserve lengths. The punchline of this chapter: for these matrices, diagonalization is always possible, with real (or unimodular) eigenvalues and an <i>orthonormal</i> basis of eigenvectors, so no Jordan blocks ever occur.</p>
+
+<h2>2. Definitions</h2>
+<p>For \(A\in M_n(\mathbb C)\), the <i>conjugate transpose</i> (adjoint) is \(A^*=\overline{A}^{\,T}\); for real \(A\), \(A^*=A^T\). On \(\mathbb C^n\) use \(\langle x,y\rangle=y^*x=\sum x_i\overline{y_i}\), \(\|x\|^2=x^*x\). Then \(\langle Ax,y\rangle=\langle x,A^*y\rangle\). Also \((AB)^*=B^*A^*\).</p>
+<table>
+<tr><th>Real</th><th>Condition</th><th>Complex analogue</th><th>Condition</th></tr>
+<tr><td>symmetric</td><td>\(A^T=A\)</td><td>Hermitian</td><td>\(A^*=A\)</td></tr>
+<tr><td>skew-symmetric</td><td>\(A^T=-A\)</td><td>skew-Hermitian</td><td>\(A^*=-A\)</td></tr>
+<tr><td>orthogonal</td><td>\(A^TA=I\)</td><td>unitary</td><td>\(A^*A=I\)</td></tr>
+<tr><td colspan="2">&nbsp;</td><td>normal</td><td>\(AA^*=A^*A\)</td></tr>
+</table>
+<p>All six types are normal. Real symmetric \(\subset\) Hermitian; real orthogonal \(\subset\) unitary. Diagonal entries: Hermitian \(\Rightarrow\) real; skew-Hermitian \(\Rightarrow\) purely imaginary; skew-symmetric \(\Rightarrow\) zero.</p>
+
+<h2>3. Eigenvalues of the special classes</h2>
+<div class="box thm"><b>Theorem 1.</b> Let \(A\) be an \(n\times n\) complex matrix and \(\lambda\) an eigenvalue with eigenvector \(v\ne0\).
+<ol>
+<li>If \(A\) is Hermitian (in particular real symmetric), \(\lambda\in\mathbb R\).</li>
+<li>If \(A\) is skew-Hermitian (in particular real skew-symmetric), \(\lambda\) is purely imaginary (possibly 0).</li>
+<li>If \(A\) is unitary (in particular real orthogonal), \(|\lambda|=1\).</li>
+</ol></div>
+<p><b>Proof.</b> Put \(c=v^*Av=\lambda v^*v=\lambda\|v\|^2\); thus \(\lambda=c/\|v\|^2\). (1) \(\bar c=(v^*Av)^*=v^*A^*v=v^*Av=c\), so \(c\) and hence \(\lambda\) is real. (2) \(\bar c=v^*A^*v=-c\), so \(c\) and \(\lambda\) are purely imaginary. (3) \(\|Av\|^2=v^*A^*Av=v^*v=\|v\|^2\), and \(\|Av\|=|\lambda|\|v\|\), so \(|\lambda|=1\). \(\blacksquare\)</p>
+
+<div class="box thm"><b>Theorem 2 (orthogonality).</b> If \(A\) is Hermitian, eigenvectors belonging to distinct eigenvalues are orthogonal. The same holds for skew-Hermitian, unitary and all normal matrices.</div>
+<p><b>Proof</b> (Hermitian). \(Av=\lambda v\), \(Aw=\mu w\), \(\lambda\ne\mu\) (both real). Then \(w^*Av=\lambda w^*v\). Also \(w^*A=(A^*w)^*=(Aw)^*=\mu w^*\) (as \(\mu\) is real), so \(w^*Av=\mu w^*v\). Hence \((\lambda-\mu)w^*v=0\Rightarrow w^*v=0\). For a normal matrix, \(Av=\lambda v\Rightarrow A^*v=\bar\lambda v\) (because \(\|(A-\lambda I)v\|=\|(A^*-\bar\lambda I)v\|\) by normality, using \(\|Bx\|^2=\langle B^*Bx,x\rangle\) and the fact that \(A-\lambda I\) is normal); then \(\lambda w^*v=w^*Av=(A^*w)^*v=(\bar\mu w)^*v=\mu w^*v\). \(\blacksquare\)</p>
+
+<h2>4. The spectral theorem</h2>
+<div class="box thm"><b>Theorem 3 (Spectral theorem).</b> (a) Every Hermitian matrix \(A\) is <i>unitarily diagonalizable</i>: there is a unitary \(U\) with \(U^*AU=D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\), \(\lambda_i\in\mathbb R\). (b) Every real symmetric matrix is <i>orthogonally diagonalizable</i>: \(Q^TAQ=D\) with \(Q\) real orthogonal. Equivalently \(\mathbb R^n\) (\(\mathbb C^n\)) has an orthonormal basis of eigenvectors. (c) Every normal matrix is unitarily diagonalizable.</div>
+<p><b>Proof</b> of (a),(b). Induct on \(n\). \(n=1\) trivial. Let \(\lambda_1\) be an eigenvalue (real by Theorem 1; for real symmetric \(A\), \(\lambda_1\) is real so a real eigenvector exists, solving \((A-\lambda_1I)v=0\) over \(\mathbb R\)), and \(v_1\) a unit eigenvector. Extend to an orthonormal basis \(v_1,\dots,v_n\) (Gram&ndash;Schmidt) and let \(U_1=[v_1\cdots v_n]\) (unitary/orthogonal). Then \(U_1^*AU_1\) is Hermitian (\((U^*AU)^*=U^*A^*U\)) and its first column is \(U_1^*Av_1=\lambda_1U_1^*v_1=\lambda_1e_1\). A Hermitian matrix with first column \(\lambda_1e_1\) also has first row \(\lambda_1e_1^T\), so \(U_1^*AU_1=\begin{pmatrix}\lambda_1&0\\0&A_1\end{pmatrix}\) with \(A_1\) Hermitian of size \(n-1\). By induction \(W^*A_1W=D_1\) with \(W\) unitary; then \(U=U_1\operatorname{diag}(1,W)\) works.<br>
+(c) By Schur's theorem (Chapter 06, with unitary change of basis) \(A=UTU^*\) with \(T\) upper triangular; \(A\) normal \(\Rightarrow\) \(T\) normal. Compare \((1,1)\) entries of \(TT^*\) and \(T^*T\): \(\sum_j|t_{1j}|^2=|t_{11}|^2\), so the first row off the diagonal vanishes; continuing row by row, \(T\) is diagonal. \(\blacksquare\)</p>
+
+<div class="box note"><b>Consequences.</b> (i) For Hermitian/real symmetric matrices \(\mu_g=\mu_a\) for every eigenvalue, the minimal polynomial has distinct roots, and \(A=\sum\lambda_iP_i\), \(P_i=\) orthogonal projection onto \(E_{\lambda_i}\). (ii) \(A\) is determined by its eigenvalues and eigenspaces. (iii) Two real symmetric matrices that commute are simultaneously orthogonally diagonalizable.</div>
+
+<h3>Procedure: orthogonally diagonalizing a real symmetric matrix</h3>
+<ol>
+<li>Find eigenvalues from \(\det(A-\lambda I)=0\).</li>
+<li>For each \(\lambda\) find a basis of \(E_\lambda\). If \(\dim E_\lambda\ge2\) apply Gram&ndash;Schmidt inside \(E_\lambda\) to get an orthonormal basis (eigenvectors from different eigenspaces are already orthogonal).</li>
+<li>Normalize. \(Q=\) columns, \(D=\) eigenvalues in the same order; \(Q^{-1}=Q^T\), \(A=QDQ^T\).</li>
+</ol>
+
+<div class="box ex"><b>Example 1.</b> Orthogonally diagonalize \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\).
+<details><summary>Solution</summary>Eigenvalues \(3,1\) with eigenvectors \((1,1)\), \((1,-1)\), already orthogonal. \(Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), \(D=\operatorname{diag}(3,1)\). Check \(Q^TQ=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I\).</details></div>
+
+<div class="box ex"><b>Example 2.</b> Orthogonally diagonalize \(A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}\).
+<details><summary>Solution</summary>Eigenvalues \(4,1,1\). \(\lambda=4\): \((1,1,1)/\sqrt3\). \(\lambda=1\): plane \(x+y+z=0\); take \(a=(1,-1,0)\), then \(b=(1,1,-2)\) (which is in the plane and \(a\cdot b=1-1=0\)). Normalized: \(a/\sqrt2\), \(b/\sqrt6\).
+\[Q=\begin{pmatrix}\tfrac1{\sqrt3}&\tfrac1{\sqrt2}&\tfrac1{\sqrt6}\\\tfrac1{\sqrt3}&-\tfrac1{\sqrt2}&\tfrac1{\sqrt6}\\\tfrac1{\sqrt3}&0&-\tfrac2{\sqrt6}\end{pmatrix},\quad D=\operatorname{diag}(4,1,1).\]
+Check orthogonality: \((1,1,1)\cdot(1,1,-2)=0\), \((1,1,1)\cdot(1,-1,0)=0\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 3.</b> \(A=\begin{pmatrix}2&0&0\\0&3&-1\\0&-1&3\end{pmatrix}\).
+<details><summary>Solution</summary>The \(2\times2\) block \(\begin{pmatrix}3&-1\\-1&3\end{pmatrix}\) has eigenvalues \(4\) (vector \((1,-1)\)) and \(2\) (vector \((1,1)\)). Eigenvalues of \(A\): \(2,2,4\) (trace \(8\)). \(E_2=\operatorname{span}\{(1,0,0),(0,1,1)\}\) (already orthogonal); \(E_4=\operatorname{span}\{(0,1,-1)\}\). \(Q=\begin{pmatrix}1&0&0\\0&\tfrac1{\sqrt2}&\tfrac1{\sqrt2}\\0&\tfrac1{\sqrt2}&-\tfrac1{\sqrt2}\end{pmatrix}\), \(D=\operatorname{diag}(2,2,4)\).</details></div>
+
+<div class="box ex"><b>Example 4 (Hermitian).</b> \(A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}\): eigenvalues and a unitary diagonalizer.
+<details><summary>Solution</summary>\(A^*=A\) (the off-diagonal entries are conjugates). \(p=\lambda^2-5\lambda+6-|1-i|^2=\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)\), real as predicted. \(\lambda=1\): \((A-I)v=0\): \(x+(1-i)y=0\); \(v_1=(i-1,\ 1)\) (second row: \((1+i)(i-1)+2=-2+2=0\) &#10003;). \(\lambda=4\): \(-2x+(1-i)y=0\); \(v_2=(1-i,\ 2)\) (second row: \((1+i)(1-i)-2=0\) &#10003;). Orthogonality: \(v_2^*v_1=(1+i)(i-1)+2\cdot1=-2+2=0\) &#10003;. Norms: \(\|v_1\|^2=2+1=3\), \(\|v_2\|^2=2+4=6\). \(U=\begin{pmatrix}\frac{i-1}{\sqrt3}&\frac{1-i}{\sqrt6}\\\frac1{\sqrt3}&\frac2{\sqrt6}\end{pmatrix}\), \(U^*AU=\operatorname{diag}(1,4)\).</details></div>
+
+<div class="box ex"><b>Example 5 (skew-Hermitian).</b> \(S=\begin{pmatrix}i&1\\-1&i\end{pmatrix}\): check type and eigenvalues.
+<details><summary>Solution</summary>\(S^*=\begin{pmatrix}-i&-1\\1&-i\end{pmatrix}=-S\): skew-Hermitian. \(S=iI+K\), \(K=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) with eigenvalues \(\pm i\), so eigenvalues of \(S\): \(i\pm i=2i,\ 0\): purely imaginary &#10003;. Also \(iS\) is Hermitian.</details></div>
+
+<div class="box ex"><b>Example 6.</b> Reduce \(q(x,y)=2x^2+2xy+2y^2\) to principal axes.
+<details><summary>Solution</summary>\(q=x^TAx\) with \(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\). By Example 1 put \(x=Qu\): \(u_1=\frac{x+y}{\sqrt2},\ u_2=\frac{x-y}{\sqrt2}\), giving \(q=3u_1^2+u_2^2\). Check: \(\frac32(x+y)^2+\frac12(x-y)^2=2x^2+2xy+2y^2\) &#10003;. Positive definite (eigenvalues \(3,1>0\)); the conic \(q=1\) is an ellipse.</details></div>
+
+<h2>5. Orthogonal and unitary matrices</h2>
+<div class="box thm"><b>Theorem 4.</b> For real \(Q\in M_n\) the following are equivalent: (i) \(Q^TQ=I\); (ii) \(Q^{-1}=Q^T\) (and \(QQ^T=I\)); (iii) the columns of \(Q\) form an orthonormal basis; (iv) the rows do; (v) \(\|Qx\|=\|x\|\) for all \(x\); (vi) \(Qx\cdot Qy=x\cdot y\) for all \(x,y\). The same holds for unitary \(U\) with \(*\) in place of \(T\). Orthogonal (unitary) matrices form a group \(O(n)\) (\(U(n)\)).</div>
+<p><b>Proof.</b> (i)\(\Leftrightarrow\)(ii): square matrices, \(AB=I\Rightarrow BA=I\) (Chapter 04). (i)\(\Leftrightarrow\)(iii): \((Q^TQ)_{ij}=c_i\cdot c_j=\delta_{ij}\) for columns \(c_i\); similarly rows for \(QQ^T=I\). (i)\(\Rightarrow\)(vi): \(Qx\cdot Qy=x^TQ^TQy=x\cdot y\). (vi)\(\Rightarrow\)(v): take \(y=x\). (v)\(\Rightarrow\)(vi) by polarization: \(x\cdot y=\frac12(\|x+y\|^2-\|x\|^2-\|y\|^2)\). (vi)\(\Rightarrow\)(i): \(x^T(Q^TQ-I)y=0\) for all \(x,y\) means \(Q^TQ=I\). Group: \((Q_1Q_2)^T(Q_1Q_2)=Q_2^TQ_1^TQ_1Q_2=I\); \(Q^{-1}=Q^T\) is orthogonal. \(\blacksquare\)</p>
+
+<div class="box thm"><b>Theorem 5.</b> (a) \(\det Q=\pm1\) for orthogonal \(Q\); \(|\det U|=1\) for unitary \(U\). (b) The real eigenvalues of an orthogonal matrix are \(\pm1\); non-real eigenvalues come in pairs \(e^{\pm i\theta}\). (c) \(2\times2\) orthogonal matrices are \(R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\) (\(\det1\), rotation) or \(F_\theta=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}\) (\(\det-1\), reflection; eigenvalues \(1,-1\)). (d) <b>Euler:</b> if \(Q\) is \(3\times3\) orthogonal with \(\det Q=1\), then \(1\) is an eigenvalue (the rotation axis) and the eigenvalues are \(1,e^{i\theta},e^{-i\theta}\) with \(\operatorname{tr}Q=1+2\cos\theta\). (e) An orthogonal matrix of odd order with \(\det=1\) has eigenvalue 1; with \(\det=-1\) has eigenvalue \(-1\).</div>
+<p><b>Proof.</b> (a) \(1=\det(Q^TQ)=(\det Q)^2\); \(1=\det(U^*U)=|\det U|^2\). (b) Theorem 1(3) with realness; complex eigenvalues of real matrices pair with conjugates, and \(|\lambda|=1\) gives \(\lambda=e^{i\theta}\), \(\bar\lambda=e^{-i\theta}\). (c) First column \((c,s)\) of unit length (\(c=\cos\theta,s=\sin\theta\)); the second is a unit vector orthogonal to it: \(\pm(-s,c)\). (d,e) \(\det(Q-I)=\det(Q-QQ^T)=\det Q\cdot\det(I-Q^T)=\det Q\cdot\det(I-Q)\). With \(\det Q=1\), \(n=3\): \(\det(Q-I)=\det(I-Q)=(-1)^3\det(Q-I)\), so \(\det(Q-I)=0\). In general for odd \(n\) and \(\det Q=1\): \(\det(Q-I)=(-1)^n\det(Q-I)\) gives \(0\). For \(\det Q=-1\): apply this to \(-Q\) (\(\det(-Q)=(-1)^n\det Q=1\) for odd \(n\)), which has eigenvalue 1, so \(Q\) has \(-1\). Then in dimension 3 the other two eigenvalues are a conjugate pair (or \(\pm1\)) with product \(1\): \(e^{\pm i\theta}\); trace \(=1+2\cos\theta\). \(\blacksquare\)</p>
+
+<div class="box ex"><b>Example 7.</b> Show \(Q=\frac13\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}\) is orthogonal; find \(\det Q\) and its eigenvalues.
+<details><summary>Solution</summary>Rows: \(1+4+4=9\) so unit length each; \(r_1\cdot r_2=2+2-4=0\), \(r_1\cdot r_3=2-4+2=0\), \(r_2\cdot r_3=4-2-2=0\): orthonormal rows, so orthogonal. \(\det\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}=1(1-4)-2(2+4)+2(-4-2)=-3-12-12=-27\), so \(\det Q=-27/27=-1\). \(Q\) is also symmetric, so \(Q^2=Q^TQ=I\): eigenvalues \(\pm1\). \(\operatorname{tr}Q=1\) and \(\det=-1\) give \(\{1,1,-1\}\) (since \(a+b+c=1\), \(abc=-1\), each \(\pm1\)).</details></div>
+
+<div class="box ex"><b>Example 8.</b> \(U=\frac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}\): show unitary and find eigenvalues.
+<details><summary>Solution</summary>\(U^*=\frac1{\sqrt2}\begin{pmatrix}1&-i\\-i&1\end{pmatrix}\). \(U^*U=\frac12\begin{pmatrix}1+1&i-i\\-i+i&1+1\end{pmatrix}=I\). \(U=\frac1{\sqrt2}(I+iX)\), \(X=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) has eigenvalues \(\pm1\) so \(U\) has \(\frac{1\pm i}{\sqrt2}=e^{\pm i\pi/4}\), modulus 1 &#10003;. \(\det U=\frac12(1-i^2)=1\).</details></div>
+
+<div class="box ex"><b>Example 9.</b> Identify the cyclic permutation matrix \(P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\): rotation angle and axis.
+<details><summary>Solution</summary>Orthogonal (columns are distinct standard vectors), \(\det P=+1\). \(\operatorname{tr}P=0=1+2\cos\theta\Rightarrow\cos\theta=-\tfrac12\), \(\theta=120^\circ\). Axis: \(Pv=v\Rightarrow v=(1,1,1)\). Eigenvalues \(1,\omega,\omega^2\) with \(\omega=e^{2\pi i/3}\) (roots of \(\lambda^3=1\)).</details></div>
+
+<div class="box ex"><b>Example 10.</b> Complete \(\begin{pmatrix}\tfrac1{\sqrt3}&\tfrac1{\sqrt2}&*\\\tfrac1{\sqrt3}&0&*\\\tfrac1{\sqrt3}&-\tfrac1{\sqrt2}&*\end{pmatrix}\) to an orthogonal matrix.
+<details><summary>Solution</summary>The third column \((a,b,c)\) must be a unit vector orthogonal to \((1,1,1)\) and \((1,0,-1)\): \(a+b+c=0\), \(a-c=0\Rightarrow a=c,\ b=-2a\). Unit length: \(6a^2=1\), \(a=\pm\frac1{\sqrt6}\). Column \(\pm\frac1{\sqrt6}(1,-2,1)\).</details></div>
+
+<h2>6. Cayley transform and decompositions</h2>
+<div class="box thm"><b>Theorem 6.</b> (a) If \(S\) is real skew-symmetric, then \(I+S\) is invertible and \(Q=(I-S)(I+S)^{-1}\) is orthogonal (with \(\det Q=1\), and \(-1\) is not an eigenvalue of \(Q\)). (b) Every square matrix is uniquely \(A=H+K\) with \(H\) symmetric and \(K\) skew-symmetric (\(H=\frac{A+A^T}2\), \(K=\frac{A-A^T}2\)); every complex matrix is uniquely \(A=H_1+iH_2\) with \(H_1,H_2\) Hermitian (\(H_1=\frac{A+A^*}2\), \(H_2=\frac{A-A^*}{2i}\)).</div>
+<p><b>Proof.</b> (a) If \((I+S)x=0\) for real \(x\) then \(x^TSx=0\) (skew) and \(x^T(I+S)x=\|x\|^2=0\Rightarrow x=0\). \(I-S\) and \((I+S)^{-1}\) commute (functions of \(S\)). \(Q^T=(I+S)^{-T}(I-S)^T=(I-S)^{-1}(I+S)\) (since \(S^T=-S\)). \(Q^TQ=(I-S)^{-1}(I+S)(I-S)(I+S)^{-1}=I\) because all factors commute. (b) Existence by the formulas (\(H_2^*=\frac{A^*-A}{-2i}=H_2\)); uniqueness: if \(H+K=H'+K'\) then \(H-H'=K'-K\) is both symmetric and skew, so zero. Same in the Hermitian case. \(\blacksquare\)</p>
+
+<div class="box ex"><b>Example 11.</b> Cayley transform of \(S=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\); decomposition of \(A=\begin{pmatrix}1&2\\4&3\end{pmatrix}\).
+<details><summary>Solution</summary>\(I+S=\begin{pmatrix}1&1\\-1&1\end{pmatrix}\) (\(\det2\)), \((I+S)^{-1}=\frac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}\), \(I-S=\begin{pmatrix}1&-1\\1&1\end{pmatrix}\). \(Q=(I-S)(I+S)^{-1}=\begin{pmatrix}1&-1\\1&1\end{pmatrix}\cdot\frac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}=\frac12\begin{pmatrix}0&-2\\2&0\end{pmatrix}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), rotation by \(90^\circ\), orthogonal. For \(A\): \(H=\frac12(A+A^T)=\begin{pmatrix}1&3\\3&3\end{pmatrix}\), \(K=\frac12(A-A^T)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\); sum is \(A\) &#10003;.</details></div>
+
+<h2>7. Further results</h2>
+<div class="box ex"><b>Example 12.</b> A real symmetric \(A\) with \(A^2=0\) must be \(0\). More generally a normal nilpotent matrix is \(0\).
+<details><summary>Solution</summary>\(\|Ax\|^2=x^TA^TAx=x^TA^2x=0\) for all \(x\), so \(Ax=0\). For normal \(N\): unitarily diagonalizable with eigenvalues \(0\) (nilpotent), so \(N=0\).</details></div>
+<div class="box ex"><b>Example 13.</b> The real skew-symmetric matrix \(S\): eigenvalues are \(0\) or purely imaginary and come in pairs \(\pm i\beta\); \(\det S=0\) for odd \(n\).
+<details><summary>Solution</summary>\(S^*=S^T=-S\): skew-Hermitian, Theorem 1(2). Non-real eigenvalues of a real matrix pair with conjugates; for purely imaginary \(i\beta\) the conjugate is \(-i\beta\). In odd dimension at least one eigenvalue must be \(0\) (the number of non-zero ones is even), so \(\det S=0\) (also \(\det S=\det S^T=(-1)^n\det S\)).</details></div>
+<div class="box ex"><b>Example 14.</b> Normal but neither Hermitian, skew nor unitary: \(A=\begin{pmatrix}1&-1\\1&1\end{pmatrix}\).
+<details><summary>Solution</summary>\(AA^T=\begin{pmatrix}2&0\\0&2\end{pmatrix}=A^TA\), so normal. Eigenvalues \(1\pm i\): neither real nor purely imaginary nor unimodular. \(A=\sqrt2R_{45^\circ}\) (scalar times rotation).</details></div>
+<div class="box ex"><b>Example 15.</b> Positive definiteness: \(A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\); and \(B=\begin{pmatrix}1&2\\2&1\end{pmatrix}\).
+<details><summary>Solution</summary>A real symmetric matrix is positive definite (\(x^TAx>0\) for \(x\ne0\)) iff all eigenvalues \(>0\) (with \(x=Qu\), \(x^TAx=\sum\lambda_iu_i^2\)). \(A\): eigenvalues \(1,3\): positive definite. \(B\): eigenvalues \(3,-1\): indefinite (e.g. \(x=(1,-1)\): \(x^TBx=1-2-2+1=-2\)). Test via leading minors: \(A\): \(2>0\), \(\det=3>0\); \(B\): \(1>0\) but \(\det=-3<0\).</details></div>
+
+<h2>8. Common mistakes and tricks</h2>
+<ul>
+<li>For complex matrices use the <i>conjugate</i> transpose; a complex symmetric matrix need not have real eigenvalues (e.g. \(\begin{pmatrix}0&i\\i&0\end{pmatrix}\) has eigenvalues \(\pm i\)).</li>
+<li>Eigenvectors for a <i>repeated</i> eigenvalue of a symmetric matrix need not be orthogonal; orthogonalize inside the eigenspace (Gram&ndash;Schmidt).</li>
+<li>Normalize eigenvectors before writing \(Q\); otherwise \(Q^{-1}\ne Q^T\).</li>
+<li>"Orthogonal matrix" means orthonormal columns, not merely orthogonal columns.</li>
+<li>Orthogonal \(\Rightarrow\det=\pm1\) but \(\det=\pm1\) does not imply orthogonal.</li>
+<li>Eigenvalue of Hermitian: real; of unitary: unimodular; skew-Hermitian: imaginary. Memory: Hermitian \(\leftrightarrow\) real numbers, skew-Hermitian \(\leftrightarrow\) imaginary numbers, unitary \(\leftrightarrow\) unit circle.</li>
+<li>Sanity checks: trace = sum of eigenvalues, \(\det\) = product; unitary invariants \(\operatorname{tr}\), \(\det\) the same.</li>
+<li>For quick tests: \(A\) real symmetric \(\Rightarrow\) \(x^TAy=y^TAx\); \(\operatorname{tr}(A^TA)=\sum a_{ij}^2\) (so \(\operatorname{tr}Q^TQ=n\) for orthogonal \(Q\)).</li>
+</ul>
+
+<h2>9. Summary / formula sheet</h2>
+<div class="box"><ul>
+<li>Hermitian \(A^*=A\): real eigenvalues; orthogonal eigenvectors for distinct \(\lambda\); \(A=U D U^*\).</li>
+<li>Real symmetric \(\Rightarrow\) \(A=QDQ^T\), \(Q\) orthogonal; no Jordan blocks.</li>
+<li>Skew-Hermitian: imaginary eigenvalues; real skew-symmetric of odd order: \(\det=0\).</li>
+<li>Unitary \(U^*U=I\): \(|\lambda|=1\), \(|\det|=1\), columns orthonormal, preserves norm.</li>
+<li>Orthogonal: \(\det=\pm1\); \(2\times2\): rotation or reflection; \(3\times3\), \(\det1\): eigenvalues \(1,e^{\pm i\theta}\), \(\operatorname{tr}=1+2\cos\theta\).</li>
+<li>Normal \(AA^*=A^*A\) \(\iff\) unitarily diagonalizable.</li>
+<li>Cayley: \(S\) skew \(\Rightarrow(I-S)(I+S)^{-1}\) orthogonal.</li>
+<li>\(A=\frac{A+A^T}2+\frac{A-A^T}2\); \(A=\frac{A+A^*}2+i\frac{A-A^*}{2i}\).</li>
+<li>Positive definite \(\iff\) all eigenvalues \(>0\) \(\iff\) all leading principal minors \(>0\).</li>
+</ul></div>
+
+<h2>10. Practice problems (with answers)</h2>
+<ol>
+<li>Show the eigenvalues of \(\begin{pmatrix}a&b\\b&d\end{pmatrix}\) (real) are real.<details><summary>Answer</summary>Discriminant of \(\lambda^2-(a+d)\lambda+ad-b^2\) is \((a+d)^2-4(ad-b^2)=(a-d)^2+4b^2\ge0\).</details></li>
+<li>Is \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) orthogonal? symmetric? Eigenvalues?<details><summary>Answer</summary>Orthogonal (rotation by \(-90^\circ\) or \(90^\circ\)), skew-symmetric (not symmetric), eigenvalues \(\pm i\).</details></li>
+<li>Orthogonally diagonalize \(\begin{pmatrix}1&2\\2&1\end{pmatrix}\).<details><summary>Answer</summary>\(D=\operatorname{diag}(3,-1)\), \(Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\).</details></li>
+<li>Is \(\begin{pmatrix}1&i\\-i&2\end{pmatrix}\) Hermitian? Its eigenvalues?<details><summary>Answer</summary>Yes (\(a_{21}=\overline{a_{12}}=-i\)). \(\lambda^2-3\lambda+1=0\): \(\frac{3\pm\sqrt5}2\) (real).</details></li>
+<li>Is \(\begin{pmatrix}0&1+i\\-1+i&0\end{pmatrix}\) skew-Hermitian? Eigenvalues?<details><summary>Answer</summary>Yes: \(A^*=\begin{pmatrix}0&-1-i\\1-i&0\end{pmatrix}=-A\). \(\lambda^2=(1+i)(-1+i)=-2\): \(\lambda=\pm i\sqrt2\).</details></li>
+<li>If \(Q\) is orthogonal, show \(\|Qx\|=\|x\|\) and angles are preserved.<details><summary>Answer</summary>Theorem 4 (v),(vi).</details></li>
+<li>Rotation angle/axis of \(\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix}\).<details><summary>Answer</summary>\(\operatorname{tr}=1\Rightarrow\cos\theta=0\): \(90^\circ\) about the \(z\)-axis; eigenvalues \(1,\pm i\).</details></li>
+<li>Show \(B^TB\) is symmetric with non-negative eigenvalues for real \(B\).<details><summary>Answer</summary>\((B^TB)^T=B^TB\); \(B^TBv=\lambda v\Rightarrow\lambda\|v\|^2=\|Bv\|^2\ge0\).</details></li>
+<li>If \(U\) is unitary and Hermitian, what are its eigenvalues?<details><summary>Answer</summary>Real and unimodular: \(\pm1\); \(U^2=U^*U=I\).</details></li>
+<li>A \(3\times3\) real orthogonal matrix has \(\det=-1\) and trace \(-1\). Find its eigenvalues.<details><summary>Answer</summary>One eigenvalue is \(-1\); others \(e^{\pm i\theta}\): \(-1+2\cos\theta=-1\Rightarrow\cos\theta=0\): eigenvalues \(-1,\pm i\). (Check \(\det=-1\cdot1\).)</details></li>
+<li>Show that \(\operatorname{tr}(Q^TQ)=n\) for an \(n\times n\) orthogonal \(Q\), and \(\sum_{i,j}q_{ij}^2=n\).<details><summary>Answer</summary>\(\operatorname{tr}I=n\), and \(\operatorname{tr}(Q^TQ)=\sum q_{ij}^2\).</details></li>
+<li>If \(A\) is Hermitian, show \(I+iA\) is invertible.<details><summary>Answer</summary>Eigenvalues of \(I+iA\) are \(1+i\lambda\) with \(\lambda\) real, never 0.</details></li>
+<li>Find the principal axes form of \(q=x^2+4xy+y^2\).<details><summary>Answer</summary>\(A=\begin{pmatrix}1&2\\2&1\end{pmatrix}\), eigenvalues \(3,-1\): \(q=3u^2-v^2\) (hyperbola).</details></li>
+<li>Prove: product of two orthogonal matrices is orthogonal; is the sum?<details><summary>Answer</summary>Product yes (Theorem 4). Sum no: \(I+I=2I\) has \((2I)^T(2I)=4I\).</details></li>
+</ol>
+
+<h2>11. UPSC-style (PYQ-pattern) questions</h2>
+<p><i>Written in the pattern of Mains questions; not reproductions of any specific year's paper.</i></p>
+
+<div class="box ex"><b>Q1.</b> Prove that the eigenvalues of a Hermitian matrix are real, those of a skew-Hermitian matrix are purely imaginary, and those of a unitary matrix have modulus 1. Prove also that eigenvectors of a Hermitian matrix belonging to distinct eigenvalues are orthogonal.
+<details><summary>Solution</summary>Theorems 1 and 2.</details></div>
+
+<div class="box ex"><b>Q2.</b> Find an orthogonal matrix \(Q\) such that \(Q^TAQ\) is diagonal, where \(A=\begin{pmatrix}2&0&0\\0&3&-1\\0&-1&3\end{pmatrix}\).
+<details><summary>Solution</summary>Example 3: \(Q=\begin{pmatrix}1&0&0\\0&\tfrac1{\sqrt2}&\tfrac1{\sqrt2}\\0&\tfrac1{\sqrt2}&-\tfrac1{\sqrt2}\end{pmatrix}\), \(Q^TAQ=\operatorname{diag}(2,2,4)\). (Check: \(A(0,1,-1)^T=(0,4,-4)^T=4(0,1,-1)^T\) &#10003;.)</details></div>
+
+<div class="box ex"><b>Q3.</b> State and prove the spectral theorem for real symmetric matrices.
+<details><summary>Solution</summary>Theorem 3(b) with the induction proof.</details></div>
+
+<div class="box ex"><b>Q4.</b> Let \(S\) be a real skew-symmetric matrix. Show that \(I+S\) is non-singular and \((I-S)(I+S)^{-1}\) is orthogonal.
+<details><summary>Solution</summary>Theorem 6(a).</details></div>
+
+<div class="box ex"><b>Q5.</b> If \(Q\) is a \(3\times3\) real orthogonal matrix with \(\det Q=1\), prove that 1 is an eigenvalue of \(Q\). Hence describe \(Q\) geometrically.
+<details><summary>Solution</summary>Theorem 5(d): \(\det(Q-I)=\det Q\det(I-Q^T)=\det(I-Q)=-\det(Q-I)\). So \(Q\) fixes an axis vector and is a rotation by \(\theta\) about it, \(\operatorname{tr}Q=1+2\cos\theta\).</details></div>
+
+<div class="box ex"><b>Q6.</b> Find the eigenvalues and unit eigenvectors of the Hermitian matrix \(\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}\) and verify that they are orthogonal.
+<details><summary>Solution</summary>Example 4: \(\lambda=1\) with \(\frac1{\sqrt3}(i-1,1)\), \(\lambda=4\) with \(\frac1{\sqrt6}(1-i,2)\); \(v_2^*v_1=0\).</details></div>
+
+<div class="box ex"><b>Q7.</b> Show that every square complex matrix \(A\) can be written uniquely as \(A=P+iQ\) with \(P,Q\) Hermitian; if \(A\) is normal prove \(P\) and \(Q\) commute.
+<details><summary>Solution</summary>Theorem 6(b), \(P=\frac{A+A^*}2\), \(Q=\frac{A-A^*}{2i}\). \(PQ=\frac1{4i}(A+A^*)(A-A^*)=\frac1{4i}(A^2-AA^*+A^*A-A^{*2})\) and \(QP=\frac1{4i}(A-A^*)(A+A^*)=\frac1{4i}(A^2+AA^*-A^*A-A^{*2})\). The difference is \(\frac1{4i}\cdot2(A^*A-AA^*)=0\) iff \(A\) is normal. So \(PQ=QP\iff A\) normal.</details></div>
+
+<div class="box ex"><b>Q8.</b> Show that a real symmetric matrix \(A\) has all eigenvalues positive iff \(x^TAx>0\) for every non-zero real \(x\). Apply to \(A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\).
+<details><summary>Solution</summary>With \(Q^TAQ=D\), put \(x=Qu\), \(u\neq0\): \(x^TAx=\sum\lambda_iu_i^2\). This is \(>0\) for all \(u\ne0\) iff every \(\lambda_i>0\) (choose \(u=e_i\) for necessity). For the given \(A\): leading minors \(2,\ 3,\ \det A=2(4-1)+1(-2)=4\), all positive, so positive definite (eigenvalues \(2,\,2\pm\sqrt2\), all \(>0\); trace \(6\), det \(2\cdot(4-2)=4\) &#10003;).</details></div>
+
+<hr>
+<div class="nav">
+<a href="06-canonical-forms.html">&larr; Prev: 06. Canonical forms</a>
+<a href="08-limits-continuity-differentiability.html">Next: 08. Limits, continuity, differentiability &rarr;</a>
+</div>
+</body></html>

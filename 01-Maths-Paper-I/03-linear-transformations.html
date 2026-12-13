@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03. Linear Transformations – Maths Paper I</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head><body>
+<p><a href="index.html">&larr; Paper I index</a></p>
+<h1>03. Linear Transformations, Rank&ndash;Nullity, Matrix Representation</h1>
+
+<div class="box">
+<p><b>Syllabus sub-topics covered:</b> Linear transformations (maps); kernel (null space) and image (range); rank and nullity; the rank&ndash;nullity theorem; isomorphisms; construction of a linear map from its values on a basis; algebra of linear maps; matrix of a linear map relative to bases; composition and invertibility.</p>
+<p><b>Prerequisites:</b> Chapters 01&ndash;02 (subspaces, basis, dimension, coordinates).</p>
+<p><b>UPSC weightage / style:</b> Among the most frequently examined topics. Typical: "Find a linear map with prescribed range/kernel", "find the null space and range of \(T\) and verify rank&ndash;nullity", "find the matrix of \(T\) with respect to given bases", "prove that \(T\) is invertible iff ...", "if \(T^2=T\) then \(V=\ker T\oplus\operatorname{Im}T\)". Usually 10 marks with a computational part and a proof.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Linear transformations are the structure-preserving maps between vector spaces: they respect addition and scaling. Rotations, projections, differentiation, integration, and \(x\mapsto Ax\) are all linear. The big idea of this chapter: once bases are fixed, every linear map between finite-dimensional spaces <i>is</i> a matrix, and the geometry (kernel, image) becomes rank and nullity.</p>
+
+<h2>2. Definition and examples</h2>
+<div class="box def"><b>Linear transformation.</b> Let \(V,W\) be vector spaces over the same field \(F\). A map \(T:V\to W\) is <i>linear</i> if
+\[T(u+v)=T(u)+T(v),\qquad T(av)=aT(v)\qquad(u,v\in V,\ a\in F),\]
+equivalently \(T(au+bv)=aT(u)+bT(v)\). A linear map \(V\to V\) is a <i>linear operator</i>; \(V\to F\) is a <i>linear functional</i>. The set of all linear maps is \(L(V,W)\) (or \(\operatorname{Hom}(V,W)\)).</div>
+<p>Immediate consequences: \(T(0)=0\) (as \(T(0)=T(0\cdot0)=0\cdot T(0)\)); \(T(-v)=-T(v)\); \(T(\sum a_iv_i)=\sum a_iT(v_i)\).</p>
+
+<div class="box ex"><b>Example 1 (linear or not?).</b> Decide for maps \(\mathbb R^2\to\mathbb R^2\): (a) \(T(x,y)=(x+y,\,x-y)\); (b) \(T(x,y)=(x+1,\,y)\); (c) \(T(x,y)=(xy,\,y)\); (d) \(T(x,y)=(|x|,y)\); (e) \(T(x,y)=(2x-3y,\,0)\).
+<details><summary>Solution</summary>(a) Linear (each component is a linear form). (b) Not: \(T(0,0)=(1,0)\ne0\). (c) Not: \(T(2,2)=(4,2)\) but \(2T(1,1)=(2,2)\). (d) Not: \(T(-1,0)=(1,0)\ne-T(1,0)=(-1,0)\). (e) Linear. <i>Rule:</i> a map \(F^n\to F^m\) is linear iff each coordinate is a homogeneous linear polynomial in the inputs, i.e. \(T(x)=Ax\).</details></div>
+
+<p><b>Standard examples.</b> (i) \(x\mapsto Ax\), \(A\in M_{m\times n}\). (ii) Differentiation \(D:P_n\to P_{n-1}\) or \(C^1\to C\). (iii) \(f\mapsto\int_0^xf\). (iv) Evaluation \(p\mapsto p(a)\). (v) Trace, transpose on \(M_n\). (vi) Projection \((x,y,z)\mapsto(x,y,0)\). (vii) Rotation by \(\theta\): \(\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}\). (viii) Zero map and identity.</p>
+
+<h2>3. Kernel, image, rank, nullity</h2>
+<div class="box def"><b>Kernel (null space)</b> \(\ker T=N(T)=\{v\in V:T(v)=0\}\). <b>Image (range)</b> \(\operatorname{Im}T=R(T)=T(V)=\{T(v):v\in V\}\). \(\operatorname{nullity}(T)=\dim\ker T\), \(\operatorname{rank}(T)=\dim\operatorname{Im}T\).</div>
+
+<div class="box thm"><b>Theorem 1.</b> \(\ker T\le V\) and \(\operatorname{Im}T\le W\). Moreover \(T\) is injective iff \(\ker T=\{0\}\).</div>
+<p><b>Proof.</b> \(T(0)=0\) so \(0\in\ker T\); if \(u,v\in\ker T\), \(T(au+bv)=aT(u)+bT(v)=0\). For the image, \(0=T(0)\) and \(aT(u)+bT(v)=T(au+bv)\). Injectivity: if \(T\) injective and \(T(v)=0=T(0)\) then \(v=0\). Conversely if \(\ker T=0\) and \(T(u)=T(v)\) then \(T(u-v)=0\Rightarrow u=v\). \(\blacksquare\)</p>
+
+<div class="box thm"><b>Theorem 2.</b> If \(v_1,\dots,v_n\) span \(V\) then \(T(v_1),\dots,T(v_n)\) span \(\operatorname{Im}T\). If \(T\) is injective, it maps independent sets to independent sets.</div>
+<p><b>Proof.</b> \(T(\sum a_iv_i)=\sum a_iT(v_i)\). If \(\sum a_iT(v_i)=0\) then \(T(\sum a_iv_i)=0\Rightarrow\sum a_iv_i=0\Rightarrow a_i=0\). \(\blacksquare\)</p>
+
+<h2>4. The rank&ndash;nullity theorem</h2>
+<div class="box thm"><b>Theorem 3 (Rank&ndash;Nullity).</b> If \(V\) is finite-dimensional and \(T:V\to W\) is linear, then
+\[\dim V=\operatorname{rank}(T)+\operatorname{nullity}(T).\]</div>
+<p><b>Proof.</b> Let \(\{u_1,\dots,u_k\}\) be a basis of \(\ker T\) (\(k=\) nullity) and extend it to a basis \(\{u_1,\dots,u_k,w_1,\dots,w_r\}\) of \(V\), so \(\dim V=k+r\). We show \(\{T(w_1),\dots,T(w_r)\}\) is a basis of \(\operatorname{Im}T\).<br>
+<i>Spanning.</i> Any \(v=\sum a_iu_i+\sum b_jw_j\). Then \(T(v)=\sum a_iT(u_i)+\sum b_jT(w_j)=\sum b_jT(w_j)\).<br>
+<i>Independence.</i> If \(\sum b_jT(w_j)=0\), then \(T(\sum b_jw_j)=0\), so \(\sum b_jw_j\in\ker T=\operatorname{span}(u_i)\): \(\sum b_jw_j=\sum c_iu_i\). By independence of the basis of \(V\), all \(b_j=0\) (and \(c_i=0\)).<br>
+So \(\operatorname{rank}T=r\) and \(\dim V=k+r\). \(\blacksquare\)</p>
+
+<div class="box thm"><b>Corollary 4.</b> For \(T:V\to W\) with \(\dim V=\dim W=n\) finite, the following are equivalent: (i) \(T\) injective; (ii) \(T\) surjective; (iii) \(T\) bijective (an isomorphism); (iv) \(\operatorname{rank}T=n\). Also: if \(\dim V>\dim W\), \(T\) is not injective; if \(\dim V<\dim W\), \(T\) is not surjective.</div>
+<p><b>Proof.</b> Injective \(\iff\) nullity \(0\iff\) rank \(=n=\dim W\iff\) surjective. Dimension statements: nullity \(=\dim V-\operatorname{rank}\ge\dim V-\dim W>0\); rank \(\le\dim V<\dim W\). \(\blacksquare\)</p>
+<p>(This fails in infinite dimensions: differentiation on \(P\) is surjective, not injective; the shift on sequences is injective, not surjective.)</p>
+
+<h2>5. Isomorphism</h2>
+<div class="box def">A bijective linear map is an <i>isomorphism</i>; \(V\cong W\) if one exists. The inverse of an isomorphism is linear.</div>
+<div class="box thm"><b>Theorem 5.</b> Finite-dimensional spaces \(V,W\) over \(F\) are isomorphic iff \(\dim V=\dim W\). In particular every \(n\)-dimensional space over \(F\) is isomorphic to \(F^n\) (via \(v\mapsto[v]_B\)).</div>
+<p><b>Proof.</b> If \(T:V\to W\) is an isomorphism, a basis of \(V\) maps to a basis of \(W\) (Theorem 2 + surjectivity), so dimensions match. Conversely, bases \(\{v_i\},\{w_i\}\) of equal size define \(T(\sum a_iv_i)=\sum a_iw_i\), which is linear, bijective by uniqueness of coordinates. Linearity of the inverse: \(T^{-1}(aw+bw')=aT^{-1}w+bT^{-1}w'\) since \(T\) of the right side is \(aw+bw'\). \(\blacksquare\)</p>
+
+<h2>6. Defining a linear map on a basis</h2>
+<div class="box thm"><b>Theorem 6.</b> Let \(\{v_1,\dots,v_n\}\) be a basis of \(V\) and \(w_1,\dots,w_n\) any vectors of \(W\). There is a <i>unique</i> linear \(T:V\to W\) with \(T(v_i)=w_i\).</div>
+<p><b>Proof.</b> Define \(T(\sum a_iv_i)=\sum a_iw_i\) (well-defined by unique coordinates); it is linear and has the required values. If \(S\) is another such map, \(S(\sum a_iv_i)=\sum a_iw_i\), so \(S=T\). \(\blacksquare\)</p>
+<p>This is how the exam asks "find a linear \(T\) such that ...": write the target as combination of basis vectors.</p>
+
+<div class="box ex"><b>Example 2.</b> Find the linear \(T:\mathbb R^2\to\mathbb R^2\) with \(T(1,2)=(2,3)\), \(T(0,1)=(1,4)\). Find \(T(x,y)\).
+<details><summary>Solution</summary>\((x,y)=x(1,2)+(y-2x)(0,1)\). So \(T(x,y)=x(2,3)+(y-2x)(1,4)=(2x+y-2x,\ 3x+4y-8x)=(y,\ 4y-5x)\). Check: \(T(1,2)=(2,8-5)=(2,3)\) &#10003;; \(T(0,1)=(1,4)\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 3.</b> Find the linear \(T:\mathbb R^2\to\mathbb R^3\) with \(T(1,1)=(1,0,2)\) and \(T(1,-1)=(3,1,0)\).
+<details><summary>Solution</summary>\((x,y)=\frac{x+y}2(1,1)+\frac{x-y}2(1,-1)\). \(T(x,y)=\frac{x+y}2(1,0,2)+\frac{x-y}2(3,1,0)=\Big(\frac{x+y+3x-3y}2,\ \frac{x-y}2,\ x+y\Big)=(2x-y,\ \tfrac{x-y}2,\ x+y)\). Check \(T(1,1)=(1,0,2)\) &#10003;; \(T(1,-1)=(3,1,0)\) &#10003;.</details></div>
+
+<div class="box ex"><b>Example 4 (prescribed range).</b> Find a linear \(T:\mathbb R^3\to\mathbb R^4\) whose range is spanned by \((1,2,0,-4)\) and \((2,0,-1,-3)\).
+<details><summary>Solution</summary>Define on the standard basis \(T(e_1)=(1,2,0,-4)\), \(T(e_2)=(2,0,-1,-3)\), \(T(e_3)=0\) (or any combination of these). Then \(T(x,y,z)=x(1,2,0,-4)+y(2,0,-1,-3)=(x+2y,\ 2x,\ -y,\ -4x-3y)\). Range \(=\operatorname{span}\) of the two vectors by Theorem 2. (Any answer with \(T(e_i)\) in that span and both vectors attained is acceptable.)</details></div>
+
+<div class="box ex"><b>Example 5 (prescribed kernel).</b> Find a linear \(T:\mathbb R^3\to\mathbb R^3\) whose kernel is spanned by \((1,2,3)\).
+<details><summary>Solution</summary>Use basis \(v_1=(1,2,3),v_2=(0,1,0),v_3=(0,0,1)\) (independent: triangular, det 1). Set \(T(v_1)=0,T(v_2)=e_2,T(v_3)=e_3\). Now \((x,y,z)=xv_1+(y-2x)v_2+(z-3x)v_3\), so \(T(x,y,z)=(0,\ y-2x,\ z-3x)\). Kernel: \(y=2x,\ z=3x\), i.e. \(t(1,2,3)\). &#10003;</details></div>
+
+<h2>7. Computing kernel, image, rank&ndash;nullity</h2>
+<div class="box ex"><b>Example 6.</b> \(T:\mathbb R^3\to\mathbb R^3\), \(T(x,y,z)=(x+y,\ y+z,\ x+2y+z)\). Find \(\ker T\), \(\operatorname{Im}T\), verify rank&ndash;nullity.
+<details><summary>Solution</summary>\(\ker T\): \(x+y=0\), \(y+z=0\), \(x+2y+z=0\) (the third is the sum of the first two). So \(y=-x\), \(z=x\): \(\ker T=\{t(1,-1,1)\}\), nullity 1. Image: columns \(T(e_1)=(1,0,1)\), \(T(e_2)=(1,1,2)\), \(T(e_3)=(0,1,1)\). Since \(T(e_2)=T(e_1)+T(e_3)\), image \(=\operatorname{span}\{(1,0,1),(0,1,1)\}\), rank 2 (also \(=\{(a,b,c):c=a+b\}\)). \(2+1=3=\dim\mathbb R^3\). &#10003;</details></div>
+
+<div class="box ex"><b>Example 7 (differentiation).</b> \(D:P_3\to P_3\) (degree \(\le3\)). Kernel, image, matrix in basis \(1,x,x^2,x^3\).
+<details><summary>Solution</summary>\(D(a+bx+cx^2+dx^3)=b+2cx+3dx^2\). \(\ker D=\) constants (dim 1); \(\operatorname{Im}D=P_2\) (dim 3); \(1+3=4\). &#10003; Columns are coordinates of \(D(1)=0,\ D(x)=1,\ D(x^2)=2x,\ D(x^3)=3x^2\): \(\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\\0&0&0&0\end{pmatrix}\).</details></div>
+
+<div class="box ex"><b>Example 8.</b> \(T:M_2(\mathbb R)\to M_2(\mathbb R)\), \(T(A)=A-A^T\). Kernel, image, rank&ndash;nullity.
+<details><summary>Solution</summary>\(\ker T=\) symmetric matrices, dim 3. \(\operatorname{Im}T\subseteq\) skew-symmetric (since \((A-A^T)^T=-(A-A^T)\)), and every skew \(K\) equals \(T(K/2)\), so \(\operatorname{Im}T=\) skew matrices, dim 1 (spanned by \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)). \(3+1=4=\dim M_2\). &#10003;</details></div>
+
+<div class="box ex"><b>Example 9.</b> \(T:P_2\to P_2\), \(T(p)(x)=p(x+1)-p(x)\). Find kernel, image and matrix w.r.t. \(1,x,x^2\).
+<details><summary>Solution</summary>\(T(1)=0\), \(T(x)=1\), \(T(x^2)=2x+1\). \(\ker T=\) constants; rank 2 with image \(=\operatorname{span}\{1,2x+1\}=P_1\). Matrix (columns): \(\begin{pmatrix}0&1&1\\0&0&2\\0&0&0\end{pmatrix}\).</details></div>
+
+<h2>8. Matrix of a linear transformation</h2>
+<div class="box def">Let \(B=(v_1,\dots,v_n)\) be an ordered basis of \(V\), \(B'=(w_1,\dots,w_m)\) of \(W\), \(T:V\to W\) linear. Write \(T(v_j)=\sum_{i=1}^ma_{ij}w_i\). The matrix \([T]_{B}^{B'}=(a_{ij})\in M_{m\times n}\) has as its \(j\)-th column the coordinate vector \([T(v_j)]_{B'}\). (Some books use the transpose convention; this one is standard in recent syllabi/solutions &ndash; read the question's convention if stated.)</div>
+
+<div class="box thm"><b>Theorem 7.</b> (i) \([T(v)]_{B'}=[T]_B^{B'}[v]_B\). (ii) \(L(V,W)\to M_{m\times n}(F)\), \(T\mapsto[T]_B^{B'}\), is an isomorphism, so \(\dim L(V,W)=mn\). (iii) For \(S:W\to U\) with basis \(B''\): \([ST]_B^{B''}=[S]_{B'}^{B''}[T]_B^{B'}\). (iv) \(T\) is an isomorphism iff its matrix is invertible, and then \([T^{-1}]=[T]^{-1}\). (v) \(\operatorname{rank}T=\operatorname{rank}[T]\).</div>
+<p><b>Proof.</b> (i) If \(v=\sum x_jv_j\), \(T(v)=\sum_jx_j\sum_ia_{ij}w_i=\sum_i(\sum_ja_{ij}x_j)w_i\): the coordinates are \(Ax\). (ii) Linearity of the correspondence is clear; injective since a map is determined by its values on a basis; surjective by Theorem 6 (any matrix defines the values \(T(v_j)\)). (iii) By (i) twice, \([ST(v)]=[S]([T][v])=([S][T])[v]\), and a matrix is determined by its action on all coordinate vectors; or compare columns. (iv) \(T\) invertible \(\Rightarrow\) \([T^{-1}][T]=[I]=I\). Conversely if \(A\) is invertible, the map with matrix \(A^{-1}\) is a two-sided inverse by (iii). (v) \([\,\cdot\,]_{B'}\) is an isomorphism \(W\to F^m\) carrying \(\operatorname{Im}T\) onto the column space of \(A\). \(\blacksquare\)</p>
+
+<div class="box ex"><b>Example 10.</b> \(T:\mathbb R^2\to\mathbb R^2\), \(T(x,y)=(x+2y,\ 3x-y)\). Find the matrix w.r.t. (a) the standard basis, (b) \(B=\{(1,1),(1,-1)\}\).
+<details><summary>Solution</summary>(a) \(\begin{pmatrix}1&2\\3&-1\end{pmatrix}\). (b) \(T(1,1)=(3,2)=\alpha(1,1)+\beta(1,-1)\): \(\alpha+\beta=3,\ \alpha-\beta=2\Rightarrow\alpha=\frac52,\beta=\frac12\). \(T(1,-1)=(-1,4)\): \(\alpha+\beta=-1,\ \alpha-\beta=4\Rightarrow\alpha=\frac32,\beta=-\frac52\). Matrix \(\begin{pmatrix}5/2&3/2\\1/2&-5/2\end{pmatrix}\). Check: trace \(0\) both; determinant \(-\frac{25}4-\frac34=-7=-1-6\). &#10003; (Similar matrices share trace and determinant.)</details></div>
+
+<div class="box ex"><b>Example 11.</b> \(T:\mathbb R^3\to\mathbb R^3\), \(T(x,y,z)=(2y+z,\ x-4y,\ 3x)\). Matrix w.r.t. \(B=\{(1,1,1),(1,1,0),(1,0,0)\}\) (same basis in domain and codomain).
+<details><summary>Solution</summary>Coordinates w.r.t. \(B\): \((p,q,r)=r(1,1,1)+(q-r)(1,1,0)+(p-q)(1,0,0)\), i.e. \([(p,q,r)]_B=(r,\ q-r,\ p-q)\). \(T(1,1,1)=(3,-3,3)\to(3,-6,6)\). \(T(1,1,0)=(2,-3,3)\to(3,-6,5)\). \(T(1,0,0)=(0,1,3)\to(3,-2,-1)\). So
+\[[T]_B=\begin{pmatrix}3&3&3\\-6&-6&-2\\6&5&-1\end{pmatrix}.\]
+Check trace: standard matrix \(\begin{pmatrix}0&2&1\\1&-4&0\\3&0&0\end{pmatrix}\) has trace \(-4\); \(3-6-1=-4\). &#10003;</details></div>
+
+<div class="box ex"><b>Example 12.</b> Matrix of the identity from basis \(B=\{e_1,e_2\}\) to \(B'=\{(1,1),(1,2)\}\) in \(\mathbb R^2\).
+<details><summary>Solution</summary>\(e_1=2(1,1)-(1,2)\), \(e_2=-(1,1)+(1,2)\). Matrix \(\begin{pmatrix}2&-1\\-1&1\end{pmatrix}\), which is the inverse of \(\begin{pmatrix}1&1\\1&2\end{pmatrix}\) (columns of the \(B'\) vectors): a preview of change of basis (Chapter 06).</details></div>
+
+<div class="box ex"><b>Example 13.</b> The map \(D\) on \(\operatorname{span}\{e^x,xe^x\}\): find its matrix.
+<details><summary>Solution</summary>\(D(e^x)=e^x\), \(D(xe^x)=e^x+xe^x\). Matrix \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\): a Jordan block &ndash; \(D\) is not diagonalizable here.</details></div>
+
+<h2>9. Algebra of linear maps; special operators</h2>
+<ul>
+<li>\(L(V,W)\) is a vector space under \((S+T)v=Sv+Tv\), \((aT)v=aTv\); \(L(V)\) is also closed under composition (non-commutative ring).</li>
+<li><b>Projection:</b> \(P^2=P\). Then \(V=\ker P\oplus\operatorname{Im}P\) (proved below).</li>
+<li><b>Nilpotent:</b> \(T^k=0\) for some \(k\). <b>Involution:</b> \(T^2=I\).</li>
+<li>\(\operatorname{rank}(ST)\le\min(\operatorname{rank}S,\operatorname{rank}T)\) and \(\operatorname{nullity}(ST)\ge\operatorname{nullity}T\); Sylvester: \(\operatorname{rank}(ST)\ge\operatorname{rank}S+\operatorname{rank}T-\dim V\) for \(T:U\to V\), \(S:V\to W\) (restrict \(S\) to \(\operatorname{Im}T\)).</li>
+</ul>
+
+<div class="box thm"><b>Theorem 8.</b> If \(T:V\to V\) satisfies \(T^2=T\), then \(V=\ker T\oplus\operatorname{Im}T\), and \(T\) is the identity on \(\operatorname{Im}T\).</div>
+<p><b>Proof.</b> \(v=Tv+(v-Tv)\) with \(Tv\in\operatorname{Im}T\) and \(T(v-Tv)=Tv-T^2v=0\). If \(y=Tx\in\ker T\), then \(0=Ty=T^2x=Tx=y\). Finally \(T(Tx)=Tx\). \(\blacksquare\)</p>
+
+<div class="box thm"><b>Theorem 9.</b> If \(T:V\to V\) with \(\operatorname{rank}T=\operatorname{rank}T^2\) (finite dim), then \(\ker T\cap\operatorname{Im}T=\{0\}\) and \(V=\ker T\oplus\operatorname{Im}T\).</div>
+<p><b>Proof.</b> By rank&ndash;nullity, \(\operatorname{nullity}T=\operatorname{nullity}T^2\); since \(\ker T\subseteq\ker T^2\), they are equal. If \(y=Tx\in\ker T\), then \(T^2x=0\), so \(x\in\ker T^2=\ker T\) and \(y=Tx=0\). Dimensions add to \(\dim V\), so the sum is \(V\). \(\blacksquare\)</p>
+
+<div class="box ex"><b>Example 14.</b> If \(T:V\to V\) with \(T^2=0\), \(\dim V=n\), show \(\operatorname{rank}T\le n/2\).
+<details><summary>Solution</summary>\(T^2=0\) means \(\operatorname{Im}T\subseteq\ker T\). So \(r\le n-r\), i.e. \(r\le n/2\).</details></div>
+
+<div class="box ex"><b>Example 15.</b> Nilpotent \(T\) on \(\mathbb R^3\) with \(T^2\ne0\), \(T^3=0\): find rank.
+<details><summary>Solution</summary>Pick \(v\) with \(T^2v\ne0\). Then \(v,Tv,T^2v\) are independent (apply \(T^2\), then \(T\) to a relation \(av+bTv+cT^2v=0\) to get \(a=0,b=0,c=0\)); they form a basis, \(T\) maps \(v\mapsto Tv\mapsto T^2v\mapsto0\); image \(=\operatorname{span}\{Tv,T^2v\}\), rank 2, nullity 1.</details></div>
+
+<h2>10. Common mistakes and tricks</h2>
+<ul>
+<li>Forgetting \(T(0)=0\) as a quick non-linearity test; but passing it proves nothing.</li>
+<li>Matrix columns vs rows: column \(j\) = coordinates of \(T(v_j)\). Mixed conventions cost marks.</li>
+<li>When bases differ in domain/codomain, coordinates of \(T(v_j)\) must be taken w.r.t. the <i>codomain</i> basis.</li>
+<li>Rank&ndash;nullity uses \(\dim\) of the <i>domain</i>.</li>
+<li>Injective \(\iff\) kernel trivial: don't try to check \(T(u)=T(v)\) directly.</li>
+<li>For "find \(T\) with given kernel/range" ensure the \(T(v_i)\) are assigned on a <i>basis</i>, otherwise the assignment may be inconsistent.</li>
+<li>Sanity checks on a computed matrix: trace and determinant for operators; rank equals the rank of the original.</li>
+</ul>
+
+<h2>11. Summary / formula sheet</h2>
+<div class="box"><ul>
+<li>Linear: \(T(au+bv)=aT(u)+bT(v)\); \(T(0)=0\).</li>
+<li>\(\ker T\le V\), \(\operatorname{Im}T\le W\); injective iff \(\ker T=0\).</li>
+<li>\(\dim V=\operatorname{rank}T+\operatorname{nullity}T\).</li>
+<li>Equal finite dimensions: injective \(\iff\) surjective \(\iff\) bijective.</li>
+<li>\(V\cong W\iff\dim V=\dim W\); \(\dim L(V,W)=\dim V\cdot\dim W\).</li>
+<li>\(T\) is uniquely determined by its values on a basis.</li>
+<li>\([T]_B^{B'}\): column \(j=[T(v_j)]_{B'}\); \([Tv]=[T][v]\); \([ST]=[S][T]\).</li>
+<li>\(T^2=T\Rightarrow V=\ker T\oplus\operatorname{Im}T\); \(T^2=0\Rightarrow\operatorname{rank}\le n/2\).</li>
+</ul></div>
+
+<h2>12. Practice problems (with answers)</h2>
+<ol>
+<li>Is \(T(x,y)=(x+y,\ xy)\) linear?<details><summary>Answer</summary>No: \(T(2,2)=(4,4)\ne2T(1,1)=(2,2)\).</details></li>
+<li>\(T(x,y,z)=(x-y,\ y-z,\ z-x)\). Kernel and rank.<details><summary>Answer</summary>Kernel \(\{(t,t,t)\}\), nullity 1, rank 2 (image is \(\{a+b+c=0\}\)).</details></li>
+<li>\(T:P_2\to P_2\), \(T(p)=p'+p\). Matrix in \(1,x,x^2\); is \(T\) invertible?<details><summary>Answer</summary>\(T(1)=1,\ T(x)=1+x,\ T(x^2)=2x+x^2\). Matrix \(\begin{pmatrix}1&1&0\\0&1&2\\0&0&1\end{pmatrix}\), det 1, invertible.</details></li>
+<li>\(T:V\to W\) surjective, \(\dim V=5\), \(\dim W=3\). Nullity?<details><summary>Answer</summary>2.</details></li>
+<li>Find the linear \(T:\mathbb R^2\to\mathbb R^2\) with \(T(1,0)=(1,1)\), \(T(0,1)=(-1,2)\); compute \(T(2,3)\).<details><summary>Answer</summary>\(T(x,y)=(x-y,\ x+2y)\); \(T(2,3)=(-1,8)\).</details></li>
+<li>Is \(T(x,y,z)=(x+y,\ y+z,\ z+x)\) invertible?<details><summary>Answer</summary>Matrix \(\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}\), det \(2\ne0\): invertible.</details></li>
+<li>If \(T^2=T\), show \(I-T\) is also idempotent and \(\ker(I-T)=\operatorname{Im}T\).<details><summary>Answer</summary>\((I-T)^2=I-2T+T^2=I-T\). \((I-T)v=0\iff Tv=v\iff v\in\operatorname{Im}T\) (if \(v=Tx\), \(Tv=T^2x=Tx=v\)).</details></li>
+<li>Find a linear \(T:\mathbb R^2\to\mathbb R^3\) that is injective with image \(\{x+y+z=0\}\).<details><summary>Answer</summary>\(T(x,y)=(x,\ y,\ -x-y)\).</details></li>
+<li>Matrix of \(T(x,y)=(x+y,\ x-y)\) with domain basis \(\{(1,0),(0,1)\}\) and codomain basis \(\{(1,1),(1,-1)\}\).<details><summary>Answer</summary>\(T(1,0)=(1,1)=1\cdot b_1+0b_2\); \(T(0,1)=(1,-1)=0b_1+1b_2\). Matrix \(I\).</details></li>
+<li>\(T:M_2\to M_2\), \(T(A)=A^T\). Rank, nullity, \(T^2\)?<details><summary>Answer</summary>Rank 4, nullity 0; \(T^2=I\).</details></li>
+<li>If \(T:\mathbb R^3\to\mathbb R^3\) has rank 1, what are possible nullities and what is \(\dim\ker T\)?<details><summary>Answer</summary>Nullity \(=3-1=2\).</details></li>
+<li>Show: if \(T:V\to V\), \(\dim V=n\), and \(T^k=0\) for some \(k\) then \(T^n=0\).<details><summary>Answer</summary>The chain \(\ker T\subsetneq\ker T^2\subsetneq\dots\) strictly increases until it stabilises (once \(\ker T^j=\ker T^{j+1}\) it stays constant), and it must stabilise at \(V\); each strict step adds at least 1 dimension, so stabilisation occurs by \(j=n\).</details></li>
+<li>Matrix of \(\int_0^x:P_1\to P_2\) in bases \(\{1,x\}\), \(\{1,x,x^2\}\).<details><summary>Answer</summary>\(1\mapsto x\), \(x\mapsto x^2/2\). Matrix \(\begin{pmatrix}0&0\\1&0\\0&1/2\end{pmatrix}\).</details></li>
+</ol>
+
+<h2>13. UPSC-style (PYQ-pattern) questions</h2>
+<p><i>Written in the pattern of Mains questions; not reproductions of any specific year's paper.</i></p>
+
+<div class="box ex"><b>Q1.</b> State and prove the rank&ndash;nullity theorem.
+<details><summary>Solution</summary>Theorem 3 above.</details></div>
+
+<div class="box ex"><b>Q2.</b> Let \(T:\mathbb R^3\to\mathbb R^3\), \(T(x,y,z)=(x+2y-z,\ y+z,\ x+y-2z)\). Find bases for \(\ker T\) and \(\operatorname{Im}T\) and verify the rank&ndash;nullity theorem.
+<details><summary>Solution</summary>Third component \(=\) first \(-\) second: \(x+2y-z-(y+z)=x+y-2z\) &#10003;. Kernel: \(y=-z\), \(x+2y-z=0\Rightarrow x=3z\): \(\ker T=\operatorname{span}\{(3,-1,1)\}\) (check: \(3-2-1=0,\ -1+1=0,\ 3-1-2=0\)). Image: \(T(e_1)=(1,0,1)\), \(T(e_2)=(2,1,1)\), \(T(e_3)=(-1,1,-2)=-3(1,0,1)+(2,1,1)\): \(-3+2=-1\), \(0+1=1\), \(-3+1=-2\) &#10003;. Basis of image \(\{(1,0,1),(2,1,1)\}\), rank 2, nullity 1, \(2+1=3\). &#10003;</details></div>
+
+<div class="box ex"><b>Q3.</b> Find a linear transformation \(T:\mathbb R^3\to\mathbb R^4\) whose range is generated by \((1,2,0,-4)\) and \((2,0,-1,-3)\).
+<details><summary>Solution</summary>Example 4: \(T(x,y,z)=(x+2y,\ 2x,\ -y,\ -4x-3y)\).</details></div>
+
+<div class="box ex"><b>Q4.</b> Let \(T:\mathbb R^3\to\mathbb R^3\) be \(T(x,y,z)=(2y+z,\ x-4y,\ 3x)\). Find the matrix of \(T\) with respect to the basis \(\{(1,1,1),(1,1,0),(1,0,0)\}\).
+<details><summary>Solution</summary>Example 11: \(\begin{pmatrix}3&3&3\\-6&-6&-2\\6&5&-1\end{pmatrix}\).</details></div>
+
+<div class="box ex"><b>Q5.</b> Let \(V\) be finite dimensional and \(T:V\to V\) linear with \(\operatorname{rank}T=\operatorname{rank}T^2\). Prove that \(\ker T\cap\operatorname{Im}T=\{0\}\).
+<details><summary>Solution</summary>Theorem 9.</details></div>
+
+<div class="box ex"><b>Q6.</b> Let \(T:V\to V\) be linear with \(\ker T=\operatorname{Im}T\), \(\dim V=n\). Show \(n\) is even and find \(\operatorname{rank}T\). Give an example in \(\mathbb R^2\).
+<details><summary>Solution</summary>\(\ker T=\operatorname{Im}T\) gives nullity \(=\) rank \(=r\), so \(n=2r\): even, rank \(n/2\). Example: \(T(x,y)=(y,0)\): kernel \(\{(x,0)\}\) = image \(\{(y,0)\}\).</details></div>
+
+<div class="box ex"><b>Q7.</b> Let \(T:\mathbb R^2\to\mathbb R^2\) be the linear map with \(T(1,2)=(2,3)\), \(T(0,1)=(1,4)\). Find \(T(x,y)\), its matrix in the standard basis, and decide whether \(T\) is invertible.
+<details><summary>Solution</summary>Example 2: \(T(x,y)=(y,\ 4y-5x)\). Standard matrix \(\begin{pmatrix}0&1\\-5&4\end{pmatrix}\), det \(=0\cdot4-1\cdot(-5)=5\ne0\): invertible. Inverse \(\frac15\begin{pmatrix}4&-1\\5&0\end{pmatrix}\).</details></div>
+
+<div class="box ex"><b>Q8.</b> Prove that \(\dim L(V,W)=mn\) when \(\dim V=n\), \(\dim W=m\).
+<details><summary>Solution</summary>Theorem 7(ii): the map \(T\mapsto[T]\) is a linear bijection onto \(M_{m\times n}\), of dimension \(mn\). (Explicit basis: \(T_{ij}\) sending \(v_j\mapsto w_i\), other \(v_k\mapsto0\).)</details></div>
+
+<hr>
+<div class="nav">
+<a href="02-basis-dimension.html">&larr; Prev: 02. Basis and dimension</a>
+<a href="04-matrices-linear-systems.html">Next: 04. Matrices and linear systems &rarr;</a>
+</div>
+</body></html>

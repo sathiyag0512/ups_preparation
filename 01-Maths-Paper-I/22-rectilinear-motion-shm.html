@@ -1,0 +1,133 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>22. Rectilinear motion, simple harmonic motion</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>22. Rectilinear motion, simple harmonic motion</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Kinematics and Newton's laws for rectilinear motion; motion under constant and variable forces (functions of $x$, $t$, $v$); motion under gravity, including the inverse-square law; simple harmonic motion (SHM); elastic strings and springs (Hooke's law); small oscillations of the simple pendulum.</p>
+<p><b>Prerequisites:</b> Calculus; first-order ODEs (Chapter 17); linear ODEs (Chapter 19).</p>
+<p><b>UPSC weightage / style:</b> Dynamics questions appear in Section B of Paper I; rectilinear motion/SHM is typically a 8–10 mark question (SHM with elastic string, falling under inverse-square force, a "prove that the time is $\ldots$" problem) and often the opening part of a 15–20 mark question. Speed and clean integrals matter.</p>
+</div>
+
+<h2>1. Motivation</h2>
+<p>Dynamics of a particle on a line is the simplest application of Newton's second law $m\ddot x=F$. When $F$ depends on position only, energy methods integrate the equation once; when $F=-kx$ the motion is SHM, the model for all small oscillations about stable equilibrium.</p>
+
+<h2>2. Kinematics and Newton's laws</h2>
+<div class='box def'>For a particle on the $x$-axis: velocity $v=\dfrac{dx}{dt}$, acceleration $a=\dfrac{dv}{dt}=\dfrac{d^2x}{dt^2}=v\dfrac{dv}{dx}=\dfrac d{dx}\Big(\dfrac12v^2\Big)$. Newton's second law: $m a=F$ (resultant force). The <b>work–energy</b> relation: $\tfrac12mv^2-\tfrac12mv_0^2=\displaystyle\int_{x_0}^xF\,dx$.</div>
+<div class='box thm'><b>Theorem (force a function of position).</b> If $\ddot x=f(x)$ (force per unit mass) then $v^2=v_0^2+2\displaystyle\int_{x_0}^xf(\xi)\,d\xi$, and $t=\displaystyle\int\frac{dx}{v}$.
+<p><i>Proof.</i> $\ddot x=v\dfrac{dv}{dx}=f(x)\Rightarrow\dfrac12v^2=\int f\,dx+C$; fix $C$ by the initial condition. $\blacksquare$</p></div>
+<p><b>Constant acceleration:</b> $v=u+at$, $s=ut+\frac12at^2$, $v^2=u^2+2as$. <b>Vertical motion under gravity</b> ($g$ downward constant): max height $\dfrac{u^2}{2g}$ at time $\dfrac ug$, flight time $\dfrac{2u}g$.</p>
+<div class='box ex'><b>Example 1.</b> A stone is thrown upward at $20\ \mathrm{m/s}$ ($g=10$). Find the max height, speed at height $15$ m, and total time of flight.
+<details><summary>Solution</summary>$h=\dfrac{400}{20}=20$ m. $v^2=400-2(10)(15)=100$, $v=10$ m/s. Time $=\dfrac{2\cdot20}{10}=4$ s.</details></div>
+<div class='box ex'><b>Example 2.</b> A brake brings a car from $30\ \mathrm{m/s}$ to rest in $90$ m with constant retardation. Find it and the time.
+<details><summary>Solution</summary>$0=900-2a(90)\Rightarrow a=5\ \mathrm{m/s^2}$; $t=30/5=6$ s.</details></div>
+<div class='box ex'><b>Example 3 (force $\propto x^{-3}$).</b> A particle moves under acceleration $-\mu/x^3$ towards the origin; it is projected from $x=a$ towards $O$ with speed $\sqrt\mu/a$. Find the time to reach $O$.
+<details><summary>Solution</summary>$v\dfrac{dv}{dx}=-\dfrac\mu{x^3}\Rightarrow\dfrac{v^2}2=\dfrac\mu{2x^2}+C$. At $x=a$: $\dfrac\mu{2a^2}=\dfrac\mu{2a^2}+C\Rightarrow C=0$. $v^2=\dfrac\mu{x^2}$; inward $v=-\dfrac{\sqrt\mu}x$, so $x\,dx=-\sqrt\mu\,dt$, $x^2=a^2-2\sqrt\mu\,t$. Reaches $O$ at $t=\dfrac{a^2}{2\sqrt\mu}$.</details></div>
+
+<h2>3. Motion under the inverse-square law</h2>
+<div class='box thm'><b>Theorem.</b> A particle released from rest at distance $a$ from a centre of attraction of strength $\mu$ (acceleration $\mu/x^2$ towards it) has speed $v^2=2\mu\Big(\dfrac1x-\dfrac1a\Big)$ at distance $x$ and reaches the centre after time $t=\dfrac\pi2\sqrt{\dfrac{a^3}{2\mu}}$.
+<p><i>Proof.</i> $v\dfrac{dv}{dx}=-\dfrac\mu{x^2}\Rightarrow\dfrac{v^2}2=\dfrac\mu x+C$; $v=0$ at $a$: $C=-\mu/a$. Then $v=-\sqrt{2\mu\,\dfrac{a-x}{ax}}$ (inward), so $t=\sqrt{\dfrac a{2\mu}}\displaystyle\int_0^a\sqrt{\dfrac x{a-x}}dx$. Put $x=a\sin^2\theta$: $dx=2a\sin\theta\cos\theta\,d\theta$, $\sqrt{x/(a-x)}=\tan\theta$; the integral is $2a\int_0^{\pi/2}\sin^2\theta\,d\theta=\dfrac{\pi a}2$. Hence $t=\dfrac\pi2\,a\sqrt{\dfrac a{2\mu}}$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 4.</b> With $\mu=gR^2$ ($R$ = radius of earth), find the speed on reaching the surface of a body falling from rest from (i) infinity, (ii) a height $R$ above the surface.
+<details><summary>Solution</summary>(i) $a\to\infty$: $v^2=\dfrac{2\mu}R=2gR$, $v=\sqrt{2gR}\approx11.2$ km/s (escape speed). (ii) $a=2R$: $v^2=2gR^2\Big(\dfrac1R-\dfrac1{2R}\Big)=gR$, $v=\sqrt{gR}$.</details></div>
+
+<h2>4. Simple harmonic motion</h2>
+<div class='box def'>Motion on a line with acceleration proportional to displacement from a fixed point $O$ and directed towards it: $\ddot x=-\omega^2x$ ($\omega>0$). Equivalent: force $F=-kx$, $\omega^2=k/m$.</div>
+<div class='box thm'><b>Theorem (properties of SHM).</b>
+<ol>
+<li>General solution: $x=A\cos\omega t+B\sin\omega t=a\cos(\omega t+\varepsilon)$, where $a=\sqrt{A^2+B^2}$ is the <b>amplitude</b> and $\varepsilon$ the phase.</li>
+<li>$v^2=\omega^2(a^2-x^2)$; speed is max $=\omega a$ at $O$, zero at $x=\pm a$; max acceleration $\omega^2a$ at the ends.</li>
+<li>Period $T=\dfrac{2\pi}\omega$ (independent of amplitude); frequency $\dfrac1T$.</li>
+<li>Energy: $\tfrac12mv^2+\tfrac12m\omega^2x^2=\tfrac12m\omega^2a^2$ (constant); time averages of KE and PE over a period are both $\tfrac14m\omega^2a^2$.</li>
+<li>SHM is the projection on a diameter of uniform circular motion of radius $a$ and angular speed $\omega$.</li>
+</ol>
+<p><i>Proof.</i> (1) Chapter 19 (roots $\pm i\omega$). (2) $v\dfrac{dv}{dx}=-\omega^2x\Rightarrow v^2=\omega^2(a^2-x^2)$ where $v=0$ at $x=\pm a$; from (1), $v=-a\omega\sin(\omega t+\varepsilon)$, so $v^2=\omega^2a^2\sin^2=\omega^2(a^2-x^2)$. (3) $\cos$ has period $2\pi$. (4) Multiply (2) by $m/2$; KE $=\tfrac12m\omega^2a^2\sin^2(\omega t+\varepsilon)$, PE $=\tfrac12m\omega^2a^2\cos^2(\omega t+\varepsilon)$ whose averages are half the maximum. (5) $x=a\cos\theta$, $\theta=\omega t+\varepsilon$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 5.</b> For $x=5\cos(2t+\pi/3)$ find amplitude, period, max speed, max acceleration.
+<details><summary>Solution</summary>$a=5$, $\omega=2$, $T=\pi$, max speed $\omega a=10$, max acceleration $\omega^2a=20$.</details></div>
+<div class='box ex'><b>Example 6 (two observations).</b> A particle in SHM has speed $8$ at distance $3$ and speed $6$ at distance $4$ from the centre. Find $\omega$, $a$, $T$.
+<details><summary>Solution</summary>$v^2=\omega^2(a^2-x^2)$: $64=\omega^2(a^2-9)$, $36=\omega^2(a^2-16)$. Subtracting: $28=7\omega^2$, $\omega=2$. Then $a^2=9+16=25$, $a=5$, $T=\pi$. In general $\omega^2=\dfrac{v_1^2-v_2^2}{x_2^2-x_1^2}$, $a^2=\dfrac{v_1^2x_2^2-v_2^2x_1^2}{v_1^2-v_2^2}$.</details></div>
+<div class='box ex'><b>Example 7 (times).</b> Find the time taken from the centre to half the amplitude, and from half the amplitude to the end.
+<details><summary>Solution</summary>$x=a\sin\omega t$. $x=a/2$: $\omega t=\pi/6$, $t=\dfrac\pi{6\omega}=\dfrac T{12}$. To $x=a$: $\omega t=\pi/2$; difference $=\dfrac\pi{2\omega}-\dfrac\pi{6\omega}=\dfrac\pi{3\omega}=\dfrac T6$.</details></div>
+<div class='box ex'><b>Example 8 (superposition).</b> Find the resultant of $x_1=3\sin\omega t$ and $x_2=4\cos\omega t$.
+<details><summary>Solution</summary>$x=3\sin\omega t+4\cos\omega t=5\sin(\omega t+\phi)$, $\tan\phi=\tfrac43$: SHM of the same period with amplitude $\sqrt{9+16}=5$.</details></div>
+<div class='box thm'><b>Theorem (return time, a standard UPSC result).</b> A particle in SHM of period $T$ passes a point $P$ at distance $b$ from the centre with speed $v$ directed away from the centre. The time until it next returns to $P$ is $\dfrac T\pi\tan^{-1}\dfrac{vT}{2\pi b}$.
+<p><i>Proof.</i> Put $t=0$ at $P$: $x=A\cos\omega t+B\sin\omega t$ with $A=b$, $B=v/\omega$. Return to $x=b$: $b(\cos\omega t-1)+\dfrac v\omega\sin\omega t=0$, i.e. $-2b\sin^2\dfrac{\omega t}2+\dfrac{2v}\omega\sin\dfrac{\omega t}2\cos\dfrac{\omega t}2=0$. For $\sin\frac{\omega t}2\neq0$: $\tan\dfrac{\omega t}2=\dfrac v{\omega b}$. Hence $t=\dfrac2\omega\tan^{-1}\dfrac v{\omega b}=\dfrac T\pi\tan^{-1}\dfrac{vT}{2\pi b}$. $\blacksquare$</p></div>
+
+<h2>5. Elastic strings and springs</h2>
+<div class='box def'><b>Hooke's law.</b> An elastic string of natural length $l$ and modulus $\lambda$ stretched to length $l+x$ has tension $T=\dfrac{\lambda x}l$ (a spring has $T=kx$, $k=\lambda/l$); the string exerts no force when slack. Elastic energy: $\dfrac{\lambda x^2}{2l}$.</div>
+<div class='box thm'><b>Hanging particle.</b> A particle of mass $m$ on a vertical elastic string (natural length $l$, modulus $\lambda$) has equilibrium extension $e=\dfrac{mgl}\lambda$. If the string is taut, with displacement $y$ downward from equilibrium: $m\ddot y=mg-\dfrac\lambda l(e+y)=-\dfrac\lambda ly$, so the motion is SHM with $\omega^2=\dfrac\lambda{ml}=\dfrac ge$ and $T=2\pi\sqrt{e/g}$. This holds as long as the extension $e+y\ge0$; when the string goes slack the motion is free flight under gravity ($\ddot y=g$).</div>
+<div class='box ex'><b>Example 9.</b> A particle of mass $m$ is attached to one end of an elastic string of natural length $l$ and modulus $mg$, the other end fixed at $O$. The particle is released from rest at $O$. Find the greatest extension.
+<details><summary>Solution</summary>Free fall through $l$: speed $\sqrt{2gl}$. Equilibrium extension $e=\dfrac{mgl}{mg}=l$, $\omega^2=g/l$. At natural length the displacement from equilibrium is $-l$ with $v^2=2gl$: $2gl=\dfrac gl(a^2-l^2)\Rightarrow a^2=3l^2$, $a=\sqrt3l$. Greatest extension $=e+a=(1+\sqrt3)l$. (Time to lowest point: $\sqrt{\dfrac{2l}g}+\sqrt{\dfrac lg}\Big(\dfrac\pi2+\sin^{-1}\dfrac1{\sqrt3}\Big)$.)</details></div>
+<div class='box ex'><b>Example 10.</b> A particle of mass $m$ lies on a smooth horizontal line between two fixed points joined to it by identical springs of stiffness $k$ (both unstretched at the midpoint). Find the period.
+<details><summary>Solution</summary>Displacement $x$ from the midpoint: restoring force $-kx-kx=-2kx$; $\omega^2=\dfrac{2k}m$; $T=2\pi\sqrt{\dfrac m{2k}}$.</details></div>
+
+<h2>6. Simple pendulum and the tunnel through the earth</h2>
+<div class='box thm'><b>Simple pendulum.</b> A bob on a string of length $l$ obeys $l\ddot\theta=-g\sin\theta$. For small $\theta$ ($\sin\theta\approx\theta$): $\ddot\theta=-\dfrac gl\theta$, SHM with $T=2\pi\sqrt{l/g}$. (Seconds pendulum: $T=2$ s, $l=g/\pi^2\approx0.99$ m.)</div>
+<div class='box thm'><b>Earth tunnel.</b> Inside a uniform earth (radius $R$) gravity at distance $r$ from the centre is $\dfrac{gr}R$ towards the centre. For a smooth straight tunnel (any chord), let $x$ be the distance along the chord from its midpoint $M$; the component of gravity along the chord is $\dfrac{gr}R\cos\phi=\dfrac{gx}R$ (as $r\cos\phi=x$). So the motion is SHM with $\omega^2=\dfrac gR$, period $2\pi\sqrt{R/g}\approx84$ min, the same for every chord (and the time to traverse any chord is about $42$ min); speed at the midpoint of a diametral tunnel is $\sqrt{gR}$.</div>
+
+<h2>7. Common mistakes</h2>
+<ul class='box note'>
+<li>Using $a=dv/dx$ instead of $v\,dv/dx$; or forgetting the sign of the force (attraction means $\ddot x<0$ for $x>0$).</li>
+<li>Taking the square root of $v^2$ without choosing the sign consistent with the direction of motion.</li>
+<li>Treating motion on an elastic string as SHM after the string has become slack (it is only SHM while taut).</li>
+<li>Using the extension instead of the displacement from <i>equilibrium</i> as the SHM variable: the centre of oscillation is the equilibrium position, not the natural length.</li>
+<li>In the inverse-square problem, using $\mu$ for $g$: with $\mu=gR^2$ surface gravity is $\mu/R^2=g$.</li>
+<li>Applying $v^2=\omega^2(a^2-x^2)$ with $x$ measured from the wrong origin.</li>
+</ul>
+
+<h2>8. Summary / formula sheet</h2>
+<ul>
+<li>$a=\ddot x=v\dfrac{dv}{dx}$; $v^2=v_0^2+2\int f\,dx$.</li>
+<li>SHM: $\ddot x=-\omega^2x$; $x=a\cos(\omega t+\varepsilon)$; $v^2=\omega^2(a^2-x^2)$; $T=\dfrac{2\pi}\omega$; max speed $\omega a$.</li>
+<li>Two observations: $\omega^2=\dfrac{v_1^2-v_2^2}{x_2^2-x_1^2}$, $a^2=\dfrac{v_1^2x_2^2-v_2^2x_1^2}{v_1^2-v_2^2}$.</li>
+<li>Return time to $P$: $\dfrac T\pi\tan^{-1}\dfrac{vT}{2\pi b}$.</li>
+<li>Inverse square fall: $v^2=2\mu\big(\frac1x-\frac1a\big)$; time to centre $\dfrac\pi2\sqrt{\dfrac{a^3}{2\mu}}$.</li>
+<li>Elastic string: $T=\lambda x/l$; equilibrium extension $e=\dfrac{mgl}\lambda$; $\omega^2=\dfrac ge$.</li>
+<li>Pendulum $T=2\pi\sqrt{l/g}$.</li>
+</ul>
+
+<h2>9. Practice problems</h2>
+<ol>
+<li>A particle obeys $\ddot x=-4x$, $x(0)=3$, $\dot x(0)=8$. Find amplitude, period, max speed.
+<details><summary>Answer</summary>$v^2=4(a^2-x^2)$: $64=4(a^2-9)\Rightarrow a=5$; $T=\pi$; max speed $\omega a=10$.</details></li>
+<li>For $v^2=36-9x^2$ find $\omega$, $a$, $T$, max acceleration.
+<details><summary>Answer</summary>$v^2=9(4-x^2)$: $\omega=3$, $a=2$, $T=\dfrac{2\pi}3$, max acc $=\omega^2a=18$.</details></li>
+<li>A body falls from rest at a distance $2R$ from the earth's centre. Speed on reaching the surface?
+<details><summary>Answer</summary>$\sqrt{gR}$ (Example 4).</details></li>
+<li>In SHM of amplitude $a$, find the time from the centre to $x=a/\sqrt2$.
+<details><summary>Answer</summary>$\sin\omega t=\dfrac1{\sqrt2}$, $t=\dfrac\pi{4\omega}=\dfrac T8$.</details></li>
+<li>A particle in SHM of period $T$: show that the time from the centre to half amplitude is $T/12$.
+<details><summary>Answer</summary>Example 7.</details></li>
+<li>A particle is attracted towards $O$ with acceleration $k/x^2$ and released from rest at $x=a$. Find the time to $O$.
+<details><summary>Answer</summary>$\dfrac\pi2\sqrt{\dfrac{a^3}{2k}}$.</details></li>
+<li>A particle weight $W$ hangs from an elastic string of natural length $l$ and modulus $2W$. Find the equilibrium extension and period of small oscillations.
+<details><summary>Answer</summary>$e=\dfrac{Wl}{2W}=\dfrac l2$; $T=2\pi\sqrt{\dfrac e g}=2\pi\sqrt{\dfrac l{2g}}$.</details></li>
+<li>Find the period of a pendulum of length $1.6$ m ($g=10$).
+<details><summary>Answer</summary>$2\pi\sqrt{0.16}=0.8\pi\approx2.51$ s.</details></li>
+<li>A particle has speeds $4$ and $3$ at distances $3$ and $4$ from the centre of an SHM. Find $a$ and $T$.
+<details><summary>Answer</summary>$\omega^2=\dfrac{16-9}{16-9}=1$; $a^2=\dfrac{16\cdot16-9\cdot9}{7}=25$; $a=5$, $T=2\pi$.</details></li>
+<li>A $0.5$ kg mass on a spring of constant $200$ N/m: $\omega$, $T$.
+<details><summary>Answer</summary>$\omega^2=\dfrac{200}{0.5}=400$, $\omega=20$ rad/s, $T=\dfrac{\pi}{10}\approx0.314$ s.</details></li>
+<li>Show that average KE and PE over a period in SHM are equal.
+<details><summary>Answer</summary>KE $=\tfrac12m\omega^2a^2\sin^2\theta$, PE $=\tfrac12m\omega^2a^2\cos^2\theta$; each averages $\tfrac14m\omega^2a^2$.</details></li>
+<li>Estimate the escape speed from the earth ($g=9.8$, $R=6.37\times10^6$ m).
+<details><summary>Answer</summary>$\sqrt{2gR}=\sqrt{1.2485\times10^8}\approx1.117\times10^4$ m/s $\approx11.2$ km/s.</details></li>
+<li>Time for a body to go through a diametral tunnel of the earth ($g=9.8$).
+<details><summary>Answer</summary>Half period $\pi\sqrt{R/g}=\pi\sqrt{6.5\times10^5}\approx2532$ s $\approx42.2$ min.</details></li>
+</ol>
+
+<h2>10. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>Written in the style of past Mains questions; not exact reproductions.</p>
+<ol>
+<li>A particle moves in SHM with period $T$ about $O$. It passes $P$, $OP=b$, with velocity $v$ directed away from $O$. Prove it returns to $P$ after time $\dfrac T\pi\tan^{-1}\dfrac{vT}{2\pi b}$.
+<details><summary>Solution</summary>See the theorem in §4.</details></li>
+<li>A heavy particle of mass $m$ is attached to an elastic string of natural length $l$ and modulus $mg$, whose other end is fixed at $O$; it is released from rest at $O$. Find the greatest extension and the time to reach the lowest point.
+<details><summary>Solution</summary>Example 9: $(1+\sqrt3)l$; time $\sqrt{2l/g}+\sqrt{l/g}\big(\tfrac\pi2+\sin^{-1}\tfrac1{\sqrt3}\big)$. (For the SHM phase: relative to equilibrium, $y=a\sin(\omega t'+\varepsilon)$ with $a\sin\varepsilon=-l$, i.e. $\sin\varepsilon=-1/\sqrt3$; the lowest point is at $\omega t'+\varepsilon=\pi/2$.)</details></li>
+<li>A particle starts from rest at distance $a$ from a centre of force whose attraction is $\mu/x^2$. Find its velocity at distance $x$ and the time to reach the centre.
+<details><summary>Solution</summary>$v^2=2\mu(1/x-1/a)$, $t=\dfrac\pi2\sqrt{\dfrac{a^3}{2\mu}}$ (§3).</details></li>
+<li>A particle in SHM has speeds $12$ and $5$ at distances $5$ and $12$ from the centre. Find the amplitude and period.
+<details><summary>Solution</summary>$\omega^2=\dfrac{144-25}{144-25}=1$; $a^2=\dfrac{144\cdot144-25\cdot25}{119}=\dfrac{20111}{119}=169$. $a=13$, $T=2\pi$. (Check: $v^2=169-x^2$.)</details></li>
+<li>A particle of unit mass moves on a line towards $O$ under acceleration $\mu\big(x+\dfrac{a^4}{x^3}\big)$ and starts from rest at $x=a$. Prove it reaches $O$ in time $\dfrac\pi{4\sqrt\mu}$.
+<details><summary>Solution</summary>$v\dfrac{dv}{dx}=-\mu\big(x+\dfrac{a^4}{x^3}\big)\Rightarrow\dfrac{v^2}2=-\mu\Big(\dfrac{x^2}2-\dfrac{a^4}{2x^2}\Big)+C$; $v(a)=0\Rightarrow C=0$. $v^2=\mu\dfrac{a^4-x^4}{x^2}$. $t=\int_0^a\dfrac{x\,dx}{\sqrt\mu\sqrt{a^4-x^4}}$; put $u=x^2$: $=\dfrac1{2\sqrt\mu}\int_0^{a^2}\dfrac{du}{\sqrt{a^4-u^2}}=\dfrac1{2\sqrt\mu}\cdot\dfrac\pi2=\dfrac\pi{4\sqrt\mu}$.</details></li>
+<li>Prove that a particle moving in a smooth straight tunnel through the earth, between any two points on the surface, executes SHM of period $2\pi\sqrt{R/g}$.
+<details><summary>Solution</summary>See §6: inside the earth gravity is $gr/R$; the component along the chord is $gx/R$ with $x$ the distance from the chord's midpoint. So $\ddot x=-\dfrac gRx$.</details></li>
+<li>A particle moves under $\ddot x=-\omega^2x$, starting at $x=b$ with speed $v$ towards $O$. Show the amplitude is $\sqrt{b^2+v^2/\omega^2}$.
+<details><summary>Solution</summary>$v^2=\omega^2(a^2-x^2)$ at $x=b$: $a^2=b^2+\dfrac{v^2}{\omega^2}$.</details></li>
+</ol>
+
+<div class='nav'><a href='21-laplace-transforms.html'>← Laplace and inverse Laplace transforms, IVPs</a><a href='23-resisting-medium-varying-mass.html'>Motion in resisting medium, varying mass, tangential/normal acceleration →</a></div></body></html>

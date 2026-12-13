@@ -1,0 +1,223 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>17. First order, first degree equations, integrating factors</title><link rel='stylesheet' href='../assets/style.css'><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script></head><body><p><a href='index.html'>← Paper I contents</a></p><h1>17. First order, first degree equations, integrating factors</h1>
+<div class='box'>
+<p><b>Syllabus sub-topics covered:</b> Formulation of differential equations; order and degree; equations of first order and first degree; integrating factor; separable, homogeneous, exact, linear and Bernoulli equations; equations reducible to these types; Riccati equation; applications (growth/decay, cooling, mixing, geometry).</p>
+<p><b>Prerequisites:</b> Differentiation and integration techniques (chapters 08, 12), partial derivatives (chapter 11).</p>
+<p><b>UPSC weightage / style:</b> Section A of Paper I nearly always contains one 8–10 mark question here (often a 4-part short question in Q.5 or a full 10-mark question in Q.2/Q.6). Typical: "Solve $M\,dx+N\,dy=0$ by finding an integrating factor", Bernoulli/linear equations with disguised variables, and one geometrical or physical formulation.</p>
+</div>
+
+<h2>1. Motivation and basic vocabulary</h2>
+<p>A differential equation (DE) relates an unknown function to its derivatives. Physical laws (Newton's cooling, radioactive decay, population growth, circuits, mixing) are naturally DEs. Solving a DE means finding all functions satisfying it; the answer contains arbitrary constants.</p>
+<div class='box def'>
+<b>Definitions.</b>
+<ul>
+<li><b>Order</b>: order of the highest derivative present. <b>Degree</b>: power of the highest-order derivative <i>after</i> the equation is made a polynomial in derivatives (free of radicals/fractions in derivatives). Example: $y''=\sqrt{1+(y')^2}$ has order 2, degree 2 (squaring gives $(y'')^2=1+(y')^2$).</li>
+<li><b>General solution</b>: an $n$-th order DE has an $n$-parameter family $F(x,y,c_1,\dots,c_n)=0$. <b>Particular solution</b>: constants fixed (e.g. by initial conditions). <b>Singular solution</b>: a solution not obtainable from the general solution (chapter 18).</li>
+<li><b>Formation</b>: to form the DE of an $n$-parameter family, differentiate $n$ times and eliminate the constants.</li>
+<li><b>First order, first degree</b>: $\dfrac{dy}{dx}=f(x,y)$, equivalently $M(x,y)\,dx+N(x,y)\,dy=0$.</li>
+</ul>
+</div>
+
+<div class='box ex'>
+<b>Example 1 (formation).</b> Form the DE of $y=Ax^2+Bx$.
+<details><summary>Solution</summary>
+$y'=2Ax+B$, $y''=2A$. So $A=y''/2$, $B=y'-xy''$. Then $y=\frac{y''}{2}x^2+(y'-xy'')x$, i.e. $y=xy'-\frac{x^2}{2}y''$, i.e. $x^2y''-2xy'+2y=0$.
+</details>
+</div>
+
+<div class='box thm'>
+<b>Theorem (Picard–Lindelöf, statement).</b> If $f$ and $\partial f/\partial y$ are continuous in a rectangle $R$ containing $(x_0,y_0)$, then $y'=f(x,y)$, $y(x_0)=y_0$ has a unique solution on some interval around $x_0$.
+</div>
+<p class='note box'>Failure of the Lipschitz hypothesis allows non-uniqueness: $y'=3y^{2/3}$, $y(0)=0$ has solutions $y=0$ and $y=x^3$ (indeed $y'=3x^2=3(x^3)^{2/3}$). Here $\partial f/\partial y=2y^{-1/3}$ is discontinuous at $y=0$.</p>
+
+<h2>2. Variables separable</h2>
+<div class='box def'>$\dfrac{dy}{dx}=f(x)g(y)$ or $M_1(x)N_1(y)\,dx+M_2(x)N_2(y)\,dy=0$. Divide to separate: $\dfrac{M_1}{M_2}dx+\dfrac{N_2}{N_1}dy=0$ and integrate both sides. Check for lost solutions where $N_1(y)=0$ (constant solutions).</div>
+<div class='box ex'><b>Example 2.</b> Solve $(1+x^2)\,dy/dx=1+y^2$.
+<details><summary>Solution</summary>$\int\frac{dy}{1+y^2}=\int\frac{dx}{1+x^2}\Rightarrow \tan^{-1}y=\tan^{-1}x+C$. Taking tangent: $\dfrac{y-x}{1+xy}=c$.</details></div>
+<div class='box ex'><b>Example 3.</b> Solve $\dfrac{dy}{dx}=e^{x-y}+x^2e^{-y}$.
+<details><summary>Solution</summary>$e^{y}dy=(e^x+x^2)dx\Rightarrow e^y=e^x+\frac{x^3}{3}+C$.</details></div>
+<p><b>Trick:</b> equations of the form $dy/dx=f(ax+by+c)$ become separable with $z=ax+by+c$ (see §4).</p>
+
+<h2>3. Homogeneous equations</h2>
+<div class='box def'>$f(x,y)$ is homogeneous of degree $n$ if $f(tx,ty)=t^nf(x,y)$. The equation $M\,dx+N\,dy=0$ is homogeneous if $M,N$ are homogeneous of the same degree; equivalently $dy/dx=\phi(y/x)$.</div>
+<div class='box thm'><b>Theorem.</b> The substitution $y=vx$ reduces $dy/dx=\phi(y/x)$ to the separable equation $x\,\dfrac{dv}{dx}=\phi(v)-v$.
+<p><i>Proof.</i> $y=vx\Rightarrow y'=v+xv'$. Then $v+xv'=\phi(v)$, so $\dfrac{dv}{\phi(v)-v}=\dfrac{dx}{x}$ (if $\phi(v)\neq v$). If $\phi(v_0)=v_0$ then $y=v_0x$ is a solution. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 4.</b> Solve $\dfrac{dy}{dx}=\dfrac{x+y}{x-y}$.
+<details><summary>Solution</summary>$y=vx$: $v+xv'=\frac{1+v}{1-v}\Rightarrow xv'=\frac{1+v^2}{1-v}$. So $\int\frac{1-v}{1+v^2}dv=\ln|x|+C$: $\tan^{-1}v-\tfrac12\ln(1+v^2)=\ln|x|+C$. Since $\tfrac12\ln(1+v^2)+\ln|x|=\tfrac12\ln(x^2+y^2)$:
+$$\tan^{-1}\frac yx=\tfrac12\ln(x^2+y^2)+C.$$</details></div>
+<div class='box ex'><b>Example 5.</b> Solve $x\dfrac{dy}{dx}=y+xe^{y/x}$.
+<details><summary>Solution</summary>$y'=y/x+e^{y/x}$. With $y=vx$: $xv'=e^{v}$, so $e^{-v}dv=dx/x$, $-e^{-v}=\ln|x|+C$, i.e. $e^{-y/x}+\ln|x|=C'$.</details></div>
+
+<h2>4. Equations reducible to homogeneous / separable</h2>
+<p>Consider $\dfrac{dy}{dx}=\dfrac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}$.</p>
+<ul>
+<li><b>Case 1: $a_1b_2-a_2b_1\neq 0$</b> (lines intersect at $(h,k)$). Solve $a_1h+b_1k+c_1=0$, $a_2h+b_2k+c_2=0$; put $x=X+h$, $y=Y+k$. The equation becomes homogeneous in $X,Y$.</li>
+<li><b>Case 2: $a_1/a_2=b_1/b_2=\lambda$ (parallel)</b>. Put $z=a_2x+b_2y$; then $z'=a_2+b_2y'$ is separable in $z,x$.</li>
+<li><b>Case 3:</b> if $M\,dx+N\,dy=0$ has linear $M,N$ with $M_y=N_x$ (i.e. $b_1=a_2$ in $(a_1x+b_1y+c_1)dx+(a_2x+b_2y+c_2)dy=0$), it is exact (§5).</li>
+</ul>
+<div class='box ex'><b>Example 6 (Case 1).</b> Solve $\dfrac{dy}{dx}=\dfrac{x+y-3}{x-y-1}$.
+<details><summary>Solution</summary>Solving $x+y=3,\ x-y=1$: $x=2,y=1$. Put $x=X+2,y=Y+1$: $\frac{dY}{dX}=\frac{X+Y}{X-Y}$, which is Example 4. So
+$$\tan^{-1}\frac{y-1}{x-2}=\tfrac12\ln\big[(x-2)^2+(y-1)^2\big]+C.$$</details></div>
+<div class='box ex'><b>Example 7 (Case 2).</b> Solve $\dfrac{dy}{dx}=\dfrac{x+y+1}{2x+2y+3}$.
+<details><summary>Solution</summary>$z=x+y$: $z'=1+\frac{z+1}{2z+3}=\frac{3z+4}{2z+3}$. So $\int\frac{2z+3}{3z+4}dz=x+C$. Since $\frac{2z+3}{3z+4}=\frac23+\frac{1/3}{3z+4}$: $\frac{2z}{3}+\frac19\ln|3z+4|=x+C$. Multiply by 9 and substitute $z=x+y$:
+$$6y-3x+\ln|3x+3y+4|=C'.$$ (Differentiating confirms $y'=\frac{x+y+1}{2x+2y+3}$.)</details></div>
+<div class='box ex'><b>Example 8.</b> Solve $\dfrac{dy}{dx}=\sin(x+y)$.
+<details><summary>Solution</summary>$z=x+y$, $z'=1+\sin z$. $\int\frac{dz}{1+\sin z}=\int\frac{1-\sin z}{\cos^2z}dz=\tan z-\sec z$. Hence $\tan(x+y)-\sec(x+y)=x+C$.</details></div>
+<div class='box ex'><b>Example 9 (exact differentials by inspection).</b> Solve $x\,dy-y\,dx=x\sqrt{x^2-y^2}\,dx$.
+<details><summary>Solution</summary>Divide by $x^2$: $d(y/x)=\sqrt{1-(y/x)^2}\,dx$. So $\dfrac{d(y/x)}{\sqrt{1-(y/x)^2}}=dx\Rightarrow\sin^{-1}(y/x)=x+C$, i.e. $y=x\sin(x+C)$.</details></div>
+<p>Useful exact differentials: $d(xy)=x\,dy+y\,dx$; $d(y/x)=\dfrac{x\,dy-y\,dx}{x^2}$; $d(x/y)=\dfrac{y\,dx-x\,dy}{y^2}$; $d\big(\tan^{-1}\tfrac yx\big)=\dfrac{x\,dy-y\,dx}{x^2+y^2}$; $d\big(\tfrac12\ln(x^2+y^2)\big)=\dfrac{x\,dx+y\,dy}{x^2+y^2}$; $d\big(\ln\tfrac yx\big)=\dfrac{x\,dy-y\,dx}{xy}$.</p>
+
+<h2>5. Exact equations</h2>
+<div class='box def'>$M\,dx+N\,dy=0$ is <b>exact</b> if there is $F(x,y)$ with $F_x=M$, $F_y=N$, i.e. $M\,dx+N\,dy=dF$. Then the solution is $F(x,y)=c$.</div>
+<div class='box thm'><b>Theorem (test for exactness).</b> Let $M,N,M_y,N_x$ be continuous on a simply connected (e.g. rectangular) region. Then $M\,dx+N\,dy=0$ is exact iff $\dfrac{\partial M}{\partial y}=\dfrac{\partial N}{\partial x}$. The solution is
+$$\int M\,dx\ (y\text{ const})+\int\big(\text{terms of }N\text{ free of }x\big)dy=c.$$
+<p><i>Proof.</i> ($\Rightarrow$) If $F_x=M$, $F_y=N$ then $M_y=F_{xy}=F_{yx}=N_x$ (equality of mixed partials since they are continuous). ($\Leftarrow$) Define $F(x,y)=\int_{x_0}^{x}M(t,y)\,dt+g(y)$. Then $F_x=M$. Need $F_y=N$: $F_y=\int_{x_0}^xM_y(t,y)dt+g'(y)=\int_{x_0}^xN_t(t,y)dt+g'(y)=N(x,y)-N(x_0,y)+g'(y)$. Choose $g'(y)=N(x_0,y)$, i.e. $g(y)=\int_{y_0}^{y}N(x_0,s)ds$. Then $F_y=N$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 10.</b> Solve $(3x^2+2xy^2)dx+(2x^2y+3y^2)dy=0$.
+<details><summary>Solution</summary>$M_y=4xy=N_x$: exact. $\int M\,dx=x^3+x^2y^2$; terms of $N$ free of $x$: $3y^2\to y^3$. So $x^3+x^2y^2+y^3=c$.</details></div>
+<div class='box ex'><b>Example 11.</b> Solve $(2x-y+1)dx+(2y-x+1)dy=0$.
+<details><summary>Solution</summary>$M_y=-1=N_x$. $\int M\,dx=x^2-xy+x$; $N$ terms free of $x$: $2y+1\to y^2+y$. $x^2-xy+x+y^2+y=c$.</details></div>
+
+<h2>6. Integrating factors (IF)</h2>
+<div class='box def'>If $M\,dx+N\,dy=0$ is not exact, a function $\mu(x,y)\neq0$ is an <b>integrating factor</b> if $\mu M\,dx+\mu N\,dy=0$ is exact, i.e. $(\mu M)_y=(\mu N)_x$. (Existence of an IF is guaranteed by Picard's theorem, but finding one is the art.)</div>
+<div class='box thm'><b>Rules.</b>
+<ol>
+<li><b>Rule 1 (homogeneous).</b> If $M,N$ are homogeneous of the same degree and $Mx+Ny\neq0$, then $\mu=\dfrac1{Mx+Ny}$.</li>
+<li><b>Rule 2.</b> If $M=y\,f(xy)$, $N=x\,g(xy)$ and $Mx-Ny\neq0$, then $\mu=\dfrac1{Mx-Ny}$.</li>
+<li><b>Rule 3.</b> If $\dfrac{M_y-N_x}{N}=h(x)$ is a function of $x$ alone, then $\mu=e^{\int h(x)dx}$.</li>
+<li><b>Rule 4.</b> If $\dfrac{N_x-M_y}{M}=k(y)$ is a function of $y$ alone, then $\mu=e^{\int k(y)dy}$.</li>
+<li><b>Rule 5.</b> If $M\,dx+N\,dy=x^ay^b(my\,dx+nx\,dy)+x^{a'}y^{b'}(m'y\,dx+n'x\,dy)$, take $\mu=x^hy^k$ with $h,k$ chosen so that each bracket becomes exact: $\dfrac{a+h+1}{m}=\dfrac{b+k+1}{n}$ and $\dfrac{a'+h+1}{m'}=\dfrac{b'+k+1}{n'}$.</li>
+</ol></div>
+<p><i>Proof of Rule 3.</i> Want $\mu=\mu(x)$ with $(\mu M)_y=(\mu N)_x$: $\mu M_y=\mu'N+\mu N_x$, so $\dfrac{\mu'}{\mu}=\dfrac{M_y-N_x}{N}=h(x)$, giving $\mu=e^{\int h\,dx}$. Rule 4 is identical with roles of $x,y$ exchanged: $\mu(y)$ gives $\mu'M+\mu M_y=\mu N_x$, so $\mu'/\mu=(N_x-M_y)/M$. $\blacksquare$</p>
+<p><i>Proof of Rule 1.</i> Let $\Delta=Mx+Ny$. Then
+$\partial_y(M/\Delta)=\dfrac{M_y\Delta-M(xM_y+N+yN_y)}{\Delta^2}=\dfrac{yNM_y-MN-yMN_y}{\Delta^2}$ and
+$\partial_x(N/\Delta)=\dfrac{N_x\Delta-N(M+xM_x+yN_x)}{\Delta^2}=\dfrac{xMN_x-MN-xNM_x}{\Delta^2}$.
+Their difference has numerator $y(NM_y-MN_y)-x(MN_x-NM_x)$. By Euler's theorem $xM_x+yM_y=nM$, $xN_x+yN_y=nN$, so $yM_y=nM-xM_x$, $yN_y=nN-xN_x$. Then $y(NM_y-MN_y)=N(nM-xM_x)-M(nN-xN_x)=-xNM_x+xMN_x$, which equals $x(MN_x-NM_x)$. The numerator vanishes, so the equation is exact. $\blacksquare$</p>
+<p><i>Proof of Rule 2 (sketch).</i> With $u=xy$: $M\,dx+N\,dy=f(u)\,y\,dx+g(u)\,x\,dy$. Write $y\,dx=\tfrac12[d(xy)+(y\,dx-x\,dy)]$ and $x\,dy=\tfrac12[d(xy)-(y\,dx-x\,dy)]$; then the form is $\tfrac12(f+g)\,du+\tfrac12(f-g)(y\,dx-x\,dy)$. Dividing by $xy(f-g)=Mx-Ny$ leaves $\dfrac{f+g}{2(f-g)}\dfrac{du}{u}+\tfrac12\dfrac{y\,dx-x\,dy}{xy}$; the first term is a function of $u$ alone (exact) and $\dfrac{y\,dx-x\,dy}{xy}=d\big(\ln\tfrac xy\big)$ is exact. $\blacksquare$</p>
+
+<div class='box ex'><b>Example 12 (Rule 3).</b> Solve $(x^2+y^2+x)dx+xy\,dy=0$.
+<details><summary>Solution</summary>$M_y=2y$, $N_x=y$. $\frac{M_y-N_x}{N}=\frac{y}{xy}=\frac1x$. IF $=e^{\ln x}=x$. Multiply: $(x^3+xy^2+x^2)dx+x^2y\,dy=0$, now exact. $F=\frac{x^4}4+\frac{x^2y^2}2+\frac{x^3}3$ (check $F_y=x^2y$ ✓.) Solution: $3x^4+6x^2y^2+4x^3=c$.</details></div>
+<div class='box ex'><b>Example 13 (Rule 3, IF a power of $x$).</b> Solve $y\,dx+(x^2y-x)dy=0$.
+<details><summary>Solution</summary>$M=y,N=x^2y-x$; $M_y=1$, $N_x=2xy-1$. $\frac{M_y-N_x}{N}=\frac{2-2xy}{x(xy-1)}=-\frac2x$. IF $=x^{-2}$. Multiply by $x^{-2}$: $\frac{y}{x^2}dx+\big(y-\frac1x\big)dy=0$; $M_y=1/x^2=N_x$ ✓. $F=-\frac yx+\frac{y^2}2=c$. Solution: $y^2-\frac{2y}x=c$, i.e. $xy^2-2y=cx$.</details></div>
+<div class='box ex'><b>Example 14 (Rule 1).</b> Solve $(x^2y-2xy^2)dx-(x^3-3x^2y)dy=0$.
+<details><summary>Solution</summary>Degree 3 homogeneous. $Mx+Ny=x^3y-2x^2y^2-x^3y+3x^2y^2=x^2y^2$. IF $=\frac1{x^2y^2}$: $\big(\frac1y-\frac2x\big)dx+\big(\frac3y-\frac x{y^2}\big)dy=0$. Exact ($M_y=-1/y^2=N_x$). $F=\frac xy-2\ln x+3\ln y=c$.</details></div>
+<div class='box ex'><b>Example 15 (Rule 2).</b> Solve $y(xy+2x^2y^2)dx+x(xy-x^2y^2)dy=0$.
+<details><summary>Solution</summary>$Mx-Ny=x^2y^2+2x^3y^3-x^2y^2+x^3y^3=3x^3y^3$. IF $=\frac1{x^3y^3}$. New $M'=\frac1{x^2y}+\frac2x$, $N'=\frac1{xy^2}-\frac1y$; $M'_y=-\frac1{x^2y^2}=N'_x$ ✓. $F=-\frac1{xy}+2\ln x-\ln y=c$.</details></div>
+<div class='box ex'><b>Example 16 (Rule 3).</b> Solve $(x^2+y^2+1)dx-2xy\,dy=0$.
+<details><summary>Solution</summary>$M_y=2y$, $N_x=-2y$. $\frac{M_y-N_x}{N}=\frac{4y}{-2xy}=-\frac2x$, IF $=x^{-2}$. $\big(1+\frac{y^2}{x^2}+\frac1{x^2}\big)dx-\frac{2y}xdy=0$. $F=x-\frac{y^2}x-\frac1x=c\Rightarrow x^2-y^2-1=cx$.</details></div>
+
+<h2>7. Linear equations</h2>
+<div class='box def'>$\dfrac{dy}{dx}+P(x)y=Q(x)$ (linear in $y$ and $y'$). Similarly $\dfrac{dx}{dy}+P(y)x=Q(y)$.</div>
+<div class='box thm'><b>Theorem.</b> With $\mu(x)=e^{\int P\,dx}$ the general solution is $y\,\mu=\int Q\mu\,dx+C$.
+<p><i>Proof.</i> $\mu'=P\mu$, so $(\mu y)'=\mu y'+P\mu y=\mu(y'+Py)=\mu Q$. Integrate. Equivalently $(P y-Q)dx+dy=0$ has $M_y=P$, $N_x=0$, $(M_y-N_x)/N=P(x)$ so by Rule 3 the IF is $e^{\int P}$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 17.</b> Solve $y'+y\cot x=2\cos x$.
+<details><summary>Solution</summary>IF $=e^{\int\cot x}=\sin x$. $y\sin x=\int2\sin x\cos x\,dx=\sin^2x+c$. So $y=\sin x+c\,\mathrm{cosec}\,x$.</details></div>
+<div class='box ex'><b>Example 18.</b> Solve $\dfrac{dy}{dx}=\dfrac1{x+y}$.
+<details><summary>Solution</summary>Treat $x$ as unknown: $\frac{dx}{dy}-x=y$. IF $e^{-y}$: $xe^{-y}=\int ye^{-y}dy=-ye^{-y}-e^{-y}+c$. So $x=-y-1+ce^{y}$.</details></div>
+<div class='box ex'><b>Example 19.</b> Solve $(x+2y^3)dy=y\,dx$.
+<details><summary>Solution</summary>$\frac{dx}{dy}-\frac xy=2y^2$. IF $=\frac1y$: $\frac xy=\int2y\,dy=y^2+c\Rightarrow x=y^3+cy$.</details></div>
+
+<h2>8. Bernoulli's equation</h2>
+<div class='box thm'><b>Theorem.</b> $y'+P(x)y=Q(x)y^n$ ($n\neq0,1$) becomes linear under $v=y^{1-n}$: $v'+(1-n)Pv=(1-n)Q$.
+<p><i>Proof.</i> Divide by $y^n$: $y^{-n}y'+Py^{1-n}=Q$. $v'=(1-n)y^{-n}y'$, so $\frac{v'}{1-n}+Pv=Q$. $\blacksquare$</p></div>
+<div class='box ex'><b>Example 20.</b> Solve $y'+\dfrac yx=xy^2$.
+<details><summary>Solution</summary>$n=2$, $v=1/y$: $v'=-y^{-2}y'$, so $-v'+v/x=x$, i.e. $v'-\frac vx=-x$. IF $\frac1x$: $\frac vx=-x+c$, $v=cx-x^2$. So $y=\dfrac1{cx-x^2}$ (check by substitution: $y'+y/x=x/D^2=xy^2$, $D=cx-x^2$.)</details></div>
+<div class='box ex'><b>Example 21 (disguised Bernoulli).</b> Solve $\dfrac{dy}{dx}+x\sin2y=x^3\cos^2y$.
+<details><summary>Solution</summary>Divide by $\cos^2y$: $\sec^2y\,y'+2x\tan y=x^3$. Put $v=\tan y$: $v'+2xv=x^3$. IF $e^{x^2}$: $ve^{x^2}=\int x^3e^{x^2}dx=\tfrac12(x^2-1)e^{x^2}+c$ ($u=x^2$). So $\tan y=\tfrac12(x^2-1)+ce^{-x^2}$.</details></div>
+
+<h2>9. Riccati equation</h2>
+<div class='box def'>$y'=P(x)+Q(x)y+R(x)y^2$. If one solution $y_1$ is known, put $y=y_1+\dfrac1v$; this gives a linear equation in $v$: $v'+(Q+2Ry_1)v=-R$.</div>
+<div class='box ex'><b>Example 22.</b> Solve $y'=(y-x)^2+1$, given $y=x$ is a solution.
+<details><summary>Solution</summary>$y=x+1/v$, $y'=1-v'/v^2$. Then $1-\frac{v'}{v^2}=\frac1{v^2}+1\Rightarrow v'=-1\Rightarrow v=c-x$. So $y=x+\dfrac1{c-x}$.</details></div>
+
+<h2>10. Applications</h2>
+<div class='box ex'><b>Example 23 (Newton's cooling).</b> A body at $100^\circ$ cools to $60^\circ$ in 10 min in air at $20^\circ$. When will it reach $40^\circ$?
+<details><summary>Solution</summary>$T'=-k(T-20)\Rightarrow T-20=80e^{-kt}$. At $t=10$: $40=80e^{-10k}$, $e^{-10k}=\frac12$. $T=40$: $20=80e^{-kt}\Rightarrow e^{-kt}=\frac14=(e^{-10k})^2\Rightarrow t=20$ min.</details></div>
+<div class='box ex'><b>Example 24 (mixing).</b> A tank holds 100 L of pure water. Brine of $0.5$ kg/L flows in at 2 L/min; well-mixed solution leaves at 2 L/min. Find salt $x(t)$.
+<details><summary>Solution</summary>$x'=2(0.5)-2\frac{x}{100}=1-0.02x$, $x(0)=0$. $x=50(1-e^{-0.02t})$.</details></div>
+<div class='box ex'><b>Example 25 (geometry).</b> Find the curve through $(1,1)$ for which the intercept of the tangent on the $y$-axis equals $x^2$.
+<details><summary>Solution</summary>Tangent at $(x,y)$: $Y-y=y'(X-x)$; at $X=0$: $Y=y-xy'$. So $y-xy'=x^2$, i.e. $y'-\frac yx=-x$. IF $\frac1x$: $\frac yx=-x+c$, $y=cx-x^2$. Through $(1,1)$: $c=2$, $y=2x-x^2$.</details></div>
+
+<h2>11. Strategy flowchart</h2>
+<ol>
+<li>Separable? Do it.</li>
+<li>Linear in $y$ (or in $x$)? Use IF $e^{\int P}$. Bernoulli? Substitute $v=y^{1-n}$.</li>
+<li>Homogeneous? $y=vx$. Linear numerator/denominator? Shift origin or use $z=ax+by$.</li>
+<li>Test exactness $M_y=N_x$. If not, try Rules 1–5 in order; look for combos $x\,dy\pm y\,dx$, $x\,dx+y\,dy$.</li>
+<li>Function of $y$ inside a derivative: try $v=f(y)$ (e.g. $\tan y,\ e^y,\ \ln y$).</li>
+</ol>
+
+<h2>12. Common mistakes</h2>
+<ul class='box note'>
+<li>Forgetting the constant of integration, or putting it in the wrong place after taking logarithms ($\ln|x|+\ln c=\ln|cx|$).</li>
+<li>Applying Rule 3 with the sign wrong: the formula is $(M_y-N_x)/N$ for $\mu(x)$ and $(N_x-M_y)/M$ for $\mu(y)$.</li>
+<li>Not dividing the Bernoulli equation by $y^n$ before substituting; forgetting the factor $(1-n)$ on $Q$.</li>
+<li>Dividing by $g(y)$ in separable equations and losing constant solutions $g(y_0)=0$.</li>
+<li>Using the exactness test but integrating $N$ fully instead of only the terms free of $x$ (double counting).</li>
+<li>In the "lines intersect" case, using a shift that does not satisfy both equations; always check $a_1b_2\neq a_2b_1$.</li>
+</ul>
+
+<h2>13. Summary / formula sheet</h2>
+<table>
+<tr><th>Type</th><th>Form</th><th>Method</th></tr>
+<tr><td>Separable</td><td>$f(x)g(y)$</td><td>$\int dy/g=\int f\,dx$</td></tr>
+<tr><td>Homogeneous</td><td>$\phi(y/x)$</td><td>$y=vx$</td></tr>
+<tr><td>Non-homog. linear fractional</td><td>$\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}$</td><td>shift origin / $z=a_2x+b_2y$</td></tr>
+<tr><td>Exact</td><td>$M_y=N_x$</td><td>$\int M dx+\int N|_{x\text{-free}}dy=c$</td></tr>
+<tr><td>IF homogeneous</td><td></td><td>$1/(Mx+Ny)$</td></tr>
+<tr><td>IF $yf(xy)dx+xg(xy)dy$</td><td></td><td>$1/(Mx-Ny)$</td></tr>
+<tr><td>IF function of $x$</td><td>$(M_y-N_x)/N=h(x)$</td><td>$e^{\int h\,dx}$</td></tr>
+<tr><td>IF function of $y$</td><td>$(N_x-M_y)/M=k(y)$</td><td>$e^{\int k\,dy}$</td></tr>
+<tr><td>Linear</td><td>$y'+Py=Q$</td><td>$y\,e^{\int P}=\int Qe^{\int P}+C$</td></tr>
+<tr><td>Bernoulli</td><td>$y'+Py=Qy^n$</td><td>$v=y^{1-n}$</td></tr>
+<tr><td>Riccati</td><td>$y'=P+Qy+Ry^2$</td><td>$y=y_1+1/v$</td></tr>
+</table>
+
+<h2>14. Practice problems</h2>
+<ol>
+<li>Solve $\dfrac{dy}{dx}=\dfrac yx+\tan\dfrac yx$.
+<details><summary>Answer</summary>$y=vx$: $xv'=\tan v\Rightarrow\cot v\,dv=dx/x\Rightarrow\sin(y/x)=cx$.</details></li>
+<li>Solve $(x^2-ay)dx+(y^2-ax)dy=0$.
+<details><summary>Answer</summary>$M_y=-a=N_x$. $F=\frac{x^3}3-axy+\frac{y^3}3=c$, i.e. $x^3+y^3-3axy=c$.</details></li>
+<li>Solve $(xy^2-e^{1/x^3})dx-x^2y\,dy=0$.
+<details><summary>Answer</summary>$M_y=2xy$, $N_x=-2xy$, $\frac{M_y-N_x}{N}=\frac{4xy}{-x^2y}=-\frac4x$; IF $=x^{-4}$. Then $F_y=-y/x^2\Rightarrow F=-\frac{y^2}{2x^2}+g(x)$, $g'=-x^{-4}e^{1/x^3}$, $g=\tfrac13e^{1/x^3}$. Solution: $-\dfrac{y^2}{2x^2}+\dfrac13e^{1/x^3}=c$.</details></li>
+<li>Solve $y'+y\tan x=\sec x$, $y(0)=0$.
+<details><summary>Answer</summary>IF $\sec x$; $y\sec x=\tan x+c\Rightarrow y=\sin x+c\cos x$; $y(0)=0\Rightarrow c=0$, $y=\sin x$.</details></li>
+<li>Solve $y'+y=xy^3$.
+<details><summary>Answer</summary>$v=y^{-2}$: $v'-2v=-2x$. IF $e^{-2x}$: $ve^{-2x}=\int-2xe^{-2x}dx=xe^{-2x}+\tfrac12e^{-2x}+c$. So $y^{-2}=x+\tfrac12+ce^{2x}$.</details></li>
+<li>Solve $x\,dy-y\,dx=(x^2+y^2)dx$.
+<details><summary>Answer</summary>Divide by $x^2+y^2$: $d(\tan^{-1}\frac yx)=dx\Rightarrow y=x\tan(x+c)$.</details></li>
+<li>Solve $y'+y^2=\dfrac2{x^2}$, given a solution of the form $a/x$.
+<details><summary>Answer</summary>$a^2-a-2=0$, so $y_1=2/x$ (or $-1/x$). $y=\frac2x+\frac1v$ gives $v'-\frac4xv=1$, $v=-\frac x3+cx^4$. So $y=\dfrac2x+\dfrac1{cx^4-x/3}$.</details></li>
+<li>A population grows at a rate proportional to itself and doubles in 5 years. When does it triple?
+<details><summary>Answer</summary>$P=P_0e^{kt}$, $e^{5k}=2$. $e^{kt}=3\Rightarrow t=5\ln3/\ln2\approx7.92$ years.</details></li>
+<li>A tank holds 200 L of pure water; brine of 0.25 kg/L enters at 4 L/min and the mixture leaves at 4 L/min. When does it contain 25 kg salt?
+<details><summary>Answer</summary>$x'=1-x/50$, $x=50(1-e^{-t/50})$. $x=25\Rightarrow e^{-t/50}=\frac12\Rightarrow t=50\ln2\approx34.7$ min.</details></li>
+<li>Solve $(x+y)\,dx+(3x+3y-4)\,dy=0$.
+<details><summary>Answer</summary>$z=x+y$: $z\,dx+(3z-4)(dz-dx)=(4-2z)dx+(3z-4)dz=0\Rightarrow dx=\frac{3z-4}{2z-4}dz=\big(\tfrac32+\frac{1}{z-2}\big)dz$. Check: $\frac32(2z-4)=3z-6$, remainder $2$, $\frac{2}{2z-4}=\frac1{z-2}$ ✓. So $x=\tfrac32z+\ln|z-2|+c$, i.e. $x=\tfrac32(x+y)+\ln|x+y-2|+c$, i.e. $x+3y+2\ln|x+y-2|=c'$.</details></li>
+<li>Solve $\dfrac{dy}{dx}=\sin(x+y)$ by a suitable substitution. (See Example 8.)
+<details><summary>Answer</summary>$\tan(x+y)-\sec(x+y)=x+c$.</details></li>
+<li>Solve $(x+1)\dfrac{dy}{dx}-y=e^{3x}(x+1)^2$.
+<details><summary>Answer</summary>$y'-\frac{y}{x+1}=e^{3x}(x+1)$. IF $\frac1{x+1}$: $\frac y{x+1}=\int e^{3x}dx=\frac{e^{3x}}3+c$. $y=(x+1)\big(\tfrac{e^{3x}}3+c\big)$.</details></li>
+<li>Find the curve for which the tangent at any point $P$ meets the $x$-axis at a point whose abscissa is twice that of $P$.
+<details><summary>Answer</summary>Tangent at $(x,y)$ meets $y=0$ at $X=x-y/y'$. Condition $x-\frac y{y'}=2x\Rightarrow y/y'=-x\Rightarrow y'=-y/x\Rightarrow xy=c$.</details></li>
+</ol>
+
+<h2>15. UPSC-style (PYQ-type) questions</h2>
+<p class='note box'>These are written in the style of past Mains questions on this topic; they are not quotations of any particular year's paper.</p>
+<ol>
+<li>Solve $y(1+xy)dx+x(1-xy)dy=0$.
+<details><summary>Solution</summary>$M=y+xy^2=y\,f(xy)$, $N=x-x^2y=x\,g(xy)$. $Mx-Ny=xy+x^2y^2-xy+x^2y^2=2x^2y^2$. IF $\frac1{x^2y^2}$: $\big(\frac1{x^2y}+\frac1x\big)dx+\big(\frac1{xy^2}-\frac1y\big)dy=0$; $M_y=-\frac1{x^2y^2}=N_x$ ✓. $F=-\frac1{xy}+\ln x-\ln y$. Solution: $\ln\dfrac xy-\dfrac1{xy}=c$.</details></li>
+<li>Solve $(1+y^2)dx=(\tan^{-1}y-x)dy$.
+<details><summary>Solution</summary>$\frac{dx}{dy}+\frac x{1+y^2}=\frac{\tan^{-1}y}{1+y^2}$. IF $e^{\tan^{-1}y}$. With $t=\tan^{-1}y$: $xe^t=\int te^tdt=(t-1)e^t+c$. So $x=\tan^{-1}y-1+ce^{-\tan^{-1}y}$.</details></li>
+<li>Solve $x^2y\,dx-(x^3+y^3)dy=0$.
+<details><summary>Solution</summary>$y=vx$: $v+xv'=\frac v{1+v^3}\Rightarrow xv'=-\frac{v^4}{1+v^3}$. $\int\frac{1+v^3}{v^4}dv=-\int\frac{dx}x$: $-\frac1{3v^3}+\ln v=-\ln x+c$. So $\ln(vx)=\frac1{3v^3}+c$: $\ln y=\dfrac{x^3}{3y^3}+c$, i.e. $y=Ce^{x^3/3y^3}$.</details></li>
+<li>Solve $xy-\dfrac{dy}{dx}=y^3e^{-x^2}$.
+<details><summary>Solution</summary>$y'-xy=-y^3e^{-x^2}$. $v=y^{-2}$: $v'=-2y^{-3}y'$; dividing by $y^3$: $y^{-3}y'-xy^{-2}=-e^{-x^2}\Rightarrow-\frac{v'}2-xv=-e^{-x^2}\Rightarrow v'+2xv=2e^{-x^2}$. IF $e^{x^2}$: $ve^{x^2}=2x+c$. So $y^{-2}=(2x+c)e^{-x^2}$.</details></li>
+<li>Show that $(y^2e^{xy^2}+4x^3)dx+(2xye^{xy^2}-3y^2)dy=0$ is exact and solve it.
+<details><summary>Solution</summary>$M_y=2ye^{xy^2}+y^2\cdot2xy\,e^{xy^2}=2ye^{xy^2}(1+xy^2)$; $N_x=2ye^{xy^2}+2xy\cdot y^2e^{xy^2}=$ same. $\int M\,dx=e^{xy^2}+x^4$; $N$'s $x$-free term $-3y^2\to-y^3$. Solution $e^{xy^2}+x^4-y^3=c$.</details></li>
+<li>Find the curve through $(1,1)$ such that the tangent at any point $P(x,y)$ meets the $y$-axis at $Q$ with ordinate of $Q$ equal to $x^2$. Also find the curve through $(1,1)$ if the ordinate of $Q$ is $2xy$.
+<details><summary>Solution</summary>First part: $y=2x-x^2$ (Example 25). Second: $y-xy'=2xy\Rightarrow y'=\frac{y(1-2x)}x\Rightarrow\frac{dy}y=\big(\frac1x-2\big)dx\Rightarrow y=cxe^{-2x}$; through $(1,1)$: $c=e^2$, $y=xe^{2-2x}$.</details></li>
+<li>Solve $y'=(y-x)^2+1$ given $y=x$ is a solution; deduce the solution through $(0,1)$.
+<details><summary>Solution</summary>General: $y=x+\frac1{c-x}$. At $x=0$, $y=1$: $\frac1c=1$, $c=1$: $y=x+\dfrac1{1-x}$.</details></li>
+</ol>
+
+<div class='nav'><a href='16-conicoids.html'>← Central conicoids, paraboloids, tangent planes, generators, confocals</a><a href='18-orthogonal-trajectories-clairaut.html'>Orthogonal trajectories, higher degree, Clairaut, singular solutions →</a></div></body></html>
