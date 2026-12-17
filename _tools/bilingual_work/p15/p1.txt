@@ -1,0 +1,63 @@
+@@ 2
+← Polity and Governance பட்டியலுக்குத் திரும்ப
+@@ 3
+15. அவசரகால ஏற்பாடுகள் (Emergency Provisions), அழுத்தக் குழுக்கள் (Pressure Groups), பிற அரசியலமைப்புத் தலைப்புகள்
+@@ 7
+<b>பாடத்திட்டம் (Syllabus):</b><br>
+<b>Prelims:</b> Part XVIII (Arts 352-360): National, State, Financial emergency; 38th, 42nd, 44th Amendments; ADM Jabalpur; Minerva Mills; S.R. Bommai; Rameshwar Prasad; pressure groups, interest groups; அலுவல் மொழி (Part XVII); tribunals (Arts 323A, 323B); மாநிலங்களுக்கான சிறப்பு ஏற்பாடுகள் (Arts 370, 371-371J); Part XIX பலவகை (Arts 361-367); இடஒதுக்கீடு (Part XVI); Tenth/Ninth Schedule தொடர்பு.<br>
+<b>Mains GS2:</b> Constitution-இன் சிறப்பு அம்சங்கள்; திருத்தங்கள்; basic structure; Union-State பணிகள், பொறுப்புகள்; federal கட்டமைப்புச் சிக்கல்கள்; அதிகாரப் பிரிவினை, குறைதீர் அமைப்புகள்; civil society, pressure groups-இன் பங்கு; நலிந்த பிரிவினருக்கான அமைப்புகள்; இடஒதுக்கீடு, சமூகநீதி; Governor-இன் பங்கு; federalism செயல்பாட்டுச் சிக்கல்கள். <b>GS1/GS4 தொடர்பு:</b> சமூக இயக்கங்கள்; civil liberties சார்ந்த மதிப்பீடுகள்.<br>
+<b>தமிழ்நாட்டுக் கோணம்:</b> National Emergency காலத்தில் 1976 ஜனவரியில் DMK அமைச்சரவை கலைப்பு; மாநிலத்தின் Art 356 வரலாறு (1976, 1980, 1988, 1991; verify); அழுத்தக் குழுவாகத் திராவிட இயக்கம்; இந்தி எதிர்ப்புப் போராட்டங்கள் (1937, 1965), இருமொழிக் கொள்கை; 69% இடஒதுக்கீடு (Ninth Schedule); ஜல்லிக்கட்டுப் போராட்டம் (2017); Sterlite (2018), Kudankulam போராட்டங்கள்; Tamil Nadu Governor-Bills சர்ச்சை (<i>State of Tamil Nadu v Governor of Tamil Nadu</i>, 2025), Presidential Reference; தமிழுக்குச் செம்மொழி அந்தஸ்து (2004).
+@@ 9
+பகுதி A – விரிவான குறிப்புகள்
+@@ 10
+1. அவசரகால ஏற்பாடுகள்: மேலோட்டம்
+@@ 11
+Part XVIII (Arts 352-360) <b>Weimar Constitution of Germany</b>-இலிருந்து (அவசரகாலத்தில் Fundamental Rights நிறுத்தம்) மற்றும் Government of India Act 1935-இலிருந்து (Art 356) பெறப்பட்டது. நோக்கம்: நாட்டின் இறையாண்மை, ஒற்றுமை, ஒருமைப்பாடு, பாதுகாப்பு, ஜனநாயக அமைப்பு, Constitution ஆகியவற்றைக் காப்பது. Art 355: வெளிப்புறத் தாக்குதல், உள்நாட்டுக் குழப்பத்திலிருந்து ஒவ்வொரு State-ஐயும் காப்பதும், State ஆட்சி Constitution-படி நடப்பதை உறுதிசெய்வதும் Union-இன் கடமை. Dr Ambedkar இவை Constituent Assembly-யில் "dead letter" ஆகவே இருக்கும் என்று நம்பினார். <i>ஒப்புமை:</i> வீட்டில் தீ பிடித்தால் மட்டும் உடைக்கும் 'fire alarm கண்ணாடி'.
+@@ 13
+Table தலைப்புகள்: அம்சம் | National Emergency (Art 352) | State Emergency / President's Rule (Art 356) | Financial Emergency (Art 360).
+@@ 14
+<b>காரணம் (Ground):</b> National – போர், வெளிப்புறத் தாக்குதல் அல்லது armed rebellion ("internal disturbance" என்ற சொல்லை 44th Amendment 1978 "armed rebellion" ஆக மாற்றியது). President's Rule – State-இல் constitutional machinery செயலிழப்பு (Governor அறிக்கை அல்லது பிற வழி); Union directions-ஐப் பின்பற்றாமை (Art 365). Financial – இந்தியாவின் அல்லது அதன் ஒரு பகுதியின் நிதி நிலைத்தன்மை/credit-க்கு ஆபத்து.
+@@ 15
+<b>அறிவிப்பு (Proclamation):</b> National – President, Union Cabinet-இன் <b>எழுத்துப்பூர்வ பரிந்துரையின்</b> பேரில் மட்டுமே (Art 352(3), 44th Amendment). President's Rule – Governor அறிக்கை அல்லது பிற வழியில் (Council of Ministers ஆலோசனை) President. Financial – President.
+@@ 16
+<b>Parliament ஒப்புதல்:</b> National – <b>ஒரு மாதத்தில்</b>, இரு அவையிலும் <b>special majority</b> (மொத்த உறுப்பினர்களில் பெரும்பான்மை + வருகை தந்து வாக்களித்தோரில் மூன்றில் இரண்டு); முன்பு 2 மாதம். President's Rule – <b>இரண்டு மாதத்தில்</b>, <b>simple majority</b> (LS கலைக்கப்பட்டிருந்தால் RS ஒப்புதல்; புதிய LS தன் முதல் கூட்டத்திலிருந்து 30 நாளில்). Financial – 2 மாதத்தில் simple majority. <i>நினைவு:</i> National = 1 மாதம்; மற்ற இரண்டும் = 2 மாதம்.
+@@ 17
+<b>காலம் (Duration):</b> National – 6 மாதம்; ஒவ்வொரு முறையும் 6 மாதமாக, இரு அவையிலும் simple majority-யில் காலவரையின்றி நீட்டிக்கலாம்; President எப்போது வேண்டுமானாலும் ரத்து செய்யலாம்; Lok Sabha simple majority-யில் நிராகரிக்கலாம்; 1/10 உறுப்பினர்கள் நோட்டீஸ் தந்தால் 14 நாளில் சிறப்புக் கூட்டம். President's Rule – 6 மாதம்; ஒவ்வொரு 6 மாதத் தீர்மானங்களால் அதிகபட்சம் <b>3 ஆண்டு</b>; 1 ஆண்டுக்குமேல் இரு நிபந்தனைகளில் மட்டும்: (i) நாடு முழுவதும் அல்லது அந்த State-இன் ஒரு பகுதியில் National Emergency நடைமுறையில் இருக்க வேண்டும், (ii) தேர்தல் நடத்த முடியாது என Election Commission சான்றளிக்க வேண்டும் (44th Amendment). Financial – அதிகபட்ச காலம் இல்லை; ரத்து செய்யும்வரை தொடரும்.
+@@ 18
+<b>விளைவு (Effect):</b> National – State List மீது Centre சட்டம் இயற்றும் (Art 250), executive directions (Art 353), நிதிப் பகிர்வு மாற்றம் (Art 354); Lok Sabha காலம் ஒரு முறைக்கு 1 ஆண்டு நீட்டிப்பு (Art 83(2)); போர்/வெளிப்புறத் தாக்குதலுக்கு Art 19 தானாக நிறுத்தம் (Art 358); Arts 20, 21 தவிர பிற FRs-ஐ President உத்தரவால் நிறுத்தலாம் (Art 359). President's Rule – State நிர்வாகத்தை President ஏற்கிறார் (Governor அவர் சார்பில் செயல்படுவார்); சட்டமன்ற அதிகாரங்களை Parliament பயன்படுத்தும் (Art 357); Assembly suspend அல்லது dissolve; High Court அதிகாரம் பாதிக்கப்படாது. Financial – நிதி ஒழுங்கு விதிகளைப் பின்பற்ற States-க்கு Union உத்தரவிடலாம்; High Court, Supreme Court judges உட்பட அனைவரின் சம்பளத்தைக் குறைக்கலாம்; Money Bills, Financial Bills-ஐ President-க்கு reserve செய்ய வைக்கலாம்.
+@@ 19
+<b>அறிவிக்கப்பட்டவை:</b> National – 1962 (சீனா; 1968 வரை), 1971 (பாகிஸ்தான்), 1975 (internal disturbance; 25 June 1975 – 21 March 1977). President's Rule – 130 முறைக்கு மேல் (verify); முதலில் 1951-இல் Punjab. Financial – ஒருபோதும் இல்லை.
+@@ 22
+(பதிவு இல்லை)
+@@ 23
+2. National Emergency (Art 352) – விரிவாக
+@@ 25
+<b>வகைகள்:</b> வெளிப்புற அவசரநிலை (போர் அல்லது வெளிப்புறத் தாக்குதல்), உள்நாட்டு அவசரநிலை (armed rebellion). அறிவிப்பு இந்தியா முழுமைக்கும் அல்லது ஒரு பகுதிக்கு மட்டும் இருக்கலாம் (42nd Amendment). 1975 அறிவிப்பு "internal disturbance" காரணத்தில் வந்தது; 44th Amendment அதை "armed rebellion" ஆக மாற்றியது.
+@@ 26
+<b>1978-இல் (44th Amendment) வந்த பாதுகாப்புகள்:</b> Cabinet எழுத்துப்பூர்வ ஆலோசனை; 1 மாதத்தில் Parliament ஒப்புதல்; special majority; Lok Sabha simple majority தீர்மானத்தால் ரத்து செய்யலாம்; 1/10 உறுப்பினர் கோரினால் சிறப்புக் கூட்டம்; Arts 20, 21 நிறுத்தப்படக்கூடாது; Art 358 தானியங்கி நிறுத்தம் போர்/வெளிப்புறத் தாக்குதலுக்கு மட்டும்; தடுப்புக் காவல் 2 மாதம் மட்டும் (Art 22 திருத்தம் – அமலுக்கு வரவே இல்லை). 44th Amendment சொத்துரிமையை Part III-இலிருந்து நீக்கியது (Art 31 நீக்கம்; Art 300A சேர்ப்பு). <i>நினைவு:</i> '44 = திருத்தும் திருத்தம்' – 42nd செய்த தவறைச் சரிசெய்தது.
+@@ 27
+<b>Federalism மீது தாக்கம்:</b> Art 250 – State List மீது Parliament சட்டம்; Art 353 – States-க்கு Union directions; Art 354 – வருவாய்ப் பகிர்வை மாற்றலாம். State சட்டமன்றங்கள் நிறுத்தப்படுவதில்லை.
+@@ 28
+<b>FRs மீது தாக்கம்:</b> Art 358 – Art 19 தானாக நிறுத்தம் (போர்/வெளிப்புறத் தாக்குதல் காரணத்தில் மட்டும்; 1978-க்குப் பிறகு armed rebellion-க்குப் பொருந்தாது). Art 359 – FRs-ஐ அமல்படுத்த நீதிமன்றம் செல்லும் உரிமையை (Arts 20, 21 தவிர) President உத்தரவால் நிறுத்தலாம்; இத்தகைய உத்தரவுகள் Parliament முன் வைக்கப்பட வேண்டும். Art 358 தானியங்கி; முழு Art 19-க்கும் பொருந்தும்; அவசரநிலை முழுக் காலத்துக்கும் அமலில் இருக்கும். Art 359-க்கு உத்தரவு தேவை; Arts 20, 21 தவிர எந்த FRs-க்கும் பொருந்தும்; உத்தரவில் குறிப்பிட்ட காலத்துக்கு மட்டும். <i>நினைவு:</i> 358 = Automatic, 359 = Order.
+@@ 29
+<b>Parliament மீது தாக்கம்:</b> Lok Sabha காலம் ஒரு முறைக்கு 1 ஆண்டு நீட்டிக்கப்படும் (அறிவிப்பு முடிந்தபின் 6 மாதத்துக்கு மேல் அல்ல); 1976, 1977-இல் பயன்படுத்தப்பட்டது (Fifth Lok Sabha 6 ஆண்டு நீடித்தது).
+@@ 30
+<b>ரத்து (Revocation):</b> President பின்வரும் அறிவிப்பால், அல்லது LS தீர்மானத்தால். 1975 அவசரநிலை 1977-இல் Janata அரசால் ரத்து செய்யப்பட்டது (Acting President B.D. Jatti; President Fakhruddin Ali Ahmed 1977 பிப்ரவரியில் மறைந்தார்); 1971 அவசரநிலையும் 1977 மார்ச்சில் ரத்தானது; 1962 அவசரநிலை 1968 ஜனவரியில் (verify).
+@@ 32
+1975 அவசரநிலை: கால வரிசை
+@@ 34
+12 June 1975: Allahabad High Court (<i>Raj Narain v Indira Nehru Gandhi</i>; Justice Jagmohanlal Sinha) இந்திரா காந்தியின் 1971 Rae Bareli தேர்தலை ஊழல் நடைமுறை (அரசு ஊழியர் Yashpal Kapoor-ஐப் பிரச்சாரத்தில் பயன்படுத்தியது) காரணமாக ரத்து செய்தது. 24 June அன்று Supreme Court (விடுமுறை நீதிபதி V.R. Krishna Iyer) நிபந்தனையுடன் தடை விதித்தது.
+@@ 35
+25 June 1975: Prime Minister ஆலோசனையில் President Fakhruddin Ali Ahmed அறிவிப்பு (Cabinet-க்கு மறுநாள் காலைதான் தெரிவிக்கப்பட்டது); பத்திரிகை தணிக்கை; எதிர்க்கட்சித் தலைவர்கள் கைது (J.P. Narayan, Morarji Desai, Atal Bihari Vajpayee, L.K. Advani, George Fernandes; தமிழ்நாட்டில் DMK தொண்டர்கள் உட்பட பலர்); தடுப்புக் காவலுக்கு <b>MISA</b> (Maintenance of Internal Security Act 1971); RSS, Jamaat-e-Islami தடை; 20-Point Programme; கட்டாய கருத்தடை, குடிசை அகற்றல்.
+@@ 36
+<b>38th Amendment (1975):</b> அவசரநிலை குறித்த President-இன் திருப்தியை <b>non-justiciable</b> ஆக்கியது (Art 352(5)); ordinances, Art 356/360-க்கும் அதேபோல். <b>39th Amendment (1975):</b> President, VP, PM, Speaker தேர்தல்களை நீதிமன்ற ஆய்வுக்கு வெளியே வைத்தது (Art 329A) – Allahabad தீர்ப்பை செல்லாததாக்கும் நோக்கம்; <i>Indira Nehru Gandhi v Raj Narain (1975)</i>-இல் தள்ளுபடி (நியாயமான, சுதந்திரமான தேர்தல்களும் rule of law-உம் basic features; 39th Amendment-இன் clause (4) செல்லாது). <b>42nd Amendment (1976):</b> "Mini-Constitution", Swaran Singh Committee அடிப்படையில்; Preamble-இல் "socialist", "secular", "integrity" சேர்ப்பு; Fundamental Duties (Part IVA, Art 51A); DPSP-க்கு FRs மீது முன்னுரிமை (Art 31C விரிவு) – 1980 <i>Minerva Mills</i>-இல் தள்ளுபடி; Part XIV-A tribunals; Lok Sabha காலம் 6 ஆண்டாக நீட்டிப்பு; Constitution திருத்தங்களை நீதிமன்ற ஆய்வுக்கு வெளியே வைத்தல் (Art 368(4), (5)) – Minerva Mills-இல் தள்ளுபடி; delimitation 2001 வரை முடக்கம்; State List-இலிருந்து Concurrent List-க்கு 5 பாடங்கள் மாற்றம் (கல்வி, வனம், காட்டு விலங்கு/பறவை பாதுகாப்பு, எடை அளவுகள், நீதி நிர்வாகம்). <i>நினைவு:</i> 38 = ஆய்வு தடை; 39 = தேர்தல் தடை; 42 = Mini-Constitution; 44 = திருத்தம்.
+@@ 37
+<b>ADM Jabalpur v Shivkant Shukla (1976):</b> Supreme Court Constitution Bench (4:1) – அவசரநிலையில் Art 359 உத்தரவால் Art 21 உரிமை நிறுத்தப்பட்டிருந்தால், காவலை எதிர்த்து habeas corpus மனு போட எந்த நபருக்கும் locus standi இல்லை. <b>Justice H.R. Khanna மாறுபட்டார் (dissent)</b> – வாழ்வுரிமை, சுதந்திரம் Art 21-ஆல் மட்டும் உருவாகவில்லை; Art 21 நிறுத்தப்பட்டாலும் rule of law தொடரும்; சட்ட அதிகாரமில்லாத காவல் நிலைக்காது; இதனால் அவர் CJI நியமனத்தில் புறக்கணிக்கப்பட்டார் (superseded). நீதித்துறை சுதந்திரத்தின் மிகத் தாழ்ந்த புள்ளியாகக் கருதப்படுகிறது; <i>K.S. Puttaswamy v Union of India (2017)</i>-இல் <b>வெளிப்படையாக overrule</b> செய்யப்பட்டது (Justice D.Y. Chandrachud-இன் plurality கருத்து: ADM Jabalpur பெரும்பான்மைக் கருத்து தவறு; Khanna-வின் dissent சரி). 44th Amendment Arts 20, 21-ஐ நிறுத்த முடியாததாக்கி இதைச் சரிசெய்தது.
+@@ 38
+<b>Shah Commission</b> (Justice J.C. Shah, 1977-78) அவசரநிலை அத்துமீறல்களை விசாரித்தது; Janata அரசு Special Courts அமைத்தது. இந்திரா காந்தி 1980 ஜனவரியில் மீண்டும் ஆட்சிக்கு வந்தார்.
+@@ 39
+<b>தமிழ்நாடு:</b> M. Karunanidhi தலைமையிலான DMK அரசு அவசரநிலை அத்துமீறல்களை ஆதரிக்கவில்லை; எதிர்த்துத் தீர்மானங்கள் நிறைவேற்றியது (விவரங்கள் verify). Karunanidhi அமைச்சரவை ஊழல், தவறான நிர்வாகக் குற்றச்சாட்டுகளில் Art 356-இன்படி <b>31 January 1976 அன்று கலைக்கப்பட்டது</b> (Justice R.S. Sarkaria தலைமையில் விசாரணை ஆணையம் – பிற்கால Centre-State Relations Commission-இலிருந்து வேறு அமைப்பு); M.K. Stalin, Murasoli Maran உள்ளிட்ட DMK தலைவர்கள் MISA-வில் கைது. விடையில் பயன்படுத்தும் முன் விவரங்களை verify செய்.
+@@ 41
+அவசரநிலை அறிவிப்பின் நீதிமன்ற ஆய்வு (Judicial review)
+@@ 43
+38th Amendment ஆய்வைத் தடுத்தது; 44th Amendment Art 352(5) தடையை நீக்கியது. <i>Minerva Mills v Union of India (1980)</i>-இல் தீய நோக்கம் (malafide) அல்லது தொடர்பற்ற காரணங்கள் இருந்தால் அறிவிப்பு நீதிமன்ற ஆய்வுக்கு உட்படும் என்று Court தீர்ப்பளித்தது. <i>S.R. Bommai v Union of India (1994)</i> இதே தர்க்கத்தை Art 356-க்கு நீட்டியது. திருப்தியின் போதுமான தன்மையை (sufficiency) Court பரிசீலிக்காது; ஆனால் ஆதாரம் இருக்கிறதா, காரணங்கள் பொருத்தமானவையா, சட்டபூர்வமானவையா என்று ஆராயலாம்; President-இன் திருப்தி சவாலுக்கு அப்பாற்பட்டதல்ல.

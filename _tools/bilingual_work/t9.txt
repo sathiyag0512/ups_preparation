@@ -1,0 +1,35 @@
+பகுதி B – Prelims பிரிவு
+@@
+High-yield facts
+@@
+President: 35 வயது, 50 proposers + 50 seconders; <b>elected</b> MPs, MLAs (Delhi, Puducherry உட்பட) கொண்ட electoral college; STV; "Constitution மீறல்" என்ற காரணத்தில் impeachment; 1/4 நோட்டீஸ், மொத்த உறுப்பினர்களில் 2/3; காலியிடம் 6 மாதத்துக்குள் நிரப்பல்; பதவிப் பிரமாணம் CJI.
+@@
+Vice-President: nominated உட்பட இரு அவைகள்; Rajya Sabha Chairman; Rajya Sabha தீர்மானம் (அனைத்து உறுப்பினர் பெரும்பான்மை) + Lok Sabha ஒப்புதலால் நீக்கம்; 14 நாள் நோட்டீஸ்.
+@@
+President-இன் pardon court martial, மரண தண்டனையையும் உள்ளடக்கும்; Governor-இன் அதிகாரம் அவற்றை உள்ளடக்காது. Ordinance: மீண்டும் கூடிய 6 வாரம்; Art. 123; Governor-க்கு Art. 213.
+@@
+Article 74 (aid and advice), 75 (அமைச்சர்கள்), 76 (AG), 77 (அரசு அலுவல் நடத்தை), 78 (President-க்குத் தகவல் தெரிவிக்கும் PM-இன் கடமை), 85 (summon), 111 (assent), 112 (Budget), 123 (ordinance), 143 (advisory), 352, 356, 360.
+@@
+Council of Ministers 15% வரம்பு (91st). Cabinet வரையறை Art. 352(3) (44th). Constitution-இல் Deputy PM இல்லை.
+@@
+Collective responsibility Art. 75(3) – Lok Sabha-வுக்கு மட்டும். Legal responsibility இல்லை.
+@@
+President பட்டியல்: Rajendra Prasad (1950–62; இரு முறை), Radhakrishnan, Zakir Husain (பதவியில் இறந்த முதல்வர், 1969), V. V. Giri, F. A. Ahmed (1977-இல் பதவியில் இறப்பு), N. Sanjiva Reddy (போட்டியின்றித் தேர்வான ஒரே நபர்), Zail Singh, R. Venkataraman, S. D. Sharma, K. R. Narayanan, A. P. J. Abdul Kalam, Pratibha Patil (முதல் பெண்), Pranab Mukherjee, Ram Nath Kovind, Droupadi Murmu (15வது, 25 ஜூலை 2022 முதல்; முதல் பழங்குடியினர்; இளையவர்).
+@@
+Trap statements (தவறான கூற்றுகள்)
+@@
+"Nominated MPs President தேர்தலில் வாக்களிக்கிறார்கள்." <b>தவறு</b> (VP தேர்தலில் வாக்களிப்பார்கள்).
+@@
+"VP தேர்தலில் State legislatures பங்கேற்கும்." <b>தவறு.</b>
+@@
+"Legislative Council உறுப்பினர்கள் President தேர்தலில் வாக்களிப்பர்." <b>தவறு.</b>
+@@
+"Lok Sabha மட்டுமே President-ஐ impeach செய்ய முடியும்." <b>தவறு</b>; ஏதேனும் ஓர் அவை தொடங்கும், மற்றொன்று விசாரிக்கும்.
+@@
+"President advice இல்லாமல் தன் விருப்பப்படி pardon அதிகாரத்தைப் பயன்படுத்தலாம்." <b>தவறு</b> (<i>Maru Ram; Kehar Singh</i>).
+@@
+"Rajya Sabha அரசுக்கு எதிராக no-confidence motion நிறைவேற்றலாம்." <b>தவறு.</b>
+@@
+"Rajya Sabha-வின் ஒவ்வொரு வாக்கெடுப்பிலும் VP வாக்களிப்பார்." <b>தவறு</b>; tie ஆனால் மட்டும்.
+@@
+"15% வரம்பு Rajya Sabha-வுக்குப் பொருந்தும்." <b>தவறு</b>; Lok Sabha பலம் (Union), Assembly பலம் (State)-க்கே.

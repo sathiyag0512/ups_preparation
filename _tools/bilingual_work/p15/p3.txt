@@ -1,0 +1,94 @@
+@@ 109
+6. பிற அரசியலமைப்புத் தலைப்புகள் (Miscellaneous)
+@@ 110
+(a) அலுவல் மொழி: Part XVII (Arts 343-351)
+@@ 112
+Table தலைப்புகள்: Article | ஏற்பாடு.
+@@ 113
+<b>343:</b> Union-இன் அலுவல் மொழி: <b>Devanagari எழுத்தில் இந்தி</b>; இந்திய எண்களின் சர்வதேச வடிவம்; ஆங்கிலம் 15 ஆண்டுகள் (1965 வரை) தொடரும்; அதன்பின் Parliament முடிவு செய்யும்படி.
+@@ 114
+<b>344:</b> 5 மற்றும் 10 ஆண்டுகளுக்குப்பின் அலுவல் மொழி குறித்து Commission, Parliamentary Committee-ஐ President அமைக்க வேண்டும் (Kher Commission 1955; G.B. Pant குழு 1957).
+@@ 115
+<b>345-347:</b> State-இன் அலுவல் மொழி; Governor-இன் அதிகாரங்கள்; மக்கள்தொகையின் ஒரு பிரிவினர் பேசும் மொழி (அங்கீகரிக்க President உத்தரவிடலாம்).
+@@ 116
+<b>348:</b> Supreme Court, High Courts மற்றும் Bills/Acts-இன் மொழி: Parliament முடிவு செய்யும்வரை ஆங்கிலம்; President ஒப்புதலுடன் High Court நடவடிக்கைகளில் இந்தி அல்லது State மொழியை Governor அனுமதிக்கலாம் (Art 348(2)); Madras High Court-இல் தமிழ் வேண்டும் என்ற Tamil Nadu கோரிக்கை நிலுவையில் உள்ளது (2006 State தீர்மானத்தை Centre ஏற்கவில்லை; latest verify).
+@@ 117
+<b>350:</b> Union அல்லது State-இல் பயன்படும் எந்த மொழியிலும் மனு அளிக்கும் உரிமை; <b>350A</b> மொழிவாரிச் சிறுபான்மையினருக்குத் தொடக்கநிலையில் தாய்மொழிக் கல்வி வசதி (7th Amendment 1956); <b>350B</b> மொழிவாரிச் சிறுபான்மையினருக்கான Special Officer (President நியமனம்; Commissioner for Linguistic Minorities in India).
+@@ 118
+<b>351:</b> இந்தியாவின் கலவைப் பண்பாட்டுக்கான வெளிப்பாட்டு மொழியாக இந்தியை மேம்படுத்தி வளர்க்கும் directive.
+@@ 121
+<b>Official Languages Act 1963:</b> 1965-க்குப்பின்னும் Union அலுவல் பணிகளில் இந்தியுடன் ஆங்கிலமும் பயன்படுத்தலாம்; 1967-இல் (1965 போராட்டத்துக்குப்பின்) திருத்தம்: இந்தி பேசாத அனைத்து மாநிலங்களும் (சட்டமன்றத் தீர்மானத்தால்) ஒப்புக்கொண்டு Parliament தீர்மானம் நிறைவேற்றும்வரை ஆங்கிலம் தொடரும். <b>Official Languages Rules 1976</b>: A, B, C பிராந்தியங்கள். அலுவல் மொழி குறித்த Parliamentary Committee (1976).
+@@ 122
+<b>Eighth Schedule:</b> 22 மொழிகள் (முதலில் 14; Sindhi 1967 – 21st Amendment; Konkani, Manipuri, Nepali – 71st (1992); Bodo, Dogri, Maithili, Santhali – 92nd (2003)). "Oriya"-வுக்குப் பதில் Odia 2011-இல் (96th Amendment). தமிழ் அசல் 14 மொழிகளில் ஒன்று. Eighth Schedule மொழிகள் Official Languages Commission-இல் (Art 344(1)) பிரதிநிதித்துவம் பெறும்; Sahitya Akademi விருதுகளுக்குப் பயன்படும்; பட்டியலில் இடம்பெறுவதால் ஒரு மொழி அலுவல் மொழியாகிவிடாது.
+@@ 123
+<b>செம்மொழிகள் (Classical Languages):</b> தமிழ் (October 2004, முதலாவது), Sanskrit (2005), Telugu, Kannada (2008), Malayalam (2013), Odia (2014); 2024 அக்டோபரில் Marathi, Pali, Prakrit, Assamese, Bengali சேர்க்கப்பட்டன (இப்போது 11; verify). அளவுகோல்: உயர் தொன்மை (1,500-2,000 ஆண்டு பதிவு வரலாறு), பண்டைய இலக்கியத் தொகுப்பு, தனித்துவமான இலக்கிய மரபு. Central Institute of Classical Tamil, Chennai.
+@@ 124
+<b>மும்மொழிக் கொள்கை:</b> Education Commission/Kothari Commission 1964-66, National Policy on Education 1968; NEP 2020 நெகிழ்வைத் தக்கவைக்கிறது; ஆனால் Tamil Nadu State Education Policy முயற்சி (2022-25) மூலம் இருமொழிக் கொள்கையை (தமிழ், ஆங்கிலம்) பின்பற்றுகிறது.
+@@ 125
+<b>தமிழ்நாடு:</b> Tamil Nadu Official Language Act 1956 (தமிழ் மாநிலத்தின் அலுவல் மொழி); 1949 Constituent Assembly விவாதம் (Munshi-Ayyangar formula); 1965 போராட்டமும் Chinnasamy-யின் மரணமும் (தீக்குளிப்பு, Tiruchirappalli, January 1964); 1968 Anna-வின் இருமொழித் தீர்மானம்.
+@@ 128
+(b) Tribunals: Part XIVA (Arts 323A, 323B)
+@@ 130
+Swaran Singh Committee பரிந்துரையில் <b>42nd Amendment (1976)</b> சேர்த்தது. Art 323A: அரசு ஊழியர் பணி விவகாரங்களுக்கான <b>administrative tribunals</b> (Administrative Tribunals Act 1985; Central Administrative Tribunal (CAT), State Administrative Tribunals – சில மாநிலங்கள் மூடிவிட்டன; Tamil Nadu நிலை verify). Art 323B: வரி, அந்நியச் செலாவணி, தொழில்/தொழிலாளர் தகராறு, நில சீர்திருத்தம், உச்சவரம்பு, Parliament/Legislature தேர்தல்கள் (விலக்கு), உணவு, வாடகை ஆகியவற்றுக்கு tribunals – உரிய சட்டமன்றம் அமைக்கும்.
+@@ 131
+<b>S.P. Sampath Kumar v Union of India (1987):</b> சமமான திறன் கொண்ட மாற்று அமைப்பு இருக்கும்வரை, tribunals High Court-க்கு பயனுள்ள மாற்றாக ஏற்கப்பட்டன. <b>L. Chandra Kumar v Union of India (1997):</b> ஏழு நீதிபதிகள் அமர்வு High Courts, Supreme Court அதிகார வரம்பை விலக்கிய உட்பிரிவுகளை (323A(2)(d), 323B(3)(d)) தள்ளுபடி செய்தது; Arts 226/227, 32-இன்கீழ் judicial review <b>basic structure</b>-இன் பகுதி; tribunal தீர்ப்புகளை, அந்த tribunal எந்த High Court எல்லைக்குள் வருகிறதோ அதன் Division Bench ஆராயலாம்; tribunals சட்டங்களின் செல்லுபடித்தன்மையை (vires) ஆராயலாம் – தங்கள் தாய்ச்சட்டம் தவிர.
+@@ 132
+<b>Tribunals Reforms Act 2021</b> (ordinance-க்குப்பின்) பல மேல்முறையீட்டு tribunals-ஐ (Film Certification Appellate Tribunal, IPAB உள்ளிட்டவை) ஒழித்து அதிகார வரம்பை High Courts-க்கு மாற்றியது; வயது/பதவிக்கால விதிகள் (4 ஆண்டு; குறைந்தபட்ச வயது 50). <i>Madras Bar Association v Union of India (2021)</i>-இல் Supreme Court இந்த ஏற்பாடுகளை (குறைந்தபட்ச வயது 50, 4 ஆண்டுக் காலம், search-cum-selection committee கட்டுப்பாடுகள்) அதிகாரப் பிரிவினை, நீதித்துறை சுதந்திர மீறல் எனத் தள்ளுபடி செய்தது; Parliament அதேபோன்ற ஏற்பாடுகளை மீண்டும் இயற்றியது (latest வழக்கு verify). <i>National Green Tribunal</i> (NGT Act 2010; Art 21), <i>NCLT/NCLAT</i>, <i>SAT</i>, <i>ITAT</i>, <i>AFT</i> முக்கிய எடுத்துக்காட்டுகள்.
+@@ 135
+(c) சில மாநிலங்களுக்கான சிறப்பு ஏற்பாடுகள்: Articles 370, 371
+@@ 137
+<b>Art 370</b> (Part XXI, temporary, transitional, special provisions): J&K-இன் சிறப்பு அந்தஸ்து; Instrument of Accession வழியாக Union சட்டமியற்றும் அதிகாரம் வரையறுக்கப்பட்டது; J&K Constituent Assembly-யின் ஒப்புதல்; 5 August 2019-இல் Presidential Order (C.O. 272), Statutory Resolution மூலம் Art 370 நடைமுறையில் நீக்கப்பட்டது; J&K Reorganisation Act 2019 இரு UT-களை (சட்டமன்றத்துடன் J&K; சட்டமன்றம் இல்லாத Ladakh) உருவாக்கியது. <b>In re: Article 370 of the Constitution (11 December 2023)</b>-இல் ஐந்து நீதிபதிகள் அமர்வு ஒருமனதாக நீக்கத்தை உறுதிசெய்தது; Art 370 தற்காலிக ஏற்பாடு, J&K-க்கு உள் இறையாண்மை இல்லை, Constituent Assembly இல்லாமலானபின்னும் Art 370(3)-இன்கீழ் President உத்தரவு பிறப்பிக்கலாம் என்றது; State அந்தஸ்தை "விரைவில்" மீட்க வேண்டும், 2024 செப்டம்பருக்குள் தேர்தல் நடத்த வேண்டும் என்றது (2024-இல் தேர்தல் நடந்தது; Omar Abdullah அரசு அக்டோபர் 2024-இல் பதவியேற்றது; State அந்தஸ்து மீட்பு நிலுவை: verify).
+@@ 138
+<b>Arts 371 முதல் 371J</b> (பின்தங்கிய பகுதிகளின் ஆசைகளை நிறைவேற்ற அல்லது பழங்குடி வழக்கங்களைக் காக்கச் சிறப்பு ஏற்பாடுகள்): <b>371</b> Maharashtra, Gujarat (Vidarbha, Marathwada, Saurashtra, Kutch மேம்பாட்டு வாரியங்கள்), <b>371A</b> Nagaland (13th Amendment 1962: Naga மத/சமூக நடைமுறை, வழக்காற்றுச் சட்டம், நில உரிமை குறித்த Parliament சட்டங்களுக்கு State Assembly ஒப்புதல் தேவை), <b>371B</b> Assam (22nd, 1969: பழங்குடிப் பகுதி உறுப்பினர் குழு), <b>371C</b> Manipur (27th, 1971: Hill Areas Committee), <b>371D, 371E</b> Andhra Pradesh (32nd, 1973: அரசுப் பணி, கல்வியில் சம வாய்ப்பு; Hyderabad-இல் Central University), <b>371F</b> Sikkim (36th, 1975, இணைப்பின்போது), <b>371G</b> Mizoram (53rd, 1986), <b>371H</b> Arunachal Pradesh (55th, 1986: சட்டம்-ஒழுங்கில் Governor-க்குச் சிறப்புப் பொறுப்பு), <b>371I</b> Goa (56th, 1987: statehood; Assembly பலம் 30-க்குக் குறையாமல்), <b>371J</b> Karnataka (98th, 2012: Hyderabad-Karnataka பகுதி, Kalyana Karnataka, ஆறு மாவட்டங்களுக்குச் சிறப்பு அந்தஸ்து). <i>நினைவு:</i> A-Nagaland, F-Sikkim, G-Mizoram, H-Arunachal, I-Goa, J-Karnataka.
+@@ 139
+தொடர்புடையவை: Fifth, Sixth Schedules (Arts 244, 244A). Tamil Nadu-க்கு Art 371 ஏற்பாடு இல்லை.
+@@ 142
+(d) இடஒதுக்கீடும் சிறப்பு ஏற்பாடுகளும் (Part XVI, Arts 330-342); Tamil Nadu-இன் 69%
+@@ 144
+<b>Arts 330, 332:</b> Lok Sabha, Assemblies-இல் SC/ST-க்கு இடஒதுக்கீடு (ஒவ்வொரு பத்தாண்டுக்கும் நீட்டிப்பு; 104th Amendment 2019 மூலம் <b>2030</b> வரை). <b>Art 334</b> காலக்கெடு; <b>Art 335</b> திறமையைப் பாதிக்காத வகையில் SC/ST-இன் பணி உரிமைகோரல்; <b>Art 338</b> SC தேசிய ஆணையம்; <b>338A</b> ST (89th Amendment 2003); <b>338B</b> National Commission for Backward Classes (102nd Amendment 2018, அரசியலமைப்பு அந்தஸ்து); <b>Arts 341/342</b> SC/ST பட்டியல்கள் (Presidential Order); <b>342A</b> Union-க்கான Socially and Educationally Backward Classes (SEBC)-ஐ President குறிப்பிடுவார்; 105th Amendment (2021)-க்குப்பின் மாநிலங்கள் தங்கள் சொந்தப் பட்டியலைத் தயாரிக்கும் அதிகாரத்தை மீண்டும் பெற்றன. <b>Art 15(4), 15(5), 15(6), 16(4), 16(4A), 16(4B), 16(6)</b>.
+@@ 145
+<b>முக்கிய வழக்குகள்:</b> <i>State of Madras v Champakam Dorairajan (1951)</i>: Madras-இன் Communal GO, Art 29(2) மீறல் எனத் தள்ளுபடி; இதுவே <b>First Amendment 1951</b> (Art 15(4)) வரக் காரணம் – Tamil Nadu-விலிருந்து தோன்றியது; <i>M.R. Balaji v State of Mysore (1963)</i> (50% வரம்பு); <i>Indra Sawhney v Union of India (1992)</i>: ஒன்பது நீதிபதிகள் அமர்வு 27% OBC இடஒதுக்கீடு (Mandal Commission), "creamy layer" விலக்கு, 50% உச்சவரம்பு (அசாதாரண சூழலில் விதிவிலக்கு) ஆகியவற்றை உறுதிசெய்தது; பதவி உயர்வில் இடஒதுக்கீடு இல்லை (பின்னர் 77th Amendment, 1995, Art 16(4A) மூலம் சரிசெய்யப்பட்டது); <i>M. Nagaraj v Union of India (2006)</i> (பதவி உயர்வுக்கு நிபந்தனைகள்: பின்தங்கிய நிலை, போதாத பிரதிநிதித்துவம் குறித்த அளவிடத்தக்க தரவு, நிர்வாகத் திறன்); <i>Jarnail Singh v Lachhmi Narain Gupta (2018)</i> (SC/ST பதவி உயர்வுக்கு creamy layer; பின்தங்கிய நிலைக்கு அளவிடத்தக்க தரவு தேவையில்லை); <i>Janhit Abhiyan v Union of India (7 November 2022)</i> (3:2) <b>103rd Amendment (2019)</b>-ஐ உறுதிசெய்தது: EWS-க்கு 10% இடஒதுக்கீடு (Arts 15(6), 16(6)) – 50% வரம்புக்கு அப்பால்; <i>Dr Jaishri Laxmanrao Patil v Chief Minister (2021)</i> (Maratha ஒதுக்கீடு தள்ளுபடி; 50% விதி தொடரும்); <i>State of Punjab v Davinder Singh (1 August 2024)</i> (ஏழு நீதிபதிகள், 6:1) முன்னுரிமைக்காக <b>Scheduled Castes-ஐ உட்பிரிவு செய்ய</b> (sub-classify) மாநிலங்களுக்கு அதிகாரம் உண்டு என்று <i>E.V. Chinnaiah (2004)</i>-ஐ overrule செய்தது; உட்பிரிவு அனுபவத் தரவின் அடிப்படையில் இருக்க வேண்டும், அரசியல் வசதிக்காக அல்ல. அதே வரிசையில் creamy layer கொள்கைகள் SC/ST-க்கும் பொருந்தக்கூடும் என்று அமர்வு கருத்துரைத்தது (தனிப்பட்ட தீர்ப்புகளின் பெரும்பான்மைக் கருத்து; holding அல்ல).
+@@ 146
+<b>Tamil Nadu-இன் 69% இடஒதுக்கீடு:</b> BC 26.5% (இதில் முஸ்லிம்களுக்கு 3.5% உட்பிரிவு), MBC/DNC 20%, BC Muslims 3.5%, SC 15%, Arunthathiyar 3% (SC-க்குள்), ST 1% (முன்பு Backward Classes 30%; மொத்த 69% என்பது 50% வரம்புக்கு மேல்). Indra Sawhney-க்குப்பின் 69% ஒதுக்கீடு சவாலுக்கு உள்ளானது; Tamil Nadu அரசு <b>Tamil Nadu Backward Classes, Scheduled Castes and Scheduled Tribes (Reservation of Seats in Educational Institutions and of Appointments or Posts in the Services under the State) Act, 1993</b> இயற்றி, <b>76th Constitutional Amendment (1994)</b> மூலம் <b>Ninth Schedule</b>-இல் சேர்த்தது; <i>I.R. Coelho v State of Tamil Nadu (2007)</i>: 24 April 1973-க்குப்பின் Ninth Schedule-இல் சேர்க்கப்பட்ட சட்டங்கள் Basic Structure/FR (Arts 14, 15, 19, 21) அடிப்படையில் சவாலுக்கு உட்படும்; இச்சட்டத்துக்கு எதிரான வழக்கு Supreme Court-இல் நிலுவையில் உள்ளதாகக் கருதப்படுகிறது (latest verify). மாநிலம் 2021-இல் MBC-க்குள் வன்னியர்களுக்கு 10.5% உள் ஒதுக்கீடு இயற்றியது (2021 நவம்பரில் Madras High Court தள்ளுபடி; அளவிடத்தக்க தரவு இல்லாததால் 2022 மார்ச்சில் Supreme Court அதை உறுதிசெய்தது). SC-க்குள் 3% Arunthathiyar ஒதுக்கீடு (2009) 2024 Davinder Singh தீர்ப்புக்கு முன்னோடி உட்பிரிவாக அமைந்தது. 103rd Amendment-இன் EWS 10% மாநில இடஒதுக்கீட்டில் செயல்படுத்தப்படவில்லை (மாநில நிலைப்பாடு: verify).
+@@ 147
+<b>சாதிவாரிக் கணக்கெடுப்பு:</b> 2025 ஏப்ரலில் அடுத்த தேசிய census-இல் சாதிக் கணக்கெடுப்பைச் சேர்க்க Union Cabinet ஒப்புதல் (நேரம் verify). Bihar caste survey (2023) 50% வரம்பு குறித்த விவாதத்தைத் தூண்டியது.
+@@ 150
+(e) Part XIX: பலவகை (Arts 361-367)
+@@ 152
+Table தலைப்புகள்: Article | ஏற்பாடு.
+@@ 153
+<b>361:</b> President, Governors பாதுகாப்பு: அதிகாரப்பூர்வ அதிகாரப் பயன்பாட்டுக்கு எந்த நீதிமன்றத்துக்கும் பதில் சொல்லத் தேவையில்லை; பதவிக்காலத்தில் குற்றவியல் நடவடிக்கை இல்லை; உரிமையியல் (civil) நடவடிக்கை 2 மாத நோட்டீசுக்குப்பின் மட்டும். <i>Rameshwar Prasad v Union of India (2006)</i>-இல் இந்த விலக்குரிமை Governor செயல்களின் judicial review-ஐத் தடுக்காது, mala fide குற்றச்சாட்டுகளிலிருந்தும் காக்காது என்று Court கூறியது. கீழே <i>Governor of Tamil Nadu</i> வழக்குகளைப் பார்க்கவும்.
+@@ 154
+<b>361A:</b> Parliament, State Legislatures நடவடிக்கைகளை வெளியிடுவதற்குப் பாதுகாப்பு.
+@@ 155
+<b>361B:</b> கட்சித்தாவல் செய்தோர் ஊதியம் பெறும் அரசியல் பதவிகள் வகிக்கத் தகுதியிழப்பு (91st Amendment).
+@@ 156
+<b>362:</b> சமஸ்தான ஆட்சியாளர்களின் உரிமைகள், சலுகைகள் (1971-இல் நீக்கம்).
+@@ 157
+<b>363:</b> சில (Constitution-க்கு முந்தைய) ஒப்பந்தங்கள், உடன்படிக்கைகளிலிருந்து எழும் தகராறுகளில் நீதிமன்றங்கள் தலையிடத் தடை.
+@@ 158
+<b>363A:</b> இளவரசர்களுக்கான அங்கீகாரம் நீக்கம், privy purses ஒழிப்பு (26th Amendment 1971; <i>Madhav Rao Scindia</i> வழக்கில் (1970) முதல் Presidential Order தள்ளுபடி; பின்னர் திருத்தம் <i>Raghunathrao Ganpatrao v Union of India, 1993</i>-இல் உறுதி).
+@@ 159
+<b>364:</b> முக்கியத் துறைமுகங்கள், விமான நிலையங்களுக்குச் சிறப்பு ஏற்பாடுகள்.
+@@ 160
+<b>365:</b> Union directions-ஐப் பின்பற்றாமை அல்லது நடைமுறைப்படுத்தாமையின் விளைவு.
+@@ 161
+<b>366, 367:</b> வரையறைகள்; Constitution விளக்கத்துக்கு General Clauses Act 1897 பொருந்தும்.
+@@ 163
+Tamil Nadu Governor மற்றும் Bills (2023-25)
+@@ 165
+Tamil Nadu Governor (R.N. Ravi) சட்டமன்றம் நிறைவேற்றிய பல Bills-க்கு (பல்கலைக்கழக Vice-Chancellor நியமனம் தொடர்பானவை உட்பட) ஒப்புதல் தராமலோ, நடவடிக்கையைத் தாமதப்படுத்தியோ வைத்தார். State, Supreme Court-ஐ அணுகியது. <b>State of Tamil Nadu v Governor of Tamil Nadu (8 April 2025):</b> இரு நீதிபதிகள் அமர்வு (J.B. Pardiwala, R. Mahadevan) – Bills மீது Governor காலவரையின்றி உட்கார்ந்திருக்க விருப்புரிமை இல்லை; Assembly மீண்டும் நிறைவேற்றியபின் Bills-ஐ President-க்கு reserve செய்தது சட்டவிரோதம்; Governor-க்கு <b>காலக்கெடு</b> (அமைச்சரவை ஆலோசனையுடன் ஒப்புதல் நிறுத்தினால் 1 மாதம்; ஆலோசனைக்கு எதிராக நிறுத்தினால் அல்லது reserve செய்தால் 3 மாதம்; மறுநிறைவேற்றத்துக்குப்பின் 1 மாதம்), President-க்கு 3 மாதம் நிர்ணயித்தது; <b>Art 142</b> பயன்படுத்தி பத்து Bills-க்கு <b>deemed assent</b> (ஒப்புதல் கிடைத்ததாகக் கருதுதல்) அறிவித்தது. Art 200, Art 201 விளக்கம்: "as soon as possible" என்பது காலக்கெடுவுக்கு உட்பட்ட தேவையாக வாசிக்கப்பட்டது.
+@@ 166
+President <b>Art 143-இன்கீழ் Presidential Reference (May 2025)</b> மூலம் 14 கேள்விகள் எழுப்பினார்; ஐந்து நீதிபதிகள் Constitution Bench 2025 நவம்பரில் ஆலோசனைக் கருத்தை வழங்கியது; Governor/President-க்கு நீதிமன்றம் கடினமான காலக்கெடுக்களை விதிக்க முடியாது, "deemed assent"-ஐயும் அங்கீகரிக்க முடியாது, ஆனால் காரணமின்றி நீடித்த செயலின்மை வரையறுக்கப்பட்ட judicial review-க்கு உட்படும் எனக் கூறியதாகத் தெரிவிக்கப்படுகிறது (verify: காலத்துக்கேற்ப மாறும் தகவல்; பயன்படுத்தும் முன் கருத்தை சரிபார்).
+@@ 167
+தொடர்புடையவை: Governor-இன் விருப்புரிமை வரையறுக்கப்பட்டது (<i>Shamsher Singh v State of Punjab, 1974</i>: aid and advice கட்டுப்படுத்தும்); <i>Nabam Rebia</i> (2016); Governor நியமனம் குறித்த Sarkaria, Punchhi பரிந்துரைகள் (Chief Minister-உடன் ஆலோசனை, தீவிர அரசியல்வாதி கூடாது, 5 ஆண்டுப் பதவிக்காலம்); ஒப்புதலுக்குத் தனி நடைமுறை என்ற Madan Mohan Punchhi பரிந்துரை. Tamil Nadu அரசு Justice Kurian Joseph தலைமையில் மாநில சுயாட்சி குறித்த உயர்நிலைக் குழுவை அமைத்தது (April 2025; verify).
+@@ 170
+(f) பிற பலவகைக் குறிப்புகள்
+@@ 172
+<b>Ninth Schedule</b> (First Amendment 1951-ஆல் சேர்க்கப்பட்டது; நிலச் சீர்திருத்தம் உள்ளிட்ட சட்டங்களை validate செய்ய; சட்டங்களின் எண்ணிக்கை சுமார் 284, verify) மற்றும் <b>Tenth</b> (கட்சித்தாவல் தடை). <b>Eleventh/Twelfth</b>: panchayats, municipalities (chapter 11).
+@@ 173
+<b>Martial law</b> (Art 34): ஒரு பகுதியில் martial law அமலில் இருக்கும்போது Fundamental Rights மீது கட்டுப்பாடுகள்; Parliament நடவடிக்கைகளுக்கு indemnity தரலாம்; Emergency-யிலிருந்து வேறுபட்டது; சொல் வரையறுக்கப்படவில்லை; AFSPA 1958, Disturbed Areas Act சட்டப்பூர்வமானவை (அரசியலமைப்பு ஏற்பாடு அல்ல).
+@@ 174
+<b>Art 368:</b> திருத்த நடைமுறை (chapter 5). <b>Art 394:</b> அமலுக்கு வருதல் (Arts 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391, 392, 393 – 26 November 1949 அன்று அமலுக்கு வந்தன).
+@@ 175
+<b>தேசியச் சின்னங்கள்:</b> Flag Code of India 2002; Prevention of Insults to National Honour Act 1971; தேசிய கீத வழக்கு (<i>Bijoe Emmanuel v State of Kerala, 1986</i>: கீதம் பாடக் கட்டாயப்படுத்த முடியாது; Art 19(1)(a), 25); <i>Shyam Narayan Chouksey v Union of India (2016)</i> (திரையரங்குகள்) மற்றும் 2018-இல் அதை விருப்பத்துக்குரியதாக்கிய மாற்றம்; இரவிலும் இயந்திரத்தில் தயாரித்த கொடிகளையும் பறக்கவிட அனுமதிக்கும் Flag Code திருத்தங்கள் (2021-22).

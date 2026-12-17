@@ -1,0 +1,48 @@
+111|<b>கேள்வி 1.</b> பின்வருவனவற்றில் constitutional body அல்லாதது எது? (a) Finance Commission (b) UPSC (c) NHRC (d) CAG
+112|<b>(c)</b>. NHRC, PHRA 1993-இன் கீழ் உருவான statutory body.
+113|<b>கேள்வி 2.</b> UPSC Chairman-ஐ நீக்கக்கூடியவர்: (a) Governor (b) misbehaviour காரணமாக Supreme Court விசாரணையின் அடிப்படையில் President (c) Prime Minister (d) impeachment மூலம் Parliament
+114|<b>(b)</b>. Art 317.
+115|<b>கேள்வி 3.</b> ஓய்வுக்குப் பிறகு UPSC Chairman: (a) State PSC Chairman ஆகத் தகுதியுடையவர் (b) UPSC-க்கே மறுநியமனத்துக்குத் தகுதியுடையவர் (c) அரசின் கீழ் எந்த மேலும் பணிக்கும் தகுதியற்றவர் (d) Governor ஆகத் தகுதியுடையவர்
+116|<b>(c)</b>. Art 319(a).
+117|<b>கேள்வி 4.</b> State Public Service Commission உறுப்பினரின் பதவிக்காலம்: (a) ஆறு ஆண்டு அல்லது 62 வயது (b) ஐந்து ஆண்டு அல்லது 65 (c) ஆறு ஆண்டு அல்லது 65 (d) நான்கு ஆண்டு
+118|<b>(a)</b>. (6-62 SPSC).
+119|<b>கேள்வி 5.</b> எதில் UPSC-யிடம் கலந்தாலோசிக்கத் தேவையில்லை? (a) ஒழுங்கு நடவடிக்கை விஷயங்கள் (b) பிற்படுத்தப்பட்டோருக்கான பணி இடஒதுக்கீடு (c) ஆட்சேர்ப்பு முறைகள் (d) pension கோரிக்கைகள்
+120|<b>(b)</b>. Art 320(4).
+121|<b>கேள்வி 6.</b> Union கணக்குகள் தொடர்பான தணிக்கை அறிக்கைகளை CAG யாரிடம் சமர்ப்பிக்கிறார்? (a) Prime Minister (b) President (c) Lok Sabha Speaker (d) Finance Minister
+122|<b>(b)</b>. Art 151(1).
+123|<b>கேள்வி 7.</b> CAG-ஐ நீக்கும் முறை: (a) President-இன் விருப்பப்படி (b) Supreme Court judge-ஐ நீக்கும் அதே முறையில் (c) PM மூலம் (d) Chief Justice மூலம்
+124|<b>(b)</b>. Art 148(1).
+125|<b>கேள்வி 8.</b> Attorney General of India பற்றிப் பின்வருவனவற்றில் சரியானது எது? 1. President நியமிப்பார். 2. Parliament-இல் வாக்களிக்கும் உரிமை உண்டு. 3. President-இன் விருப்பம் வரை பதவி வகிப்பார். (a) 1 மற்றும் 3 (b) 1 மற்றும் 2 (c) 2 மற்றும் 3 (d) அனைத்தும்
+126|<b>(a)</b>. Art 88: பேசலாம், ஆனால் வாக்கு இல்லை.
+127|<b>கேள்வி 9.</b> National Commission for Scheduled Tribes தனி அமைப்பாக உருவாக்கப்பட்டது எந்தத் திருத்தத்தால்? (a) 65th Amendment (b) 89th Amendment (c) 102nd Amendment (d) 73rd Amendment
+128|<b>(b)</b>. 2003; Art 338A.
+129|<b>கேள்வி 10.</b> NCBC-க்கு constitutional அந்தஸ்து அளித்த திருத்தம்: (a) 99th Amendment (b) 101st (c) 102nd (d) 105th
+130|<b>(c)</b>. 105th Amendment SEBC-களை அடையாளம் காணும் மாநிலங்களின் அதிகாரத்தை மீட்டது.
+131|<b>கேள்வி 11.</b> மொழிச் சிறுபான்மையினருக்கான Special Officer எந்த ஷரத்தில் வழங்கப்பட்டுள்ளது? (a) Art 29 (b) Art 30 (c) Art 350A (d) Art 350B
+132|<b>(d)</b>. 7th Amendment 1956-ஆல் சேர்க்கப்பட்டது.
+133|<b>கேள்வி 12.</b> NHRC பற்றிய சரியான கூற்று எது? (a) Chair முன்னாள் CJI-ஆக மட்டுமே இருக்க வேண்டும். (b) அதன் பரிந்துரைகள் கட்டுப்படுத்தும். (c) சம்பவத்துக்கு ஒரு ஆண்டுக்குப் பிறகு பொதுவாக விசாரிக்க முடியாது. (d) தனக்கென காவல்படை உண்டு.
+134|<b>(c)</b>. 2019-க்குப் பிறகு முன்னாள் SC judge-உம் Chair ஆகலாம்.
+135|<b>கேள்வி 13.</b> Lokpal Chairperson-க்கான தேர்வுக் குழுவில் இடம்பெறுவோர்: 1. Prime Minister 2. Lok Sabha Speaker 3. Lok Sabha-வின் Leader of Opposition 4. CJI அல்லது அவரது நியமனதாரர். (a) 1 மற்றும் 2 மட்டும் (b) 1, 2 மற்றும் 3 மட்டும் (c) 1, 3 மற்றும் 4 மட்டும் (d) அனைத்தும்
+136|<b>(d)</b>. President நியமிக்கும் ஒரு சிறந்த சட்ட வல்லுநரும் உண்டு.
+137|<b>கேள்வி 14.</b> Lokpal and Lokayuktas Act 2013-இன்படி புகார் எத்தனை ஆண்டுகளுக்குள் அளிக்க வேண்டும்? (a) 3 ஆண்டு (b) 5 ஆண்டு (c) 7 ஆண்டு (d) 10 ஆண்டு
+138|<b>(c)</b>. ஏழு ஆண்டு.
+139|<b>கேள்வி 15.</b> Lokayukta நிறுவனத்தை முதலில் ஏற்படுத்திய State எது? (a) Karnataka (b) Maharashtra (c) Tamil Nadu (d) Gujarat
+140|<b>(b)</b>. 1971 (Odisha 1970-இல் சட்டம் இயற்றியது, ஆனால் அமலாக்கம் பிறகு); விவரங்களை verify செய்க.
+141|<b>கேள்வி 16.</b> CVC-க்கு statutory அந்தஸ்து வழங்கப்பட்ட ஆண்டு: (a) 1964 (b) 1988 (c) 2003 (d) 2013
+142|<b>(c)</b>. Vineet Narain (1997) தீர்ப்புக்குப் பிறகு.
+143|<b>கேள்வி 17.</b> "caged parrot" என்ற சொல்லை Supreme Court எந்த அமைப்பைப் பற்றிப் பயன்படுத்தியது? (a) NIA (b) CBI (c) CVC (d) ED
+144|<b>(b)</b>. Coalgate வழக்கு, 2013.
+145|<b>கேள்வி 18.</b> NGT-யின் தெற்கு அமர்வு (Southern Bench) எங்கு உள்ளது? (a) Hyderabad (b) Chennai (c) Bengaluru (d) Kochi
+146|<b>(b)</b>. சென்னை.
+147|<b>கேள்வி 19.</b> பின்வரும் ஆணையங்களில் statutory body எது? (a) Law Commission of India (b) NCM (c) NCSC (d) Finance Commission
+148|<b>(b)</b>. Law Commission non-statutory; NCSC, FC constitutional.
+149|<b>கேள்வி 20.</b> Competition Commission of India எந்தச் சட்டத்தின் கீழ் நிறுவப்பட்டது? (a) MRTP Act 1969 (b) Competition Act 2002 (c) FEMA 1999 (d) SEBI Act 1992
+150|<b>(b)</b>. (Competition Act 2002 MRTP Act-ஐ மாற்றியது).
+151|<b>கேள்வி 21.</b> சில நோக்கங்களுக்காக civil court அந்தஸ்து உள்ள அமைப்புகள் எவை? 1. NHRC 2. CIC 3. NCSC. (a) 1 மற்றும் 2 (b) 2 மற்றும் 3 (c) 1 மற்றும் 3 (d) அனைத்தும்
+152|<b>(d)</b>. மூன்றுக்குமே civil court அதிகாரங்கள் உண்டு.
+153|<b>கேள்வி 22.</b> "precautionary principle" தொடர்பான சுற்றுச்சூழல் நீதிமுறையுடன் தொடர்புடைய தமிழ்நாட்டு வழக்கு எது? (a) Vellore Citizens Welfare Forum (b) Maneka Gandhi (c) Kesavananda (d) Shayara Bano
+154|<b>(a)</b>. 1996; வேலூர் தோல் பதனிடும் ஆலை மாசு.
+155|<b>கேள்வி 23.</b> CEC மற்றும் பிற ECs நியமனம் 2023 Act-இன்படி எந்தக் குழுவின் பரிந்துரையில் நடக்கிறது? (a) PM, CJI, LoP (b) PM, PM நியமிக்கும் ஒரு Union Cabinet Minister, Lok Sabha-வில் LoP (c) President, VP, Speaker (d) CJI, Speaker, LoP
+156|<b>(b)</b>. <i>Anoop Baranwal</i> (2023) இடைக்கால formula-வை மாற்றியது; சவால் நிலுவையில் – verify.
+157|<b>கேள்வி 24.</b> CAG-யின் கடமைகளை வகுப்பது எது? (a) Art 148 மட்டும் (b) CAG (DPC) Act 1971 (c) PAC விதிகள் (d) Companies Act
+158|<b>(b)</b>. Art 149-இன் கீழ்.

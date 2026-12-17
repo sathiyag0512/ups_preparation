@@ -1,0 +1,46 @@
+T[236]=r'''பகுதி C – Mains பிரிவு'''
+T[237]=r'''கருப்பொருள்கள்'''
+T[239]=r'''Governor: அரசியலமைப்புத் தலைவரா, மத்தியின் முகவரா; discretion, assent-க்கான கால வரம்பு, நீக்கம்; சீர்திருத்த முன்மொழிவுகள்.'''
+T[240]=r'''மாநிலங்களில் executive-இன் நிலைத்தன்மையும் சட்டபூர்வத்தன்மையும்: hung assembly, கட்சித்தாவல், floor test, President's Rule.'''
+T[241]=r'''மாநில சட்டமன்றங்கள்: அமர்வு நாட்கள் குறைவு, குழுக்கள், Council-களின் பொருத்தம், Speaker-இன் நடுநிலை.'''
+T[242]=r'''Union Territories மற்றும் asymmetric federalism: Delhi, J&K, Ladakh, Puducherry; மாநில அந்தஸ்துக் கோரிக்கைகள்; Art. 371 ஏற்பாடுகள்.'''
+T[243]=r'''கூட்டுறவு vs போட்டி federalism: TN-இன் சுயாட்சிக் கருத்தாடல்.'''
+T[245]=r'''வழிகாட்டும் குறிப்புகளுடன் பயிற்சி வினாக்கள்'''
+T[247]=r'''<b>"Governor பதவி அரசியல் சூழ்ச்சிக்கான கருவியாகிவிட்டது." சமீபத்திய தீர்ப்புகளின் வெளிச்சத்தில் ஆராயுங்கள். (250)</b> குறிப்பு: Art. 153–163; Bommai, Rameshwar Prasad, Nabam Rebia, Subhash Desai, TN 2025; சீர்திருத்தங்கள் (Sarkaria, Punchhi); way forward.'''
+T[248]=r'''<b>Bills-க்கு assent வழங்குவதில் Governor-இன் discretion அதிகாரங்களை விவாதியுங்கள். நீதிமன்றங்கள் கால வரம்பு விதிக்க வேண்டுமா? (250)</b> குறிப்பு: Art. 200, 201, 163; TN வழக்கு; அதிகாரப் பிரிப்பு vs federal பொறுப்புக்கூறல்; Presidential reference; வெளிப்படையான Constitutional amendment-க்கான பரிந்துரைகள்.'''
+T[249]=r'''<b>Delhi அரசுக்கும் Lieutenant Governor-க்கும் இடையிலான உறவில் உள்ள சிக்கல்களை ஆராயுங்கள். (250)</b> குறிப்பு: Art. 239AA; 2018, 2023 தீர்ப்புகள்; 2023 Act; constitutional morality; பரிந்துரைகள்.'''
+T[250]=r'''<b>Legislative Council-கள் தேவையா? (150)</b> குறிப்பு: Art. 169; வாதங்கள்; எடுத்துக்காட்டுகள்; Tamil Nadu 1986-இல் ஒழித்தது; Andhra முன்மொழிவு; முடிவுரை.'''
+T[251]=r'''<b>Jammu and Kashmir மறுசீரமைப்பின் அரசியலமைப்பு, அரசியல் தாக்கங்களை ஆராயுங்கள். (250)</b> குறிப்பு: Art. 370; 2019 Act; Supreme Court 2023; மாநில அந்தஸ்து; பாதுகாப்பு; ஜனநாயகம்; Ladakh கோரிக்கைகள்.'''
+T[252]=r'''<b>Chief Minister-இன் பங்கு Prime Minister-இன் பங்கிலிருந்து எவ்வாறு வேறுபடுகிறது? (150)</b> குறிப்பு: federal சூழல்; Governor-இன் பங்கு; அதிகாரங்கள்; பொறுப்புகள்; Zonal Councils, Inter-State Council; வளங்களுக்கு மத்தியைச் சார்ந்திருத்தல்.'''
+T[253]=r'''<b>மாநில சட்டமன்றங்கள் தம் ஆற்றலுக்குக் குறைவாகச் செயல்படுகின்றன. சீர்திருத்தங்களைப் பரிந்துரைக்கவும். (250)</b> குறிப்பு: தரவுகள்; குழுக்கள்; கட்சித்தாவல் தடை; அமர்வு நாட்கள்; டிஜிட்டல்மயம் (e-Vidhan); மக்கள் பங்கேற்பு.'''
+T[254]=r'''<b>சட்டமன்றத்துடன் கூடிய UT ஆன Puducherry மாதிரியை மதிப்பிடுங்கள். (150)</b> குறிப்பு: Art. 239A; நியமன உறுப்பினர்கள்; LG–CM மோதல்; மாநில அந்தஸ்துக் கோரிக்கை; Madras HC; 2021 வீழ்ச்சி.'''
+T[255]=r'''<b>Arts. 371–371J சிறப்பு ஏற்பாடுகள் இந்திய federalism-ஐ பலவீனப்படுத்துகின்றனவா, வலுப்படுத்துகின்றனவா? (250)</b> குறிப்பு: asymmetric federalism; Naga எடுத்துக்காட்டு; வடகிழக்கு; Karnataka; Tamil Nadu-வின் சுயாட்சிக் கோரிக்கையுடன் ஒப்பீடு.'''
+T[257]=r'''மாதிரி விடை 1 (150 சொற்கள்): Governor-இன் discretion அதிகாரங்கள்'''
+T[261]=r'''<b>அறிமுகம்:</b> Art. 163(1)-இன்படி, discretion-இல் செயல்பட வேண்டிய இடங்கள் தவிர, Governor Council of Ministers-இன் aid and advice-படியே செயல்பட வேண்டும். <i>Shamsher Singh</i> (1974)-இல் Supreme Court discretion-ஐ வெளிப்படையான அரசியலமைப்புப் பகுதிகளுக்கு மட்டும் வரையறுத்தது.<br>
+<b>பகுதிகள்:</b> (1) Bill-ஐ President-க்கு reserve செய்தல் (Art. 200); (2) President's Rule அறிக்கை (Art. 356); (3) hung Assembly-யில் CM தேர்வு; (4) Arts. 371, 371A, Sixth Schedule-இன் கீழ் சிறப்புப் பொறுப்புகள்.<br>
+<b>நீதிமன்ற வரம்புகள்:</b> <i>Bommai</i> (1994): பெரும்பான்மை அவையில் சோதிக்கப்பட வேண்டும்; <i>Rameshwar Prasad</i> (2006): Governor அறிக்கை mala fide ஆக இருக்கக்கூடாது; <i>Nabam Rebia</i> (2016): ஆலோசனையின்றி Assembly-ஐக் கூட்டக்கூடாது; <i>Subhash Desai</i> (2023): objective ஆதாரமின்றி floor test கூடாது; Tamil Nadu (2025): மீண்டும் நிறைவேறிய Bills-ஐ காலவரையின்றி withhold செய்யக்கூடாது.<br>
+<b>Way forward:</b> Sarkaria, Punchhi பரிந்துரைகளை ஏற்றல்: கட்சிசார்பற்ற நியமனம், நிலையான பதவிக்காலம், சட்டத்தில் கால வரம்புகள். Governor நண்பராகவும், தத்துவஞானியாகவும், வழிகாட்டியாகவும் இருக்க வேண்டும், கட்சிசார்ந்தவராக அல்ல.'''
+T[262]=r'''மாதிரி விடை 2 (250 சொற்கள்): Governor-உம் மாநில Bills-உம்: Tamil Nadu 2025 தீர்ப்பும் federal சமநிலையும்'''
+T[268]=r'''<b>அறிமுகம்:</b> Art. 200 Bill-ஐ assent செய்ய, withhold செய்ய, திருப்ப, reserve செய்ய Governor-ஐ அனுமதிக்கிறது. Constitution கால வரம்பு நிர்ணயிக்காததால், நீண்ட செயலற்ற நிலை அரசியல் அழுத்தக் கருவியாகியது, குறிப்பாக எதிர்க்கட்சி ஆளும் மாநிலங்களில்.<br>
+<b>வழக்கு:</b> <i>State of Tamil Nadu v. Governor of Tamil Nadu</i> (April 2025)-இல் Governor-இன் தாமதத்தையும், Assembly மீண்டும் நிறைவேற்றிய பத்து Bills-ஐ President-க்கு reserve செய்ததையும் Supreme Court ஆராய்ந்தது. தீர்ப்பு: (1) மறுபரிசீலனைக்குப் பின் Governor-க்கு discretion இல்லை; veto absolute அல்ல, pocket veto-வும் அல்ல; (2) மீண்டும் நிறைவேறிய Bill-ஐ reserve செய்தது சட்டவிரோதம்; (3) ஏற்கெனவே உள்ள அரசு நெறிமுறைகளிலிருந்து எடுக்கப்பட்ட கால வரம்புகளுக்குள் (1–3 மாதம்) செயல்பட வேண்டும்; (4) Governor-இன் செயல்கள் நீதிமன்ற ஆய்வுக்கு உட்பட்டவை; (5) Art. 142-ஐப் பயன்படுத்தி பத்து Bills-ம் deemed assented என அறிவிக்கப்பட்டன.<br>
+<b>Federal முக்கியத்துவம்:</b> <i>Shamsher Singh</i>-க்குக் கட்டுப்பட்ட அரசியலமைப்புத் தலைவரே Governor என்ற கொள்கையை வலுப்படுத்துகிறது; மாநிலங்களின் சட்டமன்ற இறையாண்மையைப் பாதுகாக்கிறது; federalism ஒரு basic feature என்பதை உறுதிப்படுத்துகிறது (<i>Bommai</i>).<br>
+<b>விமர்சனங்கள்:</b> நீதிமன்றங்கள் Constitution-ஐ மாற்றி எழுத முடியாது; 'deemed assent'-க்கு உரை அடிப்படை இல்லை; Union இவற்றை Presidential reference-இல் (Art. 143, 2025 மே) எழுப்பியது.<br>
+<b>Way forward:</b> Constitutional அல்லது statutory கால வரம்பு; Punchhi கூறியபடி அரசியல் சார்பற்ற Governor-கள்; ஆலோசனை மரபு; Inter-State Council வழி ஆலோசனை அமைப்புகள்.<br>
+<b>முடிவுரை:</b> கூட்டுறவு federalism நம்பிக்கையைக் கோருகிறது; Governor தேர்ந்தெடுக்கப்பட்ட அரசுக்கு உதவ வேண்டும், தடையாக இருக்கக்கூடாது (Reference மீதான சமீபத்திய கருத்தை verify செய்யவும்).'''
+T[269]=r'''முக்கிய சொற்களும் மேற்கோள்களும்'''
+T[271]=r'''Constitutional head; discretion vs aid and advice; pleasure doctrine; pocket veto; deemed assent; floor test; hung assembly; asymmetric federalism; Delhi-இல் இரட்டை அதிகாரம்; constitutional morality; collaborative federalism; 'triple chain of accountability' (2023 Delhi தீர்ப்பு – அதிகாரிகள் → அமைச்சர்கள் → சட்டமன்றம் → வாக்காளர்கள்); suspended animation.'''
+T[272]=r'''Ambedkar (Constituent Assembly): Governor தானாகச் செயல்படுத்தக்கூடிய பணிகள் எதுவும் இல்லை; discretionary பணிகள் இல்லை; 'Governor வெறும் figurehead' (சுருக்கம்; CAD 1949-ஐப் பார்க்கவும்; மேற்கோள் காட்டும் முன் சொற்களை verify செய்யவும்).'''
+T[273]=r'''Sarkaria: Governor 'ஏதேனும் ஒரு துறையில் சிறப்புப் பெற்ற, நடுநிலை உருவம்' ஆக இருக்க வேண்டும் (சுருக்கம்).'''
+T[277]=r'''மீள்பார்வைத் தாள் (Revision Sheet)'''
+T[279]=r'''தலைப்பு | ஒரு வரி நினைவுக் குறிப்பு – என்ற இரண்டு தலைப்புகள்.'''
+T[280]=r'''<b>Governor:</b> President நியமனம்; 35 வயது; 5 ஆண்டு pleasure-இல்; Art. 163 discretion; Art. 200-இல் 4 வழிகள்; Art. 213 ordinance.'''
+T[281]=r'''<b>மன்னிப்பு (Clemency):</b> Art. 161 – மரண தண்டனை pardon இல்லை, court martial இல்லை.'''
+T[282]=r'''<b>CM:</b> Art. 164; குறைந்தது 12, அதிகபட்சம் 15%; Art. 167; B. R. Kapur.'''
+T[283]=r'''<b>சட்டமன்றம்:</b> Assembly 60–500; Council – 1/3, குறைந்தது 40; Art. 169; 6 Councils; TN 234, Council இல்லை.'''
+T[284]=r'''<b>Council அதிகாரங்கள்:</b> 3 + 1 மாத தாமதம்; Money Bill 14 நாள்; joint sitting இல்லை.'''
+T[285]=r'''<b>UT-கள்:</b> Art. 239; 8 UT; சட்டமன்றம்: Delhi, Puducherry, J&K; Delhi 239AA – police, land, order இல்லை.'''
+T[286]=r'''<b>வழக்குகள்:</b> Shamsher Singh, Singhal, Nabam Rebia, Subhash Desai, NCT 2018/2023, Art. 370 (2023), TN v. Governor 2025.'''
+T[287]=r'''<b>Art. 371 தொடர்:</b> 371A Nagaland; 371G Mizoram; 371J Karnataka; 371F Sikkim.'''
+T[288]=r'''<b>Tamil Nadu:</b> Council 1986-இல் ஒழிப்பு; 4 PR (1976, 80, 88, 91); Governor மோதல்; Puducherry; Rajamannar.'''
+T[289]=r'''<b>சமீபத்தியதை verify செய்ய:</b> Presidential reference மீதான Supreme Court கருத்து; 2026 தேர்தலுக்குப் பின் TN Chief Minister; J&K மாநில அந்தஸ்து; Delhi 2023 Act மீதான சவால்.'''
+T[292]=r'''<a href="07-parliament.html">&larr; முந்தையது: 07 Parliament</a> | <a href="index.html">பொருளடக்கம்</a> | <a href="09-judiciary.html">அடுத்தது: 09 Judiciary &rarr;</a>'''

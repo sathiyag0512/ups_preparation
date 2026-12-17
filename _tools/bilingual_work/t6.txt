@@ -1,0 +1,21 @@
+6. Council of Ministers
+@@
+<b>Art. 74:</b> aid and advice. <b>Art. 75:</b> பிற அமைச்சர்களை PM advice-படி President நியமிப்பார்; அமைச்சர்கள் President-இன் pleasure-இல் பதவி வகிப்பர்; Lok Sabha-வுக்கு <b>collective responsibility</b> (75(3)); பதவிப் பிரமாணம் (75(4)); தொடர்ந்து ஆறு மாதம் Parliament உறுப்பினராக இல்லாத அமைச்சர் பதவி இழப்பார் (75(5)); ஊதியம், படிகளை Parliament தீர்மானிக்கும் (75(6)).
+@@
+<b>எண்ணிக்கை:</b> PM உட்பட மொத்த அமைச்சர்கள் <b>Lok Sabha மொத்த பலத்தில் 15%-ஐத்</b> தாண்டக்கூடாது (Art. 75(1A), 91st Amendment, 2003) – 543 இடங்களில் அதிகபட்சம் 81. மாநிலத்தில்: Assembly-யின் 15%-க்கு மேல் கூடாது, <b>குறைந்தபட்சம் 12 அமைச்சர்கள்</b> (Art. 164(1A); Goa, Sikkim, Mizoram போன்ற சிறிய மாநிலங்களுக்கு விலக்கு). Tenth Schedule-ன்படி தகுதி நீக்கப்பட்ட கட்சித் தாவலாளர் அமைச்சராக முடியாது (Art. 75(1B)).
+@@
+மூன்று வகை: <b>Cabinet Ministers</b> (முக்கிய அமைச்சகத் தலைவர்கள்); <b>Ministers of State</b> (independent charge அல்லது இணைந்தவர்); <b>Deputy Ministers</b>. Council of Ministers பெரிய அமைப்பு (15% வரை); Cabinet உள் வட்டம் (சுமார் 25–30). "Cabinet" என்ற சொல் Constitution-இல் Art. 352(3)-இல் மட்டுமே (44th Amendment, 1978) – PM-உம் Cabinet-rank அமைச்சர்களும் அடங்கிய council என வரையறை.
+@@
+<b>Collective responsibility:</b> சேர்ந்து மூழ்குவர், சேர்ந்து மிதப்பர்; Cabinet முடிவுகள் எல்லா அமைச்சர்களையும் கட்டுப்படுத்தும்; உடன்படாத அமைச்சர் ராஜினாமா செய்ய வேண்டும் அல்லது ஆதரிக்க வேண்டும். Lok Sabha நம்பிக்கையின்மையை Bill-இல் அரசைத் தோற்கடித்தல், Money Bill நிராகரிப்பு, censure motion, cut motion, adjournment motion அல்லது no-confidence motion (ஏற்க 50 உறுப்பினர் ஆதரவு தேவை; Rule 198) மூலம் காட்டலாம். Rajya Sabha அரசை நீக்க முடியாது.
+@@
+<b>Individual responsibility:</b> ஒவ்வொரு அமைச்சரும் President-இன் pleasure-இல் பதவி வகிக்கிறார்; PM ஒரு அமைச்சரை நீக்கச் செய்யலாம் அல்லது ராஜினாமா கேட்கலாம்.
+@@
+<b>Legal responsibility இல்லை:</b> பிரிட்டனைப் போல் President-இன் உத்தரவுகளில் அமைச்சர் countersign செய்ய வேண்டியதில்லை; அலுவல் செயல்களுக்குச் சட்டப் பொறுப்பும் இல்லை.
+@@
+<b>Cabinet committees:</b> extra-constitutional (அரசியலமைப்பில் இல்லாதவை); PM அமைப்பார்; Appointments Committee of the Cabinet (ACC), Security, Political Affairs, Economic Affairs, Parliamentary Affairs, Investment and Growth, Employment and Skill Development, Accommodation குழுக்கள் (தற்போதைய பட்டியலை verify செய்க). பெரும்பாலானவற்றுக்கு PM தலைவர்.
+@@
+<b>Cabinet Secretariat</b> – Cabinet Secretary (civil services தலைவர், PM பரிந்துரையில் நியமனம்) தலைமையில்; Rules of Business-ஐ நிர்வகிக்கும் (Art. 77(3)); <b>PMO</b> – Principal Secretary தலைமை (முன்பு PM's Secretariat; 1977 முதல் PMO); <b>Kitchen Cabinet</b> – PM-இன் முறைசாரா உள் வட்டம்.
+@@
+<b>Attorney General (Art. 76):</b> உயர்ந்த சட்ட அதிகாரி; President நியமிப்பார்; SC judge ஆகத் தகுதி; pleasure-இல் பதவி; Parliament-இல் பேச உரிமை (Art. 88) ஆனால் வாக்கு இல்லை; அரசு ஊழியர் அல்ல. <b>Solicitor General</b>, Additional Solicitors General statutory பதவிகள் (constitutional அல்ல).
+@@
+<b>வழக்குகள்:</b> <i>S. R. Chaudhuri v. State of Punjab</i> (2001): legislator அல்லாதவரை தொடர்ச்சியாக ஆறு மாத இடைவெளிகளில் மீண்டும் அமைச்சராக்க முடியாது; <i>Manoj Narula v. Union of India</i> (2014): criminal குற்றச்சாட்டு உள்ளவரை அமைச்சராக்கத் தடை இல்லை, ஆனால் PM constitutional trust-உடன் முடிவெடுக்க வேண்டும்; <i>B. R. Kapur v. State of Tamil Nadu</i> (2001): தண்டனை பெற்றவரை CM ஆக நியமிக்க முடியாது (Jayalalithaa); <i>Bommai</i> – அரசுக் கலைப்புகள்.

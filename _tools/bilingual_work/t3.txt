@@ -1,0 +1,57 @@
+3. President-இன் அதிகாரங்கள்
+@@
+வகை | அதிகாரங்கள் (முக்கிய Articles) – என்ற இரண்டு தலைப்புகள். நினைவு: Executive, Legislative, Financial, Judicial, Diplomatic, Military, Emergency.
+@@
+<b>Executive:</b> Union-இன் executive power (53); PM-ஐயும் அவர் advice-படி பிற அமைச்சர்களையும் நியமிப்பார் (75); Governors (155); Attorney General (76); CAG (148); CEC, Election Commissioners (324); UPSC தலைவர்/உறுப்பினர்கள் (316); Finance Commission (280); SC, HC judges (124, 217); Inter-State Council (263); UT Administrators (239); அரசு அலுவல் நடத்த விதிகள் இயற்றலாம் (77); PM-இடம் தகவல் கோரலாம் (78). நீக்கம்: Governors (pleasure), அமைச்சர்கள் (pleasure; PM advice-படி).
+@@
+<b>Legislative:</b> Parliament-ஐ summon, prorogue, Lok Sabha-வைக் கலைத்தல் (85); Parliament-இல் உரை (86, 87: பொதுத் தேர்தலுக்குப் பின் முதல் கூட்டம், ஒவ்வொரு ஆண்டின் முதல் கூட்டம்); செய்திகள் அனுப்புதல் (86); Rajya Sabha-வுக்கு 12 உறுப்பினர் nominate (80(3)); Lok Sabha-வுக்கு 2 Anglo-Indians (2020 வரை, 104th Amendment); ECI கருத்துப்படி உறுப்பினர் தகுதி நீக்கம் (103); Bills-க்கு assent (111); financial, money Bills-க்குப் பரிந்துரை (117); ordinance (123); CAG, Finance Commission, UPSC அறிக்கைகளை Parliament-இல் வைத்தல் (151, 281, 323); A&amp;N Islands, Lakshadweep, Dadra and Nagar Haveli and Daman and Diu, (suspended animation-இல் உள்ள Puducherry) ஆகியவற்றுக்கு regulations (240); ordinary அல்லது financial (non-money) Bills deadlock-க்கு joint sitting (108) – Constitution Amendment Bills, Money Bills-க்கு இல்லை.
+@@
+<b>Financial:</b> Money Bills அவர் பரிந்துரையுடன் மட்டுமே அறிமுகம் (117); Annual Financial Statement (Budget) வைக்கச் செய்தல் (112); Demands for grants அவர் பரிந்துரையுடன் மட்டும் (113); Contingency Fund of India-இலிருந்து முன்பணம் (267); ஐந்து ஆண்டுக்கு ஒருமுறை Finance Commission (280); income tax வருவாய்ப் பகிர்வு (270).
+@@
+<b>Judicial:</b> pardon, reprieve, respite, remission, commutation (72); Supreme Court கருத்து கேட்டல் (143); judges நியமனம்; Parliament address மூலமே judges-ஐ நீக்க முடியும் (124(4)).
+@@
+<b>Diplomatic:</b> ஒப்பந்தங்கள் அவர் பெயரில் பேசி முடிக்கப்படும்; சட்டம் தேவைப்படும் இடங்களில் Parliament ஒப்புதல் (Art. 253); தூதர்களை நியமித்து, credentials பெறுதல்.
+@@
+<b>Military:</b> Supreme Commander (53(2)); Army, Navy, Air Force தளபதிகள் நியமனம்; Cabinet advice-படி போர் அறிவிப்பு (Parliament ஒப்புதலுக்கு உட்பட்டு).
+@@
+<b>Emergency:</b> National Emergency (352), President's Rule (356), Financial Emergency (360); அத்தியாயம் 15-ஐப் பார்க்கவும்.
+@@
+மன்னிப்பு அதிகாரம் (Art. 72)
+@@
+<b>Pardon</b> தண்டனை, குற்றத்தீர்ப்பு (conviction) இரண்டையும் நீக்கும்; <b>commutation</b> கடுமையான தண்டனையை இலகுவானதாக மாற்றும்; <b>remission</b> தண்டனையின் தன்மையை மாற்றாமல் அளவைக் குறைக்கும்; <b>respite</b> கர்ப்பம் போன்ற சிறப்புக் காரணங்களால் குறைந்த தண்டனை; <b>reprieve</b> மேல்முறையீடு நிலுவை போன்ற காரணங்களால் தற்காலிக நிறுத்தம். நினைவு: Pardon = முழு மன்னிப்பு; Commute = மாற்று; Remit = குறை; Respite = சிறப்புச் சலுகை; Reprieve = தற்காலிக ஓய்வு.
+@@
+<b>court martial</b> தண்டனைகளுக்கும் <b>மரண தண்டனைக்கும்</b>, Union சட்டக் குற்றங்களுக்கும் இது பொருந்தும் (Art. 161-ன் கீழ் Governor-க்கு இது இல்லை); Governor மாநிலச் சட்டக் குற்றங்களுக்கு மட்டும்; court martial தண்டனை, மரண தண்டனையை அவர் pardon செய்ய முடியாது (மரண தண்டனையை suspend, remit, commute செய்யலாம்).
+@@
+<b>வழக்குகள்:</b> <i>Kehar Singh v. Union of India</i> (1989): mercy petition-இல் ஆதாரங்களை President மீண்டும் ஆராயலாம்; நேரில் விசாரணை கோரும் உரிமை இல்லை; குறைந்த காரணங்களில் மட்டுமே judicial review. <i>Maru Ram v. Union of India</i> (1981): Art. 72, 161 அதிகாரங்கள் Cabinet advice-படியே. <i>Epuru Sudhakar v. State of AP</i> (2006): தன்னிச்சை, mala fides இருந்தால் clemency judicial review-க்கு உட்படும். <i>Shatrughan Chauhan v. Union of India</i> (2014): mercy petition-இல் தேவையற்ற தாமதம் மரண தண்டனையை commute செய்ய காரணம். <i>M. P. V. Sundararamier</i> (1958). <i>Swamy Shraddananda</i> (2008): remission இல்லாத ஆயுள் தண்டனை.
+@@
+<b>தமிழ்நாடு: Rajiv Gandhi assassination வழக்கு.</b> <i>A. G. Perarivalan v. State of Tamil Nadu</i> (மே 2022): TN Cabinet-இன் பரிந்துரையை (செப்டம்பர் 2018) Art. 161-ன் கீழ் முடிவெடுப்பதில் Governor தாமதித்தது நியாயமற்றது, Governor Cabinet advice-க்குக் கட்டுப்பட்டவர் என்று கூறி, Supreme Court Art. 142-ஐப் பயன்படுத்தி Perarivalan-ஐ விடுவித்தது; மற்றவர்கள் (Nalini உள்ளிட்டோர்) நவம்பர் 2022-இல் விடுவிக்கப்பட்டனர்.
+@@
+Bills மீதான Veto அதிகாரங்கள் (Art. 111)
+@@
+Veto | பொருள் | பொருந்துமிடம் – என்ற மூன்று தலைப்புகள்.
+@@
+<b>Absolute (முழு veto):</b> assent தராமல் நிறுத்துதல்; Bill முடிந்துவிடும். Private Members' Bills; Cabinet ராஜினாமா செய்யும்போது அல்லது Cabinet advice-படி Government Bills (எ.கா., PEPSU Appropriation Bill, 1954).
+@@
+<b>Suspensive (தற்காலிக veto):</b> Bill-ஐ (Money Bill தவிர) மறுபரிசீலனைக்குத் திருப்புதல்; திருத்தத்துடனோ இல்லாமலோ மீண்டும் நிறைவேறினால் assent கட்டாயம். எப்போதாவது பயன்படுத்தப்பட்டது (எ.கா., Dr A. P. J. Abdul Kalam 2006-இல் Parliament (Prevention of Disqualification) Amendment Bill-ஐத் திருப்பினார் – verify); Constitution Amendment Bills-க்குப் பொருந்தாது (24th Amendment).
+@@
+<b>Pocket (பாக்கெட் veto):</b> President முடிவெடுக்கக் கால வரம்பு இல்லை; assent தருவதுமில்லை, திருப்புவதுமில்லை. Zail Singh – Rajiv Gandhi ஆட்சியில் நிறைவேறிய <b>Indian Post Office (Amendment) Bill, 1986</b>; அவை கலைந்ததால் Bill காலாவதியானது.
+@@
+Constitution கால வரம்பு எதுவும் விதிக்கவில்லை. <i>State of Tamil Nadu v. Governor of Tamil Nadu</i> (ஏப்ரல் 2025) வழக்கில் Supreme Court, மாநில Bills மீது Governor குறிப்பிட்ட காலத்துக்குள் செயல்பட வேண்டும் என்றது (advice-உடன் assent தடுத்தால் ஒரு மாதம்; திருப்புதலுக்கு மூன்று மாதம்; மறுபரிசீலனைக்குப் பின் வரும் Bills-க்கு மூன்று மாதம்; reserved Bills-க்கு President மூன்று மாதம்); 10 Bills மீதான Governor-இன் நீண்ட செயலின்மை சட்டவிரோதம் என்று கூறி அவை assent பெற்றதாகக் கருதியது (deemed assent). Art. 143 கீழ் Presidential Reference (மே 2025) இதைச் சவால் செய்தது; காலக்கெடு, "deemed assent" எல்லை குறித்த Court-இன் கருத்து (verify latest) எதிர்பார்க்கப்பட்டது.
+@@
+Ordinance இயற்றும் அதிகாரம் (Art. 123)
+@@
+Parliament-இன் (ஏதேனும் ஓர் அவை) <b>கூட்டம் நடைபெறாத போது</b>, உடனடி நடவடிக்கை தேவை என்று President திருப்தியடைந்தால், <b>Act-க்கு இணையான சக்தி</b> கொண்ட Ordinance பிறப்பிக்கலாம்; Parliament சட்டமியற்றக்கூடிய துறைகளில் மட்டும்; சட்டமியற்றலுக்கான அதே வரம்புகள் பொருந்தும்; Parliament-இல் <b>வைக்கப்பட வேண்டும்</b>; மீண்டும் கூடிய <b>6 வாரம்</b> முடிந்ததும் அல்லது இரு அவைகளும் நிராகரித்தால் அதற்கு முன்பே காலாவதியாகும்; அதிகபட்ச ஆயுள் 6 மாதம் + 6 வாரம்.
+@@
+tax சட்டம் உட்பட எந்தச் சட்டத்தையும் மாற்றலாம் அல்லது ரத்து செய்யலாம்; ஆனால் Constitution-ஐத் திருத்த முடியாது. எப்போது வேண்டுமானாலும் திரும்பப் பெறலாம்.
+@@
+<b>வழக்குகள்:</b> <i>R. C. Cooper v. Union of India</i> (1970, Bank Nationalisation): President-இன் திருப்தி mala fides அடிப்படையில் justiciable. <i>T. Venkata Reddy v. State of AP</i> (1985): திருப்தி justiciable அல்ல (38th Amendment ஆதரித்தது; 44th நீக்கியது). <i>D. C. Wadhwa v. State of Bihar</i> (1987): ordinance-ஐ legislature-இல் வைக்காமல் மீண்டும் பிறப்பிப்பது "Constitution மீதான மோசடி (fraud)"; பீகார் 256 ordinances-ஐ மீண்டும் பிறப்பித்திருந்தது. <i>Krishna Kumar Singh v. State of Bihar</i> (2017, 7-judge): மறுபிறப்பிப்பு constitutional fraud; legislature ஆய்வு செய்யும் வாய்ப்பு வேண்டும்; ordinance அவைக்கு மாற்றல்ல.
+@@
+Governor-க்கு இணை அதிகாரம்: Art. 213. Concurrent List துறை ordinance-க்குச் சில விஷயங்களில் President-இன் அறிவுறுத்தல் தேவை.
+@@
+விருப்புரிமை, சூழ்நிலை சார்ந்த அதிகாரங்கள்
+@@
+Bill-ஐத் திருப்புதல்; Pocket veto; தெளிவான பெரும்பான்மை எந்தக் கட்சிக்கும் இல்லாதபோது PM நியமனம் (Charan Singh 1979, V. P. Singh 1989, Chandra Shekhar 1990, A. B. Vajpayee 1996 – Shankar Dayal Sharma பெரிய கட்சியை அழைத்தார்; Gujral, Deve Gowda 1996–97); Lok Sabha நம்பிக்கை இழந்தும் ராஜினாமா செய்யாத அமைச்சரவையைக் கலைத்தல்; மாற்று இல்லாதபோது Lok Sabha கலைப்பு; 1999-இல் K. R. Narayanan, Vajpayee அரசைப் பெரும்பான்மை நிரூபிக்கக் கேட்டார்.
+@@
+Governors-க்கான Sarkaria, Punchhi Commission வழிகாட்டல்கள்; NCRWC: பெரிய கட்சி/தேர்தலுக்கு முந்தைய கூட்டணியை முதலில் அழைக்க வேண்டும்.
+@@
+<b>US President-உடன் ஒப்பீடு:</b> இந்தியாவின் President பெயரளவுத் தலைவர்; US President உண்மையான executive, நிலையான பதவிக்காலம், மறைமுகத் தேர்தல் (நடைமுறையில் மக்களே), "treason, bribery, high crimes and misdemeanours" என்பதற்காக impeach செய்யப்படலாம்; legislature-க்குப் பொறுப்பான Cabinet இல்லை; நியமனங்களுக்கு Senate ஒப்புதல் தேவை. இந்திய parliamentary முறையில் அமைச்சர்கள் Parliament உறுப்பினர்கள்; Lok Sabha-வுக்கு collectively responsible.

@@ -1,0 +1,49 @@
+136|Practice MCQs (UPSC பாணி)
+137|<b>Q1.</b> "complete justice" வழங்க Supreme Court-க்கு அதிகாரம் அளிக்கும் Constitution Article எது? (a) 136 (b) 141 (c) 142 (d) 144
+138|<b>(c)</b>. Art 136 SLP; 141 binding precedent; 144 – சிவில், நீதித்துறை அதிகாரிகள் SC-க்கு உதவியாகச் செயல்படுதல்.
+139|<b>Q2.</b> Art 131-இன் கீழ் SC-யின் original exclusive jurisdiction எவற்றை உள்ளடக்கும்? 1. Centre – ஒரு State இடையிலான தகராறு. 2. இரு States இடையிலான தகராறு. 3. FR தொடர்பாக ஒரு குடிமகன் – State தகராறு. (a) 1, 2 (b) 2, 3 (c) 1, 3 (d) 1, 2, 3
+140|<b>(a)</b>. FR தொடர்பாக குடிமகன் – State வழக்கு Art 32-இன் கீழ் (concurrent); தனியார் தரப்பு Art 131-ஐப் பயன்படுத்த முடியாது.
+141|<b>Q3.</b> SC judge நியமனத்துக்கான தகுதி <b>அல்லாதது</b> எது? (a) HC judge ஆக ஐந்து ஆண்டு (b) HC advocate ஆக பத்து ஆண்டு (c) President கருத்தில் distinguished jurist (d) குறைந்தபட்ச வயது 45
+142|<b>(d)</b>. Constitution குறைந்தபட்ச வயதை நிர்ணயிக்கவில்லை.
+143|<b>Q4.</b> Supreme Court judge-ஐ நீக்கும் முறை: (a) collegium பரிந்துரையில் CJI (b) இரு அவைகளின் special majority address-இல், அதே session-இல் President (c) Lok Sabha-வில் எளிய பெரும்பான்மை (d) Judicial Council
+144|<b>(b)</b>. Art 124(4); misbehaviour அல்லது incapacity; Judges (Inquiry) Act 1968.
+145|<b>Q5.</b> "Third Judges Case" (1998) எதிலிருந்து உருவானது? (a) Bar-இன் வழக்கு (b) Art 143-இன் கீழ் Presidential reference (c) Art 32-இன் கீழ் PIL (d) review petition
+146|<b>(b)</b>. Collegium, CJI + 4 மூத்த judges ஆக விரிவாக்கப்பட்டது.
+147|<b>Q6.</b> 99th Constitutional Amendment Act 2014 எதைப் பற்றியது? (a) GST (b) Panchayats (c) NJAC (d) Tribunals
+148|<b>(c)</b>. 2015-இல் ரத்து (4:1).
+149|<b>Q7.</b> CJI-உடனான "consultation" என்பது "concurrence" என SC கூறிய வழக்கு: (a) S.P. Gupta (b) SCAORA 1993 (c) Kesavananda (d) Golaknath
+150|<b>(b)</b>. S.P. Gupta (1981) இதற்கு மாறாகத் தீர்ப்பளித்தது.
+151|<b>Q8.</b> SC-யின் எந்த அதிகார எல்லை விருப்பத்துக்குட்பட்டது; military courts தவிர tribunals வரை நீளும்? (a) Art 131 (b) Art 132 (c) Art 136 (d) Art 143
+152|<b>(c)</b>. Art 136(2) courts-martial-ஐ விலக்குகிறது.
+153|<b>Q9.</b> Art 226, Art 32-இலிருந்து வேறுபடுவது ஏனெனில்: 1. FR அல்லாத சட்ட உரிமைகளுக்கும் பயன்படுத்தலாம். 2. அதுவே ஒரு fundamental right. 3. HC-க்களுக்கு writ அதிகாரம் அளிக்கிறது. (a) 1, 3 (b) 1, 2 (c) 2, 3 (d) 1, 2, 3
+154|<b>(a)</b>. Art 32(1) தான் fundamental right; Art 226 அரசியலமைப்பு உரிமை, ஆனால் fundamental right அல்ல.
+155|<b>Q10.</b> Lok Adalats-க்கு சட்டப்பூர்வ அந்தஸ்து அளித்தது: (a) CPC 1908 (b) Legal Services Authorities Act 1987 (c) Gram Nyayalayas Act 2008 (d) Arbitration Act 1996
+156|<b>(b)</b>. Award இறுதியானது; appeal இல்லை.
+157|<b>Q11.</b> இலவச சட்ட உதவிக்காக 42nd Amendment சேர்த்த Article எது? (a) 39A (b) 38 (c) 43A (d) 50
+158|<b>(a)</b>. Art 50 – நீதித்துறையை executive-இலிருந்து பிரித்தல்.
+159|<b>Q12.</b> Madras High Court-இன் Madurai Bench அமைக்கப்பட்ட ஆண்டு: (a) 1862 (b) 1987 (c) 2004 (d) 2019
+160|<b>(c)</b>. முதன்மை இருக்கை 1862-ஐச் சேர்ந்தது.
+161|<b>Q13.</b> பின்வருவனவற்றில் common High Court அமைக்க உதவுவது எது? (a) Art 214 (b) Art 231 (c) Art 225 (d) Art 232
+162|<b>(b)</b>. இரண்டு அல்லது அதற்கு மேற்பட்ட States/UTs-க்கு common HC அமைக்க Art 231 Parliament-க்கு அதிகாரம் தருகிறது.
+163|<b>Q14.</b> District Judges நியமனம் செய்பவர்: (a) President (b) HC ஆலோசனையுடன் Governor (c) HC Chief Justice மட்டும் (d) State PSC
+164|<b>(b)</b>. Art 233.
+165|<b>Q15.</b> Contempt of Courts Act 1971 (2006 திருத்தம்) படி, உண்மை ஒரு செல்லுபடியாகும் defence ஆவது: 1. bona fide ஆக இருந்தால். 2. public interest-இல் இருந்தால். 3. கூறுபவர் advocate என்றால். (a) 1, 2 (b) 2, 3 (c) 1, 3 (d) அனைத்தும்
+166|<b>(a)</b>. Section 13.
+167|<b>Q16.</b> L. Chandra Kumar v Union of India (1997) தீர்ப்பு: (a) tribunals அரசியலமைப்புக்கு முரணானவை (b) Tribunal முடிவுகள் Arts 226/227-இன் கீழ் HC ஆய்வுக்கு உட்பட்டவை (c) Art 323A ரத்து (d) CAT appeals SC-க்கு மட்டும்
+168|<b>(b)</b>. HC அதிகாரத்தை விலக்கிய Administrative Tribunals Act-இன் பகுதி செல்லாது.
+169|<b>Q17.</b> Gram Nyayalayas பற்றிய கூற்றுகள்: 1. 2008 Act-இன் கீழ் நிறுவப்பட்டவை. 2. Nyayadhikari தலைமை. 3. இடைநிலை Panchayat அளவில் அமைந்தவை. தேர்வு செய்க: (a) 1, 2 (b) 2, 3 (c) 1, 3 (d) அனைத்தும்
+170|<b>(d)</b>. மூன்று கூற்றுகளும் சரி.
+171|<b>Q18.</b> Art 124(7), ஓய்வு பெற்ற Supreme Court judge-ஐ எதிலிருந்து தடுக்கிறது? (a) எந்த அரசுப் பதவியும் ஏற்பது (b) இந்தியாவில் எந்த நீதிமன்றம்/அதிகாரத்தின் முன் வழக்காடுவது (c) நூல் எழுதுவது (d) தேர்தலில் போட்டியிடுவது
+172|<b>(b)</b>. (அரசுப் பதவிகளைத் தடுக்காது – முன்பு கண்ட trap.)
+173|<b>Q19.</b> சுதந்திர இந்தியாவில் Parliament-இல் நீக்க நடவடிக்கை தொடங்கப்பட்ட முதல் judge: (a) Soumitra Sen (b) V. Ramaswami (c) P.D. Dinakaran (d) H.R. Khanna
+174|<b>(b)</b>. 1993 தீர்மானம் Lok Sabha-வில் தோல்வியடைந்தது.
+175|<b>Q20.</b> Curative petition எந்த வழக்கிலிருந்து உருவானது? (a) Rupa Ashok Hurra (b) Shayara Bano (c) Puttaswamy (d) Maneka Gandhi
+176|<b>(a)</b>. 2002.
+177|<b>Q21.</b> NGT-க்கு சென்னையில் ஒரு bench உண்டு. இந்த Tribunal நிறுவப்பட்டது: (a) NGT Act 2010 (b) EP Act 1986 (c) Forest Act (d) Wildlife Act
+178|<b>(a)</b>. NGT-யின் முதன்மை இருக்கை டெல்லி.
+179|<b>Q22.</b> Art 143-இன் கீழ் Presidential advisory opinion: 1. அரசுக்கு binding. 2. அனைத்து references-இலும் SC கட்டாயம் கருத்து கூற வேண்டும். 3. பொது முக்கியத்துவம் வாய்ந்த சட்ட/உண்மைக் கேள்விகள் குறித்து இருக்கலாம். (a) 3 மட்டும் (b) 1, 3 (c) 2, 3 (d) 1, 2, 3
+180|<b>(a)</b>. Binding அல்ல; முதல் வகையில் SC மறுக்கலாம்.
+181|<b>Q23.</b> இந்தியாவில் PIL-ஐ முன்னெடுத்தவர்கள்: (a) H.J. Kania (b) P.N. Bhagwati, V.R. Krishna Iyer (c) M. Hidayatullah (d) Y.V. Chandrachud மட்டும்
+182|<b>(b)</b>.
+183|<b>Q24.</b> Supreme Court Collegium பற்றிய சரியான கூற்று எது? (a) Art 124-இல் குறிப்பிடப்பட்டுள்ளது (b) நீதித்துறை விளக்கத்தின் விளைவு (c) Law Minister-ஐ உள்ளடக்கியது (d) Parliament உருவாக்கியது
+184|<b>(b)</b>. Judges Cases மூலம் உருவானது.

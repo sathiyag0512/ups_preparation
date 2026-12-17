@@ -1,0 +1,29 @@
+5. Prime Minister
+@@
+<b>நியமனம் (Art. 75(1)):</b> President நியமிப்பார். மரபுப்படி Lok Sabha-வில் பெரும்பான்மைக் கட்சி/கூட்டணியின் தலைவர். நியமனத்தின்போது எந்த அவையிலும் உறுப்பினராக இருக்க வேண்டியதில்லை; ஆனால் 6 மாதத்துக்குள் ஆக வேண்டும் (Art. 75(5): எல்லா அமைச்சர்களுக்கும் பொருந்தும்). PM Rajya Sabha-விலிருந்தும் வரலாம்: Indira Gandhi (1966), H. D. Deve Gowda (1996), I. K. Gujral (1997), Manmohan Singh (2004–14, இரு முறையும்) நியமனத்தின்போது Rajya Sabha உறுப்பினர்கள்.
+@@
+<b>பதவிக்காலம்:</b> நிலையான காலம் இல்லை; President-இன் pleasure-இல் (Art. 75(2)) – நடைமுறையில் Lok Sabha நம்பிக்கை இருக்கும்வரை. பதவிப் பிரமாணம், ரகசியக் காப்புப் பிரமாணம் President முன் (Third Schedule).
+@@
+<b>ஊதியம்:</b> Parliament தீர்மானிக்கும் (Salaries and Allowances of MPs Act).
+@@
+<b>பணிகள்:</b> Council of Ministers-இன் தலைவர்; இலாகா ஒதுக்கீடு, மாற்றம்; Cabinet-க்குத் தலைமை; President-க்கும் Council-க்கும் இணைப்பு (Art. 78: நிர்வாக முடிவுகள், சட்டமியற்றும் திட்டங்களை President-க்குத் தெரிவித்தல்; தகவல் தருதல்; ஓர் அமைச்சர் முடிவெடுத்து Council பரிசீலிக்காத விஷயத்தை Council-இன் பரிசீலனைக்குச் சமர்ப்பித்தல்); NITI Aayog, National Security Council, National Integration Council, Inter-State Council (Art. 263), Appointments Committee of the Cabinet, Atomic Energy Commission ஆகியவற்றின் தலைவர்; Lok Sabha-வின் தலைவர் (leader of the House); அவையைக் கலைக்கப் பரிந்துரைப்பார்; அரசியலமைப்புப் பதவி நியமனங்களில் advice; அரசின் முதன்மைப் பேச்சாளர்.
+@@
+<b>PM ராஜினாமா செய்தால் Council of Ministers முழுவதும் கலையும்</b>; மரணத்துக்கும் அதே. அப்போது President இடைக்கால PM-ஐ நியமிப்பார் (Gulzarilal Nanda 1964, 1966).
+@@
+<b>உறவு:</b> Cabinet-இல் "primus inter pares" (சமமானவர்களில் முதல்வர்); Morley: "keystone of the cabinet arch"; Nehru காலம் "Cabinet government", Indira Gandhi காலம் "Prime Ministerial government" (1971-க்குப் பின் PM அதிகாரம் உயர்வு); 1989 முதல் கூட்டணிகள் "coalition government".
+@@
+<b>Deputy PM</b>-க்கு அரசியலமைப்பு அந்தஸ்து இல்லை; அது அரசியல் பட்டம் (Vallabhbhai Patel, Morarji Desai, Jagjivan Ram, Charan Singh, Y. B. Chavan, Devi Lal, L. K. Advani). Supreme Court Deputy PM-ஐ சாதாரண அமைச்சராகவே கருதியது; பதவிப் பிரமாணம் Union அமைச்சருடையது.
+@@
+Prime Minister vs President: முக்கிய வேறுபாடுகள்
+@@
+அம்சம் | President | Prime Minister – என்ற மூன்று தலைப்புகள்.
+@@
+நிலை: President – நாட்டுத் தலைவர் (Head of State), பெயரளவு; PM – அரசுத் தலைவர் (Head of Government), உண்மையான executive.
+@@
+முறை: President – electoral college மூலம் மறைமுகத் தேர்தல்; PM – Lok Sabha பெரும்பான்மைத் தலைவர், President நியமிப்பார்.
+@@
+பதவிக்காலம்: President – நிலையான 5 ஆண்டு; PM – நிலையானதல்ல, நம்பிக்கை இருக்கும்வரை.
+@@
+பொறுப்புக்கூறல்: President – Constitution மீறலுக்கு impeachment; PM – Lok Sabha-வுக்கு collective responsibility, no-confidence motion.
+@@
+சட்ட விலக்குரிமை: President – Art. 361; PM – இல்லை (சாதாரணச் சட்டம் பொருந்தும்; PC Act-இன் கீழ் வழக்குத் தொடர sanction).

@@ -1,0 +1,15 @@
+T=[
+'5. Basic structure கோட்பாடு',
+'<b>Basic structure:</b> Art. 368-ன் கீழ் Parliament-ன் constituent power மீது நீதிமன்றம் உருவாக்கிய வரம்பு – Parliament திருத்தலாம்; ஆனால் Constitution-ன் அத்தியாவசிய அம்சங்களையோ கட்டமைப்பையோ சிதைக்கவோ அழிக்கவோ முடியாது. இந்தச் சொல் Constitution-ல் இல்லை. தாக்கம்: ஜெர்மன் அறிஞர் Dietrich Conrad-ன் 1965 BHU சொற்பொழிவு; Mudholkar J. (<i>Sajjan Singh</i>) முதல் விதை; Kesavananda (1973) அதை வடிவமைத்தது. உவமை: கட்டடத்தின் அறைகளை மாற்றலாம், அஸ்திவாரத்தையும் தூண்களையும் இடிக்க முடியாது.',
+'<b>வழக்குகளில் அங்கீகரிக்கப்பட்ட அம்சங்கள் (முழுப் பட்டியல் இல்லை; நீதிமன்றம் வழக்குக்கு வழக்கு சேர்க்கும்):</b>',
+'Constitution-ன் மேலாண்மை (supremacy), rule of law, separation of powers (<i>Kesavananda</i>; <i>Indira Gandhi</i>).',
+'Sovereign, democratic, republic அமைப்பு; secular தன்மை; federal தன்மை (<i>Kesavananda; Bommai</i>).',
+'நாட்டின் ஒற்றுமையும் ஒருமைப்பாடும்; நல அரசு / சமத்துவ சமூகம் (<i>Kesavananda; Indra Sawhney</i> – சமத்துவம்).',
+'Judicial review (<i>Minerva; L. Chandra Kumar</i>); நீதித்துறை சுதந்திரம் (<i>Kesavananda; SC AoR 2015</i>).',
+'Free and fair elections (<i>Indira Gandhi v. Raj Narain; Kihoto</i>); parliamentary முறை; Parliament-ன் amending அதிகார வரம்பு (<i>Minerva</i>).',
+'FR மற்றும் DPSP இடையே இணக்கமும் சமநிலையும் (<i>Minerva Mills</i>); தனிமனித சுதந்திரமும் கண்ணியமும்; FR-ன் சாரம் (essence) (<i>Kesavananda; I. R. Coelho</i>).',
+'Supreme Court-ன் Art. 32, 136, 141, 142 அதிகாரங்கள்; High Courts-ன் Arts. 226/227 அதிகாரங்கள் (<i>L. Chandra Kumar; Kihoto</i>).',
+'நியாயத்தன்மை, Art. 14-ன் non-arbitrariness கொள்கை (<i>Indra Sawhney</i>; <i>M. Nagaraj</i> 2006 – சமத்துவக் குறியீடு); Nagaraj-ல் "width and identity test".',
+'<b>Basic structure அல்லாதவை (எடுத்துக்காட்டு):</b> சொத்துரிமை (44th Amendment 1978-ல் Part III-லிருந்து நீக்கப்பட்டு இப்போது Art. 300A எனும் constitutional right); Art. 368 நடைமுறை விவரங்கள்; 50% இடஒதுக்கீட்டு உச்சவரம்பு நீதிமன்ற விதி, constitutional basic feature அல்ல (<i>Janhit Abhiyan</i> majority). Trap: "சொத்துரிமை basic structure" என்பது தவறு.',
+'<b>Amendment-க்கு அப்பால் பயன்பாடு:</b> Basic structure சோதனை <b>constitutional amendments</b>-க்கும் (1973-க்குப் பிந்தைய Ninth Schedule சட்டங்களுக்கும்) மட்டுமே. சாதாரணச் சட்டத்துக்கு legislative competence + FR சோதனை. <i>Indira Gandhi</i> வழக்கில் validating சட்டத்துக்குப் பயன்படுத்தப்பட்டது. <i>State of Karnataka v. Union of India</i> (1977, ஏழு நீதிபதிகள்): federalism basic என்றாலும் விசாரணைக் குழு அமைக்கும் Parliament அதிகாரம் செல்லும்; <i>Supreme Court Bar Association</i> (1998) நீதித்துறை சுதந்திரம் பற்றியது.',
+]

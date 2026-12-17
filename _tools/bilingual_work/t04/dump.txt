@@ -1,0 +1,231 @@
+0 blk &larr; Polity and Governance index
+1 h 4. Directive Principles of State Policy (Part IV) and Fundamental Duties (Part IVA)
+2 blk Syllabus coverage. Prelims: Arts 36&ndash;51 (classification, amendments, new DPSPs), DPSP
+3 h Part A &ndash; Detailed Notes
+4 h 1. Nature and features of DPSP
+5 blk Part IV, Arts 36&ndash;51; borrowed from the Irish Constitution (which borrowed from Spain
+6 blk Art 36: "State" has the same meaning as in Part III (Art 12). Art 37: not enforceable by a
+7 blk Non-justiciable; but the courts use them to interpret Fundamental Rights, test reasonablen
+8 blk Aspirations: "cheques payable at the convenience of the bank" (K.T. Shah); "a manifesto of
+9 h 2. Classification of DPSPs
+10 row CategoryArticles and content
+11 row Socialistic principles (ideal of social and economic justice; Fabian socialism) 38: promot
+12 row Gandhian principles (Gandhian ideology, from the Karachi Resolution and Gandhi's village e
+13 row Liberal-intellectual principles (Western liberal ideology) 44: State to endeavour to secur
+14 blk Mnemonic for new DPSPs: 42nd Amendment added 39(f) (modified), 39A, 43A, 48A (think "envir
+15 h 3. Directives outside Part IV
+16 blk Art 335: claims of SCs and STs to be taken into consideration in appointments consistent w
+17 blk Art 350A: facilities for instruction in mother tongue at primary stage for linguistic mino
+18 blk Art 351: directive for promotion of the Hindi language as medium of expression of the comp
+19 h 4. DPSP vs Fundamental Rights
+20 row Fundamental RightsDirective Principles
+21 row Part III (Arts 12&ndash;35); from the US Bill of RightsPart IV (Arts 36&ndash;51); from Ir
+22 row Negative: prohibit State from doing certain thingsPositive: require State to act
+23 row JusticiableNon-justiciable (Art 37)
+24 row Establish political democracyEstablish social and economic democracy
+25 row Legal sanctionMoral and political sanction
+26 row Promote the welfare of the individual (personal); automatically operativePromote the welfa
+27 row Courts can declare a law violating FR voidCourt cannot declare law invalid for violating D
+28 row Can be suspended in an Emergency (except Arts 20, 21)Not suspended
+29 h 5. Relationship: conflict and harmony (case law)
+30 row CaseHolding
+31 row State of Madras v. Champakam Dorairajan (1951)DPSP must conform to and run subsidiary to F
+32 row In re Kerala Education Bill (1958)Endeavour to harmonise; DPSPs should be given effect as 
+33 row Golaknath (1967)FRs were given a transcendental position; DPSP cannot override
+34 row 25th Amendment 1971; Art 31CLaws implementing Art 39(b) or (c) cannot be challenged on gro
+35 row Kesavananda Bharati (1973)FR and DPSP are complementary; Art 31C valid in part (first part
+36 row 42nd Amendment 1976Art 31C extended to all Directive Principles (Part IV) over Arts 14, 19
+37 row Minerva Mills v. UoI (1980)Struck down the expanded Art 31C; "harmony and balance between 
+38 row State of Kerala v. N.M. Thomas (1976)DPSP is an aid in interpreting Art 16(4); Justice Kri
+39 row Sanjeev Coke Manufacturing v. Bharat Coking Coal (1983)Art 31C was upheld for nationalisat
+40 row Property Owners Association v. State of Maharashtra (Nov 2024; 9 judges)Majority (CJI Chan
+41 row Unni Krishnan J.P. v. State of AP (1993)Right to education up to 14 is a part of Art 21 re
+42 row Olga Tellis (1985); Chameli Singh (1996)Right to livelihood, shelter flows from Art 21 wit
+43 blk Process to remember: Champakam (FR &gt; DPSP) &rarr; 1st Amendment &rarr; Golaknath (FR su
+44 h 6. Implementation of DPSPs &ndash; selected laws and schemes
+45 row DPSPImplementation
+46 row 38, 39(a)Land reforms (abolition of zamindari; Ninth Schedule), Zamindari, ceiling Acts, n
+47 row 39(d)Equal Remuneration Act 1976 &rarr; Code on Wages 2019
+48 row 39ALegal Services Authorities Act 1987; Lok Adalats; Legal aid clinics (NALSA)
+49 row 41MGNREGA 2005; NSAP; PM-KISAN (partially); Rights of Persons with Disabilities Act 2016
+50 row 42, 43Maternity Benefit Act; Minimum Wages; Factories Act 1948; Code on Social Security 20
+51 row 4073rd Amendment (Panchayats, Part IX), PESA Act 1996 (Fifth Schedule areas)
+52 row 43, 43BKhadi and Village Industries Commission (1957); KVIC; Cooperative Acts; 97th Amendm
+53 row 45, 21ARTE Act 2009; ICDS (1975); Samagra Shiksha; Mid-day Meal (PM POSHAN)
+54 row 46SC/ST reservation; SC/ST (PoA) Act 1989; Forest Rights Act 2006; National Commission for
+55 row 47National Food Security Act 2013 (about 75% rural and 50% urban population; 5 kg per pers
+56 row 48State cow slaughter laws; National Livestock Mission; Rashtriya Gokul Mission; Animal hu
+57 row 48AWater Act 1974; Wild Life (Protection) Act 1972 (amended 2022); Forest (Conservation) A
+58 row 49Ancient Monuments and Archaeological Sites and Remains Act 1958; Antiquities and Art Tre
+59 row 50CrPC 1973 (separation of judicial and executive magistrates)
+60 row 51Panchsheel 1954; NAM; UN peacekeeping; Protection of Human Rights Act 1993 (Prevention);
+61 h 7. Uniform Civil Code (Art 44)
+62 blk Constituent Assembly debate: Muslim members (Mohammad Ismail, Naziruddin Ahmad, Pocker Sah
+63 blk Cases: Mohd. Ahmed Khan v. Shah Bano Begum (1985; maintenance for divorced Muslim woman un
+64 blk Law Commission: the 21st Law Commission (Justice B.S. Chauhan) consultation paper (August 
+65 blk State laws: Goa Civil Code (Portuguese Civil Code 1867; the only existing); Uttarakhand Un
+66 blk Tamil Nadu: Dravidian parties generally oppose the UCC as imposed uniformity, though they 
+67 h 8. DPSPs in interpretation of environmental and social law
+68 blk Art 48A + Art 51A(g) + Art 21: M.C. Mehta v. UoI (Ganga, Oleum gas leak 1986; absolute lia
+69 blk Art 39(a), 41, 21: right to food (PUCL v. UoI 2001, Mid-day meal); Olga Tellis (right to l
+70 blk Art 40: Panchayats; Art 243D(3) one-third (Tamil Nadu raised to 50% by the Tamil Nadu Panc
+71 blk Art 45 and 21A: Unni Krishnan, Mohini Jain (1992), T.M.A. Pai, RTE Act 2009.
+72 blk Art 47 and public health: Consumer Education and Research Centre v. UoI (1995; right to he
+73 h 9. Fundamental Duties (Part IVA, Art 51A)
+74 blk Background: The original Constitution had no list of duties. The Swaran Singh Committee (1
+75 blk (a) abide by the Constitution and respect its ideals and institutions, the National Flag a
+76 blk (b) cherish and follow the noble ideals that inspired the national struggle for freedom;
+77 blk (c) uphold and protect the sovereignty, unity and integrity of India;
+78 blk (d) defend the country and render national service when called upon;
+79 blk (e) promote harmony and the spirit of common brotherhood transcending religious, linguisti
+80 blk (f) value and preserve the rich heritage of our composite culture;
+81 blk (g) protect and improve the natural environment including forests, lakes, rivers and wildl
+82 blk (h) develop the scientific temper, humanism and the spirit of inquiry and reform;
+83 blk (i) safeguard public property and abjure violence;
+84 blk (j) strive towards excellence in all spheres of individual and collective activity so that
+85 blk (k) who is a parent or guardian, to provide opportunities for education to his child or wa
+86 blk Recommendations not accepted: The Swaran Singh Committee recommended 8 duties (the Governm
+87 h Judicial approach to duties
+88 blk AIIMS Students' Union v. AIIMS (2002): Fundamental Duties are not enforceable by writ, but
+89 blk Public participation: Duties relevant for Swachh Bharat, Fit India, environmental campaign
+90 h Comparative note on Duties
+91 row CountryDuties
+92 row USSR (1977 Constitution), China, JapanDuties of citizens such as work, tax, defence, educa
+93 row Universal Declaration of Human Rights, Art 29"Everyone has duties to the community"
+94 row IndiaMoral duties, legally unenforceable but informing interpretation
+95 h Fundamental Rights, Directive Principles and Fundamental Duties &ndash; comparison
+96 row FeatureFRDPSPFD
+97 row PartIIIIVIVA
+98 row InsertedOriginalOriginal (additions 1976, 78, 2002, 2011)1976 (42nd); (k) in 2002
+99 row WhoCitizens / personsStateCitizens only
+100 row SourceUSAIrelandUSSR
+101 row EnforceableYesNoNo
+102 h 10. Tamil Nadu angle: Directive Principles in action
+103 blk Nutrition and education (Arts 39(f), 45, 47): K. Kamaraj (Chief Minister 1954&ndash;63) ex
+104 blk Welfare and public distribution (Arts 38, 39(a), 41, 47): universal PDS (unlike the target
+105 blk Prohibition (Art 47): Tamil Nadu has oscillated: prohibition in the 1930s&ndash;40s (Rajaj
+106 blk Environment (Art 48A): Vellore Citizens' Welfare Forum (1996), S. Jagannath v. UoI (1996; 
+107 blk Art 40 and local self-government: Tamil Nadu's panchayat reforms: Tamil Nadu Panchayats Ac
+108 blk Art 43B Cooperatives: TN has a strong cooperative sector (Aavin dairy, TN cooperative bank
+109 blk Art 46 and social justice: Hostels for SC/ST students, Adi Dravidar Welfare Department, Th
+110 blk Art 48 (cows) vs state diversity: Tamil Nadu Animal Preservation Act 1958 prohibits slaugh
+111 blk Art 39A legal aid: Tamil Nadu State Legal Services Authority; Lok Adalats in the District 
+112 blk Art 51A duties and Tamil Nadu: Jallikattu debate (Art 51A(g) vs cultural right), compassio
+113 h Part B &ndash; Prelims Facts and Traps
+114 blk DPSP: Part IV, Arts 36&ndash;51, borrowed from Ireland; non-justiciable (Art 37); FR: from
+115 blk Art 36 defines "State"; Art 37 non-enforceability.
+116 blk Added by the 42nd: 39(f) (modified), 39A, 43A, 48A (and Part IVA). 44th: 38(2). 86th: Art 
+117 blk Art 44 (UCC): Liberal-intellectual; Art 40 (Panchayats): Gandhian; Art 48 (cattle): Gandhi
+118 blk Art 50: separation of judiciary from executive; Art 51: international peace; Art 49: monum
+119 blk Art 31C: protects laws under 39(b)(c) from Arts 14, 19 (Kesavananda upheld the first part;
+120 blk DPSP outside Part IV: Arts 335, 350A, 351.
+121 blk FDs: 11 (10 + 1); applicable only to citizens; added by 42nd on the Swaran Singh Committee
+122 blk Verma Committee (1999) on Fundamental Duties; 42nd Amendment (1976) also placed Part IVA a
+123 blk Goa has the only State-wide common civil code; Uttarakhand's UCC Act 2024 is the first by 
+124 blk Prohibition is in force in Gujarat, Bihar, Nagaland, Mizoram (since 2019), Lakshadweep (ex
+125 blk Cow slaughter: Art 48 DPSP; state subject (Entry 15 of List II); Mirzapur Moti Kureshi (20
+126 h Prelims MCQs (with answers)
+127 blk Practice items in UPSC style, not actual past papers.
+128 blk Q: The Directive Principles of State Policy were borrowed from the Constitution of: (a) US
+129 blk A: Answer(b).
+130 blk Q: Which one of the following is NOT a Gandhian principle? (a) Art 40 (b) Art 43 (c) Art 4
+131 blk A: Answer(c). Art 44 (UCC) is a liberal-intellectual principle.
+132 blk Q: Which of the following was added to the DPSP by the 42nd Amendment? 1. Equal justice an
+133 blk A: Answer(a). Cooperatives (43B) were added by the 97th Amendment.
+134 blk Q: Article 45 as amended directs the State to provide: (a) Free and compulsory education u
+135 blk A: Answer(b) (86th Amendment).
+136 blk Q: Consider the following statements: 1. DPSPs are non-justiciable 2. A law violating DPSP
+137 blk A: Answer(b). Art 37.
+138 blk Q: In which case did the Supreme Court hold that "harmony and balance between Fundamental 
+139 blk A: Answer(c).
+140 blk Q: Article 31C, as originally inserted by the 25th Amendment, gave protection to laws givi
+141 blk A: Answer(a). The 42nd extended it to all DPSP; Minerva Mills struck the extension down.
+142 blk Q: Which Directive Principle deals with the separation of the judiciary from the executive
+143 blk A: Answer(c).
+144 blk Q: Which Article directs the State to organise village panchayats? (a) Art 40 (b) Art 243 
+145 blk A: Answer(a).
+146 blk Q: Equal pay for equal work for both men and women is found in: (a) Art 39(a) (b) Art 39(d
+147 blk A: Answer(b).
+148 blk Q: The Uniform Civil Code is mentioned in: (a) Art 25 (b) Art 29 (c) Art 44 (d) Art 51A An
+149 blk A: Answer(c).
+150 blk Q: Which State has a Civil Code that applies uniformly to all its residents irrespective o
+151 blk A: Answer(a) (Portuguese Civil Code). Puducherry follows French-derived structure for cert
+152 blk Q: Which of the following cases is related to the Shah Bano judgment's comment on Art 44? 
+153 blk A: Answer(a) (1985). Others also discuss UCC, but Shah Bano is the first prominent one.
+154 blk Q: The Fundamental Duties were added to the Constitution on the recommendation of: (a) Sar
+155 blk A: Answer(b).
+156 blk Q: The number of Fundamental Duties originally provided and at present are: (a) 8 and 10 (
+157 blk A: Answer(b).
+158 blk Q: Which of the following is a Fundamental Duty? 1. To develop scientific temper, humanism
+159 blk A: Answer(a).
+160 blk Q: Fundamental Duties are applicable to: (a) All persons (b) Citizens only (c) The State o
+161 blk A: Answer(b).
+162 blk Q: The Fundamental Duty (k) concerning education of children aged 6&ndash;14 was added by:
+163 blk A: Answer(c) (2002).
+164 blk Q: Fundamental Duties are inspired by the Constitution of: (a) USA (b) Japan (c) USSR (d) 
+165 blk A: Answer(c).
+166 blk Q: Which one of the following is NOT a DPSP? (a) Prohibition of intoxicating drinks (b) Pr
+167 blk A: Answer(c) (RTI derives from Art 19(1)(a) and statute).
+168 blk Q: Art 43B relates to: (a) Cottage industries (b) Cooperative societies (c) Workers' parti
+169 blk A: Answer(b) (97th Amendment 2011).
+170 blk Q: In Union of India v. Rajendra N. Shah (2021), the Supreme Court: (a) Upheld the 97th Am
+171 blk A: Answer(b).
+172 blk Q: The principle of "polluter pays" and the "precautionary principle" were declared part o
+173 blk A: Answer(b) (1996; Tamil Nadu tanneries).
+174 blk Q: Which of the following Articles requires the State to protect and improve the environme
+175 blk A: Answer(b). 51A(g) is the corresponding citizens' duty.
+176 blk Q: Art 38(2) (minimising inequalities in income, status, facilities and opportunities) was
+177 blk A: Answer(b) (1978).
+178 blk Q: Which of the following Directive Principles is designed to promote Gandhian ideals? 1. 
+179 blk A: Answer(a). Art 51 is the liberal-intellectual (international) principle.
+180 blk Q: The Madras Communal G.O. case (1951) established that: (a) DPSPs prevail over FRs (b) F
+181 blk A: Answer(b).
+182 h Part C &ndash; Mains
+183 h Themes and current debates
+184 blk Welfare state vs freebies: court's discussion in S. Subramaniam Balaji v. State of Tamil N
+185 blk Uniform Civil Code: Uttarakhand Act 2024; Law Commission; gender justice vs pluralism; inc
+186 blk Right to work, food, health, education as rights: NFSA, MGNREGA budgets, RTE implementatio
+187 blk Prohibition and revenue: Bihar, Gujarat experience and hooch tragedies (Kallakurichi hooch
+188 blk Environment and development: Art 48A vs growth; Forest (Conservation) Amendment 2023; clim
+189 blk Cattle protection laws: Art 48; livelihoods; federalism; lynching.
+190 blk Fundamental Duties: demand for stronger enforcement, citizen charter, Kartavya Path; criti
+191 blk Judicial enforcement of DPSP: "judicial legislation" vs "judicial activism" in socio-econo
+192 h Practice questions with outlines
+193 blk Q: "Fundamental Rights and Directive Principles are two wheels of the same chariot." Discu
+194 blk A: OutlinePart III vs IV; Champakam; Golaknath; 25th/42nd Amendments, Art 31C; Kesavananda
+195 blk Q: Examine the arguments for and against a Uniform Civil Code in India. How can gender jus
+196 blk A: OutlineArt 44; CA debates; Shah Bano, Sarla Mudgal; Law Commission 2018 and 2023; Goa; 
+197 blk Q: Fundamental Duties: are they merely moral exhortations? Evaluate their role. (150 words
+198 blk A: OutlineSwaran Singh, 42nd; list; Verma Committee; courts using them to interpret statut
+199 blk Q: Evaluate the implementation of the Directive Principles through legislation and policy 
+200 blk A: OutlineLand reforms; Panchayats; legal aid; NFSA; MGNREGA; RTE; environment laws; 97th 
+201 blk Q: How has the Tamil Nadu model of welfare reflected the Directive Principles? Is there a 
+202 blk A: OutlineNoon Meal, breakfast, PDS, women's schemes, health; outcomes (HDI, fertility, en
+203 blk Q: Discuss the role of the judiciary in making Art 48A and Art 51A(g) effective. (150 word
+204 blk A: OutlineM.C. Mehta; Vellore Citizens; Godavarman; NGT; polluter pays; precautionary prin
+205 blk Q: "Prohibition is a Gandhian directive but a fiscal and public-health dilemma." Discuss i
+206 blk A: OutlineArt 47; Gujarat, Bihar; Tamil Nadu's TASMAC revenue; Kallakurichi hooch tragedy;
+207 blk Q: Art 31C and Minerva Mills: trace how the Supreme Court sought to maintain the balance b
+208 blk A: Outline25th, 42nd amendments; Kesavananda; Minerva; Waman Rao; Sanjeev Coke; 2024 Prope
+209 h Model answer 1 (150 words)
+210 blk Q. Differentiate between Fundamental Rights and Directive Principles. Which of the two has
+211 h Model answer 2 (250 words)
+212 blk Q. Is the Uniform Civil Code desirable and feasible in a diverse country like India? Artic
+213 h Keywords and quotes
+214 blk "Conscience of the Constitution" (Austin); "novel features" (Ambedkar); "cheque on a bank 
+215 blk "Harmony and balance between FR and DPSP" (Minerva Mills); "Without Directive Principles F
+216 blk Duties: "every right has a corresponding duty"; "Kartavya"; "constitutional citizenship".
+217 blk Tamil Nadu: "Noon Meal scheme", "Kamaraj's education revolution", "TASMAC", "Vellore tanne
+218 h Revision Sheet
+219 row ItemKey points
+220 row Part IVArts 36&ndash;51; Irish; non-justiciable (37); State = Art 12 (36)
+221 row Socialist38, 39, 39A, 41, 42, 43, 43A, 47
+222 row Gandhian40, 43, 43B, 46, 47, 48
+223 row Liberal-intellectual44, 45, 48A, 49, 50, 51
+224 row Added42nd: 39(f), 39A, 43A, 48A; 44th: 38(2); 86th: 45; 97th: 43B
+225 row CasesChampakam (FR&gt;DPSP); Kesavananda; Minerva (balance); Unni Krishnan; Vellore; Mirza
+226 row DutiesPart IVA; Art 51A; 42nd (10) + 86th (11); Swaran Singh; USSR; Verma Committee 1999; 
+227 row UCCArt 44; Goa; Uttarakhand 2024; Law Commission 2018 and 2023
+228 row TNNoon Meal 1982; breakfast 2022; TASMAC; Vellore (1996); 50% women in local bodies (2016)
+229 blk Verify latest: Uttarakhand UCC implementation and national UCC proposals; Labour Codes com
+230 blk Prev: &larr; 3. Fundamental Rights | Index | Next: 5. Amendments, Basic Structure &rarr;

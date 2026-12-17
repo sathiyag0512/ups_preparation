@@ -1,0 +1,37 @@
+145 பகுதி C – Mains பகுதி
+146 கருப்பொருள்கள் (Themes)
+147 விவாதத் தரம் வீழ்ச்சி: இடையூறுகள், குறுகிய session-கள், voice vote, committee-களைத் தவிர்த்தல்.
+148 Legislature–executive சமநிலை: ordinance, Money Bill வழி, Speaker-இன் பங்கு, anti-defection.
+149 Federal மற்றும் பிரதிநிதித்துவக் கேள்விகள்: Rajya Sabha-வின் பங்கு; delimitation; பெண்கள் இடஒதுக்கீடு; தென் மாநிலங்களின் பிரதிநிதித்துவம்.
+150 சிறப்புரிமையும் பொறுப்புக்கூறலும்: Sita Soren; ethics; அரசியலின் குற்றமயமாக்கல்.
+151 தொழில்நுட்பமும் சீர்திருத்தமும்: digital Sansad, PRS; Parliament Question Hour தரவு.
+152 விடை அவுட்லைனுடன் பயிற்சி வினாக்கள்
+153 <b>"நாடாளுமன்றக் குழுக்கள் mini-Parliament-கள்." அவற்றின் செயல்திறனை ஆராயுங்கள். (250)</b> வகைகள்; DRSC; PAC; JPC-கள்; referral விகிதம்; binding அல்ல; சீர்திருத்தங்கள்.
+154 <b>Money Bill வழியின் தவறான பயன்பாட்டால் எழும் சிக்கல்களை விவாதிக்கவும். (250)</b> Art. 110; Aadhaar; Rojer Mathew; Rajya Sabha-வின் பங்கு; federal கோணம்; பரிந்துரைகள்.
+155 <b>Anti-defection சட்டம் தன் நோக்கங்களை அடையத் தவறிவிட்டது. விவாதிக்கவும். (250)</b> 52nd, 91st; Kihoto; Speaker; சமீப வழக்குகள் (Maharashtra 2022, Karnataka 2019); சீர்திருத்தம்: Election Commission அல்லது tribunal.
+156 <b>இன்று Rajya Sabha-வுக்குப் பொருத்தம் உண்டா? (250)</b> Federal அவை; மறுபரிசீலனை; நிபுணத்துவம்; விமர்சனம்: வெளிமாநில உறுப்பினர்கள்; Money Bill; Art. 249; 2003 திருத்தம்; Tamil Nadu-வின் பங்கு.
+157 <b>2026-க்குப் பிந்தைய delimitation தென் மாநிலங்களுக்கு ஏற்படுத்தும் தாக்கங்களை ஆராயுங்கள். (250)</b> Freeze வரலாறு; மக்கள்தொகை அடிப்படை இடங்கள்; TN அச்சம்; மாற்று வழிகள்; cooperative federalism; 106th Amendment.
+158 <b>Parliamentary privileges: கேடயமா, வாளா? விவாதிக்கவும். (150)</b> Art. 105, 194; uncodified; Raja Ram Pal; Sita Soren; codification.
+159 <b>தேவையை விடக் குறைவாக Parliament ஏன் செயல்படுகிறது? நடவடிக்கைகளைப் பரிந்துரைக்கவும். (250)</b> தரவு; காரணங்கள்; ஆளுங்கட்சி–எதிர்க்கட்சி; தீர்வுகள்: குறைந்தபட்ச sitting நாட்கள், ஒருமித்த கருத்து வழிமுறை, தண்டனை விதிகள்.
+160 <b>Speaker-இன் பங்கு: அவையின் காவலரா, கட்சிப் பிரதிநிதியா? (250)</b> Art. 93–96; Tenth Schedule; Meghachandra; UK நடைமுறை.
+161 <b>இந்திய Parliament–அமெரிக்க Congress ஒப்பிடுக. (150)</b> Fusion vs separation; இரு அவை அதிகாரங்கள்; Senate vs RS; committees; impeachment.
+162 மாதிரி விடை 1 (150 சொற்கள்): நாடாளுமன்றக் குழுக்களின் பங்கு
+163 நாடாளுமன்றக் குழுக்கள், முழு அவைக்கு நேரம் குறைவு என்பதால், executive-ஐ ஆழமாக ஆய்வு செய்யும் கருவிகள். இவற்றில் Standing Committees (PAC, Estimates, COPU, 24 DRSC) மற்றும் ad hoc Joint Committees அடங்கும்.<br><b>பலங்கள்:</b> Bill, budget ஆகியவற்றின் விரிவான ஆய்வு; கேமரா வெளிச்சமின்றி கட்சி எல்லை கடந்த செயல்பாடு; எதிர்க்கட்சித் தலைமையிலான PAC, CAG audit-களை ஆய்வு செய்கிறது (எ.கா. 2G, Commonwealth Games); JPC-கள் ஊழல்களை விசாரிக்கின்றன.<br><b>பலவீனங்கள்:</b> பரிந்துரைகள் advisory மட்டுமே; Bill-கள் குறைவாக அனுப்பப்படுதல் (17th LS-இல் சுமார் 16%); உறுப்பினர்கள் அடிக்கடி வராமை; JPC-களில் அரசின் பெரும்பான்மை ஆதிக்கம்; கால வரம்புள்ள அறிக்கைகள் புறக்கணிக்கப்படுதல்.<br><b>முன்னோக்கிய பாதை:</b> முக்கிய Bill-களுக்குத் தானியங்கி referral, அறிக்கைகளுக்கு அரசின் கட்டாயப் பதில், ஆய்வு ஊழியர்கள் மூலம் வலுப்படுத்தல், பொது விசாரணைகள். வலுவான குழுக்கள் விவாத ஜனநாயகத்தை மீட்டெடுக்கும்.
+164 மாதிரி விடை 2 (250 சொற்கள்): Tamil Nadu மற்றும் பிற தென் மாநிலங்களுக்கு delimitation ஏற்படுத்தும் சவால்களை ஆராயுங்கள்.
+165 <b>முன்னுரை.</b> Article 81 Lok Sabha இடங்களை மக்கள்தொகையுடன் இணைக்கிறது. குடும்பக் கட்டுப்பாட்டைச் செயல்படுத்திய மாநிலங்களுக்குப் பரிசளிக்க, 42nd Amendment இடப் பங்கீட்டை 1971 census-இல் freeze செய்தது; 84th Amendment அதை 2026-க்குப் பிந்தைய முதல் census வரை நீட்டித்தது.<br><b>சவால்.</b> 2026-க்குப் பின் மக்கள்தொகை விகிதப்படி மறுபங்கீடு செய்தால் இடங்கள் வடக்கே செல்லும்: கருவுறுதல் குறைந்த மாநிலங்கள் (Tamil Nadu-வின் TFR சமீபத்திய ஆய்வுகளின்படி சுமார் 1.4, replacement-level-க்கும் கீழ்; Kerala; Andhra Pradesh; Karnataka) தங்கள் பங்கை இழக்கும்; UP, Bihar பெறும். எடுத்துக்காட்டாக, எளிய விகித அளவீட்டில் தென் மாநிலங்களின் பங்கு சுமார் 24%-இலிருந்து சுமார் 19% ஆகக் குறையலாம் (மதிப்பீடுகள் மாறுபடும்; சரிபார்க்கவும்). இது தேசியக் கொள்கை, fiscal federalism (Finance Commission 2011 மக்கள்தொகையைப் பயன்படுத்துகிறது), Constitution திருத்தங்கள் மீதான தென் மாநிலச் செல்வாக்கைப் பலவீனப்படுத்தும்.<br><b>Tamil Nadu-வின் நிலைப்பாடு.</b> நல்ல நிர்வாகத்துக்காக ஒரு மாநிலம் தண்டிக்கப்படக்கூடாது என்று கூறி, freeze தொடர வேண்டும் என மாநில அரசும் கட்சிகளும் கோரியுள்ளன; 2025-இல் அனைத்துக் கட்சிக் கூட்டம் தீர்மானங்களை நிறைவேற்றியது (சரிபார்க்கவும்). பெண்கள் இடஒதுக்கீடு (106th Amendment) delimitation உடன் இணைந்திருப்பதால் federal–பாலின கோணமும் சேர்கிறது.<br><b>முன்னோக்கிய பாதை.</b> (1) Freeze நீட்டிப்பு அல்லது கலப்பு அளவுகோல் (மக்கள்தொகை + செயல்திறன்). (2) அவையின் அளவை உயர்த்தி எந்த மாநிலமும் முழு எண்ணிக்கையில் இடம் இழக்காமல் செய்தல். (3) Rajya Sabha-வை சமநிலைப்படுத்தும் அமைப்பாக வலுப்படுத்தல். (4) Inter-State Council, Finance Commission மூலம் ஒருமித்த கருத்து.<br><b>முடிவுரை.</b> "ஒரு நபர், ஒரு வாக்கு" என்பதையும் federal நியாயத்தையும் delimitation சமன் செய்து தேசிய ஒற்றுமையைப் பாதுகாக்க வேண்டும்.
+166 முக்கிய சொற்களும் மேற்கோள்களும்
+167 Deliberative democracy (விவாத ஜனநாயகம்); legislative sovereignty vs constitutional supremacy; guillotine; voice vote; disruption; Money Bill capture; "Parliament is the grand inquest of the nation" (Chatham); "Parliament is not a talking shop but the forum for making laws" (paraphrase); constitutional morality; whip; floor test; casting vote; sine die. Mains விடையில் 2–3 சொற்களைச் சேர்த்தால் மதிப்பு கூடும்.
+168 Mavalankar: "Speaker என்பவர் அவையின் உரிமைகள் மற்றும் சிறப்புரிமைகளின் காவலர்."
+169 Walter Bagehot: Commons-இன் பணிகள் – elective (ஆட்சியைத் தேர்ந்தெடுத்தல்), expressive (மக்கள் கருத்தை வெளிப்படுத்தல்), teaching (கற்பித்தல்), informing (தகவல் தருதல்), legislative (சட்டமியற்றல்).
+170 Revision Sheet (மீள்பார்வைத் தாள்)
+171 தலைப்பு | ஒரு வரி நினைவு. தினமும் ஒருமுறை வாசித்தால் எண்கள் மனதில் நிற்கும்.
+172 <b>அமைப்பு:</b> President + LS (543) + RS (245; 12 nominated); RS நிரந்தரம்; 1971 census freeze.
+173 <b>Bills:</b> Money Bill (Art. 110): LS மட்டும்; RS 14 நாள்; Speaker சான்றளிப்பார்; joint sitting (Art. 108) ordinary/financial Bill-க்கு மட்டும்.
+174 <b>Budget:</b> Art. 112; charged vs voted; cut motions; Appropriation + Finance Bills; vote on account.
+175 <b>Motions:</b> No-confidence (LS, 50 உறுப்பினர்), adjournment (LS), calling attention, zero hour (1962).
+176 <b>குழுக்கள்:</b> PAC 22 (எதிர்க்கட்சித் தலைவர்), Estimates 30 (LS), COPU 22, DRSC 24 (1993), JPC ad hoc.
+177 <b>சிறப்புரிமைகள்:</b> Arts. 105, 194; Sita Soren 2024, Narasimha Rao 1998-ஐ overrule செய்தது; Raja Ram Pal 2007.
+178 <b>Anti-defection:</b> 52nd (1985), 91st (2003); Kihoto; Presiding Officer முடிவு; merger 2/3.
+179 <b>Tamil Nadu:</b> 39 LS + 18 RS; Annadurai; 16th Amendment; Sengol; delimitation அச்சம்.
+180 <b>சரிபார்க்க வேண்டியவை:</b> Deputy Speaker பதவி; Rojer Mathew 7-judge bench; census, delimitation கால அட்டவணை; பெண்கள் இடஒதுக்கீடு அமலாக்கம்; Waqf JPC முடிவு.
+181 &larr; முந்தையது: 06 President, PM, Council | Index (முகப்பு) | அடுத்தது: 08 State Government and UTs &rarr;

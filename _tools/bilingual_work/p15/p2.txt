@@ -1,0 +1,88 @@
+@@ 47
+3. President's Rule (Art 356), State Emergency
+@@ 49
+<b>தொடர்புடைய Articles:</b> Art 355 (Union-இன் கடமை), Art 356 (constitutional machinery செயலிழப்பு), Art 357 (சட்டமியற்றும் அதிகாரப் பயன்பாடு; Parliament, President-க்குச் சட்டம் இயற்றும் அதிகாரத்தை வழங்கலாம்; அறிவிப்பு முடிந்தபின்னும் திருத்தப்படும்வரை அச்சட்டங்கள் தொடரும்), Art 365 (Union directions-ஐப் பின்பற்றாதது = constitutional machinery செயலிழப்பாகக் கருதப்படும்).
+@@ 50
+<b>விளைவுகள்:</b> State அரசின் பணிகளை President ஏற்கிறார்; Governor, advisers (பொதுவாக Chief Secretary மற்றும் சில ஓய்வுபெற்ற அதிகாரிகள்) உதவியுடன் President சார்பாக ஆட்சி நடத்துகிறார். State Legislature "suspended animation"-இல் வைக்கப்படும் அல்லது கலைக்கப்படும். State பாடங்களில் Parliament சட்டம் இயற்றும்; Budget-ஐ Parliament நிறைவேற்றும். High Court பாதிக்கப்படாது. <i>நினைவு:</i> 'அரசு போகும், நீதிமன்றம் இருக்கும்'.
+@@ 51
+<b>ஒப்புதலும் காலமும்:</b> 2 மாதம் (simple majority); 6 மாதம்; அதிகபட்சம் 3 ஆண்டு (44th Amendment: 1 ஆண்டுக்குமேல் ECI சான்றிதழும் Art 352 அவசரநிலையும் இருந்தால் மட்டும்; Punjab-இல் 1987-92 President's Rule சாதாரண வரம்பைத் தாண்டி 64th, 67th, 68th உள்ளிட்ட சிறப்புத் திருத்தங்களால் நீட்டிக்கப்பட்டது; verify).
+@@ 52
+<b>Sarkaria Commission (1988):</b> எல்லா மாற்று வழிகளும் (எச்சரிக்கை, Governor அறிக்கை, விளக்கம் தர வாய்ப்பு) தீர்ந்தபின் Art 356 கடைசி வழி மட்டுமே; Governor அறிக்கை "speaking and reasoned" ஆக இருக்க வேண்டும்; Parliament ஒப்புதலுக்கு முன் Assembly-ஐக் கலைக்கக்கூடாது (Art 356(3)); பெரும்பான்மை உள்ள அரசுக்கு எதிராகப் பயன்படுத்தக்கூடாது; Chief Minister-க்குச் சபையில் பெரும்பான்மையை நிரூபிக்க வாய்ப்பு தர வேண்டும்; அரசைக் கலைக்காமல் Art 355-இன்கீழ் மத்தியப் படைகளை அனுப்பலாம். <b>Punchhi Commission (2010)</b> – அவசரகால ஏற்பாடுகளை (Arts 355, 356) மாவட்டம்/ஒரு பகுதி அளவில் "localise" செய்யவும், Governor-இன் பங்கையும் பரிந்துரைத்தது. <b>Inter-State Council</b>, NCRWC (2002) இதையே எதிரொலித்தன.
+@@ 53
+<b>முக்கிய வழக்குகள்:</b>
+@@ 55
+Table தலைப்புகள்: வழக்கு | தீர்ப்பு.
+@@ 56
+<b>State of Rajasthan v Union of India (1977):</b> Janata அரசு 1977-இல் காங்கிரஸ் ஆளும் ஒன்பது மாநில அரசுகளை அரசியல் தோல்வியைக் காரணம் காட்டிக் கலைத்தது; Centre-இன் அதிகாரத்தை Court உறுதிசெய்தது; malafide இருந்தால் மட்டுமே தலையிடலாம் – அறிவிப்புக்கு வரையறுக்கப்பட்ட ஆய்வு மட்டுமே.
+@@ 57
+<b>S.R. Bommai v Union of India (1994):</b> ஒன்பது நீதிபதிகள் அமர்வு: (1) Art 356 அறிவிப்பு நீதிமன்ற ஆய்வுக்கு உட்பட்டது; malafide அல்லது தொடர்பற்ற காரணங்களில் இருந்தால் தள்ளுபடி செய்யலாம்; தொடர்புடைய ஆதாரத்தைக் காட்ட வேண்டிய சுமை Centre-க்கு. (2) அறிவிப்பு செல்லாதெனில் கலைக்கப்பட்ட அரசையும் Assembly-யையும் Court மீட்கலாம். (3) Parliament ஒப்புதல் தருமுன் Assembly-ஐக் கலைக்கக்கூடாது (Art 356(3)); அதுவரை suspend மட்டும். (4) Secularism basic feature; secularism-க்கு எதிராகச் செயல்படும் State அரசைக் கலைக்கலாம் (1992 டிசம்பர் Babri Masjid இடிப்புக்குப் பின் Madhya Pradesh, Rajasthan, Himachal Pradesh BJP அரசுகளின் கலைப்பு உறுதி). (5) அரசின் பெரும்பான்மை Governor-இன் அகநிலை மதிப்பீட்டால் அல்ல, சபையில் (floor test) சோதிக்கப்பட வேண்டும். (6) Federalism basic feature. இத்தீர்ப்பால் Art 356 பயன்பாடு கடுமையாகக் குறைந்தது.
+@@ 58
+<b>Rameshwar Prasad v Union of India (2006):</b> 2005-இல் Bihar Assembly கலைப்பு (குதிரை பேரத்தைத் தடுக்க என்ற காரணம்) அரசியலமைப்புக்கு முரணானது; Governor அறிக்கை ஊகங்களின் அடிப்படையில் இருந்தது; அரசு அமைக்கும் உரிமைகோரலை Governor தன் விருப்பப்படி மறுக்க முடியாது.
+@@ 59
+<b>Nabam Rebia v Deputy Speaker (2016):</b> Arunachal Pradesh – Council of Ministers-இன் aid and advice இல்லாமல் Governor சபைக் கூட்டத்தை முன்கூட்டியே நடத்தி உத்தரவுகள் வெளியிட்டது அரசியலமைப்புக்கு முரணானது (Art 163 விருப்புரிமை வரையறுக்கப்பட்டது); Nabam Tuki காங்கிரஸ் அரசை Court மீட்டது; பின்பு Uttarakhand வழக்கு (<i>Harish Rawat</i>, 2016: Uttarakhand President's Rule தள்ளுபடி; floor test உத்தரவு).
+@@ 61
+<b>அடிக்கடி பயன்பாடு:</b> 1950 முதல் 130 முறைக்கு மேல்; பெரும்பாலும் 1966-77, 1980-92 காலத்தில்; Bommai-க்குப் பின் குறைவு (Uttarakhand 2016 தள்ளுபடி; Maharashtra 2019 அரசு அமைந்ததும் ரத்து; Manipur 2025 பிப்ரவரியில் Chief Minister ராஜினாமாவுக்குப்பின் (verify; நீட்டிப்பு நிலை); Jammu and Kashmir 2018-19 Governor's Rule, President's Rule, பின்னர் மறுசீரமைப்பு).
+@@ 62
+<b>தமிழ்நாடு:</b> President's Rule நான்கு முறை: <b>31 January 1976</b> (Karunanidhi DMK அமைச்சரவை), <b>1980</b> (Lok Sabha தோல்விக்குப்பின் பிப்ரவரியில் MGR-இன் AIADMK அமைச்சரவை கலைப்பு – இந்திரா அரசு கலைத்த ஒன்பது மாநிலங்களில் ஒன்று), <b>January 1988</b> (MGR மறைவுக்குப்பின்; Janaki Ramachandran அமைச்சரவையின் பெரும்பான்மை சோதிக்கப்படாமல் Assembly கலைப்பு), <b>30 January 1991</b> (Chandra Shekhar அரசு LTTE தொடர்பு, சட்டம்-ஒழுங்குக் குற்றச்சாட்டுகளில் Karunanidhi DMK அமைச்சரவை கலைப்பு). தேதிகளை verify செய்; 1988, 1991 நிகழ்வுகள் Bommai விவாதங்களுக்கும் முக்கியம். <i>நினைவு:</i> 76-80-88-91.
+@@ 66
+4. Financial Emergency (Art 360)
+@@ 68
+இந்தியாவின் அல்லது அதன் ஒரு பகுதியின் நிதி நிலைத்தன்மை/credit அச்சுறுத்தலில் உள்ளது என President திருப்தியடைந்தால் அறிவிக்கலாம். இரு அவையிலும் 2 மாதத்தில் simple majority ஒப்புதல். ஒப்புதலுக்குப்பின் ரத்து செய்யும்வரை காலவரையின்றித் தொடரும் (அதிகபட்ச காலம் இல்லை; 6 மாத புதுப்பிப்பு இல்லை). பின்வரும் அறிவிப்பால் ரத்து செய்யலாம்.
+@@ 69
+விளைவுகள்: நிதி ஒழுங்கு (financial propriety) விதிகளைப் பின்பற்ற States-க்கு Union உத்தரவிடலாம்; Union அல்லது State பணியில் உள்ள அனைவரின் அல்லது ஒரு பிரிவினரின் சம்பளம், படிகளைக் குறைக்கலாம் – Supreme Court, High Court judges உட்பட; State Legislature-இன் அனைத்து Money Bills, Financial Bills-ஐ President-க்கு reserve செய்ய வைக்கலாம்.
+@@ 70
+<b>ஒருபோதும் அறிவிக்கப்படவில்லை</b> (மிக நெருங்கியது 1991 balance-of-payments நெருக்கடி; தங்கம் அடமானம்). 38th Amendment இதை non-justiciable ஆக்கியது; 44th அந்தத் தடையை நீக்கியது.
+@@ 72
+<b>Traps:</b> (1) Art 352-இல் 'internal disturbance' சொல் இப்போது இல்லை. (2) Art 358 Art 19-க்கு மட்டும், போர்/வெளிப்புறத் தாக்குதலுக்கு மட்டும்; Art 359 Arts 20, 21 தவிர அனைத்து FRs-க்கும். (3) National Emergency ஒப்புதலுக்கு special majority, நீட்டிப்புக்கு simple majority போதும்; (4) President's Rule அதிகபட்சம் 3 ஆண்டு; (5) Art 356 என்பது பிரபலமான பொருளில் 'national emergency' அல்ல; (6) judges சம்பளத்தை Art 360-இன்கீழ் மட்டுமே குறைக்க முடியும்.
+@@ 75
+5. Pressure groups, interest groups
+@@ 77
+<b>வரையறை:</b> பொதுக் கொள்கையைத் தாக்கம் செய்ய முயலும், ஆனால் அதிகாரத்தைக் கைப்பற்றவோ செலுத்தவோ முயலாத, பொது நலன்களைக் கொண்ட மக்கள் குழு. தேர்தலில் போட்டியிட்டு அரசு அமைக்கும் political party-யிலிருந்து வேறுபட்டது. இந்திய அரசியல் அறிவியலில் interest groups, lobbies, vested interest groups எனவும் அழைக்கப்படும்; pressure group என்ற கருத்து USA-இல் ("lobby") உருவானது.
+@@ 78
+<b>Gabriel Almond வகைப்பாடு</b> (Almond and Powell): (1) <b>Institutional</b> (bureaucracy, ராணுவம், சட்டமன்ற உறுப்பினர்கள் – அரசுக்குள் இருக்கும் முறையான அமைப்புகள்); (2) <b>Associational</b> (தொழிற்சங்கங்கள், வணிகச் சங்கங்கள், தொழில்முறைச் சங்கங்கள் – முறையான, ஒழுங்கமைக்கப்பட்ட, குறிப்பிட்ட நலனுக்கானவை); (3) <b>Non-associational</b> (உறவுமுறை, சாதி, இனம், பிராந்தியம், மதக் குழுக்கள் – முறைசாரா); (4) <b>Anomic</b> (தன்னிச்சையான, ஒழுங்கற்ற, பெரும்பாலும் வன்முறை: கலவரம், ஆர்ப்பாட்டம், படுகொலை). இந்திய அறிஞர்கள் Rajni Kothari, Myron Weiner, Morris-Jones சாதி, சமூகச் சங்கங்களை இந்தியச் சூழலின் "politics of interest" எனக் கூறினர்; Morris-Jones மூன்று "idioms" பட்டியலிட்டார்: modern (மேற்கத்திய), traditional (சாதி, சமூகம்), saintly (காந்தியம்). <i>நினைவு:</i> I-A-N-A (Institutional, Associational, Non-associational, Anomic).
+@@ 79
+<b>இந்தியாவில் வகைகளும் உதாரணங்களும்:</b>
+@@ 81
+Table தலைப்புகள்: வகை | உதாரணங்கள்.
+@@ 82
+<b>வணிகம் (Business):</b> FICCI (1927), CII (தோற்றம் 1895; பெயர் மாற்றம்), ASSOCHAM (1920), NASSCOM, Bombay Chamber of Commerce.
+@@ 83
+<b>தொழிற்சங்கங்கள் (Trade unions):</b> AITUC (1920, மிகப் பழமையானது; CPI உடன் தொடர்பு), INTUC (காங்கிரஸ்; 1947), HMS (socialist; 1948), BMS (RSS தொடர்பு; 1955; சரிபார்க்கப்பட்ட உறுப்பினர் எண்ணிக்கையில் மிகப் பெரியது எனப்படுகிறது; verify), CITU (1970, CPI(M)).
+@@ 84
+<b>தொழில்முறை (Professional):</b> Indian Medical Association, Bar Council of India, ICAI, ஆசிரியர் சங்கங்கள், அதிகாரிகள் சங்கங்கள் (IAS Association).
+@@ 85
+<b>விவசாயம் (Agrarian):</b> All India Kisan Sabha (1936), Bharatiya Kisan Union (Mahendra Singh Tikait), Shetkari Sanghatana (Sharad Joshi), தமிழக விவசாயிகள் சங்கம் (Narayanasamy Naidu இயக்கம், 1960-80கள்), Samyukt Kisan Morcha (2020-21).
+@@ 86
+<b>மாணவர் (Student):</b> ABVP (1949), NSUI, AISF, SFI; அஸ்ஸாம் போராட்டம் (AASU).
+@@ 87
+<b>சாதி/சமூகம் (Caste / community):</b> Nair Service Society; SNDP Yogam; Jat Mahasabha; Vanniyar Sangam (PMK-இன் தோற்றம்); Nadar Mahajana Sangam; Thevar குழுக்கள்; Arunthathiyar குழுக்கள்; Dalit Panthers; Khalsa.
+@@ 88
+<b>கொள்கை/சமூகச் சீர்திருத்தம்:</b> சுயமரியாதை இயக்கம் (Self-Respect Movement; Periyar, 1925), Justice Party (1916; South Indian Liberal Federation), Brahmo Samaj; காந்தியக் குழுக்கள்.
+@@ 89
+<b>Anomic / இயக்கங்கள்:</b> Naxalbari, Telangana; Naga இயக்கம்; Jat போராட்டம்; Gujjar போராட்டம்.
+@@ 90
+<b>NGO / பிரச்சினை சார்ந்தவை:</b> Narmada Bachao Andolan (Medha Patkar), Chipko (Sunderlal Bahuguna, Chandi Prasad Bhatt), MKSS, ADR, Common Cause, Greenpeace.
+@@ 92
+<b>வழிமுறைகள்:</b> lobbying (இந்தியாவில் இதற்குச் சட்டமில்லை; இடைத்தரகர்கள், ஆலோசனை நிறுவனங்கள்; 2010 Radia tapes lobbying-ஐ வெளிப்படுத்தின), சட்டமன்ற உறுப்பினர்கள், அதிகாரிகளிடம் மனு, ஆலோசனைக் குழுக்களில் உறுப்பினர் (Planning Commission, National Advisory Council), ஊடகப் பிரச்சாரம், வழக்கு (PIL), போராட்டம், வேலைநிறுத்தம் (bandh), <i>satyagraha</i>, புறக்கணிப்பு, referendum போன்ற மனுக்கள், கட்சிகளுக்கு நிதி; consultative committees; "Gherao".
+@@ 93
+<b>பங்கு:</b> நலன்களை வெளிப்படுத்தல், கொள்கைக்குத் தகவல், அரசுக்குக் கட்டுப்பாடு, குரலற்றோருக்குப் பிரதிநிதித்துவம், அரசியல் கல்வி; இந்தியாவில் கீழ்த்தட்டு மக்களைத் திரட்டவும் உதவின (திராவிட இயக்கம்). <b>கவலைகள்:</b> சக்திவாய்ந்த நிறுவன lobbies-இன் ஆதிக்கம்; சாதி/மத அடிப்படையில் துண்டாடல்; வன்முறை, இடையூறு (hartal; rail roko); கட்சி இணைப்பால் சுயாட்சி குறைவு (தொழிற்சங்கங்கள் கட்சியின் முன்னணி அமைப்புகளாக); உள் ஜனநாயகம் இல்லாமை; வெளிப்படைத்தன்மை இன்மை; "ஒழுங்கமைந்த சிறுபான்மையின் கொடுங்கோன்மை"; மானியம், வரிச்சலுகையில் தெரியும் policy capture. Parliament-உம் நீதிமன்றங்களும் bandh-ஐக் கட்டுப்படுத்தின (<i>Communist Party of India (M) v Bharat Kumar (1997)</i>: "bandh" அறிவிப்பது அரசியலமைப்புக்கு முரணானது என்ற Kerala High Court தீர்ப்பை Supreme Court உறுதிசெய்தது; hartal அனுமதிக்கப்படும்).
+@@ 94
+<b>போராட்ட உரிமை:</b> Art 19(1)(a), (b) (ஆயுதமின்றி அமைதியாகக் கூடுதல்), (c) (சங்கம் அமைத்தல்); நியாயமான கட்டுப்பாடுகளுக்கு உட்பட்டது (பொது ஒழுங்கு, Sec 144 CrPC/163 BNSS). <i>Ramlila Maidan Incident, in Re (2012)</i> (கூடுவதும் அமைதிப் போராட்டமும் அடிப்படை உரிமை; ஆனால் இரவில் போலீஸ் நடவடிக்கை நியாயமற்றது); <i>Mazdoor Kisan Shakti Sangathan v Union of India (2018)</i> (Jantar Mantar: Delhi-யில் போராட்டங்கள் ஒழுங்குபடுத்தப்படும், தடை அல்ல); <i>Amit Sahni v Commissioner of Police (2020)</i> (Shaheen Bagh: பொதுப் பாதைகளைக் காலவரையின்றி ஆக்கிரமிக்க முடியாது); <i>Anita Thakur v Government of J&K (2016)</i> (அமைதிப் போராட்ட உரிமை; பலப்பிரயோகம்); bandh குறித்து <i>Kerala (Bharat Kumar 1997)</i>. 2020-இன் மூன்று வேளாண் சட்டங்கள் ஓராண்டு விவசாயிகள் போராட்டத்துக்குப்பின் 2021 நவம்பரில் திரும்பப் பெறப்பட்டன – சமீபத்திய மிகப் பெரிய pressure group வெற்றிகளில் ஒன்று.
+@@ 95
+<b>Pressure group vs political party:</b> கட்சிகள் நலன்களைத் திரட்டி அதிகாரம் நாடுகின்றன, வாக்காளருக்குப் பொறுப்புடையவை, பரந்த திட்டங்கள் கொண்டவை; pressure groups குறுகிய, குறிப்பிட்ட நலன்களை வெளிப்படுத்துகின்றன, தேர்தல் போட்டிக்கு வெளியே, பொறுப்புக்கூறல் குறைவு. இரண்டும் தொடர்புடையவை: கட்சிகள் குழுக்களின் முன்னணி அமைப்புகளுக்கு அடைக்கலம் தருகின்றன.
+@@ 96
+<b>Civil society, NGOs:</b> FCRA 2010 (2020-இல் திருத்தம்: sub-granting கட்டுப்பாடு, Delhi-யில் SBI கணக்கு கட்டாயம், நிர்வாகச் செலவு 20% வரம்பு); பல NGO உரிமங்கள் ரத்து (எண்ணிக்கை verify); NGO பதிவு: Societies Registration Act 1860, Indian Trusts Act 1882, Companies Act 2013 Section 8; <i>Darpan</i> portal. சங்கம் அமைக்கும் உரிமையில் NGO அமைக்கும் உரிமையும் அடங்கும்.
+@@ 98
+தமிழ்நாடு: குழுக்களும் இயக்கங்களும்
+@@ 100
+<b>திராவிட இயக்கம்:</b> Justice Party (1916, T.M. Nair, P. Theagaraya Chetty) → சுயமரியாதை இயக்கம் (E.V. Ramasamy "Periyar", 1925) → Dravidar Kazhagam (1944) → DMK (1949, C.N. Annadurai) → AIADMK (1972, MGR). சாதிப் படிநிலை, பிராமணிய ஆதிக்கத்துக்கு எதிரான சமூகச் சீர்திருத்த pressure group-ஆகத் தொடங்கி, 1967 முதல் மாநிலத்தின் ஆளும் அரசியலாக மாறியது. pressure group, கட்சியாக மாறியதற்கான பாடநூல் எடுத்துக்காட்டு.
+@@ 101
+<b>இந்தி திணிப்பு எதிர்ப்பு:</b> C. Rajagopalachari அரசு பள்ளிகளில் இந்தியைக் கட்டாயமாக்கியதற்கு எதிரான போராட்டம் (1937-40; Natarajan, Thalamuthu உயிரிழப்பு; Periyar தலைமை); <b>1965</b>-இல் மீண்டும் (26 January 1965 இந்தி மட்டுமே அலுவல் மொழியாகும் நாள்; தீக்குளிப்புகள், வன்முறை மோதல்கள், Madras இந்தி எதிர்ப்புப் போராட்டம்; ஆங்கிலம் குறித்து Lal Bahadur Shastri உறுதி). Official Languages (Amendment) Act 1967: இந்தி பேசாத எந்த மாநிலம் விரும்பினாலும் ஆங்கிலம் இணை மொழியாகத் தொடரும். 1968-இல் Tamil Nadu <b>இருமொழிக் கொள்கையை</b> (தமிழ், ஆங்கிலம்) ஏற்றது (Anna முதலமைச்சராக Madras Legislative Assembly தீர்மானம்). National Education Policy 2020-இன் மும்மொழிக் கொள்கை, 2025-இல் Samagra Shiksha நிதி, PM SHRI பள்ளிகள் சர்ச்சைகளில் மோதல் தொடர்கிறது (latest verify).
+@@ 102
+<b>ஜல்லிக்கட்டுப் போராட்டம்</b> (2017 ஜனவரி, Marina Beach): இளைஞர் தலைமை, அரசியல் சார்பற்ற, சமூக ஊடகம் இயக்கிய போராட்டம்; Supreme Court 2014-இல் (<i>Animal Welfare Board of India v A. Nagaraja</i>) ஜல்லிக்கட்டைத் தடை செய்தது; அதை அனுமதிக்க State Prevention of Cruelty to Animals (Tamil Nadu Amendment) Act 2017-ஐ இயற்றியது (President ஒப்புதல்); <i>Animal Welfare Board of India v Union of India (May 2023)</i>-இல் Constitution Bench திருத்தச் சட்டத்தை உறுதிசெய்தது (இது தமிழ்க் கலாச்சாரத்தின் பகுதி என்ற சட்டமன்றக் கண்டுபிடிப்பு ஏற்கப்பட்டது).
+@@ 103
+<b>Sterlite (Thoothukudi):</b> Sterlite-எதிர்ப்புப் போராட்டம் 22 May 2018 அன்று போலீஸ் துப்பாக்கிச் சூட்டில் 13 பேர் உயிரிழப்புடன் முடிந்தது; Vedanta செப்புத் தொழிற்சாலையை மூட State உத்தரவிட்டது; Madras High Court 2020 ஆகஸ்டில் மூடலை உறுதிசெய்தது; Supreme Court 2024 பிப்ரவரியில் Vedanta மேல்முறையீடுகளைத் தள்ளுபடி செய்தது (verify). Justice Aruna Jagadeesan Commission (விசாரணை) அறிக்கை 2022-இல் சமர்ப்பிக்கப்பட்டது.
+@@ 104
+<b>Kudankulam அணுமின் திட்டம்</b> (2011-12: அணுசக்திக்கு எதிரான மக்கள் இயக்கம், S.P. Udayakumar; Supreme Court 2013-இல் பாதுகாப்பு ஏற்பாடுகளுடன் செயல்பட அனுமதித்தது), <b>Neutrino Observatory (Theni)</b>, <b>Salem-Chennai எட்டு வழிச்சாலை</b> (2018-19), <b>Neduvasal hydrocarbon</b> (2017-19), <b>Cauvery நீர்ப் பிரச்சினை</b> (விவசாயிகள் சங்கங்கள்), <b>Mullaiperiyar</b> (Theni-Madurai விவசாயிகள்) ஆகியவை பிரச்சினை சார்ந்த இயக்கங்கள்.
+@@ 105
+<b>தொழிலாளர்:</b> Madras Labour Union (B.P. Wadia, 1918, இந்தியாவின் முதல் தொழிற்சங்கம்); 1920-இல் AITUC உருவாக Madras Labour Union-இன் பங்களிப்பு (முதல் தலைவர் Lala Lajpat Rai); Simpson and Co.; போக்குவரத்துத் தொழிலாளர் சங்கங்கள்.

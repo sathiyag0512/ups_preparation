@@ -1,0 +1,48 @@
+97 பகுதி B – Prelims பகுதி
+98 அதிக மதிப்பெண் தரும் உண்மைகள்
+99 Parliament = President + LS + RS (Art. 79). LS: 543 (அதிகபட்சம் 550); RS: 245 (அதிகபட்சம் 250); 12 nominated; RS நிரந்தரம்; இரண்டாண்டுக்கு ஒருமுறை one-third ஓய்வு.
+100 Session இடைவெளி: 6 மாதத்துக்கு மேல் கூடாது (Art. 85). Quorum: 1/10 (Art. 100). Money Bill: Art. 110; RS 14 நாள்; Speaker சான்றளிப்பார். Joint sitting: Art. 108; Speaker தலைமை; 3 முறை; Money Bill, Constitution Amendment Bill-க்கு இல்லை.
+101 PAC தலைவர் எதிர்க்கட்சி; Estimates Committee: LS மட்டும்; COPU: 22 உறுப்பினர்; DRSC: 1993; JPC: ad hoc.
+102 சிறப்புரிமைகள்: Art. 105 (Parliament), 194 (மாநிலங்கள்); uncodified; <i>Sita Soren</i> (2024), <i>Narasimha Rao</i> (1998)-ஐ overrule செய்தது.
+103 Art. 249: RS தீர்மானம் (present and voting-இல் two-thirds) – State List விஷயத்தில் ஓராண்டுக்கு Parliament சட்டம் இயற்ற அனுமதி.
+104 No-confidence motion: LS மட்டும்; 50 உறுப்பினர்; விதி 198. Adjournment motion: LS மட்டும்; 50 உறுப்பினர்.
+105 Tenth Schedule: 52nd Amendment (1985); 91st (2003) பிளவுப் பாதுகாப்பை நீக்கியது; two-thirds merger. தகுதியிழப்பு: Presiding Officer; மற்றவைக்கு Art. 103: ECI ஆலோசனைப்படி President.
+106 Speaker: Art. 93; நீக்கத் தீர்மானம்: அனைத்து உறுப்பினர்களின் majority; 14 நாள் notice. 2019–24 காலத்தில் Deputy Speaker நியமிக்கப்படவில்லை (தற்போதையதைச் சரிபார்க்கவும்).
+107 Question Hour: முதல் மணி நேரம்; Zero Hour: இந்திய புதுமை (1962).
+108 Trap கூற்றுகள்
+109 "Rajya Sabha, Money Bill-ஐ நிராகரிக்கலாம்." <b>தவறு</b>; 14 நாளுக்குள் பரிந்துரை மட்டுமே.
+110 "Speaker, Rajya Sabha-வுக்குத் தலைமை தாங்குவார்." <b>தவறு</b>; Chairman (VP).
+111 "Nominated உறுப்பினர்கள் Presidential தேர்தலில் வாக்களிக்கலாம்." <b>தவறு</b>.
+112 "President, Money Bill-ஐ மறுபரிசீலனைக்குத் திருப்பி அனுப்பலாம்." <b>தவறு</b>.
+113 "Estimates Committee-இல் Rajya Sabha உறுப்பினர்கள் உண்டு." <b>தவறு</b>; LS மட்டும்.
+114 "Adjournment motion-ஐ Rajya Sabha-வில் கொண்டுவரலாம்." <b>தவறு</b>.
+115 "LS கலைக்கப்படும்போது RS-இல் pending உள்ள எல்லா Bill-களும் lapse ஆகும்." <b>தவறு</b>; அவை lapse ஆகாது.
+116 "Joint sitting, Constitutional Amendment-ஐ நிறைவேற்றலாம்." <b>தவறு.</b>
+117 "வாக்கு தொடர்பான லஞ்சத்துக்கு MP-க்களுக்கு criminal வழக்கிலிருந்து விலக்கு உண்டு." <b>தவறு</b> – <i>Sita Soren</i> (2024)-க்குப் பின்.
+118 பல்தேர்வு வினாக்கள் (MCQ)
+119 Parliament-இன் பகுதி அல்லாதது எது?<br>(a) President (b) Lok Sabha (c) Rajya Sabha (d) Speaker<br><b>விடை:</b> (d). Art. 79. நினைவு: Parliament = President + 2 அவை; Speaker தலைவர் மட்டுமே, தனிப் பகுதி அல்ல.
+120 Rajya Sabha-வின் அதிகபட்ச உறுப்பினர் எண்ணிக்கை:<br>(a) 238 (b) 245 (c) 250 (d) 252<br><b>விடை:</b> (c). 238 elected + 12 nominated; தற்போது 245.
+121 Rajya Sabha உறுப்பினர்களைத் தேர்ந்தெடுப்பவர்:<br>(a) மக்கள் நேரடியாக (b) மாநில Legislative Assembly-களின் elected உறுப்பினர்கள், STV முறையில் (c) மாநில legislature-களின் எல்லா உறுப்பினர்களும் (d) Lok Sabha உறுப்பினர்கள்<br><b>விடை:</b> (b). MLC-க்கள் வாக்களிக்க மாட்டார்கள்.
+122 Rajya Sabha நிரந்தர அவை ஆவதற்குக் காரணம்:<br>(a) இதைக் கலைக்க முடியாது (b) உறுப்பினர்களுக்கு வாழ்நாள் பதவி (c) President எல்லா உறுப்பினர்களையும் நியமிக்கிறார் (d) ஆண்டு முழுவதும் கூடுகிறது<br><b>விடை:</b> (a). ஒவ்வொரு 2 ஆண்டுக்கும் one-third ஓய்வு பெறுவர்.
+123 Lok Sabha-வின் பதவிக்காலத்தை 5 ஆண்டுக்கு மேல் நீட்டிக்க முடியும்:<br>(a) President மூலம் (b) National Emergency-இல் Parliament சட்டம் மூலம், ஓராண்டு வீதம் (c) Speaker மூலம் (d) ஒருபோதும் முடியாது<br><b>விடை:</b> (b). Art. 83(2) proviso.
+124 ஒரு Bill, Money Bill ஆ என்பதை முடிவு செய்பவர்:<br>(a) President (b) Speaker (c) Finance Minister (d) Supreme Court மட்டும்<br><b>விடை:</b> (b). Art. 110(3); இம்முடிவு வரையறுக்கப்பட்ட judicial review-க்கு உட்பட்டது (<i>Aadhaar</i> மாறுபட்ட தீர்ப்பு; Rojer Mathew reference).
+125 Rajya Sabha, Money Bill-ஐ Lok Sabha-வுக்குத் திருப்பி அனுப்ப வேண்டிய காலம்:<br>(a) 7 நாள் (b) 14 நாள் (c) 30 நாள் (d) 6 மாதம்<br><b>விடை:</b> (b). Art. 109.
+126 இரு அவைகளின் joint sitting கூட்டப்பட்டது:<br>1. Dowry Prohibition Bill 2. Banking Service Commission (Repeal) Bill 3. POTA Bill 4. GST Bill<br>(a) 1, 2, 3 (b) 1, 2, 4 (c) 3 மற்றும் 4 (d) 1 மற்றும் 3<br><b>விடை:</b> (a). 1961, 1978, 2002. GST Bill joint sitting-க்குப் போகவில்லை.
+127 Public Accounts Committee-இன் அமைப்பு:<br>(a) 15 LS + 7 RS (b) 20 LS + 10 RS (c) 30 LS (d) 15 LS + 15 RS<br><b>விடை:</b> (a). 22 உறுப்பினர்; மரபுப்படி தலைவர் எதிர்க்கட்சி.
+128 Estimates Committee-இல் உள்ளவர்கள்:<br>(a) LS-இலிருந்து 30 உறுப்பினர் (b) RS-இலிருந்து 30 (c) 22 உறுப்பினர் (d) 15 LS + 15 RS<br><b>விடை:</b> (a).
+129 Departmentally Related Standing Committees நிறுவப்பட்ட ஆண்டு:<br>(a) 1950 (b) 1964 (c) 1993 (d) 2004<br><b>விடை:</b> (c). 1993-இல் 17; 2004-இல் 24 ஆக விரிவாக்கம்.
+130 தேவையை Re 1 ஆகக் குறைக்கக் கோரும் cut motion:<br>(a) Token cut (b) Economy cut (c) Policy cut (d) Disapproval of policy cut<br><b>விடை:</b> (c). முறையான பெயர் Disapproval of policy cut.
+131 Zero Hour என்பது:<br>(a) Rules of Procedure-இல் குறிப்பிடப்பட்டுள்ளது (b) Question Hour-க்குப் பின் வரும் முறைசாரா கருவி (c) sitting-இன் முதல் மணி நேரம் (d) UK நடைமுறை<br><b>விடை:</b> (b). 1962-இல் தொடங்கியது; இந்தியாவின் புதுமை.
+132 No-confidence motion கொண்டுவரக்கூடிய இடம்:<br>(a) Rajya Sabha மட்டும் (b) Lok Sabha மட்டும் (c) இரண்டிலும் (d) Joint sitting<br><b>விடை:</b> (b). 50 உறுப்பினர் ஆதரவு தேவை.
+133 Rajya Sabha தீர்மானம் மூலம் மாநில விஷயத்தில் சட்டமியற்ற Parliament-க்கு அதிகாரம் தரும் Article:<br>(a) 249 (b) 250 (c) 252 (d) 253<br><b>விடை:</b> (a). 250 = Emergency; 252 = மாநில சம்மதம்; 253 = ஒப்பந்தங்கள்.
+134 Tenth Schedule-ஐச் சேர்த்த திருத்தம்:<br>(a) 42nd (b) 44th (c) 52nd (d) 91st Amendment<br><b>விடை:</b> (c).
+135 Tenth Schedule-இன் கீழ் தகுதியிழப்புக் காரணம் <b>அல்லாதது</b>:<br>(a) தானாக கட்சி உறுப்பினர் பதவியை விடுதல் (b) அனுமதியின்றி whip-க்கு எதிராக வாக்களித்தல் (c) independent தேர்தலுக்குப் பின் கட்சியில் சேருதல் (d) கட்சி ஒரு உறுப்பினரை நீக்குதல்<br><b>விடை:</b> (d). நீக்கப்பட்டவர் அவையில் unattached உறுப்பினராகத் தொடர்வார் (<i>G. Viswanathan</i>: Tenth Schedule-க்கு அவர் இன்னும் அக்கட்சியைச் சேர்ந்தவரே).
+136 லஞ்சம் மற்றும் parliamentary immunity தொடர்பான P. V. Narasimha Rao தீர்ப்பை overrule செய்த வழக்கு:<br>(a) Raja Ram Pal (b) Sita Soren (c) Kihoto Hollohan (d) Keshav Singh<br><b>விடை:</b> (b). 7-judge bench, March 2024.
+137 Tenth Schedule-இன் கீழ் Speaker-இன் தகுதியிழப்பு முடிவு:<br>(a) இறுதியானது, மறுபரிசீலனைக்கு உட்படாதது (b) Judicial review-க்கு உட்பட்டது (c) President மறுஆய்வு செய்வார் (d) Rajya Sabha மறுஆய்வு செய்யும்<br><b>விடை:</b> (b). <i>Kihoto Hollohan</i>.
+138 Deputy Speaker ஆகக்கூடியவர்:<br>(a) Speaker நியமிக்கும் எவரும் (b) Lok Sabha தேர்ந்தெடுத்த உறுப்பினர் (c) அமைச்சர் (d) கட்டாயம் Leader of Opposition<br><b>விடை:</b> (b). Art. 93; எதிர்க்கட்சிக்கு வழங்குவது மரபு மட்டுமே.
+139 முதல் பெண் Lok Sabha Speaker:<br>(a) Sumitra Mahajan (b) Meira Kumar (c) Najma Heptulla (d) Margaret Alva<br><b>விடை:</b> (b). 15th Lok Sabha (2009–14); Sumitra Mahajan இரண்டாவது.
+140 Parliament-இன் சிறப்புரிமைகள் வழங்கப்பட்டுள்ள Article:<br>(a) Art. 105 (b) Art. 194 (c) Art. 121 (d) Art. 122<br><b>விடை:</b> (a). 194 = மாநிலங்கள்; 121 = judge நடத்தை விவாதத் தடை; 122 = நடவடிக்கைகளை நீதிமன்றம் கேள்வி கேட்க முடியாது.
+141 Joint sitting-க்குத் தலைமை தாங்கும் கடமை உடையவர்:<br>(a) RS Chairman (b) Speaker (c) President (d) Prime Minister<br><b>விடை:</b> (b). Art. 118(4).
+142 Adjournment motion-இன் நோக்கம்:<br>(a) அவையை ஒத்திவைப்பது (b) சமீபத்திய அவசர பொது முக்கியத்துவ விஷயத்தில் கவனம் ஈர்ப்பது (c) judges-ஐக் கண்டிப்பது (d) Bill அறிமுகம்<br><b>விடை:</b> (b). இதில் கண்டனத் தன்மை உண்டு; ஏற்கப்பட்டால் வழக்கமான அலுவல்களை ஒதுக்கிவிடும்.
+143 Lok Sabha-வில் Leader of the Opposition அங்கீகாரம் பெற கட்சிக்குக் குறைந்தது:<br>(a) 5% (b) 10% (c) 15% (d) 25% இடங்கள்<br><b>விடை:</b> (b). மரபு/Speaker உத்தரவு (Mavalankar); 1977 Act அந்தஸ்து வழங்குகிறது.
+144 எதிர்க்கட்சி MP தலைமை தாங்கும் குழு:<br>(a) Estimates (b) PAC (c) COPU (d) Committee on Petitions<br><b>விடை:</b> (b). 1967 முதல் மரபு.

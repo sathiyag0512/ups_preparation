@@ -1,0 +1,16 @@
+6. President, Vice-President, Prime Minister, Council of Ministers
+@@
+<b>பாடத்திட்டம் (Syllabus):</b><br>
+<b>Prelims:</b> Union Executive (Arts. 52–78); தகுதிகள், தேர்தல் (electoral college, வாக்கு மதிப்பு), பதவிக்காலம், impeachment, அதிகாரங்கள் (executive, legislative, financial, judicial, diplomatic, military, emergency), ordinance (Art. 123), veto அதிகாரங்கள்; Vice-President; Prime Minister; Council of Ministers; collective மற்றும் individual responsibility; Cabinet committees; Attorney General; வழக்குகள் (Shamsher Singh, Ram Jawaya Kapur, D. C. Wadhwa, Kehar Singh).<br>
+<b>Mains GS2:</b> Executive-இன் அமைப்பும் செயல்பாடும்; அதிகாரப் பிரிவினை; President, PM பங்கு; கூட்டணி அரசு, hung Parliament; ordinance வழி; மன்னிப்பு அதிகாரம்; collective responsibility; PMO அதிகாரம்; US, UK மாதிரிகளுடன் ஒப்பீடு.<br>
+<b>தமிழ்நாட்டு கோணம்:</b> Dr S. Radhakrishnan (திருத்தணி) – முதல் VP (1952–62), இரண்டாவது President; R. Venkataraman (ராஜாமடம்) – VP (1984–87), 8வது President (1987–92); A. P. J. Abdul Kalam (ராமேஸ்வரம்) – 11வது President (2002–07); C. P. Radhakrishnan – செப்டம்பர் 2025-இல் VP ஆகத் தேர்வு (verify latest); K. Kamaraj-இன் "Kamaraj Plan" (1963), Shastri, Indira Gandhi-ஐ PM ஆக்கியதில் அவர் பங்கு; Perarivalan விடுதலை (2022) – Governor, President மன்னிப்பு அதிகாரம்; TN-இல் Governor – மாநில அமைச்சரவை aid and advice மோதல்கள்.
+@@
+பகுதி A – விரிவான குறிப்புகள்
+@@
+1. Union Executive: கட்டமைப்பு
+@@
+Part V, Chapter I: President (Arts. 52–62), Vice-President (63–71), Council of Ministers (74–75), Attorney General (76), அரசு அலுவல் நடத்தை (77–78). Art. 52: "இந்தியாவுக்கு ஒரு President இருப்பார்". Art. 53: executive power President-இடம்; நேரடியாகவோ கீழ்நிலை அதிகாரிகள் மூலமோ பயன்படுத்தப்படும். Art. 53(2): Defence Forces-இன் உச்சத் தளபதி (supreme command), சட்டத்தால் ஒழுங்குபடுத்தப்படும்.
+@@
+இந்தியா <b>Westminster (parliamentary) model</b>-ஐப் பின்பற்றுகிறது: President பெயரளவு (titular) தலைவர்; உண்மையான executive என்பது PM தலைமையிலான Council of Ministers. Art. 74(1) (42nd Amendment; 44th Amendment proviso சேர்த்தது): PM தலைமையில் Council of Ministers President-க்கு aid and advice தரும்; President அந்த advice-படி <b>செயல்பட வேண்டும் (shall)</b>; ஒருமுறை மறுபரிசீலனை கேட்கலாம், ஆனால் மறுபரிசீலனைக்குப் பின் வந்த advice-ஐ ஏற்றே ஆக வேண்டும். Art. 74(2): என்ன advice தரப்பட்டது என்பதை நீதிமன்றம் விசாரிக்க முடியாது. நினைவு: ராணி கையெழுத்திடுவார், முடிவு அமைச்சர்களுடையது.
+@@
+<b>வழக்குகள்:</b> <i>Ram Jawaya Kapur v. State of Punjab</i> (1955): Constitution parliamentary முறையை ஏற்கிறது; President constitutional head. <i>U. N. R. Rao v. Indira Gandhi</i> (1971): Lok Sabha கலைந்தாலும் புதிய அவை கூடும்வரை Council தொடரும். <i>Shamsher Singh v. State of Punjab</i> (1974): 7-judge bench; President, Governor இருவரும் constitutional head-கள்; Constitution வெளிப்படையாக discretion தரும் இடங்களைத் தவிர மற்ற இடங்களில் அமைச்சர்களின் advice-படியே செயல்படுவர். மேலும் "President" என்றால் Council of Ministers உதவியுடன் உள்ள President என்றும் தீர்ப்பளித்தது. (Exam trap: bench 7 judges.)

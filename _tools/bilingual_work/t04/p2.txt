@@ -1,0 +1,32 @@
+29:: 5. உறவு: மோதலும் இணக்கமும் (வழக்குகள்)
+30:: வழக்கு | தீர்ப்பு – இரு தலைப்புகள்.
+31:: <b><i>State of Madras v. Champakam Dorairajan</i> (1951):</b> DPSP, FR-க்கு உட்பட்டு அதற்கு இணங்கியே இருக்க வேண்டும். Madras Communal G.O. Art 29(2)-ஐ மீறியதால் செல்லாது. இதைச் சரிசெய்ய Parliament Art 15-ஐத் திருத்தியது (First Amendment).
+32:: <b><i>In re Kerala Education Bill</i> (1958):</b> இணக்கத்துக்கு முயற்சி; FR-ஐ மீறாத அளவுக்கு DPSP-களை முடிந்தவரை செயல்படுத்த வேண்டும்.
+33:: <b><i>Golaknath</i> (1967):</b> FR-களுக்கு மேலான (transcendental) இடம்; DPSP அவற்றை மீற முடியாது.
+34:: <b>25th Amendment 1971; Art 31C:</b> Art 39(b) அல்லது (c)-ஐ நிறைவேற்றும் சட்டங்களை Arts 14, 19, 31 மீறுவதாகக் கூறி சவால் செய்ய முடியாது.
+35:: <b><i>Kesavananda Bharati</i> (1973):</b> FR, DPSP ஒன்றையொன்று நிரப்புபவை; Art 31C பகுதியளவு செல்லும் (முதல் பகுதி: 39(b), 39(c) சட்டங்கள்); அறிவிப்பு மீதான judicial review நீக்கம் ரத்து.
+36:: <b>42nd Amendment 1976:</b> Art 31C-ஐ Arts 14, 19, 31-க்கு எதிராக <b>எல்லா</b> Directive Principles-க்கும் (Part IV) விரிவாக்கியது.
+37:: <b><i>Minerva Mills v. UoI</i> (1980):</b> விரிவாக்கப்பட்ட Art 31C-ஐ ரத்து செய்தது; '<b>FR–DPSP இடையிலான இணக்கமும் சமநிலையும் basic structure-இன் அத்தியாவசிய அம்சம்</b>'; 'ஒன்றுக்கு முழு முதன்மை தருவது Constitution-இன் இணக்கத்தைக் குலைக்கும்'; DPSP, FR-ஐ மீற முடியாது; ஆனால் Kesavananda-படி 39(b), (c) சட்டங்களுக்குப் பாதுகாப்பு நீடிக்கும்.
+38:: <b><i>State of Kerala v. N.M. Thomas</i> (1976):</b> Art 16(4)-ஐ விளக்க DPSP உதவும்; Justice Krishna Iyer: Part IV, III இரண்டும் நிரப்பு விதிகள்.
+39:: <b><i>Sanjeev Coke Manufacturing v. Bharat Coking Coal</i> (1983):</b> Art 39(b) அடிப்படையில் தேசியமயமாக்கல் சட்டத்துக்கு Art 31C பாதுகாப்பு ஏற்கப்பட்டது.
+40:: <b><i>Property Owners Association v. State of Maharashtra</i> (2024 நவம்பர்; 9 நீதிபதிகள்):</b> பெரும்பான்மை (CJI Chandrachud எழுதியது; Justice Dhulia முழு மாறுபாடு, Justice Nagarathna பகுதி மாறுபாடு; verify): தனியார் சொத்துகள் அனைத்தும் Art 39(b) 'சமூகத்தின் பொருள்வளம்' ஆகாது; <i>Ranganath Reddy</i> (1977), <i>Sanjeev Coke</i> (1983)-இல் Justice Krishna Iyer-இன் பரந்த சோசலிசப் பார்வை ஏற்கப்படவில்லை; சூழலுக்கேற்ற சோதனையின் அடிப்படையில் சில வளங்களை அரசு எடுத்துக்கொள்ளலாம் (verify).
+41:: <b><i>Unni Krishnan J.P. v. State of AP</i> (1993):</b> 14 வயது வரை கல்வி உரிமை Art 21 + Art 45 (DPSP) சேர்ந்தது; 14-க்கு மேல் பொருளாதாரத் திறனுக்கு உட்பட்டது.
+42:: <b><i>Olga Tellis</i> (1985); <i>Chameli Singh</i> (1996):</b> வாழ்வாதார, வீட்டுரிமை Art 21 + Arts 39(a), 41-இலிருந்து பெறப்படுகிறது.
+43:: <b>நினைவில் கொள்ள வரிசை:</b> Champakam (FR > DPSP) → 1st Amendment → Golaknath (FR உயர்வு) → 25th Amendment/Art 31C (39(b),(c) > 14,19) → Kesavananda (பகுதியளவு) → 42nd (எல்லா DPSP > FR) → Minerva Mills (சமநிலை; 39(b),(c) மட்டும் தப்பியது) → இன்றைய அணுகுமுறை: FR, DPSP நிரப்புபவை; DPSP-கள் Art 21-இல் சேர்த்து வாசிக்கப்பட்டு அமலாகின்றன.
+44:: 6. DPSP அமலாக்கம் – தேர்ந்தெடுத்த சட்டங்களும் திட்டங்களும்
+45:: DPSP | அமலாக்கம் – இரு தலைப்புகள்.
+46:: <b>38, 39(a):</b> நிலச் சீர்திருத்தம் (ஜமீன்தாரி ஒழிப்பு; Ninth Schedule), உச்சவரம்புச் சட்டங்கள், வங்கிகள் (1969), நிலக்கரி தேசியமயமாக்கல்; MRTP Act (ரத்து) → Competition Act 2002.
+47:: <b>39(d):</b> Equal Remuneration Act 1976 → Code on Wages 2019 (சம வேலைக்குச் சம ஊதியம்).
+48:: <b>39A:</b> Legal Services Authorities Act 1987; Lok Adalats; சட்ட உதவி மையங்கள் (NALSA).
+49:: <b>41:</b> MGNREGA 2005; NSAP; PM-KISAN (பகுதியளவு); Rights of Persons with Disabilities Act 2016.
+50:: <b>42, 43:</b> Maternity Benefit Act; Minimum Wages; Factories Act 1948; Code on Social Security 2020.
+51:: <b>40:</b> 73rd Amendment (Panchayats, Part IX); PESA Act 1996 (Fifth Schedule பகுதிகள்).
+52:: <b>43, 43B:</b> Khadi and Village Industries Commission (1957); KVIC; கூட்டுறவுச் சட்டங்கள்; 97th Amendment.
+53:: <b>45, 21A:</b> RTE Act 2009; ICDS (1975); Samagra Shiksha; மதிய உணவு (PM POSHAN).
+54:: <b>46:</b> SC/ST இடஒதுக்கீடு; SC/ST (PoA) Act 1989; Forest Rights Act 2006; தேசிய SC/ST ஆணையங்கள்.
+55:: <b>47:</b> National Food Security Act 2013 (கிராமப்புற மக்களில் சுமார் 75%, நகர்ப்புறத்தில் 50%; நபருக்கு மாதம் 5 kg); National Health Mission; Ayushman Bharat PM-JAY; மாநில மது விலக்குச் சட்டங்கள் (Gujarat, Bihar, Nagaland, Mizoram (நீக்கிய பின் 2019-இல் மீண்டும் அமல்), Lakshadweep).
+56:: <b>48:</b> மாநிலப் பசுவதைத் தடைச் சட்டங்கள்; National Livestock Mission; Rashtriya Gokul Mission; கால்நடை வளர்ப்பு; (Prevention of Cruelty to Animals Act 1960).
+57:: <b>48A:</b> Water Act 1974; Wild Life (Protection) Act 1972 (2022 திருத்தம்); Forest (Conservation) Act 1980 (2023 திருத்தம்); Air Act 1981; Environment (Protection) Act 1986; Biological Diversity Act 2002; NGT Act 2010.
+58:: <b>49:</b> Ancient Monuments and Archaeological Sites and Remains Act 1958; Antiquities and Art Treasures Act 1972.
+59:: <b>50:</b> CrPC 1973 (நீதித்துறை, நிர்வாக magistrate-களைப் பிரித்தது).
+60:: <b>51:</b> Panchsheel 1954; NAM; ஐ.நா. அமைதிப் படை; Protection of Human Rights Act 1993 (தடுப்பு); ஒப்பந்தக் கடமைகள் (Art 253).

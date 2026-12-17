@@ -1,0 +1,127 @@
+[3:h] Part A &ndash; Detailed Notes
+[4:h] 1. Article 368: power and procedure
+[5:d] Part XX, Article 368 deals with "Power of Parliament to amend the Constitution and procedure therefor". The original text did not carry the word "constituent power"; the 24th Amendment (1971) inserted Art. 368(1) (power) and 368(3) (Art. 13 not to apply) and changed the marginal heading. The 42nd Amendment (1976) added clauses (4) and (5) to bar judicial review and declare Parliament's power "unlimited"; clauses (4) and (5) were struck down in Minerva Mills (1980).
+[6:d] Amendment can be initiated only in Parliament (either House) by a Bill; not in State Legislatures (except a resolution to create/abolish a Legislative Council under Art. 169, which is not an Art. 368 amendment). No prior permission of the President is needed. The Bill can be introduced by a minister or a private member.
+[7:d] Must be passed in each House by a special majority: majority of the total membership of that House and not less than two-thirds of members present and voting. No joint sitting (Art. 108) for a Constitution Amendment Bill; no deadlock mechanism.
+[8:d] President's assent is mandatory: the 24th Amendment made it compulsory for the President to give assent (Art. 368(2)); he cannot withhold or return it.
+[9:d] Where the amendment touches the federal features, it also needs ratification by legislatures of not less than one-half of the States (simple majority in each State legislature; no time limit prescribed; the Constitution does not require all ratifying states to act within a period). Ratification happens before presentation to the President.
+[10:h] 2. Three types of amendment
+[11:r] ModeRequirementExamples (provisions)
+[12:r] 1. Simple majority of Parliament (outside Art. 368)Ordinary law-making majority (majority of members present and voting, with quorum)Admission or establishment of new States (Art. 2); formation of new States and alteration of areas, boundaries or names (Arts. 3&ndash;4); abolition or creation of Legislative Councils (Art. 169); Second Schedule (emoluments of President, Governors, Speakers, Judges, CAG); quorum in Parliament; salaries and allowances of MPs; rules of procedure; privileges of Parliament; use of English; citizenship acquisition and termination (Arts. 5&ndash;11); elections to Parliament and State legislatures; delimitation; Union territories (Part VIII); Fifth and Sixth Schedules; Art. 100(3) etc.
+[13:r] 2. Special majority of ParliamentMajority of total membership plus two-thirds of members present and voting in each HouseFundamental Rights; DPSPs; all provisions not covered by modes 1 and 3 (the residuary category)
+[14:r] 3. Special majority plus ratification by half of the StatesAs (2) plus resolutions by at least half the State legislaturesElection of the President and its manner (Arts. 54, 55); extent of executive power of Union and States (Arts. 73, 162); Supreme Court and High Courts (Chapters IV of Part V, V of Part VI); Union Territories' High Courts (Art. 241); distribution of legislative powers (Part XI, Ch. I); any of the Lists in the Seventh Schedule; representation of States in Parliament; Art. 368 itself; Art. 279A (GST Council, inserted by the 101st Amendment); Art. 368 itself; Union-State legislative relations (Chapter I, Part XI)
+[15:d] Trap: Art. 368 does not require a "referendum", "joint sitting" or "consent of all States". Changing State boundaries (Art. 3) is not an Art. 368 amendment and needs only a simple majority; the State legislature is only consulted (views not binding: Babulal Parate v. State of Bombay, 1960). Berubari Union (Re, 1960): cession of Indian territory to a foreign country requires an Art. 368 amendment (9th Amendment, 1960, then 100th Amendment, 2015 for land boundary agreement with Bangladesh).
+[16:h] 3. Other comparison: methods in other constitutions
+[17:d] USA: rigid; proposal by two-thirds of both Houses or convention called on application of two-thirds of States; ratified by three-fourths of the States. Only 27 amendments.
+[18:d] UK: flexible; Parliament amends by ordinary law.
+[19:d] South Africa: procedure varies by section; core values need a 75% majority in the National Assembly plus six of nine provinces in NCOP for some provisions.
+[20:d] India: a blend of rigid and flexible, as Nehru said: "while we want this Constitution to be as solid and permanent as we can make it, there is no permanence in constitutions." Amendment power is classified as a constituent power of Parliament (not legislative power) after Shankari Prasad debates, finally settled in Kesavananda Bharati as limited.
+[21:h] 4. Evolution of the doctrine: landmark cases in sequence
+[22:r] Case (year)IssueHolding
+[23:r] Shankari Prasad v. Union of India (1951)Validity of 1st Amendment (curbs on property right, Art. 31A, 31B, Ninth Schedule)Parliament may amend Fundamental Rights under Art. 368; "law" in Art. 13(2) means ordinary law, not constitutional amendment.
+[24:r] Sajjan Singh v. State of Rajasthan (1965)17th Amendment (land reforms in Ninth Schedule)Followed Shankari Prasad (3:2). Two judges (Hidayatullah, Mudholkar) doubted whether FRs could be abridged; Mudholkar J. first floated basic-features idea.
+[25:r] I. C. Golak Nath v. State of Punjab (1967)17th Amendment again11-judge bench (6:5): Parliament cannot amend FRs; amendment is "law" under Art. 13(2); doctrine of prospective overruling applied; Art. 368 only prescribes procedure and does not confer power. Led to the 24th Amendment.
+[26:r] Kesavananda Bharati v. State of Kerala (1973)24th, 25th, 29th Amendments13-judge bench, 7:6; overruled Golak Nath; Parliament can amend any provision including FRs but cannot alter the basic structure or framework. Upheld 24th and first part of 25th; struck down the second part of Art. 31C (excluding judicial review). Longest hearing (68 days).
+[27:r] Indira Nehru Gandhi v. Raj Narain (1975)39th Amendment (Art. 329A: PM's election beyond judicial scrutiny)Struck down Art. 329A(4) as violating free and fair elections, rule of law, separation of powers (basic structure).
+[28:r] Minerva Mills v. Union of India (1980)42nd Amendment (Art. 368(4),(5), changes to Art. 31C)Struck down 368(4),(5) (limited amending power is itself a basic feature) and the extension of Art. 31C to all DPSPs; harmony between Part III and Part IV is part of basic structure.
+[29:r] Waman Rao v. Union of India (1981)Ninth ScheduleFixed 24 April 1973 (date of Kesavananda) as cut-off: laws placed before it are valid; laws placed after it are open to challenge on basic structure grounds.
+[30:r] I. R. Coelho v. State of Tamil Nadu (2007)Ninth Schedule laws after 1973; TN Reservation Act 19949-judge bench: any law placed in the Ninth Schedule after 24 April 1973 can be reviewed for violating FRs (Arts. 14, 19, 21) read with basic structure ("rights test" and "essence of rights test"). Directly concerns Tamil Nadu.
+[31:r] S. R. Bommai v. Union of India (1994)Art. 356Federalism, secularism are basic structure; Presidential Proclamation subject to judicial review; floor test the proper place to test majority.
+[32:r] L. Chandra Kumar v. Union of India (1997)Tribunals under Arts. 323A/BJudicial review by High Courts and SC (Arts. 226, 227, 32) is basic structure; tribunals are subject to HC supervision.
+[33:r] Supreme Court Advocates-on-Record Assn. v. Union of India (2015)99th Amendment, NJAC Act 20144:1; struck down both; independence of judiciary (primacy of judges in appointments) is basic structure; Collegium revived (Kurian Joseph J. wrote about reconsidering Collegium transparency).
+[34:r] Kihoto Hollohan v. Zachillhu (1992)10th ScheduleUpheld Tenth Schedule; para 7 (ouster of courts) struck down for want of ratification under Art. 368(2)(proviso); Speaker's decision is a tribunal action, reviewable.
+[35:r] Janhit Abhiyan v. Union of India (2022)103rd Amendment (EWS 10%)3:2 upheld the amendment; economic criterion, exclusion of SC/ST/OBC from EWS and breach of 50% ceiling not violation of basic structure (verify details of dissent by Bhat J. and CJI Lalit).
+[36:h] 5. The basic structure doctrine
+[37:d] Basic structure. Judge-made limit on Parliament's constituent power under Art. 368: Parliament may amend, but cannot damage or destroy the essential features or framework of the Constitution. The phrase is not in the text. Origin: German jurist Dietrich Conrad's lecture (1965, Banaras Hindu University) is often cited as influence; Mudholkar J. in Sajjan Singh first used the idea; Kesavananda (1973) crystallised it.
+[38:p] Features recognised in case law (no exhaustive list; courts add case by case):
+[39:d] Supremacy of the Constitution; rule of law; separation of powers (Kesavananda; Indira Gandhi)
+[40:d] Sovereign, democratic, republican structure; secular character; federal character (Kesavananda; Bommai)
+[41:d] Unity and integrity of the nation; welfare state / egalitarian society (Kesavananda; Indra Sawhney on equality)
+[42:d] Judicial review (Minerva; L. Chandra Kumar); independence of the judiciary (Kesavananda; SC AoR 2015)
+[43:d] Free and fair elections (Indira Gandhi v. Raj Narain; Kihoto); parliamentary system; limited power of Parliament to amend (Minerva)
+[44:d] Harmony and balance between Fundamental Rights and DPSPs (Minerva Mills); freedom and dignity of the individual; essence of FRs (Kesavananda; I. R. Coelho)
+[45:d] Powers of the Supreme Court under Art. 32, 136, 141, 142; powers of High Courts under Arts. 226/227 (L. Chandra Kumar; Kihoto)
+[46:d] Reasonableness, Art. 14 principle of non-arbitrariness (Indra Sawhney; M. Nagaraj 2006 on equality code); the "width and identity test" in Nagaraj
+[47:d] Not recognised as basic structure (examples): right to property (removed from Part III by the 44th Amendment 1978; now Art. 300A, a constitutional right); Art. 368 amendment procedure details; 50% reservation ceiling is a judicial rule, not a constitutional basic feature as per Janhit Abhiyan majority.
+[48:d] Application beyond amendments: Basic structure is a test for constitutional amendments (and for Ninth Schedule laws post 1973). For ordinary legislation, the test is legislative competence and fundamental rights. Indira Gandhi applied it to a validating law. The Supreme Court held in State of Karnataka v. Union of India (1977), seven judges, that federalism is basic but held Parliament's power to set up inquiries was valid; and in Supreme Court Bar Association v. Union of India (1998) on judicial independence.
+[49:h] 6. Ninth Schedule and Article 31-B
+[50:d] Added by the 1st Amendment (1951) with Arts. 31A and 31B to protect land reform laws from challenge under Part III. Originally 13 Acts; now about 284 entries (verify latest).
+[51:d] Art. 31B protects laws "notwithstanding any judgment"; Art. 31A protects estates acquisition etc.; Art. 31C (added by 25th Amendment) protects laws giving effect to Art. 39(b) and (c) from Art. 14 and 19 challenge.
+[52:d] Tamil Nadu: The Tamil Nadu Backward Classes, SCs and STs (Reservation of Seats in Educational Institutions and Appointments in the Services under the State) Act, 1993 &ndash; 69% reservation &ndash; was placed in the Ninth Schedule by the 76th Amendment Act, 1994 (Entry 257A) after the Act was passed to safeguard against the 50% ceiling set in Indra Sawhney v. Union of India (1992). The law is subject to review in light of I. R. Coelho (2007), which held post-1973 insertions can be examined; the challenge remains pending (verify latest).
+[53:d] Unique TN fact: the 1st Amendment itself was motivated by State of Madras v. Champakam Dorairajan (1951), where the SC struck down the communal G.O. for college admissions as violating Art. 15(1) and 29(2); the 1st Amendment added Art. 15(4). Periyar's agitation led to this.
+[54:h] 7. Important amendments (chronological)
+[55:r] Amendment (year)Key change
+[56:r] 1st (1951)Art. 15(4) (special provisions for SEBCs/SC/ST), Arts. 31A, 31B, Ninth Schedule; added grounds in Art. 19(2) (public order, friendly relations with foreign States, incitement to an offence); "reasonable" restrictions; zamindari abolition protected
+[57:r] 7th (1956)States Reorganisation: abolished Part A/B/C/D classification; created 14 States and 6 UTs; common High Court for two or more States (Art. 231); Governor for two states (Art. 153 proviso); changes to Lok Sabha representation
+[58:r] 9th (1960)Berubari cession; Indo-Pakistan agreement
+[59:r] 10th (1961)Dadra and Nagar Haveli as Union Territory
+[60:r] 12th (1962)Goa, Daman and Diu as UT
+[61:r] 13th (1962)Nagaland as State (Art. 371A)
+[62:r] 14th (1962)Puducherry as UT; Art. 239A legislature for UTs
+[63:r] 21st (1967)Sindhi added to Eighth Schedule (15th language)
+[64:r] 24th (1971)Parliament's power to amend FRs affirmed; Art. 13(4), 368(3) inserted; President must assent
+[65:r] 25th (1971)Right to property compensation replaced by "amount"; Art. 31C added
+[66:r] 26th (1971)Abolished privy purses and privileges of former rulers (Art. 363A)
+[67:r] 31st (1973)Lok Sabha seats raised from 525 to 545
+[68:r] 35th (1974)Sikkim as "associate state" (Art. 2A, Tenth Schedule)
+[69:r] 36th (1975)Sikkim made 22nd State; Art. 2A repealed
+[70:r] 38th (1975)Emergency proclamation made immune from judicial review
+[71:r] 39th (1975)Disputes about elections of President, VP, PM, Speaker removed from courts (Art. 329A); several Acts in Ninth Schedule (struck down in part by Raj Narain)
+[72:r] 42nd (1976)"Mini-Constitution": added "Socialist", "Secular", "Integrity" to the Preamble; Fundamental Duties (Part IVA, Art. 51A, on Swaran Singh Committee advice); DPSPs Arts. 39A, 43A, 48A; Art. 31C extended to all DPSPs; Art. 368(4),(5); tenure of Lok Sabha and Assemblies extended to 6 years; President bound by Cabinet advice (Art. 74); tribunals (Part XIVA); Emergency can be proclaimed in part of India; Seats freeze till 2001 based on 1971 census; Central forces deployed in states; subjects shifted from State to Concurrent List (education, forests, wild animals and birds protection, weights and measures, administration of justice)
+[73:r] 43rd (1977)Restored judicial review powers (repealed Arts. 31D, 32A, 131A etc.)
+[74:r] 44th (1978)Removed right to property from Part III (Art. 19(1)(f), Art. 31) and created Art. 300A and Art. 31A restructured; "internal disturbance" replaced by "armed rebellion" in Art. 352; written advice of Cabinet needed for Emergency (Art. 352(3)); Art. 20 and 21 non-suspendable (Art. 359); Lok Sabha and Assembly tenure back to 5 years; Art. 38(2) (reduce inequalities); quorum; Speaker can't vote in first instance; National Emergency review (one-tenth can requisition meeting); preventive detention Advisory Board period cut to 2 months (not brought into force; verify)
+[75:r] 52nd (1985)Tenth Schedule: anti-defection law
+[76:r] 56th (1987)Goa statehood (25th State), Daman and Diu UT
+[77:r] 61st (1989)Voting age reduced from 21 to 18 (Art. 326)
+[78:r] 69th (1991)Delhi: "National Capital Territory"; Legislative Assembly and Council of Ministers (Arts. 239AA, 239AB)
+[79:r] 73rd, 74th (1992)Panchayats (Part IX, Arts. 243&ndash;243O; Eleventh Schedule, 29 subjects); Municipalities (Part IXA, Arts. 243P&ndash;243ZG; Twelfth Schedule, 18 subjects); in force 24 April 1993 and 1 June 1993
+[80:r] 76th (1994)TN 69% reservation law placed in the Ninth Schedule
+[81:r] 77th (1995)Art. 16(4A): reservation in promotions for SC/ST (after Indra Sawhney)
+[82:r] 82nd (2000)Art. 335 proviso: relaxation in qualifying marks for promotion
+[83:r] 84th (2001)Delimitation freeze extended to 2026 (based on the 2001 census for readjustment within states)
+[84:r] 85th (2001)Consequential seniority in promotion for SC/ST
+[85:r] 86th (2002)Art. 21A (right to education, age 6&ndash;14); Art. 45 revised; Art. 51A(k) duty of parents
+[86:r] 87th (2003)Delimitation based on 2001 census (not 1991)
+[87:r] 88th (2003)Service tax (Art. 268A); not notified in force as such
+[88:r] 89th (2003)National Commission for Scheduled Tribes (Art. 338A) split from the SC/ST Commission
+[89:r] 91st (2003)Council of Ministers capped at 15% of the House strength (Art. 75(1A), 164(1A)), minimum 12 for States; disqualification for defectors holding office; split provision of Tenth Schedule removed
+[90:r] 92nd (2003)Bodo, Dogri, Maithili, Santhali added to the Eighth Schedule (22 languages)
+[91:r] 93rd (2005)Art. 15(5): reservation in private unaided educational institutions (except minority)
+[92:r] 95th (2009)Extended SC/ST reservation in legislatures by ten years (to 2020); Anglo-Indian nominated seats
+[93:r] 97th (2011)Cooperative societies: Art. 19(1)(c) "cooperative societies", Art. 43B, Part IXB. Union of India v. Rajendra N. Shah (2021) struck down Part IXB as it lacked ratification (3:2 majority; the Part held applicable only for multi-state cooperative societies)
+[94:r] 98th (2012)Art. 371-J: Hyderabad-Karnataka special status
+[95:r] 99th (2014)National Judicial Appointments Commission (Arts. 124A&ndash;C); struck down 2015
+[96:r] 100th (2015)Land Boundary Agreement with Bangladesh (exchange of enclaves)
+[97:r] 101st (2016)GST: Art. 246A, Art. 269A, Art. 279A (GST Council), Art. 366(12A),(26A); Art. 268A repealed
+[98:r] 102nd (2018)Constitutional status to National Commission for Backward Classes (Art. 338B, 342A)
+[99:r] 103rd (2019)10% EWS reservation: Art. 15(6), 16(6); upheld in Janhit Abhiyan (2022)
+[100:r] 104th (2019)Ended Anglo-Indian nomination to Lok Sabha and Assemblies; extended SC/ST reservation in legislatures to 2030 (ten years more)
+[101:r] 105th (2021)Restored states' power to identify SEBC lists (Arts. 342A, 366(26C)) after the Maratha reservation case (Jaishri Laxmanrao Patil v. Chief Minister of Maharashtra, 2021)
+[102:r] 106th (2023)Nari Shakti Vandan Adhiniyam: one-third reservation for women in Lok Sabha, State Assemblies and Delhi Assembly (Arts. 330A, 332A, 239AA(2)(b)); to take effect after the first census and delimitation after the Act commenced (verify latest on census/delimitation timeline); 15 years' duration; includes SC/ST seats
+[103:d] Total number: Over 106 amendments (the 106th in 2023) have been passed since 1951; check for the 107th and later (verify latest). The longest, the 42nd; the 7th the other major structural one; the first amendment was passed by the provisional Parliament; the 44th was initiated by Janata Government.
+[104:h] 8. Related doctrines and Article 13
+[105:d] Art. 13: laws inconsistent with FRs are void. 13(1) pre-constitution laws; 13(2) State shall not make law abridging FRs; 13(3) "law" includes ordinance, order, bye-law, rule, regulation, notification, custom or usage; 13(4) (inserted by 24th Amendment) says nothing in Art. 13 applies to amendments under Art. 368.
+[106:d] Doctrine of Eclipse (Bhikaji Narain Dhakras v. State of MP, 1955): a pre-Constitution law inconsistent with an FR is not dead but dormant (eclipsed); revives when the inconsistency is removed. Applies to pre-Constitution laws only; for post-Constitution laws, void ab initio (Deep Chand v. State of UP, 1959).
+[107:d] Doctrine of Severability (A. K. Gopalan, 1950): only the offending part is void if separable.
+[108:d] Doctrine of Waiver: FRs cannot be waived (Basheshar Nath, 1959).
+[109:d] Doctrine of Pith and Substance: used in Union-State legislative conflict; Colourable legislation: what cannot be done directly cannot be done indirectly.
+[110:d] Doctrine of Harmonious Construction between Part III and IV (State of Madras v. Champakam Dorairajan; Minerva Mills).
+[111:d] Prospective overruling: Golak Nath. Judicial activism and restraint; Curative petition (Rupa Ashok Hurra, 2002); Doctrine of Basic Structure now extended to Preamble ("not itself amendable in its basic features": Kesavananda held the Preamble part of the Constitution, overruling Berubari on this point).
+[112:d] Amendment of the Preamble: amendable under Art. 368 subject to basic structure; only once amended (42nd, 1976).
+[113:d] Review of amendments and ratification: In Kihoto Hollohan, an amendment that required ratification but was passed without it was held invalid to that extent.
+[114:d] Constituent power vs legislative power: Art. 368 after the 24th Amendment gives "power" and "procedure" (earlier SC judgement in Golak Nath said only procedure); the Kesavananda majority treated amending power as constituent power but limited.
+[115:d] Constitution (Basic Structure) debate in 2023&ndash;24: Vice-President Jagdeep Dhankhar's criticism of Kesavananda and the NJAC verdict (2022&ndash;23) renewed the debate on parliamentary supremacy vs judicial review (verify latest developments).
+[116:h] 9. Committees and commissions on constitutional review
+[117:r] BodyYearNote
+[118:r] Swaran Singh Committee1976Recommended Fundamental Duties (accepted in 42nd Amendment) and other reforms
+[119:r] Sarkaria Commission1983Centre-State relations; 247 recommendations; inter-state council (Art. 263) set up in 1990
+[120:r] National Commission to Review the Working of the Constitution (NCRWC; Venkatachaliah Commission)2000&ndash;02Chair: Justice M. N. Venkatachaliah; recommended cap on Council of Ministers (91st Amendment), NJAC-type body, Fundamental Right to education, Article 311 reform, etc.
+[121:r] Punchhi Commission2007&ndash;10Centre-State relations; Governor's tenure/removal; Art. 355 and 356; "localised emergency"
+[122:r] Rajamannar Committee (Tamil Nadu)1969&ndash;71Appointed by M. Karunanidhi government; recommended deleting Arts. 356, 357, 365; Inter-State Council with a permanent secretariat; transfer of Residuary Powers to States; All India Services abolition (not accepted). Led to the Tamil Nadu "State Autonomy" resolution (1974). Justice Kurian Joseph committee (2024) on State autonomy was constituted by TN; verify latest.
+[123:r] Anandpur Sahib Resolution, West Bengal Memorandum 19771973, 1977Demands for state autonomy
+[124:h] 10. Criticism and issues
+[125:d] Flexibility is real: India has over 106 amendments in about 75 years (USA 27 in 230+ years; but the Indian Constitution is much longer, with details of administration, thus more amendments).
+[126:d] Amendment power is exclusively in the hands of Parliament; States have no initiating role &ndash; a federal criticism. No role for referendum or people directly.
+[127:d] Basic structure vagueness: "judicial legislation" criticism; no fixed list; subjective. Defence: it prevents majoritarian constitutional change (Emergency-era 38th, 39th, 42nd Amendments are the proof).
+[128:d] Executive dominance: ordinance-making; money-bill route; amendments with little debate (e.g., 99th and 104th passed rapidly; 106th with near consensus).
+[129:d] Anti-defection (52nd, 91st) leads to Speaker partisanship (Keisham Meghachandra Singh v. Speaker, Manipur, 2020: Speaker must decide disqualification petitions within three months; recommended independent tribunal).

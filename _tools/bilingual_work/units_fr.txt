@@ -1,0 +1,41 @@
+1	&larr; Polity and Governance index
+2	Fact-check pass (Dec 2025): State of Punjab v. Davinder Singh (7-judge bench, 1 Aug 2024, 
+3	Syllabus coverage. Prelims: Definition of State (Art 12); Art 13 and doctrines; right to e
+4	Part A &ndash; Detailed Notes
+5	1. Overview
+6	Part III is the "Magna Carta of India"; inspired by the US Bill of Rights, drafted by the 
+7	Originally seven rights; Right to Property (Art 19(1)(f) and Art 31) deleted by the 44th A
+8	Justiciable (enforceable by courts; Art 32 and 226); not absolute: subject to reasonable r
+9	Available mostly against the State; a few against private individuals: Art 15(2) (shops, w
+10	Citizens only: Arts 15, 16, 19, 29, 30. Persons: Arts 14, 20, 21, 21A, 22, 23, 24, 25&ndas
+11	Positive (state action) vs negative (restrictions on State) rights; "Fundamental Rights ar
+12	2. Art 12 &ndash; "State" and Art 13 &ndash; laws inconsistent with FR
+13	Art 12: State includes the Government and Parliament of India; Government and Legislature 
+14	Art 13: (1) pre-constitutional laws inconsistent with FR are void to the extent of inconsi
+15	Doctrines:
+16	DoctrineMeaningCase
+17	SeverabilityOnly the offending part is void if separableA.K. Gopalan (1950), R.M.D. Chamar
+18	EclipseA pre-constitutional law inconsistent with FR is not dead but "overshadowed"; reviv
+19	WaiverFundamental Rights cannot be waivedBehram Khurshid Pesikaka v. State of Bombay (1955
+20	Basic structureAmendments cannot alter the basic structureKesavananda (1973)
+21	Prospective overrulingOverruling operates for the future onlyGolaknath (1967)
+22	Pith and substance, colourable legislationFederal doctrines(see Centre-State chapters)
+23	ProportionalityRestriction must be suitable, necessary, least restrictive and balancedMode
+24	FR and Amendments: the evolution (important for chapter 5)
+25	CaseHolding
+26	Shankari Prasad v. UoI (1951)Parliament can amend FRs under Art 368; "law" in Art 13 means
+27	Sajjan Singh v. State of Rajasthan (1965)Reaffirmed (3:2)
+28	I.C. Golaknath v. State of Punjab (1967)11-judge bench (6:5): FRs are transcendental; Parl
+29	24th and 25th Amendments (1971); 29thOverturned Golaknath: Art 13(4) and Art 368 revised; 
+30	Kesavananda Bharati v. State of Kerala (1973)13 judges (7:6): Parliament can amend any par
+31	Minerva Mills v. UoI (1980)Struck down parts of the 42nd Amendment (Art 368(4), (5); Art 3
+32	Waman Rao (1981); I.R. Coelho (2007)Ninth Schedule laws after 24 April 1973 reviewable
+33	3. Right to Equality (Arts 14&ndash;18)
+34	ArticleContent and key cases
+35	14"Equality before the law" (British; negative: no special privilege, rule of law) and "eq
+36	15No discrimination on grounds only of religion, race, caste, sex, place of birth. 15(2): 
+37	16Equality of opportunity in public employment. 16(2): no discrimination on grounds of rel
+38	17Abolition of untouchability; its practice forbidden; offence punishable by law. Protecti
+39	18Abolition of titles (except military and academic distinctions). Citizens cannot accept 
+40	TN Reservation numbers: Tamil Nadu: 69% = BC 26.5% + BC Muslims 3.5% (together 30%), MBC/D
+41	4. Right to Freedom (Arts 19&ndash;22)

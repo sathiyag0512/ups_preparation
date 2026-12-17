@@ -1,0 +1,257 @@
+0 2 <p><a href="index.html">&larr; Polity and Governance index</a></p>
+1 1 <h1>14. Governance, RTI, Citizen Charters, e-Governance and Civil Services</h1>
+2 5 <div class="box"><b>Syllabus coverage.</b><br> <b>Prelims:</b> Good governance; Second ARC; RTI Act 2005; Lokpal and Lokayuktas Act 2013; CVC; Whistle Blowers Act; Citizen's Charter and Sevottam; CPGRAMS; NeGP and Digital India; Aadhaar, DBT, UMANG, DigiLocker; Mission Karmayogi; Part XIV (Arts 308-
+3 1 <h2>Part A &ndash; Detailed Notes</h2>
+4 1 <h3>1. Governance: concepts</h3>
+5 3 <li><b>Governance</b> is the process of decision-making and the process by which decisions are implemented; broader than government (it includes the State, market, civil society). World Bank (1992): the manner in which power is exercised in the management of a country's economic and social resources
+6 3 <li><b>UNESCAP's eight characteristics of good governance:</b> participatory, consensus-oriented, accountable, transparent, responsive, effective and efficient, equitable and inclusive, follows the rule of law.</li>
+7 3 <li><b>World Bank Worldwide Governance Indicators:</b> voice and accountability, political stability and absence of violence, government effectiveness, regulatory quality, rule of law, control of corruption.</li>
+8 3 <li><b>Good governance</b> in India: Second ARC lists three pillars: transparency, accountability, citizen-centricity; the maxim "Minimum Government, Maximum Governance". "Sabka Saath, Sabka Vikas" is the policy framing. 25 December (Atal Bihari Vajpayee's birth anniversary) is observed as <b>Good G
+9 3 <li><b>Governance models:</b> from the "New Public Management" (efficiency, outcome focus) to "New Public Service"; "SMART" (Simple, Moral, Accountable, Responsive, Transparent) governance of Prime Minister Modi; Gandhian trusteeship; Kautilya's Arthashastra (welfare of subjects) as an indigenous re
+10 3 <li><b>Governance deficits:</b> corruption, red tape, discretion without accountability, weak delivery at the last mile, low capacity at local level, delayed justice, poor data.</li>
+11 3 <li><b>Good Governance Index (GGI):</b> launched by the Department of Administrative Reforms and Public Grievances (DARPG) in December 2019 for States and UTs across sectors (agriculture, commerce and industry, human resource development, public health, public infrastructure, economic governance, so
+12 1 <h3>2. Administrative reforms: commissions and committees</h3>
+13 4 <tr><th>Body</th><th>Year</th><th>Key outputs</th></tr>
+14 4 <tr><td>N. Gopalaswami Ayyangar</td><td>1949</td><td>Reorganisation of the machinery of the Government of India; basis for the Ministries structure</td></tr>
+15 4 <tr><td>A.D. Gorwala; Paul Appleby</td><td>1951; 1953</td><td>Reports on Public Administration; Appleby recommended the Indian Institute of Public Administration (IIPA, founded 1954) and an Organisation and Methods Division</td></tr>
+16 4 <tr><td>Santhanam Committee</td><td>1962-64</td><td>Prevention of Corruption; led to the establishment of the <b>Central Vigilance Commission (1964)</b> and the Chief Vigilance Officers</td></tr>
+17 4 <tr><td>First ARC (Morarji Desai, later K. Hanumanthaiah)</td><td>1966-70</td><td>Recommended Lokpal (Centre) and Lokayuktas (States); personnel reforms; 20 reports; Department of Personnel set up</td></tr>
+18 4 <tr><td>Kothari Committee</td><td>1976</td><td>Civil services exam: a three-stage pattern (Prelims, Mains, Interview), adopted 1979</td></tr>
+19 4 <tr><td>Sarkaria Commission</td><td>1983-88</td><td>Centre-State relations (see chapter 10)</td></tr>
+20 4 <tr><td>Alagh Committee</td><td>2001</td><td>Reforms in civil services recruitment; Foundation Course</td></tr>
+21 4 <tr><td>Hota Committee</td><td>2004</td><td>Civil services reforms; reducing the age limit; lateral entry ideas</td></tr>
+22 4 <tr><td>Second ARC (Veerappa Moily; set up August 2005)</td><td>2005-09</td><td>15 reports (see below)</td></tr>
+23 4 <tr><td>Arvind Verma (2012), Baswan (2016)</td><td>2012-16</td><td>CSAT and exam pattern; Baswan Committee 2016 reviewed the civil services examination, and CSAT retained as qualifying</td></tr>
+24 4 <tr><td>Prakash Singh; T.S.R. Subramanian</td><td>2006; 2013</td><td>Directions on police reforms; civil services boards, fixed tenures and written instructions for civil servants</td></tr>
+25 1 <h4>Second ARC reports (list to remember)</h4>
+26 2 <p>1 Right to Information: Master Key to Good Governance; 2 Unlocking Human Capital: Entitlements and Governance (case study of NREGA); 3 Crisis Management; 4 Ethics in Governance; 5 Public Order; 6 Local Governance; 7 Capacity Building for Conflict Resolution; 8 Combating Terrorism; 9 Social Capita
+27 1 <h3>3. Right to Information (RTI) Act, 2005</h3>
+28 1 <h4>Background</h4>
+29 3 <li>Constitutional basis: right to know is part of Art 19(1)(a) (<i>State of UP v Raj Narain, 1975</i>; <i>S.P. Gupta v Union of India, 1982</i>) and Art 21. International: Art 19 of the UDHR; Sweden 1766 as the first law.</li>
+30 3 <li><b>Grassroots origin:</b> Mazdoor Kisan Shakti Sangathan (MKSS) in Rajasthan (Aruna Roy, Nikhil Dey, Shankar Singh) demanded muster rolls and bills in the 1990s: Jan Sunwais in Beawar. Consumer Education and Research Centre in Ahmedabad drafted a model; Press Council of India (1996 draft). <b>Ta
+31 3 <li>Central: Shourie Committee (1997, drafted by H.D. Shourie), <b>Freedom of Information Act 2002</b> (never operationalised); National Advisory Council under Sonia Gandhi pushed the 2005 Act. RTI Act received assent on 15 June 2005, fully in force on <b>12 October 2005</b> (except some provisions 
+32 1 <h4>Key provisions</h4>
+33 4 <tr><th>Section</th><th>Provision</th></tr>
+34 4 <tr><td>2(h)</td><td>"Public authority": bodies established under the Constitution, by law or notification; also bodies owned, controlled or <b>substantially financed</b> by the appropriate government (NGOs included if substantially financed)</td></tr>
+35 4 <tr><td>3</td><td>Right to information for <b>all citizens</b> (not for foreigners or companies as such)</td></tr>
+36 4 <tr><td>4</td><td>Proactive (suo motu) disclosure: 17 categories of information (Sec 4(1)(b)); update every year; "Section 4" compliance is a standard audit</td></tr>
+37 4 <tr><td>5, 6, 7</td><td>Public Information Officer (PIO) and Assistant PIO; request in writing/electronically with a fee (Rs 10 under the Central Rules; BPL exempt); reply within <b>30 days</b>; <b>48 hours</b> if it concerns life and liberty of a person; 35 days if submitted to APIO; deemed refusal
+38 4 <tr><td>8(1)</td><td>Exemptions: (a) sovereignty, integrity, security, strategic, scientific or economic interests, relations with foreign States; (b) forbidden by courts; (c) breach of privilege of Parliament/Legislature; (d) commercial confidence, trade secrets, IP; (e) fiduciary relationship; (f)
+39 4 <tr><td>8(2)</td><td>Public interest override: disclosure allowed if the public interest outweighs the harm to the protected interest</td></tr>
+40 4 <tr><td>8(3)</td><td>Information relating to events 20 years old must be provided (except those in 8(1)(a), (c), (i))</td></tr>
+41 4 <tr><td>8(1) proviso</td><td>Information that cannot be denied to Parliament or a State Legislature cannot be denied to a person</td></tr>
+42 4 <tr><td>9, 10, 11</td><td>Copyright; severability; third-party information procedure</td></tr>
+43 4 <tr><td>12-14</td><td>Central Information Commission (CIC): Chief Information Commissioner and up to 10 Information Commissioners; appointed by the President on the recommendation of a committee of the PM, Leader of Opposition in Lok Sabha and a Union Cabinet Minister nominated by the PM. State Info
+44 4 <tr><td>18</td><td>Complaints to the Commission; Commission has civil court powers</td></tr>
+45 4 <tr><td>19</td><td><b>First appeal</b> to an officer senior to the PIO within 30 days (disposed in 30, extendable to 45 days); <b>Second appeal</b> to the CIC/SIC within 90 days of the first appeal's decision</td></tr>
+46 4 <tr><td>20</td><td>Penalty on PIO: Rs 250 per day up to Rs 25,000; recommend disciplinary action</td></tr>
+47 4 <tr><td>22</td><td>Overrides the Official Secrets Act 1923 and any other inconsistent law</td></tr>
+48 4 <tr><td>23</td><td>Bar on jurisdiction of courts (writ jurisdiction under Arts 32, 226 survives)</td></tr>
+49 4 <tr><td>24</td><td>Exemption of intelligence and security organisations in the Second Schedule (e.g., IB, RAW, NIA; verify the current list); proviso: information on <b>corruption and human rights violations</b> is not exempt (for human rights information, approval of the Information Commission, wit
+50 4 <tr><td>25</td><td>Monitoring and annual report by the Commission</td></tr>
+51 1 <h4>The RTI (Amendment) Act, 2019 and DPDP Act 2023</h4>
+52 3 <li>2019 amendment: tenure of the CIC/ICs and their salaries, allowances and conditions will be as <b>prescribed by the Central Government</b>, rather than the 5-year term (or age 65) and status equal to the Chief Election Commissioner and Election Commissioners. Critics: executive control undermine
+53 3 <li>The <b>Digital Personal Data Protection Act, 2023</b> (Sec 44(3)) amends Sec 8(1)(j) of the RTI Act to exempt all "personal information" without the earlier public-interest proviso (and the parliament-equal test). Criticised as dilution of transparency; rules notified in 2025 (verify latest).</l
+54 3 <li><b>Limitations:</b> vacancies and pendency in Information Commissions (Anjali Bhardwaj v Union of India, 2019 and 2023 directions to fill vacancies), non-compliance with Sec 4, low penalties imposition, attacks on RTI activists (the Whistle Blowers Protection Act is unnotified in effect), misuse
+55 1 <h4>Landmark RTI cases</h4>
+56 4 <tr><th>Case</th><th>Holding</th></tr>
+57 4 <tr><td>CBSE v Aditya Bandopadhyay (2011)</td><td>Examination bodies must give evaluated answer-books; RTI must be balanced with efficient functioning and privacy; the "fiduciary" exemption does not cover them</td></tr>
+58 4 <tr><td>Girish Ramchandra Deshpande v CIC (2012)</td><td>Service records, assets, loans, performance of public servants are personal information (Sec 8(1)(j)) unless larger public interest shown</td></tr>
+59 4 <tr><td>Namit Sharma v Union of India (2012; reviewed 2013)</td><td>Initially required judicial members in Commissions; review recalled directions; Commissioners can be of any field with eminence</td></tr>
+60 4 <tr><td>CPIO, Supreme Court v Subhash Chandra Agarwal (13 Nov 2019)</td><td>Five-judge Bench: the office of the Chief Justice of India is a <b>public authority</b> under RTI; collegium decisions' reasons and asset declarations of judges can be disclosed subject to balancing of privacy and independen
+61 4 <tr><td>Union of India v ADR (2002); Anjali Bhardwaj (2018 on Sec 4 and 2019 on vacancies)</td><td>Disclosure and filling of commissions' vacancies in time</td></tr>
+62 4 <tr><td>Reserve Bank of India v Jayantilal N. Mistry (2015)</td><td>RBI must disclose inspection reports of banks; not exempt as fiduciary</td></tr>
+63 5 <div class="note"><b>Trap:</b> The RTI Act applies to the whole of India (including J&K since 2019), but not to private companies directly (only through a public authority's control, Sec 2(f)). Foreign nationals cannot invoke it. The first appeal lies to an officer senior in the <i>same</i> public a
+64 1 <h3>4. Anti-corruption architecture</h3>
+65 1 <h4>Central Vigilance Commission (CVC)</h4>
+66 3 <li>Set up in 1964 on the Santhanam Committee's recommendation as an executive body. After <i>Vineet Narain v Union of India (1997-98)</i>, the "Jain Hawala diary" case, the Supreme Court directed statutory status for the CVC, independence of the CBI, and invalidated the "Single Directive" (requirin
+67 3 <li>Composition: Central Vigilance Commissioner and up to two Vigilance Commissioners; appointed by the President on the recommendation of a committee: <b>PM, Union Home Minister, Leader of Opposition in Lok Sabha</b>. Tenure 4 years or 65 years, whichever earlier. Removal: by the President on a ref
+68 3 <li>CBI: established 1963 by a resolution of the Ministry of Home Affairs; derives its powers from the Delhi Special Police Establishment Act, 1946; the DSPE Act (Sec 6) requires State consent for investigations in a State; Sec 6A (previous approval for investigating officers of Joint Secretary leve
+69 1 <h4>Prevention of Corruption Act 1988 (amended 2018)</h4>
+70 3 <li>Covers public servants; penalties of 3-7 years for taking bribes; <b>2018 amendment</b>: giving a bribe made an offence (with defence for coerced giving reported within seven days); commercial organisations liable for failing to prevent bribery by associated persons; <b>Sec 17A</b>: prior approv
+71 3 <li>Related: Prevention of Money Laundering Act 2002 (ED); Benami Transactions (Prohibition) Amendment Act 2016; Fugitive Economic Offenders Act 2018; Black Money (Undisclosed Foreign Income and Assets) Act 2015; the UN Convention Against Corruption (India ratified 2011).</li>
+72 1 <h4>Lokpal and Lokayuktas Act, 2013</h4>
+73 3 <li>Result of the 2011 India Against Corruption movement (Anna Hazare; Jan Lokpal Bill); the Act was passed in December 2013 and came into force on 16 January 2014. The first Lokpal chair, <b>Justice Pinaki Chandra Ghose</b>, was appointed in March 2019; the current chair is Justice A.M. Khanwilkar 
+74 3 <li><b>Composition:</b> Chairperson (a former Chief Justice of India, former Supreme Court judge, or an eminent person with at least 25 years' experience in anti-corruption, vigilance, law, etc.) and up to <b>8 members</b>, of whom 50% judicial and 50% from SC, ST, OBC, minorities and women. <b>Sele
+75 3 <li><b>Jurisdiction:</b> Prime Minister (with exceptions: international relations, external and internal security, public order, atomic energy and space; inquiry in camera and only with approval of two-thirds of the full bench), Ministers, MPs, Group A to D officers, officials of bodies financed by 
+76 3 <li><b>Process:</b> Preliminary inquiry within 90 days (extendable by 90 days); investigation within 6 months (extendable); prosecution wing; special courts for trial within a year. Powers: superintendence over CBI in Lokpal-referred cases; attach properties acquired by corruption even during prosec
+77 3 <li><b>Lokayuktas:</b> Sec 63 required States to establish within one year of commencement. Odisha enacted first (1970), Maharashtra established the first Lokayukta (1971). Tamil Nadu: Tamil Nadu Lok Ayukta Act 1981 was dormant and ineffective; the Supreme Court in 2018 ordered action (Common Cause)
+78 3 <li>Critique: delay in appointing the Lokpal (five years) and the existence of few complaints in the prescribed form; no structured investigation wing; dependence on CBI; the PM exclusions; no separate whistle-blower protection operationalised; Lokpal annual report shows few prosecutions (verify).</
+79 1 <h4>Whistle Blowers Protection Act, 2014</h4>
+80 2 <p>Receives complaints on allegations of corruption, wilful misuse of power or discretion, or criminal offence by a public servant; the competent authority is the Central/State Vigilance Commission; protection against victimisation; penalty for false complaint; <b>never fully operationalised</b> as 
+81 1 <h3>5. Citizen-centric governance</h3>
+82 1 <h4>Citizen's Charter and Sevottam</h4>
+83 3 <li><b>Origin:</b> UK's Citizen's Charter by John Major (1991); in India the Conference of Chief Ministers on "An Agenda for an Effective and Responsive Administration" (24 May 1997) adopted an Action Plan: Citizen's Charters in all citizen-interface departments, led by DARPG.</li>
+84 3 <li><b>Elements:</b> vision and mission, details of business, standards and time frames, grievance redress, citizen's expectations, consultation with users. A charter is a <b>non-justiciable</b>, voluntary document; it is not a legal right.</li>
+85 3 <li><b>Sevottam</b> (service excellence) model by DARPG (2005-06; based on the ARC and the UK charter mark): three modules - citizen's charter, public grievance redress, capability for service delivery. A formal standard (IS 15700:2005 of the Bureau of Indian Standards: Quality management systems - 
+86 3 <li>2nd ARC (12th report): charters should be framed with citizens' participation, with mandatory remedies. The <b>Right of Citizens for Time Bound Delivery of Goods and Services and Redressal of their Grievances Bill 2011</b> lapsed. <b>Right to service/Public Services Guarantee Acts:</b> Madhya Pr
+87 1 <h4>Grievance redress</h4>
+88 3 <li><b>CPGRAMS</b> (Centralised Public Grievance Redress and Monitoring System): online portal since 2007 under DARPG; appellate mechanism; grievance redress assessment index; monthly reports. 2nd ARC recommended the District-level grievance authorities.</li>
+89 3 <li><b>PRAGATI</b> (Pro-Active Governance and Timely Implementation): a multi-modal platform launched by the PM in March 2015 combining Aadhaar, video conferencing and geospatial data to review projects and grievances with Chief Secretaries.</li>
+90 3 <li><b>Ombudsman concept:</b> the Lokpal, Lokayuktas, Banking Ombudsman (now the RBI Integrated Ombudsman Scheme 2021), Insurance Ombudsman; consumer fora under the Consumer Protection Act 2019 (CCPA).</li>
+91 3 <li><b>Other tools:</b> social audit (MGNREGA Sec 17; Meghalaya Community Participation and Public Services Social Audit Act 2017 as the first State law), Jan Sunwai (public hearings), Mohalla Sabhas, participatory budgeting, report cards, third-party evaluations; MyGov; Jan Vishwas (Amendment of Pr
+92 3 <li>Tamil Nadu: the CM's Special Cell grievance portal, "Mudhalvarin Mugavari" (2021-22), "Makkalai Thedi Maruthuvam" (2021 doorstep healthcare), and "Ungaludan Stalin" outreach camps (2025). Verify names and dates before use in the exam.</li>
+93 1 <h3>6. e-Governance</h3>
+94 3 <li><b>Meaning and stages:</b> use of ICT to deliver government services and information; types G2C, G2B, G2G, G2E; evolution from computerisation (NIC, 1976 and the Computer Maintenance Corporation) to <b>NICNET (1987)</b> and district informatics; <b>District Information System</b>; <b>National e-
+95 3 <li><b>Digital India Programme</b> (launched 1 July 2015): vision areas: (i) digital infrastructure as a core utility; (ii) governance and services on demand; (iii) digital empowerment of citizens. Nine pillars: broadband highways; universal access to mobile connectivity; public internet access prog
+96 3 <li><b>Platforms and public goods:</b> Aadhaar (UIDAI, 2009; Aadhaar Act 2016 as Money Bill); UPI (NPCI, 2016); DigiLocker (2015); UMANG (2017: unified mobile app for new-age governance); e-Sign; MyGov; GeM (Government e-Marketplace, 2016); CoWIN; eCourts Mission Mode Project; e-Hospital; PM Gati Sh
+97 3 <li><b>Aadhaar jurisprudence:</b> <i>K.S. Puttaswamy v Union of India (2017)</i>: nine-judge Bench held that the <b>right to privacy is a fundamental right under Art 21</b> (read with Part III as a whole), overruling <i>M.P. Sharma</i> (1954) and <i>Kharak Singh</i> (1962) in part and ADM Jabalpur. 
+98 3 <li><b>Legal framework:</b> Information Technology Act 2000 (e-signatures, cyber offences; Sec 66A struck down in <i>Shreya Singhal v Union of India, 2015</i>; Sec 69A upheld), the Digital Personal Data Protection Act 2023 (Data Principals/Fiduciaries; Data Protection Board; consent-based), CERT-In,
+99 3 <li><b>Benefits:</b> transparency, reduced discretion, less leakage in subsidies, access; e.g., DBT eliminated duplicate and ghost beneficiaries; <b>Limitations:</b> the digital divide (rural, women, elderly; India's internet penetration about 50-55% of the population; verify); authentication failur
+100 3 <li><b>Tamil Nadu:</b> <b>Tamil Nadu e-Governance Agency (TNeGA)</b>; the <b>e-Sevai</b> centres for certificates; the Tamil Nadu State Wide Area Network (TNSWAN); the Land records (Patta/Chitta online, "Chennai Corporation online"); the Naan Mudhalvan skilling platform (2022); the ELCOT; the free c
+101 1 <h3>7. Civil services: constitutional and legal framework</h3>
+102 1 <h4>Part XIV (Arts 308-323): Services under the Union and the States</h4>
+103 4 <tr><th>Article</th><th>Provision</th></tr>
+104 4 <tr><td>308</td><td>Definition clause for Part XIV ("State" as applicable to the Part)</td></tr>
+105 4 <tr><td>309</td><td>Recruitment and conditions of service: Acts of Parliament/State Legislature, and until enacted, rules made by the President/Governor (rules under the proviso, e.g., CCS (CCA) Rules 1965; CCS (Conduct) Rules 1964; All India Services (Conduct) Rules 1968)</td></tr>
+106 4 <tr><td>310</td><td><b>Doctrine of pleasure:</b> civil servants hold office during the pleasure of the President (Union) or the Governor (State); except for judges, CAG, CEC, UPSC members (they have separate protection). The pleasure is not absolute; limited by Art 311. Fundamental in <i>Union of In
+107 4 <tr><td>311</td><td>Safeguards: (1) no dismissal or removal by an authority subordinate to the appointing authority; (2) no dismissal, removal or reduction in rank except after an inquiry in which the person is informed of the charges and given a reasonable opportunity of being heard (the 42nd Amend
+108 4 <tr><td>312</td><td><b>All India Services:</b> Parliament may create new AIS if the Rajya Sabha passes a resolution supported by <b>two-thirds of members present and voting</b> that it is necessary in the national interest (Art 312(1)). The AIS Act 1951; IAS, IPS and the Indian Forest Service (creat
+109 4 <tr><td>315-323</td><td>Public Service Commissions: UPSC and State PSCs; Joint PSC (Art 315(2)): by resolution of the State Legislatures concerned. UPSC members appointed by the President, term 6 years or age 65; State PSC members by the Governor, 6 years or 62; removal by the President only (even f
+110 3 <li><b>Colonial roots:</b> Indian Civil Services (ICS) competitive entry in 1853 (Macaulay Committee 1854); Lee Commission (1924) recommended 50:50 British-Indian recruitment and the establishment of Public Service Commission (set up 1926; Federal PSC under the Government of India Act 1935; UPSC fro
+111 3 <li><b>Civil services classification:</b> All India Services (IAS, IPS, IFoS), Central Services Group A and B, State services; Group A-D. The <b>Department of Personnel and Training (DoPT)</b> in the Ministry of Personnel, Public Grievances and Pensions is the cadre controlling authority for the IAS
+112 3 <li><b>Ethics frameworks:</b> Nolan Committee's seven principles of public life (UK, 1995): selflessness, integrity, objectivity, accountability, openness, honesty, leadership. 2nd ARC's Ethics in Governance report recommended a Code of Ethics and Code of Conduct for civil servants, declaration of a
+113 1 <h4>Judicial pronouncements</h4>
+114 4 <tr><th>Case</th><th>Holding</th></tr>
+115 4 <tr><td>Union of India v Tulsiram Patel (1985)</td><td>Upheld the Art 311(2) exceptions; the pleasure is subject to the Article</td></tr>
+116 4 <tr><td>Prakash Singh v Union of India (2006)</td><td>Seven directives on police reforms: State Security Commission, fixed two-year tenure for DGP and for field officers, separation of investigation from law and order, Police Establishment Board, Police Complaints Authority, selection of DGP from UP
+117 4 <tr><td>T.S.R. Subramanian v Union of India (2013)</td><td>Directed Centre and States to set up <b>Civil Services Boards</b> for transfers and postings, minimum fixed tenures, and written instructions from superiors to be recorded (against oral directions); Parliament to enact a Civil Services Act</
+118 4 <tr><td>Vineet Narain (1998)</td><td>CBI/CVC reforms, "Single Directive" invalid</td></tr>
+119 4 <tr><td>Subramanian Swamy v CBI (2014)</td><td>Sec 6A DSPE Act struck down</td></tr>
+120 4 <tr><td>NCT of Delhi v Union of India (2018; 2023)</td><td>2023 Constitution Bench: the elected government of Delhi has control over "services" except police, public order and land (Entries 1, 2 and 18); Parliament responded with the Government of NCT of Delhi (Amendment) Act 2023, creating the Nati
+121 4 <tr><td>Lalita Kumari v Govt of UP (2014)</td><td>Mandatory registration of FIR for a cognizable offence; preliminary inquiry only in limited categories (including corruption cases); a standard reference on accountability</td></tr>
+122 1 <h4>Reforms in recruitment and capacity</h4>
+123 3 <li><b>Lateral entry:</b> introduced in 2018 for Joint Secretary/Director/Deputy Secretary posts on contract; UPSC advertised 45 posts in August 2024, withdrawn after the Government's reconsideration and concerns over reservation; the idea is supported by Hota Committee (2004), 2nd ARC (10th report)
+124 3 <li><b>Mission Karmayogi:</b> National Programme for Civil Services Capacity Building (NPCSCB), approved September 2020; <b>iGOT Karmayogi</b> platform; a <b>Capacity Building Commission</b> (set up to harmonise training standards and oversee the programme; verify its legal status); role-based compe
+125 3 <li><b>Other:</b> 360-degree appraisal; mid-career training (Phase), the Foundation Course at the Lal Bahadur Shastri National Academy of Administration (LBSNAA, Mussoorie; IAS), Sardar Vallabhbhai Patel National Police Academy (Hyderabad), Indira Gandhi National Forest Academy (Dehradun); Common Fo
+126 3 <li><b>Issues:</b> politician-bureaucrat nexus; frequent transfers (the average tenure of a District Collector is under two years in many States; verify); a "generalist vs specialist" debate; the "steel frame" resisting change; cadre allocation, over-centralisation; anonymity and neutrality eroding;
+127 1 <h4>Tamil Nadu angle</h4>
+128 3 <li>Tamil Nadu Public Service Commission (TNPSC) created 1929 (Madras Public Service Commission, as per Government of India Act 1919 provisions; verify year); Tamil Nadu has the Government Servants' Conduct Rules, the Tamil Nadu Civil Services (Discipline and Appeal) Rules 1955; Tamil Nadu Governmen
+129 3 <li>Reservation in government jobs is 69% (see chapter 15); Tamil Nadu's culture of consultative administration (the Madras Presidency's Collector as the "district magistrate" under the Madras Presidency; the Permanent Settlement and Ryotwari system originated in this region).</li>
+130 3 <li>Tamil Nadu Chief Secretary is the head of the state administration; the Secretariat in Fort St George, Chennai; District Collectors lead revenue administration with 38 districts (verify).</li>
+131 3 <li>T.N. Seshan (IAS, Tamil Nadu cadre) as the Cabinet Secretary and CEC; Kamaraj Plan; Rajaji; Tamil Nadu's civil service known for social sector delivery (the Tamil Nadu Medical Services Corporation as a procurement reform example, 1994).</li>
+132 1 <h3>8. Government accountability and delivery: other tools and schemes</h3>
+133 3 <li><b>NITI Aayog</b> (1 January 2015, replaced the Planning Commission): think tank; "cooperative federalism"; the Aspirational Districts Programme (January 2018; 112 districts; Convergence, Collaboration, Competition) uses real-time data for indicators on health, education, agriculture, financial 
+134 3 <li><b>Outcome budgeting, performance monitoring and evaluation system (PMES)</b>, Results Framework Document (RFD) for ministries (from 2009; verified by the Performance Management Division).</li>
+135 3 <li><b>Social accountability:</b> the Comptroller and Auditor General (Art 148; CAG's reports tabled in Parliament; the Public Accounts Committee), the right to protest and Public Interest Litigation as accountability tools; <b>Parliamentary Standing Committees</b>.</li>
+136 3 <li><b>Self-Help Groups</b>: National Rural Livelihoods Mission (DAY-NRLM), Tamil Nadu's Mahalir Thittam (1989; first SHG scheme; later Tamil Nadu Corporation for Development of Women); SHG-Bank Linkage (NABARD 1992); Kudumbashree (Kerala; 1998). SHGs are governance partners; NGOs: FCRA 2010 (amende
+137 3 <li><b>Issues of delivery:</b> leakages in PDS (Tamil Nadu's universal PDS and doorstep delivery), the role of corporate social responsibility (Sec 135 of the Companies Act), public-private partnerships, and last-mile service via Common Service Centres.</li>
+138 3 <li><b>Contemporary themes:</b> Artificial intelligence in governance (IndiaAI Mission 2024; face recognition, deepfake regulation); the DPDP Act and surveillance; Jan Vishwas for ease of doing business; the Digital Public Infrastructure (DPI) as India's G20 (2023) outcome ("G20 Framework for DPI");
+139 1 <h2>Part B &ndash; Prelims Section</h2>
+140 1 <h3>Key facts and trap statements</h3>
+141 3 <li>RTI Act: passed June 2005, effective 12 Oct 2005; all citizens; PIO 30 days (48 hours for life and liberty); first appeal within 30 days; second appeal within 90 days; penalty Rs 250 per day up to Rs 25,000; Sec 22 overrides OSA.</li>
+142 3 <li>2019 amendment: Centre decides tenure and salary of Information Commissioners. Sec 8(1)(j) amended by DPDP Act 2023.</li>
+143 3 <li>CJI office is a public authority (Nov 2019). Political parties: CIC held public authorities (2013), contested.</li>
+144 3 <li>CVC: statutory since 2003 after Vineet Narain; selection committee PM, Home Minister, LoP; not an investigating agency.</li>
+145 3 <li>Lokpal: Act 2013; operational 2014; first Lokpal 2019; chair plus 8 members; 50% judicial; PM covered with safeguards; states to create Lokayuktas.</li>
+146 3 <li>Santhanam Committee gave CVC; First ARC gave Lokpal idea; Second ARC (Moily) 15 reports; Report 1 is RTI.</li>
+147 3 <li>Art 311: protection against dismissal; exceptions: conviction, impracticable inquiry, State security. Art 312: AIS by RS resolution of two-thirds present and voting.</li>
+148 3 <li>Doctrine of pleasure Art 310; UPSC members hold 6 years or 65; removal only by President after SC inquiry.</li>
+149 3 <li>NeGP 2006 (27 MMPs); Digital India 1 July 2015; Aadhaar Act 2016; Puttaswamy 2017 privacy; Section 66A struck down 2015.</li>
+150 3 <li>Sevottam: DARPG; citizen's charter, grievance redress, service delivery capability; charters are not legally enforceable.</li>
+151 3 <li>Mission Karmayogi: Sept 2020; iGOT; Capacity Building Commission.</li>
+152 1 <h3>Practice MCQs (UPSC style)</h3>
+153 2 <p><b>Q1.</b> Under the RTI Act 2005, a Public Information Officer must provide information concerning the life or liberty of a person within: (a) 24 hours (b) 48 hours (c) 7 days (d) 15 days</p>
+154 6 <details><summary>Answer</summary>(b). Sec 7(1) proviso. The general period is 30 days.</details>
+155 2 <p><b>Q2.</b> Which of the following can be a ground for rejecting an RTI request? 1. Information that would prejudicially affect the sovereignty and integrity of India 2. Cabinet papers before the decision is taken 3. Information that cannot be denied to Parliament. Select: (a) 1 only (b) 1 and 2 (
+156 6 <details><summary>Answer</summary>(b). Information that cannot be denied to Parliament cannot be denied to a citizen (Sec 8(1) proviso), so 3 is not a ground.</details>
+157 2 <p><b>Q3.</b> The second appeal under the RTI Act lies to: (a) the High Court (b) an officer senior to PIO (c) the Information Commission (d) the Lokpal</p>
+158 6 <details><summary>Answer</summary>(c). The first appeal is to an officer senior to the PIO within the same authority. Within 90 days.</details>
+159 2 <p><b>Q4.</b> The RTI (Amendment) Act, 2019 changed: (a) citizenship requirement (b) the tenure and service conditions of the Information Commissioners (c) the penalty for PIO (d) the appeal period</p>
+160 6 <details><summary>Answer</summary>(b). They will be prescribed by the Central Government (earlier five years and status equal to CEC/EC).</details>
+161 2 <p><b>Q5.</b> The Central Vigilance Commission was made a statutory body in 2003 following a Supreme Court direction in: (a) Vineet Narain case (b) Prakash Singh case (c) Lalita Kumari case (d) Kesavananda Bharati case</p>
+162 6 <details><summary>Answer</summary>(a). The Hawala case, 1997-98.</details>
+163 2 <p><b>Q6.</b> Which of the following is the selection committee for the Central Vigilance Commissioner? (a) PM, Speaker, LoP (b) PM, Home Minister, LoP in Lok Sabha (c) PM, CJI, LoP (d) President, VP, PM</p>
+164 6 <details><summary>Answer</summary>(b).</details>
+165 2 <p><b>Q7.</b> With reference to the Lokpal and Lokayuktas Act 2013, consider: 1. The Lokpal consists of a chairperson and a maximum of eight members. 2. At least 50% of members shall be judicial members. 3. The Prime Minister is entirely outside the jurisdiction. Select: (a) 1 and 2 (b) 2 and 3 (c) 
+166 6 <details><summary>Answer</summary>(a). The PM is covered, with exceptions on security, foreign affairs, atomic energy, space and public order.</details>
+167 2 <p><b>Q8.</b> Which Committee led to the establishment of the Central Vigilance Commission in 1964? (a) Sarkaria (b) Santhanam (c) Hota (d) Kothari</p>
+168 6 <details><summary>Answer</summary>(b).</details>
+169 2 <p><b>Q9.</b> The Second Administrative Reforms Commission was headed by: (a) Morarji Desai (b) K. Hanumanthaiah (c) M. Veerappa Moily (d) K. Santhanam</p>
+170 6 <details><summary>Answer</summary>(c). The first ARC began under Morarji Desai and continued under K. Hanumanthaiah.</details>
+171 2 <p><b>Q10.</b> Which of the following is the first report of the Second ARC? (a) Ethics in Governance (b) Right to Information: Master Key to Good Governance (c) Local Governance (d) Crisis Management</p>
+172 6 <details><summary>Answer</summary>(b).</details>
+173 2 <p><b>Q11.</b> 'Sevottam' is associated with: (a) public financial management (b) service delivery excellence of public services (c) tax reforms (d) e-court system</p>
+174 6 <details><summary>Answer</summary>(b). Three modules: citizen's charter, public grievance redress and service delivery capability.</details>
+175 2 <p><b>Q12.</b> The Citizens' Charter: (a) is legally enforceable (b) is a non-justiciable commitment on standards of service (c) was first introduced in India by the Lokpal Act (d) is drafted by the Election Commission</p>
+176 6 <details><summary>Answer</summary>(b). Started in India after the 1997 CMs' conference; DARPG is the nodal body.</details>
+177 2 <p><b>Q13.</b> CPGRAMS is administered by: (a) NITI Aayog (b) Department of Administrative Reforms and Public Grievances (c) Ministry of Home Affairs (d) CVC</p>
+178 6 <details><summary>Answer</summary>(b).</details>
+179 2 <p><b>Q14.</b> Which of the following Articles provide protection to civil servants against arbitrary dismissal? (a) 309 (b) 310 (c) 311 (d) 312</p>
+180 6 <details><summary>Answer</summary>(c). 310 enshrines the doctrine of pleasure; 312 provides for All India Services.</details>
+181 2 <p><b>Q15.</b> A new All India Service can be created by Parliament if: (a) the Lok Sabha passes a resolution by simple majority (b) the Rajya Sabha passes a resolution by two-thirds of members present and voting (c) half of the States ratify (d) the President orders</p>
+182 6 <details><summary>Answer</summary>(b). Art 312(1).</details>
+183 2 <p><b>Q16.</b> Which of the following are exceptions to the requirement of an inquiry under Art 311(2)? 1. Dismissal on conviction on a criminal charge 2. Where it is not reasonably practicable to hold an inquiry 3. Where the President is satisfied that it is not expedient in the interest of the sec
+184 6 <details><summary>Answer</summary>(d).</details>
+185 2 <p><b>Q17.</b> The Indian Forest Service was created in: (a) 1947 (b) 1951 (c) 1966 (d) 1976</p>
+186 6 <details><summary>Answer</summary>(c). Under the AIS Act 1951 as amended in 1963-66.</details>
+187 2 <p><b>Q18.</b> The National e-Governance Plan was approved in: (a) 1999 (b) 2003 (c) 2006 (d) 2015</p>
+188 6 <details><summary>Answer</summary>(c). Digital India followed in 2015.</details>
+189 2 <p><b>Q19.</b> Which of the following was declared a fundamental right by the Supreme Court in K.S. Puttaswamy v Union of India (2017)? (a) Right to information (b) Right to privacy (c) Right to Internet (d) Right to be forgotten</p>
+190 6 <details><summary>Answer</summary>(b). Under Art 21 and Part III; nine-judge Bench.</details>
+191 2 <p><b>Q20.</b> In the Aadhaar judgment (2018), the Supreme Court: (a) struck down the Act entirely (b) upheld the Act but struck down Sec 57 and mandatory linking with bank accounts and mobile numbers (c) held that Aadhaar was unconstitutional for PAN linking (d) rejected the Money Bill status and i
+192 6 <details><summary>Answer</summary>(b). By 4:1 (Chandrachud J dissenting).</details>
+193 2 <p><b>Q21.</b> Which of the following is NOT a pillar of Digital India? (a) Broadband Highways (b) e-Kranti (c) Early Harvest Programmes (d) Goods and Services Tax Network</p>
+194 6 <details><summary>Answer</summary>(d). The nine pillars include broadband highways, universal mobile access, public internet access, e-Governance, e-Kranti, information for all, electronics manufacturing, IT for jobs and early harvest programmes.</details>
+195 2 <p><b>Q22.</b> The Supreme Court in CPIO, Supreme Court of India v Subhash Chandra Agarwal (2019) held that: (a) the Chief Justice's office is outside the RTI Act (b) the office of the CJI is a public authority under the RTI Act (c) political parties are public authorities (d) collegium proceedings 
+196 6 <details><summary>Answer</summary>(b). With balance for privacy and judicial independence.</details>
+197 2 <p><b>Q23.</b> In which case did the Supreme Court direct the establishment of Civil Services Boards and fixed tenure for civil servants? (a) T.S.R. Subramanian v Union of India (b) Prakash Singh (c) Vineet Narain (d) Tulsiram Patel</p>
+198 6 <details><summary>Answer</summary>(a). 2013. Prakash Singh (2006) dealt with the police reforms.</details>
+199 2 <p><b>Q24.</b> Whistle Blowers Protection Act 2014: (a) is fully in force with rules (b) was enacted but remains not operationalised, and its 2015 amendment lapsed (c) was struck down (d) applies to private sector</p>
+200 6 <details><summary>Answer</summary>(b). Verify latest on the commencement; the Act got assent in May 2014 but has not been brought into force.</details>
+201 2 <p><b>Q25.</b> The UNESCAP list of characteristics of good governance includes: 1. Participation 2. Consensus orientation 3. Rule of law 4. Secrecy. Select: (a) 1 and 2 (b) 1, 2 and 3 (c) 2 and 4 (d) 1, 3 and 4</p>
+202 6 <details><summary>Answer</summary>(b). Transparency, not secrecy, is a characteristic.</details>
+203 2 <p><b>Q26.</b> Which State enacted the first Public Services Guarantee (Lok Sewa Guarantee) Act in 2010? (a) Madhya Pradesh (b) Bihar (c) Tamil Nadu (d) Delhi</p>
+204 6 <details><summary>Answer</summary>(a). Followed by Bihar (2011), Delhi and others.</details>
+205 1 <h2>Part C &ndash; Mains Section</h2>
+206 1 <h3>Themes and current debates</h3>
+207 3 <li>RTI at 20 years: dilution via amendments, DPDP exemption, vacancies, activist safety.</li>
+208 3 <li>Lokpal's low visibility; Lokayuktas in States; Sec 17A PCA and bureaucratic protection; whistle-blower protection.</li>
+209 3 <li>Digital public infrastructure vs exclusion and privacy; DBT; AI and facial recognition in governance.</li>
+210 3 <li>Lateral entry; civil services neutrality; Delhi services control; central deputation rules.</li>
+211 3 <li>Citizen-centricity: guarantee of services, social audit, Jan Vishwas; capacity building under Mission Karmayogi.</li>
+212 1 <h3>Practice questions with outlines</h3>
+213 2 <p><b>1. "RTI is the master key to good governance." Critically analyse the challenges it faces. (250)</b><br>Outline: transparency-accountability link; achievements (PDS, MGNREGA social audits); 2019 amendment and DPDP; vacancies, pendency; Section 8(1)(j); attacks on activists; reforms: independen
+214 2 <p><b>2. Why has the Lokpal not become an effective anti-corruption institution? (250)</b><br>Outline: 2011 movement; delayed appointment; selection committee dominated by the executive; no independent investigation agency; Sec 17A and Sec 44 compliance; State Lokayuktas weak; solutions: powers over
+215 2 <p><b>3. Examine the role of e-governance in transforming service delivery. What are the limitations? (250)</b><br>Outline: NeGP to Digital India; JAM, DBT, UPI; examples; limitations (digital divide, exclusion, privacy, cyber security, BPR); way forward (DPDP implementation, last-mile, vernacular, 
+216 2 <p><b>4. Citizen's Charters have failed to deliver. Suggest measures to make them effective. (150)</b><br>Outline: non-justiciable; poor awareness; no remedies; 2nd ARC; Sevottam; Services Guarantee Acts; penalties; social audit.</p>
+217 2 <p><b>5. Discuss the role of civil servants in a democracy. Are neutrality and anonymity relevant today? (250)</b><br>Outline: permanent executive; constitutional safeguards (Arts 309-311); political pressure; transfers, T.S.R. Subramanian; Nolan principles; commitment and neutrality; Mission Karmay
+218 2 <p><b>6. Is lateral entry a solution to the shortage of expertise in government? (150)</b><br>Outline: 2018, 2024 episode; pros (expertise, competition); cons (reservation, accountability, conflict of interest, morale); remedies: transparent process, social justice, fixed tenure, specialisation with
+219 2 <p><b>7. Evaluate the privacy and exclusion concerns in India's Digital Public Infrastructure. (250)</b><br>Outline: Puttaswamy 2017 and 2018; Aadhaar failures in PDS; DPDP Act (exemptions for the State, weak board independence); RTI-privacy conflict; need for a surveillance oversight law.</p>
+220 2 <p><b>8. Discuss the relevance of the doctrine of pleasure and Article 311 in modern administration. (150)</b><br>Outline: Art 310; 311 safeguards; Tulsiram Patel; abuse of exceptions; efficiency vs security of tenure; reforms in accountability: 56(j), performance appraisal.</p>
+221 2 <p><b>9. Compare Tamil Nadu's model of welfare delivery with the 'DBT-first' approach. (150)</b><br>Outline: universal PDS, noon meals, institutional delivery; strong state capacity; DBT efficiency and leakages; Tamil Nadu's hybrid; evidence for the cost-effectiveness; verify the latest data.</p>
+222 1 <h3>Model answer 1 (150 words)</h3>
+223 2 <p><b>Q. Citizen's Charters have failed to deliver. Suggest measures to make them effective.</b></p>
+224 2 <p>Citizen's Charters, adopted after the 1997 conference of Chief Ministers, state service standards and timelines. Yet they remain symbolic: they are not legally enforceable, are drafted without citizen participation, are poorly publicised, and lack consequences for non-compliance. The Second ARC (
+225 2 <p>Measures: (1) Frame charters in consultation with users, in local languages, with realistic and measurable standards. (2) Give statutory backing through Public Services Guarantee laws (as in Madhya Pradesh, 2010) with penalties and compensation for delay, as the 2011 Bill proposed. (3) Embed char
+226 2 <p>A charter becomes meaningful only when it converts promises into enforceable rights.</p>
+227 1 <h3>Model answer 2 (250 words)</h3>
+228 2 <p><b>Q. "RTI is the master key to good governance." Critically analyse the challenges it faces.</b></p>
+229 2 <p><b>Intro.</b> The RTI Act 2005, rooted in Art 19(1)(a) and the MKSS movement, empowers citizens to seek information, which the Second ARC's first report called the "master key" to accountability.</p>
+230 2 <p><b>Achievements.</b> Exposure of irregularities such as the Adarsh housing society case; social audits of MGNREGA and PDS; the Supreme Court's recognition of the CJI office as a public authority (2019); millions of applications filed by ordinary citizens (verify current figures).</p>
+231 2 <p><b>Challenges.</b></p>
+232 3 <li>Institutional: vacancies and backlogs in Information Commissions (Anjali Bhardwaj); the 2019 amendment gave the Centre control over tenure and pay, weakening independence.</li>
+233 3 <li>Legal: the DPDP Act 2023 amended Sec 8(1)(j), threatening the public-interest balance; wide use of exemptions; political parties outside the Act; the Official Secrets Act's chilling effect.</li>
+234 3 <li>Compliance: poor Sec 4 disclosures; penalties rarely imposed; weak record keeping.</li>
+235 3 <li>Safety: attacks and murders of RTI activists; the Whistle Blowers Act remains un-operationalised.</li>
+236 3 <li>Misuse: vexatious and frivolous requests, burdening small offices.</li>
+237 2 <p><b>Way forward.</b> Fill vacancies on time through a transparent process; restore fixed tenure; harmonise privacy law with the "public interest" test; digitise records; enforce Sec 20 penalties; operationalise whistle-blower protection; promote awareness at Panchayat level.</p>
+238 2 <p><b>Conclusion.</b> The master key must be kept sharp: transparency without strong institutions and protection will not secure accountability.</p>
+239 1 <h3>Keywords and quotes</h3>
+240 3 <li>Keywords: transparency, accountability, citizen-centricity, proactive disclosure, public interest override, fiduciary, Sevottam, BPR, digital divide, DPI, JAM, social audit, steel frame, neutrality, anonymity, lateral entry, Karmayogi, probity.</li>
+241 3 <li>Louis Brandeis: "Sunlight is said to be the best of disinfectants" (1913-14), widely cited for transparency.</li>
+242 3 <li>Nolan principles: selflessness, integrity, objectivity, accountability, openness, honesty, leadership.</li>
+243 3 <li>Kautilya: the king's happiness lies in the happiness of his subjects (Arthashastra 1.19; paraphrase).</li>
+244 1 <h2>Part D &ndash; Revision Sheet</h2>
+245 4 <tr><th>Topic</th><th>One-line memory</th></tr>
+246 4 <tr><td>Good governance</td><td>UNESCAP 8 traits; GGI 2019; 25 Dec Good Governance Day</td></tr>
+247 4 <tr><td>ARCs</td><td>1st: Lokpal idea; 2nd: Moily, 15 reports, 1st = RTI; Santhanam to CVC</td></tr>
+248 4 <tr><td>RTI</td><td>2005; 30 days/48 hr; appeals 30/90; Rs 250 per day max Rs 25,000; 2019 and DPDP dilutions; CJI public authority</td></tr>
+249 4 <tr><td>CVC</td><td>Vineet Narain; Act 2003; PM+HM+LoP; not investigating body</td></tr>
+250 4 <tr><td>Lokpal</td><td>2013 Act, 2014 effect; chair + 8; 50% judicial; first chair Ghose 2019; Lokayukta by States</td></tr>
+251 4 <tr><td>PCA</td><td>2018 amendment: bribe-giving offence; Sec 17A prior approval; Sec 6A DSPE struck 2014</td></tr>
+252 4 <tr><td>Charters</td><td>1997; DARPG; Sevottam; non-justiciable; MP 2010 guarantee law</td></tr>
+253 4 <tr><td>e-governance</td><td>NeGP 2006; Digital India 2015; Aadhaar Act 2016; Puttaswamy; DPDP 2023</td></tr>
+254 4 <tr><td>Civil services</td><td>Arts 308-323; 310 pleasure; 311 safeguards; 312 AIS; TSR Subramanian; lateral entry; Karmayogi 2020</td></tr>
+255 4 <tr><td>Tamil Nadu</td><td>RTI 1997; Lokayukta 2018; DVAC; e-Sevai; TNeGA; TNPSC; universal PDS</td></tr>
+256 2 <p class="nav"><a href="13-elections-rpa-parties.html">&larr; Previous: 13 Elections, RPA, Parties</a> | <a href="index.html">Index</a> | <a href="15-emergency-pressure-groups.html">Next: 15 Emergency, Pressure Groups &rarr;</a></p>

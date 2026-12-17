@@ -1,0 +1,30 @@
+106|13. முக்கிய வழக்குகள் – விரைவு அட்டவணை (நீதித்துறை மற்றும் தொடர்புடையவை)
+107|Case | Holding – என்ற இரு தலைப்புகள்.
+108|<b>Kesavananda Bharati v State of Kerala (1973):</b> 13 judges (7:6): Parliament திருத்தலாம்; ஆனால் basic structure-ஐ மாற்ற முடியாது; judicial review basic structure-இன் பகுதி.
+109|<b>Indira Nehru Gandhi v Raj Narain (1975):</b> சுதந்திரமான, நியாயமான தேர்தல்கள், rule of law, judicial review ஆகியவை basic features.
+110|<b>Minerva Mills v UoI (1980):</b> FR – DPSP சமநிலை; வரம்புக்குட்பட்ட திருத்த அதிகாரமே basic structure.
+111|<b>S.P. Gupta (1981); SCAORA (1993); Re Special Reference (1998); SCAORA/NJAC (2015):</b> நான்கு Judges Cases (மேலே காண்க).
+112|<b>L. Chandra Kumar (1997):</b> Tribunals HC ஆய்வுக்கு உட்பட்டவை; Arts 226/227/32 basic structure.
+113|<b>Vishaka (1997):</b> பணியிடப் பாலியல் தொல்லைக்கு எதிரான வழிகாட்டுதல்கள் (Arts 14, 15, 19, 21) → POSH Act 2013.
+114|<b>Prakash Singh v UoI (2006):</b> காவல்துறை சீர்திருத்தம்: ஏழு உத்தரவுகள் (State Security Commission, DGP-க்கு நிலையான பதவிக்காலம் உள்ளிட்டவை).
+115|<b>Anuradha Bhasin v UoI (2020):</b> இணைய அணுகல் Art 19-இன் கீழ் பாதுகாக்கப்படும்; இணைய முடக்கங்கள் proportionality சோதனையைப் பூர்த்தி செய்ய வேண்டும்.
+116|<b>K.S. Puttaswamy v UoI (2017):</b> தனியுரிமை Art 21-இன் கீழ் fundamental right (9 judges); Aadhaar தீர்ப்பு 2018-உம் இதனுடன் தொடர்புடையது.
+117|<b>Supreme Court Bar Association v UoI (1998):</b> Art 142, அடிப்படைச் சட்டத்தை (substantive law) மாற்றியமைக்க முடியாது.
+118|<b>State of Tamil Nadu v Governor of Tamil Nadu (2025):</b> Governor Bills மீது காலவரையின்றி அமர்ந்திருக்க முடியாது; கால வரம்புகள்; Art 142 மூலம் deemed assent; பின்னர் Art 143 reference-ஆல் சோதிக்கப்பட்டது. நினைவு: ஒவ்வொரு வழக்கையும் ஒரே கொள்கையுடன் இணைக்கவும் (Kesavananda → basic structure; Raj Narain → free elections; Minerva → FR–DPSP; Chandra Kumar → tribunals மீது HC review; Puttaswamy → privacy). வழக்கு + ஆண்டு + bench எண்ணிக்கை (13 judges 7:6, 9 judges 7:2, 4:1) நினைவில் இருந்தால் MCQ எளிது.
+119|பகுதி B – Prelims பிரிவு
+120|அதிக வாய்ப்புள்ள தகவல்கள் (High-yield facts)
+121|SC எண்ணிக்கை: 34 (CJI + 33); தகுதி: 5 ஆண்டு HC judge / 10 ஆண்டு HC advocate / distinguished jurist (SC-க்கு மட்டும்); ஓய்வு 65 (SC), 62 (HC).
+122|Art 124 SC; 124(4) நீக்கம்; 125 சம்பளம்; 129 court of record; 130 இருப்பிடம்; 131 original; 32 writs; 136 SLP; 137 review; 141 binding law; 142 complete justice; 143 advisory; 226 HC writs; 227 superintendence; 233–237 subordinate courts; 312 AIJS; 323A/B tribunals; 39A legal aid; 50 separation. (எண் + Article வரிசையாக ஒப்பிக்கவும்.)
+123|impeachment மூலம் எந்த judge-உம் நீக்கப்படவில்லை. Ramaswami (1993) Lok Sabha-வில் தோல்வி; Sen 2011-இல் ராஜினாமா. ("முயற்சி செய்தார்கள், முடிந்ததில்லை".)
+124|Collegium Constitution-இல் இல்லை; NJAC (99th Amendment) 2015-இல் ரத்து (4:1).
+125|Lok Adalat award இறுதியானது, appeal இல்லை; Gram Nyayalaya Act 2008; NALSA-வில் CJI Patron-in-Chief; LSA Act 1987.
+126|Madras HC 1862; Madurai Bench 2004; Delhi HC (1966); Art 231 மூலம் common HCs; 25 HCs.
+127|Trap வாக்கியங்கள் (Trap statements)
+128|"Fundamental rights அமலாக்கத்துக்கு மட்டுமே SC writs வழங்க முடியும்" – Art 32 FR-க்கு மட்டுமே (Art 139 மேலும் அனுமதிக்கும்); Art 226-இன் கீழ் HC, FR மற்றும் பிற எந்த நோக்கத்துக்கும் writs வழங்கும்.
+129|"President மட்டுமே ஒரு judge-ஐ நீக்கலாம்" – தவறு; Parliament address தேவை.
+130|"சாதாரண சட்டத்தால் Parliament SC அதிகார எல்லையைக் குறைக்கலாம்" – தவறு; விரிவுபடுத்த மட்டுமே முடியும் (Arts 138, 139, 140).
+131|"ஓய்வு பெற்ற HC judge எங்கும் வழக்காடலாம்" – தவறு; அதே HC-யிலும் அதன் கீழ் உள்ள நீதிமன்றங்களிலும் தடை; ஓய்வு பெற்ற SC judge-க்கு முழுத் தடை.
+132|"NJAC தொடர்கிறது" – தவறு; ரத்து செய்யப்பட்டது. "Collegium = CJI + 2" – தவறு; SC-க்கு CJI + 4.
+133|"Lok Adalat நீதிமன்றம் போல merits-இல் தீர்ப்பளிக்கும்" – தவறு; சமரச அடிப்படையிலானது (Permanent Lok Adalat தவிர).
+134|"Art 143 ஆலோசனை binding" – தவறு; binding அல்ல.
+135|"Governor அனைத்து subordinate judges-ஐயும் நியமிப்பார்" – தவறு; district judges-ஐ HC ஆலோசனையுடன் Governor நியமிப்பார்; பிற judicial officers-ஐ HC, PSC ஆலோசனையுடன் விதிகளின்படி Governor நியமிப்பார். (MCQ-இல் 'only', 'always', 'never' வந்தால் கூடுதல் கவனம்.)

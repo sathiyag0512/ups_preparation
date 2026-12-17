@@ -1,0 +1,56 @@
+பகுதி C – Mains பிரிவு
+@@
+முக்கிய கருப்பொருள்கள் (Themes)
+@@
+Nominal vs real executive: President-க்கு எவ்வளவு discretion உள்ளது? Hung Parliaments, கூட்டணி அரசியல்.
+@@
+PM ஆதிக்கம்: PMO, Cabinet committees, collective responsibility தேய்வு; parliamentary தேர்தல்களின் "presidentialisation".
+@@
+Ordinance வழி vs சட்டமன்ற ஆய்வு; மன்னிப்பு அதிகாரமும் அதன் judicial review-உம்; clemency தாமதம்.
+@@
+Executive பொறுப்புக்கூறல்: Lokpal, அமைச்சர்களின் criminal பதிவுகள், அமைச்சர் நடத்தை விதிகள்.
+@@
+ஒப்பீடு: Westminster vs US presidential முறை; semi-presidential France; இந்தியாவில் presidential முறை கோரிக்கையும் அது ஏன் பொருந்தாது என்பதும் (பன்முகத்தன்மை, federal அமைப்பு).
+@@
+வினாக்களும் விடை அவுட்லைன்களும் (Practice questions)
+@@
+<b>"இந்தியாவின் President ஒரு rubber stamp." கிடைக்கும் அதிகாரங்கள், discretion அடிப்படையில் விமர்சனப் பார்வையுடன் ஆராய்க. (250)</b> அவுட்லைன்: Art. 74, 44th Amendment; Shamsher Singh; சூழ்நிலை discretion (PM தேர்வு, Bill திருப்புதல், pocket veto, Kalam 2006); 1999, 2018 நிகழ்வுகள்; முடிவு: reserve powers கொண்ட constitutional head.
+@@
+<b>Ordinance இயற்றும் President-இன் அதிகாரத்தை விவாதிக்க. இது சட்டமியற்றும் செயல்முறைக்கு அச்சுறுத்தலா? (250)</b> அவுட்லைன்: Art. 123, Wadhwa, Krishna Kumar Singh; எண்ணிக்கைகள்; பாதுகாப்பு ஏற்பாடுகள்; சீர்திருத்தங்கள்.
+@@
+<b>கூட்டணிக் காலத்தில் PM-இன் பங்கை ஆராய்க. (250)</b> அவுட்லைன்: கூட்டணிக் கட்சிகளைச் சார்ந்திருத்தல்; collective responsibility; 91st Amendment; 2024 NDA கூட்டணி; Manmohan Singh ஆண்டுகள்; நிலைத்தன்மை.
+@@
+<b>Collective responsibility parliamentary ஜனநாயகத்தின் அடித்தளம்; ஆனால் அழுத்தத்தில் உள்ளது. விவாதிக்க. (150)</b> அவுட்லைன்: பொருள்; Art. 75(3); கருத்து வேறுபாட்டு நிகழ்வுகள்; PMO ஆதிக்கம்; கூட்டணி நிர்ப்பந்தம்; தீர்வுகள்.
+@@
+<b>Rajiv Gandhi வழக்கை முன்வைத்து, President, Governor ஆகியோரின் clemency அதிகாரங்கள் மீதான judicial review-ஐ விவாதிக்க. (250)</b> அவுட்லைன்: Arts. 72, 161; Kehar Singh; Epuru Sudhakar; Shatrughan Chauhan; Perarivalan; தாமதங்களும் அரசியலும்.
+@@
+<b>இந்தியா presidential முறைக்கு மாற வேண்டுமா? (250)</b> அவுட்லைன்: நிலைத்தன்மை, அதிகாரப் பிரிவினைக்கு ஆதரவு; எதிர்: பன்முகத்தன்மை, அதிகாரக் குவிப்பு, Constituent Assembly நிராகரிப்பு (Ambedkar: stability vs responsibility; இந்தியா responsibility-ஐத் தேர்ந்தது); Venkatachaliah Commission கருத்து.
+@@
+<b>hung Lok Sabha-வில் PM நியமனம்: மரபுகள் என்ன? (150)</b> அவுட்லைன்: 1989–1998 Presidents-இன் நடைமுறை; Sarkaria Commission ஒப்புமை; floor test-இன் பங்கு; குறியீட்டு வழிகாட்டல் தேவை.
+@@
+<b>Rajya Sabha Chairman ஆக Vice-President-இன் பங்கை மதிப்பிடுக. (150)</b> அவுட்லைன்: அதிகாரங்கள்; நடுநிலை; எதிர்க்கட்சி நோட்டீஸ்கள் (VP Dhankhar-க்கு எதிரான 2024 நீக்க நோட்டீஸ் ஏற்கப்படவில்லை – verify); Chair-இன் பங்கு.
+@@
+<b>மாநில Bills மீது Governor, President assent: Supreme Court-இன் 2025 உத்தரவுகளையும் federal கவலைகளையும் ஆராய்க. (250)</b> அவுட்லைன்: Art. 200, 201; Tamil Nadu 2025; deemed assent; Art. 142; Presidential reference; federal சமநிலை (verify latest).
+@@
+மாதிரி விடை 1 (150 சொற்கள்): President வெறும் அலங்காரத் தலைவரா?
+@@
+இந்தியாவில் Westminster பாணி parliamentary முறை உள்ளது. Art. 74(1) (42nd, 44th Amendments) படி President, Council of Ministers-இன் advice-படி செயல்பட வேண்டும்; ஒருமுறை மறுபரிசீலனைக்குத் திருப்பலாம். <i>Shamsher Singh</i> (1974) இதை உறுதிப்படுத்தியது.<br>
+ஆனால் இது rubber stamp அல்ல. (1) <b>சூழ்நிலை discretion:</b> hung அவையில் அரசமைக்க ஒருவரை அழைத்தல் (1989, 1996, 1998) – Venkataraman, Sharma, Narayanan. (2) <b>Suspensive veto:</b> 2006-இல் Kalam சாதாரண Bill-ஐத் திருப்பினார். (3) <b>Pocket veto:</b> Zail Singh, Post Office Bill, 1986. (4) <b>Soft power:</b> Art. 78 தகவல் உரிமை, ஆலோசனை, Bagehot கூறிய "consulted, encourage, warn" உரிமை. (5) Ordinance ஆய்வு, நியமனங்கள்.<br>
+President அரசின் முகவர் அல்ல, Constitution-இன் பாதுகாவலர் (பிரமாணம்). Discretion அரிதாக, அரசியலமைப்பு நெறியுடன், தேர்ந்தெடுக்கப்பட்ட executive-இன் மேலாண்மையைக் காத்து பயன்படுத்தப்பட வேண்டும்.
+@@
+மாதிரி விடை 2 (250 சொற்கள்): Ordinance இயற்றும் அதிகாரத்தின் பலம், பலவீனங்களை ஆராய்க.
+@@
+<b>முன்னுரை.</b> சட்டமன்றம் கூடாத நிலையில், உடனடி நடவடிக்கை தேவைப்பட்டால் executive சட்டமியற்ற Art. 123 (Union), Art. 213 (State) அனுமதிக்கின்றன. Constituent Assembly விவாதங்களில் இது பாதுகாப்பு வால்வாகக் கருதப்பட்டது; துஷ்பிரயோக அச்சங்களுக்கு Ambedkar பதிலளித்தார்.<br>
+<b>பலம்.</b> (1) இயற்கைப் பேரிடர், நிதி நெருக்கடி, COVID கால நடவடிக்கை போன்ற அவசரங்களுக்குப் பதில். (2) தற்காலிகம்: மீண்டும் கூடிய ஆறு வாரத்தில் காலாவதி. (3) Parliament-இன் அதிகாரத் துறைகளுக்குள் மட்டும்; Constitution-ஐத் திருத்த முடியாது. (4) mala fides-க்கு judicial review (<i>R. C. Cooper</i>).<br>
+<b>பலவீனம்.</b> (1) சட்டத்துக்கு மாற்றாகப் பயன்பாடு: <i>D. C. Wadhwa</i> (1987) – பீகார் பல ஆண்டுகள் மீண்டும் மீண்டும் பிறப்பித்தது – "Constitution மீதான fraud". (2) Parliament ஆய்வு, committee பரிசீலனையைத் தவிர்த்தல் (எ.கா., 2014–15 நில எடுப்பு ordinances காலாவதியாகி மீண்டும் பிறப்பிக்கப்பட்டன; 2023 Delhi services ordinance). (3) அதிகாரப் பிரிவினை, எதிர்க்கட்சிப் பங்கு பலவீனம். (4) "திருப்தி" என்பது அகநிலை.<br>
+<b>நீதித்துறை நிலை.</b> <i>Krishna Kumar Singh</i> (2017): மறுபிறப்பிப்பு அரசியலமைப்புக்கு ஏற்றதல்ல; சட்டமன்றப் பங்கைத் தவிர்க்கக்கூடாது.<br>
+<b>முன்னோக்கு.</b> உண்மையான அவசரத்துக்கு மட்டும்; கூட்டத்தின் முதல் வாரத்திலேயே Bill; காரணங்களைத் தெரிவித்தல்; Standing Committees ஆய்வை வலுப்படுத்தல்; Second ARC, Law Commission பரிந்துரைகள்.<br>
+<b>முடிவு.</b> Ordinance விதிவிலக்காகவே இருக்க வேண்டும்; ஜனநாயகத்தில் சட்டமன்றமே முதன்மைச் சட்டமியற்றுநர்.
+@@
+முக்கியச் சொற்களும் மேற்கோள்களும்
+@@
+Titular head; Westminster model; aid and advice; reserve powers; pocket veto; "fraud on the Constitution"; clemency – கருணை அல்ல, constitutional கடமை; collective responsibility; primus inter pares; "keystone of the Cabinet arch" (Morley); "sun round which planets revolve" (PM குறித்து Harcourt – கோள்கள் சுற்றும் சூரியன்).
+@@
+Ambedkar (Constituent Assembly, 1949): President நாட்டின் தலைவர், ஆனால் Executive-இன் தலைவர் அல்ல; தேசத்தைப் பிரதிநிதித்துவப்படுத்துகிறார், ஆள்வதில்லை – "He is the symbol of the nation."
+@@
+Bagehot கூறிய Crown-இன் மூன்று உரிமைகள்: ஆலோசிக்கப்படுதல் (to be consulted), ஊக்குவித்தல் (to encourage), எச்சரித்தல் (to warn).

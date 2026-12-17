@@ -1,0 +1,68 @@
+[130:h] Part B &ndash; Prelims Section
+[131:h] High-yield facts
+[132:d] Art. 368 in Part XX; no joint sitting; President must assent; ratification by one-half (not two-thirds or three-fourths) of States.
+[133:d] Kesavananda Bharati: 24 April 1973; 13 judges; 7:6; CJI S. M. Sikri; Palkhivala argued for the petitioner; the Kerala seer was Swami Kesavananda Bharati of Edneer Mutt.
+[134:d] Golak Nath (1967): CJI Subba Rao. Minerva Mills (1980): CJI Y. V. Chandrachud. Coelho (2007): CJI Y. K. Sabharwal. Bommai (1994): 9 judges. Indra Sawhney (1992): 9 judges, 6:3, 50% cap; creamy layer.
+[135:d] 42nd Amendment: 1976 under Indira Gandhi; Preamble words: Socialist, Secular, Integrity. 44th: 1978; property removed; Art. 300A.
+[136:d] First amendment: 1951 under Nehru; Ninth Schedule; Art. 15(4). 101st: GST (effective 1 July 2017). 106th: women's reservation.
+[137:d] Ninth Schedule laws after 24 April 1973 reviewable (Coelho). Tenth Schedule: 52nd, anti-defection. Eleventh: 73rd. Twelfth: 74th. Eighth Schedule languages: 22.
+[138:d] Amendments by simple majority are not Art. 368 amendments: new states, Council abolition, citizenship, Fifth/Sixth Schedule, UT administration.
+[139:h] Trap statements
+[140:d] "All constitutional amendments require ratification by States." False. Only those touching federal provisions listed in Art. 368(2).
+[141:d] "A Constitution Amendment Bill can be introduced in a State legislature." False.
+[142:d] "The President can return an Amendment Bill for reconsideration." False (assent compulsory after 24th Amendment).
+[143:d] "The basic structure is listed in the Constitution." False.
+[144:d] "Golak Nath held that Parliament can amend FRs." False; it held it could not.
+[145:d] "The Preamble can't be amended." False; it has been amended once (1976), subject to basic structure.
+[146:d] "Joint sitting is used to resolve a deadlock in an amendment Bill." False.
+[147:h] Multiple-choice questions
+[148:d] Which Article deals with the amendment of the Constitution?(a) 356 (b) 368 (c) 370 (d) 395
+[149:d] Answer(b). Art. 368 in Part XX. Art. 356: President's Rule; 370: J&amp;K (abrogated in effect 2019); 395 repealed Indian Independence Act.
+[150:d] A Constitution Amendment Bill can be introduced:(a) Only in the Lok Sabha (b) Only in the Rajya Sabha (c) In either House of Parliament (d) In a State legislature
+[151:d] Answer(c). Either House; no joint sitting.
+[152:d] The ratification of State legislatures by a simple majority is needed for amendments relating to:1. Election of the President 2. Fundamental Rights 3. Seventh Schedule 4. Citizenship(a) 1 and 3 (b) 1, 2 and 3 (c) 2 and 4 (d) 1, 3 and 4
+[153:d] Answer(a). Election of the President and Seventh Schedule need ratification; FR needs special majority only; citizenship by simple majority outside Art. 368.
+[154:d] Which case laid down the basic structure doctrine?(a) Golak Nath (b) Kesavananda Bharati (c) Minerva Mills (d) Shankari Prasad
+[155:d] Answer(b). Minerva Mills applied and extended; Golak Nath denied the power to amend FRs.
+[156:d] Kesavananda Bharati was decided by a bench of:(a) 9 (b) 11 (c) 13 (d) 7
+[157:d] Answer(c). 13 judges, 7:6. Golak Nath had 11; Coelho 9.
+[158:d] Which amendment is called the "mini-Constitution"?(a) 24th (b) 42nd (c) 44th (d) 73rd
+[159:d] Answer(b). The 42nd (1976) made wide changes; the 44th reversed many of them.
+[160:d] The Fundamental Duties were added on the recommendation of:(a) Sarkaria Commission (b) Swaran Singh Committee (c) Venkatachaliah Commission (d) Balwant Rai Mehta Committee
+[161:d] Answer(b). Added by the 42nd Amendment as Art. 51A (originally 10 duties; 11th added by 86th Amendment).
+[162:d] The right to property was removed from the list of Fundamental Rights by:(a) 25th (b) 42nd (c) 44th (d) 1st Amendment
+[163:d] Answer(c). Now Art. 300A (legal right) in Part XII.
+[164:d] The Ninth Schedule was added by:(a) 1st Amendment (b) 4th (c) 17th (d) 24th
+[165:d] Answer(a). 1951. The 4th and 17th added more laws.
+[166:d] Laws placed in the Ninth Schedule after 24 April 1973 can be challenged according to:(a) Waman Rao (b) I. R. Coelho (c) Bommai (d) Both (a) and (b) are relevant
+[167:d] Answer(d). Waman Rao fixed the date; Coelho (2007) held post-1973 laws reviewable on basic-structure and FR grounds. Best single answer for a question phrased "held in" is (b); read the stem carefully.
+[168:d] The 69% reservation in Tamil Nadu is protected by:(a) 42nd Amendment (b) 76th Amendment (c) 77th Amendment (d) 93rd Amendment
+[169:d] Answer(b). Placed in the Ninth Schedule, 1994. It is not immune from judicial review post-Coelho.
+[170:d] The 91st Amendment relates to:(a) Anti-defection and size of ministries (b) GST (c) Panchayats (d) Cooperative societies
+[171:d] Answer(a). Council of Ministers max 15% of the House; defectors barred from ministerial office; split protection removed.
+[172:d] Which amendment introduced Right to Education as a Fundamental Right?(a) 73rd (b) 86th (c) 93rd (d) 97th
+[173:d] Answer(b). Art. 21A (2002); RTE Act in force from 1 April 2010.
+[174:d] The Constitution (101st Amendment) Act created:(a) Finance Commission (b) NITI Aayog (c) GST Council (d) NCBC
+[175:d] Answer(c). Art. 279A. NCBC: 102nd. Finance Commission: Art. 280, original.
+[176:d] Which case held that Parliament's amending power cannot be unlimited because limited power is itself a basic feature?(a) Kesavananda (b) Minerva Mills (c) Indira Gandhi (d) Bommai
+[177:d] Answer(b). Struck down Art. 368(4),(5).
+[178:d] Which of the following is correct about the NJAC?(a) Created by 98th Amendment (b) Struck down in 2015 (c) Upheld in 2015 (d) Created by 100th Amendment
+[179:d] Answer(b). 99th Amendment and NJAC Act, 2014 struck down on 16 October 2015 (4:1). The 98th relates to Art. 371-J.
+[180:d] The reservation of 10% for EWS was introduced by the:(a) 102nd (b) 103rd (c) 104th (d) 105th
+[181:d] Answer(b). Upheld in Janhit Abhiyan (2022), 3:2.
+[182:d] The state of Sikkim became a full state through:(a) 35th (b) 36th (c) 38th (d) 22nd Amendment
+[183:d] Answer(b). 1975, the 22nd State. 35th made it an associate state.
+[184:d] The voting age was reduced to 18 by the:(a) 42nd (b) 44th (c) 61st (d) 73rd
+[185:d] Answer(c). 1988 Act, in force 1989.
+[186:d] Which of the following need only a simple majority in Parliament?1. Creation of new States 2. Abolition of Legislative Council 3. Changes in the Seventh Schedule 4. Citizenship rules(a) 1, 2 and 4 (b) 1, 2 and 3 (c) 3 and 4 (d) 1 and 3
+[187:d] Answer(a). Seventh Schedule changes need special majority plus ratification.
+[188:d] In which case did the Supreme Court hold that the federal structure and secularism are part of the basic structure?(a) S. R. Bommai (b) Kihoto Hollohan (c) Golak Nath (d) L. Chandra Kumar
+[189:d] Answer(a). Also discusses Art. 356 and floor tests.
+[190:d] Doctrine of prospective overruling was applied in:(a) Golak Nath (b) Shankari Prasad (c) Kesavananda (d) Maneka Gandhi
+[191:d] Answer(a). Chief Justice Subba Rao; the earlier amendments stayed valid.
+[192:d] The 97th Amendment's Part IXB (cooperative societies) was:(a) Upheld fully (b) Struck down in part for lack of State ratification (c) Never challenged (d) Repealed by Parliament
+[193:d] Answer(b). Union of India v. Rajendra N. Shah (2021): Part IXB held invalid as it affects a State subject without ratification, but retained for multi-state cooperatives.
+[194:d] Which of the following statements about the 106th Amendment is correct?(a) Reservation applies immediately for 2024 elections (b) One-third reservation for women applies after delimitation (c) It applies to Rajya Sabha (d) It applies to Legislative Councils
+[195:d] Answer(b). Operation linked to the first census and delimitation exercise after commencement; Rajya Sabha and Councils are not covered (verify latest).
+[196:d] The word "Secular" was inserted in the Preamble by:(a) 1st Amendment (b) 42nd Amendment (c) 44th Amendment (d) 52nd Amendment
+[197:d] Answer(b). The Balram Singh v. Union of India (2024) case rejected challenges to the insertion (verify).
