@@ -1,0 +1,12 @@
+T=["திருப்புதல் அட்டவணை (Revision sheet)",
+"Topic | Remember – இரு தலைப்புகள் (தலைப்பு | நினைவில் வைக்க).",
+"<b>Legislative:</b> 245–255; 100/61/52; 249 = Rajya Sabha; 250 = Emergency; 252 = சம்மதம்; 253 = ஒப்பந்தம்; 254 = repugnancy.",
+"<b>Administrative:</b> 256–263; 312 AIS; ISC 1990; Zonal Councils ஐந்து; 355, 365.",
+"<b>Financial:</b> 268, 269A, 270, 271 (surcharge), 275, 279A, 280, 282, 293.",
+"<b>FC:</b> Neogy முதல் FC; 14th 42%; 15th 41%; 16th Panagariya; TN 4.969 → 4.079.",
+"<b>Committees:</b> Rajamannar (TN, 1969); Sarkaria 1983/88; NCRWC 2002; Punchhi 2007/10.",
+"<b>Art 356:</b> Bommai 1994; அதிகபட்சம் 3 ஆண்டு; TN 1976/80/88/91; Rameshwar Prasad 2006.",
+"<b>Water:</b> Art 262; ISWD Act 1956; Cauvery 2007/2018 (TN 404.25 tmcft; CWMA); Mullaperiyar 142 ft.",
+"<b>Trade:</b> 301–307; Jindal Stainless 2016.",
+"<b>TN issues:</b> Delimitation, NEET, Governor Bills 2025, மும்மொழி, cess, FC பங்கு, Cauvery, Katchatheevu – ஒவ்வொன்றுக்கும் ஒரு வாக்கியப் பதிலைத் தயார் வையுங்கள்.",
+"&larr; முந்தையது: 09 Judiciary | பொருளடக்கம் | அடுத்தது: 11 Panchayats and Municipalities &rarr;"]

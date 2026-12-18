@@ -39,3 +39,190 @@
 39	18Abolition of titles (except military and academic distinctions). Citizens cannot accept 
 40	TN Reservation numbers: Tamil Nadu: 69% = BC 26.5% + BC Muslims 3.5% (together 30%), MBC/D
 41	4. Right to Freedom (Arts 19&ndash;22)
+42	Art 19 &ndash; six freedoms (citizens only; original seven)
+43	ClauseFreedomRestrictions (ground)
+44	19(1)(a)Speech and expression (includes press, right to know, silence, commercial speech, 
+45	19(1)(b)Assemble peaceably and without arms19(3): sovereignty and integrity, public order.
+46	19(1)(c)Form associations, unions (and cooperative societies, added by the 97th Amendment 
+47	19(1)(d)Move freely throughout the territory of India19(5): general public interest and pr
+48	19(1)(e)Reside and settle in any part19(5)
+49	19(1)(f)Acquire, hold and dispose of property &ndash; repealed 1978&ndash;
+50	19(1)(g)Practise any profession, occupation, trade or business19(6): public interest; prof
+51	Landmark cases on speech: Romesh Thappar v. State of Madras (1950) &ndash; another Madras 
+52	Prior restraint and TN films: S. Rangarajan v. P. Jagjivan Ram (1989; Tamil film "Ore Oru 
+53	Art 20 &ndash; protection in respect of conviction (not suspendable even in Emergency)
+54	(1) No ex post facto criminal law (conviction or greater penalty than in force at the time
+55	Art 21 &ndash; life and personal liberty; Art 21A
+56	Art 21: "No person shall be deprived of his life or personal liberty except according to p
+57	CaseHolding
+58	A.K. Gopalan v. State of Madras (1950)Another Madras case: "procedure established by law" 
+59	Kharak Singh (1962); Govind (1975)Privacy (minority view; first recognized)
+60	R.C. Cooper (1970)Bank nationalisation case; "Gopalan overruled in part"
+61	Maneka Gandhi v. UoI (1978)Golden triangle (Arts 14, 19, 21); procedure must be just, fair
+62	Facets under Art 21Francis Coralie Mullin (1981; dignity), Hussainara Khatoon (1979; speed
+63	Justice K.S. Puttaswamy v. UoI (24 August 2017)9 judges, unanimously: privacy is a fundame
+64	ADM Jabalpur (1976)Habeas corpus suspended during Emergency; Justice H.R. Khanna dissented
+65	Art 22 &ndash; protection against arrest and detention
+66	Punitive (ordinary) arrest: (1) right to be informed of grounds; to consult and be defende
+67	Preventive detention (Art 22(3)&ndash;(7)): detention without trial; authority to Parliame
+68	Maximum detention under NSA: 12 months (Advisory Board in 3 months; 10 days to give ground
+69	5. Right against Exploitation (Arts 23&ndash;24)
+70	Art 23: prohibits traffic in human beings, begar and other similar forms of forced labour;
+71	Art 24: no child below 14 in factories, mines or hazardous employment. Child Labour (Prohi
+72	6. Right to Freedom of Religion (Arts 25&ndash;28)
+73	ArticleContent
+74	25Freedom of conscience and the right freely to profess, practise and propagate religion; 
+75	26Every religious denomination may manage its own affairs in matters of religion; establis
+76	27No person compelled to pay taxes for promotion or maintenance of any particular religion
+77	28No religious instruction in State-funded institutions; permitted in endowed institutions
+78	Essential religious practices doctrine (from Shirur Mutt 1954 by Justice B.K. Mukherjea); 
+79	Jallikattu: Animal Welfare Board of India v. A. Nagaraja (May 2014) banned bulls from perf
+80	7. Cultural and Educational Rights (Arts 29&ndash;30)
+81	Art 29(1): any section of citizens with a distinct language, script or culture has the rig
+82	Art 30(1): all minorities (religious or linguistic) have the right to establish and admini
+83	Art 30 and Art 15(5): minority institutions are excluded from 15(5).
+84	8. Property rights (Arts 31, 31A&ndash;31C, 300A)
+85	Art 31 (compulsory acquisition; compensation) was repealed by the 44th Amendment 1978. Art
+86	9. Right to Constitutional Remedies (Art 32) and Writs
+87	Art 32 (a fundamental right itself; "heart and soul" &ndash; Ambedkar): right to move the 
+88	Public Interest Litigation (PIL): Locus standi relaxed: S.P. Gupta v. UoI (1981; Judges Tr
+89	The five writs
+90	WritMeaningScope and key features
+91	Habeas corpus"to have the body"Order to produce a detained person before the court and jus
+92	Mandamus"we command"Command to a public official, public body, corporation, inferior court
+93	Prohibition"to forbid"Issued by a higher court to a lower court or tribunal to prevent it 
+94	Certiorari"to be certified"Quashes an order already passed by a lower court/tribunal/autho
+95	Quo warranto"by what authority"Inquires into the legality of a claim of a person to a publ
+96	Mnemonic: Prohibition = Prevents (pending); Certiorari = Cancels (after). Mandamus = duty 
+97	Art 33: Parliament may restrict FRs of armed forces/police etc. (Armed Forces (Special Pow
+98	Emergency and FRs: Art 358 &ndash; Art 19 automatically suspended during war/external aggr
+99	Fundamental rights of the armed forces: Art 33; AFSPA 1958 and the Naga People's Movement 
+100	10. Fundamental Rights vs Directive Principles &ndash; harmony
+101	CaseHolding
+102	Champakam Dorairajan (1951)FRs prevail over DPSP (DPSP subordinate)
+103	Kesavananda (1973)Balance; DPSP's importance
+104	Minerva Mills (1980)"The Indian Constitution is founded on the bedrock of the balance betw
+105	Unni Krishnan (1993)Right to education under Art 21 read with Arts 41, 45
+106	Part B &ndash; Prelims Facts and Traps
+107	Art 14 applies to persons (including foreigners and corporations); Art 15, 16, 19, 29, 30 
+108	Art 13(4) (24th Amendment) excludes amendments from "law"; Kesavananda held that amendment
+109	Art 15(4), 15(5), 15(6): 1st, 93rd, 103rd Amendments. Art 16(4A): 77th; 16(4B): 81st; 16(6
+110	Indra Sawhney (1992): 50% ceiling, creamy layer for OBCs, no reservation in promotions (ov
+111	Art 17 and Art 23 are available against private persons. Art 18 abolishes titles; Bharat R
+112	Art 19 freedoms are not absolute; "public order" was added in 1951 (1st Amendment); "sover
+113	Art 20 and 21 cannot be suspended during an Emergency (44th Amendment). Art 19 automatical
+114	Art 21A: 86th Amendment 2002; RTE Act 2009 &ndash; ages 6&ndash;14. Art 45 (early childhoo
+115	Art 22: 24 hours; Advisory Board for detention beyond 3 months; preventive detention can b
+116	Art 32 is a FR; Art 226 is not. The writ jurisdiction of the HC is wider.
+117	Right to property: not a FR since 1978; Art 300A (legal right). Property can be taken only
+118	Art 29 is for any "section of citizens" (not only minorities); Art 30 is for minorities (r
+119	Right to privacy: Art 21 (Puttaswamy 2017); Right to internet: Art 19(1)(a)/(g) (Anuradha 
+120	Right to marry: part of Art 21 (Shafin Jahan), but a right to same-sex marriage was declin
+121	Tamil Nadu: Champakam (1951) &rarr; Art 15(4); Royappa (1974); T.K. Rangarajan (2003; no r
+122	Prelims MCQs (with answers)
+123	Practice items in UPSC style, not actual past papers.
+124	Which of the following is/are available against private individuals? 1. Art 15(2) 2. Art 1
+125	ANS Answer(a). Art 19 is enforceable against the State only (horizontal application only t
+126	"State" under Article 12 does NOT include: (a) Local authorities (b) Parliament (c) The ju
+127	ANS Answer(c) (generally; courts in judicial functions are not "State" for Art 12 per most
+128	The doctrine of eclipse was explained in: (a) Bhikaji Narain Dhakras v. State of MP (b) Go
+129	ANS Answer(a).
+130	Consider the following about Article 13: 1. Pre-constitutional laws inconsistent with FR a
+131	ANS Answer(a). Art 13(4) excludes amendments (24th Amendment).
+132	Which case introduced the concept of "arbitrariness" as a violation of Article 14? (a) E.P
+133	ANS Answer(a) (1974).
+134	The First Constitutional Amendment (1951) inserted Art 15(4) in response to: (a) Kesavanan
+135	ANS Answer(b).
+136	The reservation for Economically Weaker Sections (10%) was introduced by: (a) 93rd Amendme
+137	ANS Answer(c) (2019).
+138	In Indra Sawhney v. Union of India (1992), the Supreme Court: 1. Upheld 27% reservation fo
+139	ANS Answer(a). The Court did not allow reservation in promotions (the 77th Amendment later
+140	Tamil Nadu's 69% reservation law is protected under: (a) Seventh Schedule (b) Eighth Sched
+141	ANS Answer(c), via 76th Amendment 1994; but the Ninth Schedule is subject to basic-structu
+142	The case in which the Supreme Court permitted sub-classification of Scheduled Castes (2024
+143	ANS Answer(a) (7 judges; overruled E.V. Chinnaiah).
+144	Which of the following can be suspended during a National Emergency? (a) Art 20 (b) Art 21
+145	ANS Answer(c) (automatically under Art 358 in war/external aggression). Arts 20 and 21 can
+146	Section 66A of the IT Act was struck down in: (a) Shreya Singhal v. UoI (b) Anuradha Bhasi
+147	ANS Answer(a) (2015).
+148	Which amendment added "public order" as a restriction on freedom of speech? (a) 1st (b) 16
+149	ANS Answer(a), after Romesh Thappar; the 16th added "sovereignty and integrity of India".
+150	Right to strike is: (a) A fundamental right under Art 19(1)(c) (b) Not a fundamental right
+151	ANS Answer(b) (T.K. Rangarajan v. Government of Tamil Nadu, 2003).
+152	The "golden triangle" of the Constitution consists of: (a) Arts 14, 19, 21 (b) Arts 19, 21
+153	ANS Answer(a), from Maneka Gandhi.
+154	Right to privacy was declared a fundamental right in: (a) Kharak Singh (b) M.P. Sharma (c)
+155	ANS Answer(c). The Bench had 9 judges.
+156	Art 21A, which provides free and compulsory education, was inserted by: (a) 42nd (b) 44th 
+157	ANS Answer(c).
+158	A person arrested must be produced before the nearest magistrate within: (a) 12 hours (b) 
+159	ANS Answer(b), excluding journey time (Art 22(2)).
+160	Under Art 22, preventive detention beyond three months requires: (a) Approval of the Gover
+161	ANS Answer(b) unless Parliament has provided otherwise.
+162	Which of the following writs can be issued against a judicial body to prevent it from exce
+163	ANS Answer(b).
+164	Quo warranto can be issued for: (a) Private office (b) Ministerial office (c) Public offic
+165	ANS Answer(c).
+166	Mandamus cannot be issued against: 1. The President 2. A Governor 3. A private individual 
+167	ANS Answer(a) (personal immunity under Art 361; private person unless discharging public d
+168	Which statement about Art 32 and Art 226 is correct? (a) Art 226 is a fundamental right (b
+169	ANS Answer(c). Art 32 can be suspended under Art 359.
+170	Which of the following is NOT correct about the right to property? (a) It was a fundamenta
+171	ANS Answer(d); 44th Amendment (1978).
+172	The "essential religious practices" doctrine was first propounded in: (a) Shirur Mutt (b) 
+173	ANS Answer(a) (1954).
+174	Jallikattu was permitted through Tamil Nadu's 2017 amendment to which central Act? (a) Wil
+175	ANS Answer(b); Constitution Bench upheld it in May 2023 (verify details).
+176	M.C. Mehta v. State of Tamil Nadu (1996) relates to: (a) Pollution of Ganga (b) Child labo
+177	ANS Answer(b) (Sivakasi).
+178	Which of the following Articles are only for minorities? (a) 29(1) (b) 29(2) (c) 30(1) (d)
+179	ANS Answer(c); 29(1) applies to any section of citizens.
+180	In T.M.A. Pai Foundation (2002), minority status for Art 30 is to be determined: (a) Natio
+181	ANS Answer(b).
+182	Part C &ndash; Mains
+183	Themes and current debates
+184	Reservation: 50% cap and state quotas (Maratha, Jat, TN 69%), EWS, sub-classification and 
+185	Free speech and technology: Section 69A blocking, IT Rules 2021, fake news, social media r
+186	Liberty and preventive detention: UAPA bail (NIA v. Zahoor Watali 2019 vs K.A. Najeeb 2021
+187	Religion: hijab, anti-conversion laws, Places of Worship Act 1991 litigation, UCC, essenti
+188	Gender and sexuality: marital rape exception, Supriyo, transgender rights, women's reserva
+189	Right to life expansion: clean environment, climate (M.K. Ranjitsinh v. UoI 2024 recognise
+190	Judicial activism and PIL: benefits and overreach.
+191	Horizontal application of rights (private actors, platforms) and state-private partnership
+192	Practice questions with outlines
+193	"Article 21 has become the repository of the rights of citizens." Discuss with the help of
+194	ANS OutlineGopalan&rarr;Maneka; list expanded facets (dignity, livelihood, health, educati
+195	Examine the evolution of the right to equality with special reference to reservation juris
+196	ANS OutlineArt 14 reasonable classification; Royappa arbitrariness; 15(4) and Champakam; B
+197	The Tamil Nadu 69% reservation is a case study in federalism and judicial review. Elaborat
+198	ANS OutlineHistory 1921&ndash;1993; Indra Sawhney 50%; Act 45 of 1994; Ninth Schedule; Coe
+199	Discuss the scope of freedom of speech and its reasonable restrictions in the digital era.
+200	ANS OutlineArt 19(1)(a)/(2); Shreya Singhal; Anuradha Bhasin; Kaushal Kishor; IT Act Sec 6
+201	Is preventive detention compatible with a liberal democracy? Evaluate with reference to Ar
+202	ANS OutlineConstitutional text; Gopalan; Maneka; 44th Amendment non-operation; safeguards;
+203	"Essential religious practices test allows courts to be arbiters of religion." Critically 
+204	ANS OutlineShirur Mutt; Sabarimala dissent (Indu Malhotra); Shayara Bano; hijab case; the 
+205	Writs are a "bulwark of liberty". Distinguish the five writs and the powers of the Supreme
+206	ANS OutlineTable of writs; Art 32 vs 226; PIL; L. Chandra Kumar; limits.
+207	Evaluate the right to privacy after Puttaswamy: how far does it protect against surveillan
+208	ANS OutlineJudgment; proportionality test; Aadhaar verdict; DPDP Act 2023 exemptions for S
+209	Examine how the Supreme Court has balanced minority educational rights with the need for r
+210	ANS OutlineArt 30; T.M.A. Pai; Inamdar; Pramati; AMU 2024; RTE; 15(5).
+211	Model answer 1 (150 words)
+212	Q. Distinguish between Art 32 and Art 226. Art 32 is itself a Fundamental Right; Ambedkar 
+213	Model answer 2 (250 words)
+214	Q. The reservation policy in India is evolving from caste-based to a multi-dimensional fra
+215	Keywords and quotes
+216	"Golden triangle" (Arts 14, 19, 21); "equality is antithetic to arbitrariness" (Royappa); 
+217	"Substantive equality", "reasonable classification", "creamy layer", "sub-classification",
+218	Revision Sheet
+219	RightsArticlesHooks
+220	Equality14&ndash;18Anwar Ali Sarkar, Royappa; 15(4) 1st; 15(5) 93rd; 15(6) and 16(6) 103rd
+221	Freedom19&ndash;226 freedoms; 19(2) restrictions; Shreya Singhal; Puttaswamy; Maneka; 20 n
+222	Exploitation23&ndash;24PUDR; M.C. Mehta v. TN
+223	Religion25&ndash;28Shirur Mutt; Sabarimala; Shayara Bano; Seshammal; Jallikattu (29(1)/cul
+224	Cultural/Educational29&ndash;30Champakam; T.M.A. Pai; Inamdar
+225	Remedies32 (226)5 writs; Chandra Kumar; PIL
+226	Other13, 12, 31A&ndash;C, 33&ndash;35, 300AEclipse, severability, waiver; Kesavananda; Min
+227	Verify latest: caste census timeline; pending challenges to TN 69% and EWS; Sabarimala 9-j
+228	Prev: &larr; 2. Preamble, Features, Schedules | Index | Next: 4. DPSP and Fundamental Duti

@@ -1,0 +1,65 @@
+L252| பகுதி B – Prelims பகுதி
+L253| முக்கிய உண்மைகளும் trap வாக்கியங்களும்
+L255| ECI 25 Jan 1950-ல் தொடக்கம்; Oct 1993 முதல் மூவர் ஆணையம்; பதவிக்காலம் 6 ஆண்டு அல்லது 65 வயது; CEC நீக்கம் SC judge போல; ECs-ஐ CEC பரிந்துரையில் மட்டுமே நீக்கலாம்.
+L256| Art 324 உள்ளாட்சித் தேர்தல்களை உள்ளடக்காது (243K, 243ZA). Art 71: President/VP தேர்தல் தகராறுகள் Supreme Court-க்கு மட்டுமே.
+L257| VP electoral college-ல் nominated MPs உண்டு, ஆனால் State legislators இல்லை; President college-ல் nominated உறுப்பினர்களும் Legislative Councillors-உம் இல்லை.
+L258| RPA 1950: பட்டியல்கள், seat ஒதுக்கீடு, வாக்காளர் தகுதி. RPA 1951: நடத்தை, வேட்பாளர் தகுதி/தகுதிநீக்கம், corrupt practices, தகராறுகள், கட்சிப் பதிவு (29A).
+L259| இரண்டு ஆண்டு தண்டனை = தண்டனை நாள் முதல் + விடுதலைக்குப் பின் 6 ஆண்டு தகுதிநீக்கம் (Sec 8(3)). செலவுக் கணக்கு தாக்கல் செய்யாதது: 3 ஆண்டு (Sec 10A). ஊழலுக்குப் பணிநீக்கம்: 5 ஆண்டு (Sec 9).
+L260| ஒரு வேட்பாளர் அதிகபட்சம் 2 தொகுதிகள் (Sec 33(7)); டெபாசிட்: Lok Sabha-வுக்கு பொது Rs 25,000, SC/ST Rs 12,500; Assembly-க்கு Rs 10,000/5,000 (செல்லுபடியாகும் வாக்குகளில் ஆறில் ஒரு பங்குக்குக் குறைவாக வாங்கினால் பறிமுதல்; தொகைகளைச் சரிபார்க்கவும்).
+L261| குறைந்தபட்ச வயது: LS, Assembly 25; RS, Council 30; President 35; Vice-President 35. வாக்களிக்கும் வயது 18 (61st Amendment).
+L262| Silence period 48 மணி நேரம்; வாக்குப்பதிவின்போது exit polls தடை.
+L263| Tenth Schedule: 52nd Amendment (1985); split 91st (2003)-ல் நீக்கம்; merger-க்கு legislature party-யின் மூன்றில் இரு பங்கு; Speaker தீர்மானிப்பார்; Kihoto Hollohan.
+L264| Delimitation Commission உத்தரவுகளை நீதிமன்றத்தில் சவால் செய்ய முடியாது; 2026-க்குப் பிந்தைய முதல் census வரை freeze; 106th Amendment இடஒதுக்கீடு delimitation-க்குப் பிறகே அமலுக்கு வரும்.
+L265| Electoral bonds ரத்து (Feb 2024); NOTA-க்குத் தேர்தல் தாக்கம் இல்லை; Rajya Sabha-வுக்கு NOTA இல்லை.
+L266| MCC statutory அல்ல; அட்டவணை அறிவிப்பிலேயே தொடங்கும்.
+L269| பயிற்சி MCQs (UPSC பாணி)
+L270| <b>Q1.</b> Election Commission of India பற்றிக் கருதுக: 1. இது Panchayats, Municipalities தேர்தல்களை நடத்துகிறது. 2. Chief Election Commissioner-ஐ Supreme Court judge-ஐ நீக்குவது போன்ற முறையில் நீக்கலாம். 3. மற்ற Election Commissioners-ஐ CEC பரிந்துரையில் President நீக்கலாம். தேர்வு செய்க: (a) 1, 2 (b) 2, 3 (c) 1, 3 (d) 1, 2, 3
+L270d| <b>(b)</b>. உள்ளாட்சித் தேர்தல்களை State Election Commissions நடத்துகின்றன (Arts 243K, 243ZA); அதனால் கூற்று 1 தவறு.
+L271| <b>Q2.</b> இந்திய Vice-President தேர்தல் தகராறுகளைத் தீர்மானிக்கும் அதிகாரம் யாரிடம்? (a) Election Commission (b) Parliament (c) Supreme Court (d) Delhi High Court
+L271d| <b>(c)</b>. Art 71(1): President அல்லது Vice-President தேர்தல் தொடர்பான அனைத்து சந்தேகங்கள், தகராறுகளை Supreme Court விசாரித்துத் தீர்மானிக்கும்.
+L272| <b>Q3.</b> Vice-President தேர்தலில் பங்கேற்பவர்கள் யார்? 1. Rajya Sabha nominated உறுப்பினர்கள் 2. State Legislative Assemblies-ன் elected உறுப்பினர்கள் 3. Lok Sabha-வின் elected உறுப்பினர்கள். தேர்வு செய்க: (a) 1 மட்டும் (b) 1, 3 (c) 2, 3 (d) 1, 2, 3
+L272d| <b>(b)</b>. electoral college = Parliament இரு அவைகளின் அனைத்து உறுப்பினர்கள் (Art 66); State legislators வாக்களிக்க மாட்டார்கள்.
+L273| <b>Q4.</b> 61st Constitutional Amendment பற்றிய சரியான கூற்று எது? (a) வாக்களிக்கும் வயதை 18 ஆகக் குறைத்தது. (b) Tenth Schedule-ஐ அறிமுகப்படுத்தியது. (c) Council of Ministers எண்ணிக்கையை வரம்பிட்டது. (d) பெண்களுக்கு 33% இடஒதுக்கீடு வழங்கியது.
+L273d| <b>(a)</b>. 52nd: Tenth Schedule; 91st: Council of Ministers அளவு; 106th: பெண்கள் இடஒதுக்கீடு.
+L274| <b>Q5.</b> தேர்தல்களைக் கண்காணித்து, வழிநடத்தி, கட்டுப்படுத்தும் அதிகாரத்தை Election Commission-க்கு வழங்கும் Article எது? (a) 322 (b) 324 (c) 326 (d) 329
+L274d| <b>(b)</b>. 326 = adult suffrage; 329 = நீதிமன்றத் தலையீட்டுக்குத் தடை.
+L275| <b>Q6.</b> RPA 1951-ல் மட்டும் கையாளப்படுபவை (1950 Act-ல் அல்ல) எவை? 1. உறுப்பினர்களின் தகுதிகளும் தகுதிநீக்கங்களும் 2. அரசியல் கட்சிகள் பதிவு 3. வாக்காளர் பட்டியல் தயாரிப்பு 4. Corrupt practices. தேர்வு செய்க: (a) 1, 2, 4 (b) 1, 3 (c) 2, 3, 4 (d) 1, 2, 3, 4
+L275d| <b>(a)</b>. வாக்காளர் பட்டியல் தயாரிப்பு 1950 Act-ன் கீழ்.
+L276| <b>Q7.</b> Lily Thomas v Union of India (2013) தீர்ப்பில் Supreme Court: (a) NOTA-வை அறிமுகப்படுத்தியது (b) RPA 1951-ன் Section 8(4)-ஐ ரத்து செய்தது (c) Electoral Bond Scheme-ஐ உறுதி செய்தது (d) Tenth Schedule-ஐ ரத்து செய்தது
+L276d| <b>(b)</b>. தகுதியான தண்டனை பெற்ற சட்டமன்ற உறுப்பினர் உடனே தகுதிநீக்கம் செய்யப்படுவார்; மூன்று மாதப் பாதுகாப்பு இல்லை.
+L277| <b>Q8.</b> இந்தியாவில் NOTA எந்த Supreme Court தீர்ப்பைத் தொடர்ந்து அறிமுகமானது? (a) PUCL v Union of India, 2013 (b) ADR v Union of India, 2002 (c) Kuldip Nayar v Union of India, 2006 (d) Lok Prahari v Union of India, 2018
+L277d| <b>(a)</b>. Shailesh Manubhai Parmar (2018)-ல் Rajya Sabha தேர்தல்களில் NOTA இல்லை என நீதிமன்றம் கூறியது.
+L278| <b>Q9.</b> ஒரு தொகுதியில் NOTA அதிக வாக்குகள் பெற்றால்: (a) தேர்தல் ரத்து (b) மறுதேர்தல் நடக்கும் (c) போட்டியாளர்களில் அதிக வாக்கு பெற்றவர் வெற்றி பெற்றதாக அறிவிக்கப்படுவார் (d) இரண்டாம் இடம் பெற்றவர் வெற்றி பெற்றதாக அறிவிக்கப்படுவார்
+L278d| <b>(c)</b>. தற்போதைய சட்டப்படி NOTA-வுக்குத் தேர்தல் மதிப்பு இல்லை. (மறுதேர்தல் முறை மனுக்களிலும் ECI-யாலும் முன்மொழியப்பட்டுள்ளது; latest சரிபார்க்கவும்.)
+L279| <b>Q10.</b> Tenth Schedule பற்றிய கூற்றுகள்: 1. 52nd Amendment-ஆல் சேர்க்கப்பட்டது. 2. legislature party-யின் மூன்றில் ஒரு பங்கு உறுப்பினர்களின் பிளவு பாதுகாக்கப்படுகிறது. 3. Speaker-ன் முடிவு judicial review-க்கு உட்பட்டது. தேர்வு செய்க: (a) 1, 3 (b) 1, 2 (c) 2, 3 (d) 1, 2, 3
+L279d| <b>(a)</b>. split பாதுகாப்பு 91st Amendment-ஆல் நீக்கப்பட்டது; Kihoto Hollohan review-ஐ அனுமதித்தது.
+L280| <b>Q11.</b> 91st Constitutional Amendment Act, 2003 வழங்குவது: 1. Council of Ministers-ஐ அவை பலத்தில் 15%-க்குள் வரம்பிடுதல் 2. defectors அமைச்சர் பதவி வகிக்கத் தகுதிநீக்கம் 3. split விலக்கு நீக்கம். தேர்வு செய்க: (a) 1 மட்டும் (b) 1, 2 மட்டும் (c) 2, 3 மட்டும் (d) 1, 2, 3
+L280d| <b>(d)</b>. மூன்றும் 91st Amendment-ல் உள்ளன.
+L281| <b>Q12.</b> Delimitation Commission-ன் உத்தரவுகள்: (a) Parliament-ஆல் மாற்றப்படலாம் (b) High Court-ல் சவால் செய்யலாம் (c) சட்ட அதிகாரம் கொண்டவை; எந்த நீதிமன்றத்திலும் கேள்வி கேட்க முடியாது (d) மாநிலங்களின் ஒப்புதல் தேவை
+L281d| <b>(c)</b>. Art 329(a), Delimitation Act-ன் Sec 10(2); Meghraj Kothari (1967).
+L282| <b>Q13.</b> மாநிலங்களிடையே Lok Sabha seats மறுசீரமைப்பின் தற்போதைய freeze எந்த census-க்குப் பிந்தைய முதல் census வரை தொடரும்? (a) 2001 (b) 2011 (c) 2026 (d) 2031
+L282d| <b>(c)</b>. 84th Amendment (2001) 42nd Amendment freeze-ஐ நீட்டித்தது; பின்னர் மாற்றம் ஏதேனும் உண்டா எனச் சரிபார்க்கவும்.
+L283| <b>Q14.</b> Constitution (106th Amendment) Act, 2023 வழங்குவது: 1. Lok Sabha, State Assemblies-ல் பெண்களுக்கு மூன்றில் ஒரு பங்கு seats 2. SC/ST seats-க்குள் ஒதுக்கீடு 3. 2024 தேர்தலிலிருந்து உடனடி அமலாக்கம் 4. Rajya Sabha-வில் இடஒதுக்கீடு. தேர்வு செய்க: (a) 1, 2 (b) 1, 2, 3 (c) 2, 4 (d) 1, 2, 4
+L283d| <b>(a)</b>. அமலாக்கம் தொடங்கிய பின் நடக்கும் முதல் census-க்குப் பிந்தைய delimitation-ஐத் தொடர்ந்தே; Rajya Sabha, Councils விலக்கப்பட்டுள்ளன.
+L284| <b>Q15.</b> பின்வருவனவற்றில் எதில் 'open ballot' முறை காணப்படுகிறது? (a) President தேர்தல் (b) Vice-President தேர்தல் (c) State Assemblies-லிருந்து Rajya Sabha உறுப்பினர்கள் தேர்தல் (d) Lok Sabha Speaker தேர்தல்
+L284d| <b>(c)</b>. வாக்குச்சீட்டு கட்சியின் அதிகாரபூர்வ முகவருக்குக் காட்டப்படும் (2003 திருத்தம்; Kuldip Nayar 2006). President, VP தேர்தல்கள் ரகசிய வாக்கெடுப்பு.
+L285| <b>Q16.</b> Anoop Baranwal v Union of India (2023)-ல், Parliament சட்டம் இயற்றும் வரை CEC, ECs-ஐ எந்தக் குழுவின் ஆலோசனையில் President நியமிக்க வேண்டும் என உத்தரவிடப்பட்டது? (a) PM, Home Minister, CJI (b) PM, Leader of Opposition, CJI (c) PM, Speaker, Leader of Opposition (d) PM, Law Minister, CJI
+L285d| <b>(b)</b>. 2023 Act CJI-க்குப் பதிலாக PM நியமிக்கும் Union Cabinet Minister-ஐ வைத்தது.
+L286| <b>Q17.</b> RPA 1951-ன் Sec 8(3)-ன் கீழ் ஒருவரைத் தகுதிநீக்கம் செய்வது எது? (a) ஓராண்டு சிறைத் தண்டனை (b) இரண்டு ஆண்டு அல்லது அதற்கு மேல் சிறைத் தண்டனை (c) வெறும் charge framing (d) IPC-ன் கீழ் எந்தத் தண்டனையும்
+L286d| <b>(b)</b>. தண்டனை நாள் முதல் விடுதலைக்குப் பின் 6 ஆண்டுகள் வரை.
+L287| <b>Q18.</b> Electoral Bond Scheme-ஐ எந்த மீறலின் அடிப்படையில் Supreme Court அரசியலமைப்புக்கு முரணானதாக அறிவித்தது? (a) Art 14, Art 19(1)(a) (b) Art 21, Art 25 (c) Art 32 மட்டும் (d) Art 300A
+L287d| <b>(a)</b>. அநாமதேயத் தன்மை வாக்காளரின் தகவல் உரிமையை (Art 19(1)(a)) மீறுகிறது; வரம்பற்ற corporate நன்கொடைகள் manifestly arbitrary (Art 14). தீர்ப்பு நாள் 15 Feb 2024.
+L288| <b>Q19.</b> Model Code of Conduct எப்போது அமலுக்கு வருகிறது? (a) அவையின் பதவிக்காலம் முடியும்போது (b) தேர்தல் அட்டவணை அறிவிப்பின்போது (c) வேட்புமனு நாளில் (d) President-ன் அறிவிப்பாணையில்
+L288d| <b>(b)</b>. சட்ட ஆதரவு இல்லை; முடிவுகள் அறிவிக்கப்படும் வரை நீடிக்கும்.
+L289| <b>Q20.</b> President தேர்தலில் வாக்களிக்கத் தகுதி இல்லாதவர் யார்? (a) Lok Sabha elected உறுப்பினர் (b) Delhi Legislative Assembly elected உறுப்பினர் (c) Rajya Sabha nominated உறுப்பினர் (d) Rajya Sabha elected உறுப்பினர்
+L289d| <b>(c)</b>. Nominated உறுப்பினர்கள் விலக்கப்பட்டவர்கள் (Legislative Council உறுப்பினர்களும்). Delhi, Puducherry MLAs வாக்களிப்பர் (70th Amendment).
+L290| <b>Q21.</b> Abhiram Singh v C.D. Commachen (2017) எதைப் பற்றியது? (a) கட்சித்தாவல் தகுதிநீக்கம் (b) Sec 123(3)-ன் கீழ் தேர்தல் பிரச்சாரத்தில் மத வேண்டுகோள் (c) VVPAT (d) NOTA
+L290d| <b>(b)</b>. ஏழு நீதிபதிகள் bench, 4:3; "his religion" என்பதை விரிவாக விளக்கியது.
+L291| <b>Q22.</b> Tenth Schedule-ன் கீழ் தகுதிநீக்கக் காரணம் <b>அல்லாதது</b> எது? (a) கட்சி உறுப்பினர் பதவியைத் தானாக விட்டுவிடுதல் (b) condonation இன்றி whip-க்கு எதிராக வாக்களித்தல் (c) தேர்தலுக்குப் பின் independent உறுப்பினர் கட்சியில் சேர்தல் (d) இரண்டு ஆண்டு தண்டனை பெறுதல்
+L291d| <b>(d)</b>. தண்டனை RPA Sec 8-ன் கீழ் கையாளப்படுகிறது, Tenth Schedule அல்ல.
+L292| <b>Q23.</b> கருதுக: 1. EVMs 1982-ல் Kerala இடைத்தேர்தலில் முதலில் பயன்படுத்தப்பட்டன. 2. VVPAT பயன்பாடு Subramanian Swamy v ECI (2013) தீர்ப்பைத் தொடர்ந்தது. 3. 2024-ல் 100% VVPAT slip எண்ணிக்கைக்கு Supreme Court உத்தரவிட்டது. எவை சரி? (a) 1 மட்டும் (b) 1, 2 (c) 2, 3 (d) 1, 2, 3
+L292d| <b>(b)</b>. April 2024-ல் 100% VVPAT slip எண்ணிக்கை கோரிக்கையை நீதிமன்றம் நிராகரித்தது.
+L293| <b>Q24.</b> National கட்சி அங்கீகார அளவுகோலில் அடங்குவது: (a) குறைந்தது மூன்று மாநிலங்களிலிருந்து Lok Sabha seats-ல் 2% (b) இரண்டு மாநிலங்களிலிருந்து Lok Sabha seats-ல் 5% (c) ஒரு மாநிலத்தில் 10% வாக்குகள் (d) President தேர்தலில் வெற்றி
+L293d| <b>(a)</b>. அல்லது நான்கு மாநிலங்களில் 6% வாக்கு + 4 Lok Sabha seats, அல்லது நான்கு மாநிலங்களில் State party அந்தஸ்து.
+L294| <b>Q25.</b> Tamil Nadu தன் Legislative Council-ஐ எந்த ஆண்டில் ஒழித்தது? (a) 1969 (b) 1976 (c) 1986 (d) 1991
+L294d| <b>(c)</b>. Art 169-ன் கீழ், Tamil Nadu Legislative Council (Abolition) Act 1986-ஆல். அதை மீட்கும் bill தொடரப்படவில்லை.

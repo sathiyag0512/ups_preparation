@@ -1,0 +1,45 @@
+185|பகுதி C – Mains பிரிவு
+186|கருப்பொருள்களும் தற்போதைய விவாதங்களும்
+187|Collegium எதிர் executive: வெளிப்படைத்தன்மையின்மை, MoP, நிலுவையில் உள்ள பெயர்கள், "NJAC இல்லாமல் சீர்திருத்தம்".
+188|Pendency மற்றும் judge–மக்கள்தொகை விகிதம்; வழக்காடியாக அரசு; tribunalisation மற்றும் Tribunals Reforms Act.
+189|Activism எதிர் overreach; Art 142 "ஜனநாயக சக்திகளுக்கு எதிரான அணு ஏவுகணை" என விமர்சிக்கப்பட்டது (அப்போதைய Vice President கருத்து, April 2025 – சரிபார்க்கவும்); Governor ஒப்புதல் கால வரம்பு தகராறு.
+190|ஓய்வுக்குப் பிந்தைய நியமனங்கள்; நீதித்துறை பொறுப்புக்கூறல்; in-house inquiry; impeachment வடிவமைப்பு.
+191|நீதிக்கான அணுகல்: மொழி, legal aid, Lok Adalats, Gram Nyayalayas; SC பிராந்திய benches; live-streaming; AI.
+192|நீதித்துறையில் பன்முகத்தன்மையும் பாலினமும்.
+193|வழிகாட்டு outline-உடன் பயிற்சிக் கேள்விகள்
+194|<b>Collegium முறையை விமர்சனப்பூர்வமாக ஆராயுங்கள். National Judicial Appointments Commission தான் தீர்வா?</b> (250) Outline: தோற்றம் (Judges Cases) → அம்சங்கள் → விமர்சனங்கள் (வெளிப்படைத்தன்மையின்மை, nepotism, பன்முகத்தன்மைக் குறைவு) → NJAC ரத்துக்கான காரணம் (basic structure; executive செல்வாக்கு) → சீர்திருத்தங்கள்: எழுத்துப்பூர்வ அளவுகோல், secretariat, காரணங்களைப் பதிவு செய்தல், மூன்றாம் தரப்புக் கருத்து, திருத்திய MoP, அரசின் கால வரம்புக்குட்பட்ட பதில் → முடிவு: independence + accountability.
+195|<b>நீதித்துறை pendency சட்டத்தின் ஆட்சிக்கு அச்சுறுத்தல். நடவடிக்கைகளைப் பரிந்துரைக்கவும்.</b> (250) Outline: தரவு, காரணங்கள் (காலிப் பணியிடங்கள், உள்கட்டமைப்பு, ஒத்திவைப்புகள், அரசு வழக்குகள்), விளைவு (விசாரணைக் கைதிகள், முதலீடு), சீர்திருத்தங்கள் (AIJS, e-Courts, ADR, Gram Nyayalayas, case management, 120th Law Commission விகிதம்).
+196|<b>"Judicial activism அவசியம்; ஆனால் judicial overreach ஆபத்தானது." எடுத்துக்காட்டுகளுடன் விவாதிக்கவும்.</b> (150) Outline: வரையறை; Vishaka, MC Mehta, Prakash Singh; overreach எடுத்துக்காட்டுகள் (NJAC, executive கொள்கை உருவாக்கம்); கட்டுப்பாடுகள்: அதிகாரப் பிரிவினை, restraint, பொறுப்புக்கூறல்.
+197|<b>Art 142-இன் வீச்சையும் அதன் பயன்பாட்டு வரம்புகளையும் விவாதிக்கவும்.</b> (150) Outline: உரை; Union Carbide; Ayodhya; Shilpa Sailesh; TN Governor வழக்கு; வரம்புகள் (Prem Chand Garg, SCBA 1998); சமநிலை.
+198|<b>PIL நீதியை ஜனநாயகப்படுத்தியதா, அல்லது துஷ்பிரயோகக் கருவி ஆகிவிட்டதா?</b> (250) Outline: தோற்றம்; பங்களிப்புகள்; விமர்சனங்கள்; Chaufal வழிகாட்டுதல்கள்; முன்செல்லும் வழி.
+199|<b>L. Chandra Kumar, Madras Bar Association ஆகியவற்றை முன்வைத்து இந்தியாவில் நீதியின் tribunalisation-ஐ ஆராயுங்கள்.</b> (250)
+200|<b>Gram Nyayalayas, Lok Adalats ஆகியவை நீதிக்கான அணுகல் பிரச்சினையைத் தீர்க்காதது ஏன்?</b> (150)
+201|<b>நீதித்துறை பொறுப்புக்கூறலும் சுதந்திரமும் ஒரே நாணயத்தின் இரு பக்கங்கள். நீக்கம், in-house procedure, ஓய்வுக்குப் பிந்தைய பணிகள் ஆகியவற்றை முன்வைத்து விவாதிக்கவும்.</b> (250)
+202|<b>SC-க்குப் பிராந்திய benches இருக்க வேண்டுமா? தமிழ்நாட்டுக் கண்ணோட்டத்தில் மதிப்பிடுங்கள்.</b> (150) (Madras HC, Madurai Bench, Chennai Bench கோரிக்கை ஆகியவற்றை எடுத்துக்காட்டாகப் பயன்படுத்துங்கள்.)
+203|மாதிரி விடை 1 (150 சொற்கள்)
+204|<b>கேள்வி: Judicial activism எதிர் overreach: எல்லைக்கோடு எங்கே?</b>
+205|Judicial activism என்றால் நீதிமன்றங்கள் முனைப்புடன் உரிமைகளை அமல்படுத்தி, சட்டமியற்றலில் உள்ள வெற்றிடங்களை நிரப்புவது. <i>Maneka Gandhi</i> Art 21-ஐ விரிவாக்கியது; <i>Vishaka</i> Parliament சட்டம் இயற்றும் வரை (POSH Act 2013) பணியிடத் தொல்லைக்கு வழிகாட்டுதல்கள் வகுத்தது; <i>MC Mehta</i> absolute liability-ஐ உருவாக்கியது; <i>Prakash Singh</i> காவல்துறை சீர்திருத்த உத்தரவுகள் வழங்கியது. PIL ஒதுக்கப்பட்டோருக்குக் குரல் தந்தது. கொள்கை விஷயங்களில் executive அல்லது legislature இடத்தை நீதிமன்றம் எடுத்துக்கொள்ளும்போது overreach ஏற்படுகிறது: நெடுஞ்சாலைகள் அருகே மது விற்பனை நிர்வாகம் பற்றிய உத்தரவுகள், கிரிக்கெட் வாரியங்களின் விரிவான நிர்வாகம், சட்டத் திட்டங்களை மீற Art 142 பயன்படுத்துதல். இவை basic feature ஆன அதிகாரப் பிரிவினையை மங்கச் செய்கின்றன; நிபுணத்துவமும் அமலாக்கக் கண்காணிப்புத் திறனும் நீதிமன்றங்களுக்கு இல்லை. எல்லைக்கோட்டை அரசியலமைப்பு உரை, proportionality, பொருளாதாரக் கொள்கையில் விட்டுக்கொடுத்தல், சட்ட வெற்றிடம் என்ற நிபந்தனை ஆகியவை தீர்மானிக்கின்றன. சுயகட்டுப்பாடும் தெளிவான வழிகாட்டுதல்களும் (எ.கா. <i>Chaufal</i>) நம்பகத்தன்மையைக் காக்கும். பிற அமைப்புகளைப் பொறுப்புக்கூற வைக்க நீதிமன்றங்கள் உதவ வேண்டும்; அவற்றின் இடத்தை எடுத்துக்கொள்ளக் கூடாது.
+206|மாதிரி விடை 2 (250 சொற்கள்)
+207|<b>கேள்வி: Judges நியமனத்துக்கான collegium முறையை விமர்சனப்பூர்வமாக ஆராயுங்கள்.</b>
+208|<b>அறிமுகம் (Introduction).</b> Arts 124(2), 217 – நீதித்துறையுடன் "consultation" செய்து President நியமிப்பதைக் கூறுகின்றன. First (1981), Second (1993), Third (1998) Judges Cases மூலம் SC இதை, primacy கொண்ட CJI தலைமை collegium ஆக மாற்றியது; Fourth Judges Case (2015) 99th Amendment-இன் கீழான NJAC-ஐ, basic feature ஆன நீதித்துறை சுதந்திரத்தை மீறுவதாக ரத்து செய்தது.
+209|<b>சிறப்புகள் (Merits).</b> executive அழுத்தத்திலிருந்து judges-ஐக் காக்கிறது – குறிப்பாக அரசே மிகப்பெரிய வழக்காடியாக உள்ள நாட்டில்; 1973, 1977 supersessions மீண்டும் நிகழாமல் தடுக்கிறது; தொழில்முறைத் தகுதியை சக நீதிபதிகள் மதிப்பிடுகின்றனர்.
+210|<b>விமர்சனங்கள் (Criticisms).</b> இது extra-constitutional மற்றும் வெளிப்படையற்றது; எழுத்துப்பூர்வத் தகுதி அளவுகோலோ secretariat-ஓ இல்லை; வழக்கறிஞர்களும் judges-உம் nepotism, "uncle judges" பற்றிப் பேசுகின்றனர்; பெண்கள், SC/ST, OBC judges மற்றும் சில பிராந்தியங்கள் குறைவாகப் பிரதிநிதித்துவம் பெறுகின்றன; collegium உள்ளே கருத்து வேறுபாடு அரிதாகவே வெளிப்படுகிறது; பெயர்கள் குறித்து அரசுடன் முரண்பாடு காலிப் பணியிடங்களை (HC பணியிடங்களில் கிட்டத்தட்ட ஐந்தில் ஒன்று) உருவாக்குகிறது; MoP இன்னும் இறுதியாகவில்லை. "judges appointing judges" ஒரு முரண்பாடு என விமர்சகர்கள் கூறுகின்றனர். executive தரப்பும் பெயர்களைத் தாமதப்படுத்துகிறது அல்லது தேர்ந்தெடுத்து அனுமதிக்கிறது.
+211|<b>முன்செல்லும் வழி (Way forward).</b> நிரந்தர, சுதந்திரமான secretariat; புறநிலை, வெளியிடப்பட்ட அளவுகோல்கள்; காரணங்களைப் பதிவு செய்தல்; Bar-ஐ உள்ளடக்கிய பரந்த பரிசீலனை வரம்பு; deemed approval உடன் கால வரம்புக்குட்பட்ட executive பதில்; மேம்பட்ட பன்முகத்தன்மை; ஒப்புக்கொள்ளப்பட்ட MoP. சமநிலைப் பிரதிநிதித்துவம் கொண்ட, ஆனால் executive veto இல்லாத சீர்திருத்தப்பட்ட அமைப்பை, பரந்த ஒருமித்த கருத்துடன் நிறைவேற்றும் புதிய அரசியலமைப்புத் திருத்தத்தின் மூலம் பரிசீலிக்கலாம்.
+212|<b>முடிவு (Conclusion).</b> பொறுப்புக்கூறல் இல்லாத சுதந்திரம் அவநம்பிக்கையை வளர்க்கும்; சுதந்திரம் இல்லாத பொறுப்புக்கூறல் அடிபணிதலை வளர்க்கும். சீர்திருத்தம் இரண்டையும் உறுதி செய்ய வேண்டும்.
+213|முக்கியச் சொற்களும் மேற்கோள்களும் (Keywords and quotes)
+214|Basic structure; collegium; MoP; primacy; separation of powers; locus standi; epistolary jurisdiction; complete justice; curative petition; tribunalisation; in-house procedure; access to justice; pendency; NJDG; judicial overreach; "judicial restraint". (இந்தச் சொற்களை விடைகளில் பயன்படுத்துங்கள்.)
+215|Art 32 பற்றி Ambedkar: "the very soul of the Constitution and the very heart of it." (அரசியலமைப்பின் ஆன்மாவும் இதயமும்.)
+216|Justice Bhagwati: "PIL is a strategic arm of the legal aid movement." (PIL என்பது சட்ட உதவி இயக்கத்தின் வியூகக் கரம்.)
+217|"Justice delayed is justice denied" (Gladstone) – தாமதமான நீதி மறுக்கப்பட்ட நீதி; Art 21 மற்றும் விரைவு விசாரணை (<i>Hussainara</i>).
+218|Revision தாள்
+219|Topic | Remember – என்ற இரு தலைப்புகள். (இந்த அட்டவணையை தினமும் ஒருமுறை வாய்விட்டுப் படியுங்கள்: SC → HC → Subordinate → Appointments → ADR → Tribunals → Accountability → Reforms → Tamil Nadu.)
+220|<b>SC:</b> 34 judges; 65 வயது; 124(4) நீக்கம்; 129 record; 131 original; 136 SLP; 137 review; 141; 142; 143.
+221|<b>HC:</b> 62 வயது; 214, 217, 226, 227; 25 HCs; 231 common HC; Madras 1862, Madurai 2004.
+222|<b>Subordinate:</b> 233 district judges (Governor + HC); 234 மற்றவர்கள்; 235 HC கட்டுப்பாடு; 312 AIJS.
+223|<b>Appointments:</b> 1981 executive primacy; 1993 CJI primacy; 1998 ஐவர் குழு; 2015 NJAC ரத்து (4:1).
+224|<b>ADR:</b> LSA Act 1987; Lok Adalat இறுதியானது; Permanent LA Rs 1 crore; Gram Nyayalaya 2008; Mediation Act 2023.
+225|<b>Tribunals:</b> 323A/B (42nd Am); Chandra Kumar 1997; Tribunals Reforms Act 2021; MBA 2021 – நான்கையும் ஒரே சங்கிலியாக நினைவுபடுத்துங்கள்.
+226|<b>Accountability:</b> Judges (Inquiry) Act 1968; எந்த judge-உம் நீக்கப்படவில்லை; Veeraswami 1991; RTI CJI 2019; Contempt Act 1971.
+227|<b>Reforms:</b> 120th LC – 10 lakh-க்கு 50; e-Courts III; NJDG; BNS/BNSS/BSA 2024.
+228|<b>Tamil Nadu:</b> Madras HC; Madurai Bench; HC-இல் தமிழ் கோரிக்கை; TN Governor வழக்கு 2025; Art 131 வழக்குகள்; Madras Bar Association.
+229|← முந்தையது: 08 State Government and UTs | Index (பட்டியல்) | அடுத்தது: 10 Centre-State Relations →

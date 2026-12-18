@@ -17,6 +17,26 @@ a{color:var(--acc)}h1,h2,h3{line-height:1.3}h2{border-bottom:2px solid var(--bd)
 details{margin:8px 0}summary{cursor:pointer;color:var(--acc)}.planned{color:var(--mut)}
 """
 
+
+# Tamil subtitles for chapters that are bilingual (Tamil + English)
+BILINGUAL_TA = {
+ "01-historical-background-making": "வரலாற்றுப் பின்னணி, அரசியலமைப்பு நிர்ணய சபை, மூலங்கள்",
+ "02-preamble-features-schedules": "முகவுரை, சிறப்பம்சங்கள், அட்டவணைகள், குடியுரிமை, நிலப்பரப்பு",
+ "03-fundamental-rights": "அடிப்படை உரிமைகள், நீதிப் பேராணைகள் (writs)",
+ "04-dpsp-fundamental-duties": "வழிகாட்டு நெறிமுறைகள் (DPSP), அடிப்படைக் கடமைகள்",
+ "05-amendments-basic-structure": "திருத்தங்கள், அடிப்படைக் கட்டமைப்பு, முக்கிய வழக்குகள்",
+ "06-president-pm-council": "குடியரசுத் தலைவர், துணைத் தலைவர், பிரதமர், அமைச்சரவை",
+ "07-parliament": "நாடாளுமன்றம்: அமைப்பு, நடைமுறை, குழுக்கள், சிறப்புரிமைகள்",
+ "08-state-government-ut": "ஆளுநர், முதலமைச்சர், மாநிலச் சட்டமன்றம், யூனியன் பிரதேசங்கள்",
+ "09-judiciary": "உச்ச நீதிமன்றம், உயர் நீதிமன்றங்கள், கீழமை நீதிமன்றங்கள், PIL, சீர்திருத்தங்கள்",
+ "10-centre-state-relations": "மத்திய-மாநில உறவுகள், நிதிக் குழு",
+ "11-panchayats-municipalities": "73/74-வது திருத்தங்கள், பஞ்சாயத்துகள், நகர்ப்புற உள்ளாட்சிகள்",
+ "12-constitutional-statutory-bodies": "அரசியலமைப்பு, சட்டப்பூர்வ, அரை-நீதித்துறை அமைப்புகள்",
+ "13-elections-rpa-parties": "தேர்தல்கள், RPA, ECI, கட்சிகள், சீர்திருத்தங்கள்",
+ "14-governance-egovernance-civil-services": "நிர்வாகம், RTI, குடிமக்கள் சாசனம், e-governance, குடிமைப் பணிகள்",
+ "15-emergency-pressure-groups": "அவசரநிலை, அழுத்தக் குழுக்கள், இதர தலைப்புகள்",
+}
+
 def esc(s): return html.escape(s)
 
 def page(title, body, css_path):
@@ -37,6 +57,8 @@ for folder, (title, exam, sections) in S.items():
     os.makedirs(f"{ROOT}/{folder}", exist_ok=True)
     total = done = 0
     body = f"<p><a href='../index.html'>← Home</a></p><h1>{esc(title)}</h1><p>{esc(exam)}</p>"
+    if folder == "08-Polity-Governance":
+        body += "<div class='box note'>இந்த அத்தியாயங்கள் <b>தமிழ் + English</b> இருமொழிப் பதிப்பு – ஒவ்வொரு English பகுதிக்குப் பின் தமிழ் விளக்கம். <br>All 15 chapters are bilingual: Tamil follows each English point.</div>"
     if folder == "16-CSAT":
         body += "<div class='box note'><b>Practice sets:</b> Option letters in answers are <i>not</i> evenly distributed — never use position (a)/(b) as a guessing heuristic.</div>"
     for sec, chs in sections:
@@ -45,10 +67,12 @@ for folder, (title, exam, sections) in S.items():
             total += 1
             ok = os.path.exists(f"{ROOT}/{folder}/{slug}.html")
             done += ok
-            if ok: body += f"<li>✅ <a href='{slug}.html'>{slug[:2]}. {esc(t)}</a></li>"
+            ta = BILINGUAL_TA.get(slug) if folder == "08-Polity-Governance" else None
+            if ok and ta: body += f"<li>✅ <a href='{slug}.html'>{slug[:2]}. {esc(t)}</a><br><small lang='ta'>{esc(ta)}</small></li>"
+            elif ok: body += f"<li>✅ <a href='{slug}.html'>{slug[:2]}. {esc(t)}</a></li>"
             else: body += f"<li class='planned'>⏳ {slug[:2]}. {esc(t)}</li>"
         body += "</ol>"
     open(f"{ROOT}/{folder}/index.html", "w").write(page(title, body, "../assets/style.css"))
-    root_body += f"<div class='box'><h3><a href='{folder}/index.html'>{esc(title)}</a></h3><small>{esc(exam)} · {done}/{total} chapters</small></div>"
+    root_body += f"<div class='box'><h3><a href='{folder}/index.html'>{esc(title)}</a></h3><small>{esc(exam)} · {done}/{total} chapters{" · தமிழ் + English" if folder == "08-Polity-Governance" else ""}</small></div>"
 open(ROOT + "/index.html", "w").write(page("UPSC Master Syllabus", root_body, "assets/style.css"))
 print({f: sum(len(c) for _, c in s[2]) for f, s in S.items()})

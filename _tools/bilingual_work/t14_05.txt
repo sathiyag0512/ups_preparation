@@ -1,0 +1,56 @@
+150	Sevottam: DARPG; citizen's charter, குறைதீர்ப்பு, சேவை வழங்கும் திறன்; சாசனங்கள் சட்டப்படி அமல்படுத்த முடியாதவை.
+151	Mission Karmayogi: செப்டம்பர் 2020; iGOT; Capacity Building Commission.
+152	பயிற்சி MCQs (UPSC பாணி)
+153	<b>Q1.</b> RTI Act 2005-இன் கீழ், ஒருவரின் உயிர் அல்லது சுதந்திரம் தொடர்பான தகவலை Public Information Officer எவ்வளவு நேரத்துக்குள் தர வேண்டும்? (a) 24 மணி (b) 48 மணி (c) 7 நாட்கள் (d) 15 நாட்கள்
+154	<b>(b)</b>. Sec 7(1) proviso. பொதுவான கால அளவு 30 நாட்கள்.
+155	<b>Q2.</b> RTI கோரிக்கையை நிராகரிக்க எவை காரணமாகலாம்? 1. இந்தியாவின் இறையாண்மை, ஒருமைப்பாட்டைப் பாதிக்கும் தகவல் 2. முடிவு எடுக்கும் முன் Cabinet ஆவணங்கள் 3. Parliament-க்கு மறுக்க முடியாத தகவல். தேர்வு: (a) 1 மட்டும் (b) 1 மற்றும் 2 (c) 1, 2, 3 (d) 2 மற்றும் 3
+156	<b>(b)</b>. Parliament-க்கு மறுக்க முடியாத தகவலை குடிமகனுக்கும் மறுக்க முடியாது (Sec 8(1) proviso); எனவே 3 காரணம் அல்ல.
+157	<b>Q3.</b> RTI Act-இன் கீழ் இரண்டாம் மேல்முறையீடு யாரிடம்? (a) உயர் நீதிமன்றம் (b) PIO-வுக்கு மூத்த அதிகாரி (c) Information Commission (d) Lokpal
+158	<b>(c)</b>. முதல் மேல்முறையீடு அதே துறையில் PIO-வுக்கு மூத்த அதிகாரியிடம்; இரண்டாம் மேல்முறையீடு 90 நாட்களுக்குள் Commission-இடம்.
+159	<b>Q4.</b> RTI (Amendment) Act, 2019 எதை மாற்றியது? (a) குடியுரிமைத் தேவை (b) Information Commissioners-இன் பதவிக்காலம், பணி நிபந்தனைகள் (c) PIO-வுக்கான அபராதம் (d) மேல்முறையீட்டுக் காலம்
+160	<b>(b)</b>. இவை மத்திய அரசால் நிர்ணயிக்கப்படும் (முன்பு ஐந்து ஆண்டு, CEC/EC-க்குச் சமமான தகுதி).
+161	<b>Q5.</b> 2003-இல் Central Vigilance Commission சட்ட அந்தஸ்து பெற்றது எந்த வழக்கில் Supreme Court உத்தரவின் விளைவாக? (a) Vineet Narain வழக்கு (b) Prakash Singh வழக்கு (c) Lalita Kumari வழக்கு (d) Kesavananda Bharati வழக்கு
+162	<b>(a)</b>. Hawala வழக்கு, 1997-98.
+163	<b>Q6.</b> Central Vigilance Commissioner தேர்வுக் குழு எது? (a) PM, Speaker, LoP (b) PM, Home Minister, Lok Sabha LoP (c) PM, CJI, LoP (d) President, VP, PM
+164	<b>(b)</b>. (PM + Home Minister + LoP.)
+165	<b>Q7.</b> Lokpal and Lokayuktas Act 2013 குறித்து: 1. Lokpal-இல் தலைவர் மற்றும் அதிகபட்சம் எட்டு உறுப்பினர்கள். 2. குறைந்தது 50% உறுப்பினர்கள் நீதித்துறை உறுப்பினர்கள். 3. Prime Minister முழுமையாக அதிகார வரம்புக்கு வெளியே. தேர்வு: (a) 1 மற்றும் 2 (b) 2 மற்றும் 3 (c) 1 மற்றும் 3 (d) 1, 2, 3
+166	<b>(a)</b>. PM உட்படுவார்; பாதுகாப்பு, வெளிவிவகாரம், atomic energy, விண்வெளி, பொது ஒழுங்கு தொடர்பான விதிவிலக்குகளுடன்.
+167	<b>Q8.</b> 1964-இல் Central Vigilance Commission அமைய வழிவகுத்த குழு எது? (a) Sarkaria (b) Santhanam (c) Hota (d) Kothari
+168	<b>(b)</b>. (Santhanam → CVC.)
+169	<b>Q9.</b> Second Administrative Reforms Commission-இன் தலைவர்: (a) Morarji Desai (b) K. Hanumanthaiah (c) M. Veerappa Moily (d) K. Santhanam
+170	<b>(c)</b>. முதல் ARC Morarji Desai தலைமையில் தொடங்கி K. Hanumanthaiah தலைமையில் தொடர்ந்தது.
+171	<b>Q10.</b> Second ARC-இன் முதல் அறிக்கை எது? (a) Ethics in Governance (b) Right to Information: Master Key to Good Governance (c) Local Governance (d) Crisis Management
+172	<b>(b)</b>. (அறிக்கை 1 = RTI.)
+173	<b>Q11.</b> 'Sevottam' எதனுடன் தொடர்புடையது? (a) பொது நிதி மேலாண்மை (b) அரசுச் சேவைகளின் சேவை வழங்கல் சிறப்பு (c) வரிச் சீர்திருத்தம் (d) e-court முறை
+174	<b>(b)</b>. மூன்று கூறுகள்: citizen's charter, public grievance redress, service delivery capability.
+175	<b>Q12.</b> குடிமக்கள் சாசனம் (Citizens' Charter): (a) சட்டப்படி அமல்படுத்தத்தக்கது (b) சேவைத் தரம் குறித்த non-justiciable உறுதிமொழி (c) Lokpal Act மூலம் இந்தியாவில் முதலில் அறிமுகம் (d) தேர்தல் ஆணையம் வரைவது
+176	<b>(b)</b>. 1997 முதலமைச்சர்கள் மாநாட்டுக்குப் பின் இந்தியாவில் தொடங்கியது; DARPG நோடல் அமைப்பு.
+177	<b>Q13.</b> CPGRAMS-ஐ நிர்வகிப்பது: (a) NITI Aayog (b) Department of Administrative Reforms and Public Grievances (c) Home Ministry (d) CVC
+178	<b>(b)</b>. (CPGRAMS = DARPG.)
+179	<b>Q14.</b> அரசு ஊழியர்களை தன்னிச்சையான பணிநீக்கத்திலிருந்து பாதுகாக்கும் Article எது? (a) 309 (b) 310 (c) 311 (d) 312
+180	<b>(c)</b>. 310 doctrine of pleasure-ஐக் கூறுகிறது; 312 All India Services பற்றியது.
+181	<b>Q15.</b> புதிய All India Service-ஐ Parliament எப்போது உருவாக்கலாம்? (a) Lok Sabha எளிய பெரும்பான்மையால் தீர்மானம் (b) Rajya Sabha-வில் வந்து வாக்களித்தோரில் மூன்றில் இரண்டு பங்கால் தீர்மானம் (c) பாதி மாநிலங்கள் ஒப்புதல் (d) President உத்தரவு
+182	<b>(b)</b>. Art 312(1).
+183	<b>Q16.</b> Art 311(2)-இன் கீழ் விசாரணைத் தேவைக்கு விதிவிலக்குகள் எவை? 1. குற்றவியல் குற்றச்சாட்டில் தண்டனையின் பேரில் பணிநீக்கம் 2. விசாரணை நடத்துவது நியாயமாகச் சாத்தியமில்லாதபோது 3. அரசின் பாதுகாப்பு நலனுக்கு உகந்ததல்ல என President திருப்தியடைந்தால். தேர்வு: (a) 1, 2 (b) 2, 3 (c) 1, 3 (d) 1, 2, 3
+184	<b>(d)</b>. (மூன்றும் விதிவிலக்குகள்.)
+185	<b>Q17.</b> Indian Forest Service உருவான ஆண்டு: (a) 1947 (b) 1951 (c) 1966 (d) 1976
+186	<b>(c)</b>. 1963-66-இல் திருத்தப்பட்ட AIS Act 1951-இன் கீழ்.
+187	<b>Q18.</b> National e-Governance Plan ஒப்புதல் பெற்ற ஆண்டு: (a) 1999 (b) 2003 (c) 2006 (d) 2015
+188	<b>(c)</b>. Digital India 2015-இல் தொடர்ந்தது.
+189	<b>Q19.</b> K.S. Puttaswamy v Union of India (2017)-இல் Supreme Court அடிப்படை உரிமையாக அறிவித்தது எது? (a) தகவல் அறியும் உரிமை (b) தனியுரிமை (c) இணைய உரிமை (d) மறக்கப்படும் உரிமை (right to be forgotten)
+190	<b>(b)</b>. Art 21 மற்றும் Part III-இன் கீழ்; ஒன்பது நீதிபதிகள் அமர்வு.
+191	<b>Q20.</b> Aadhaar தீர்ப்பில் (2018) Supreme Court: (a) சட்டத்தை முழுமையாக ரத்து செய்தது (b) சட்டத்தை உறுதி செய்தது; ஆனால் Sec 57-ஐயும், வங்கிக் கணக்கு, மொபைல் எண்ணுடன் கட்டாய இணைப்பையும் ரத்து செய்தது (c) PAN இணைப்புக்கு Aadhaar அரசியலமைப்புக்கு முரணானது என்றது (d) Money Bill நிலையை நிராகரித்து சட்டத்தை ரத்து செய்தது
+192	<b>(b)</b>. 4:1 (Chandrachud J மாறுபட்டார்).
+193	<b>Q21.</b> பின்வருவனவற்றில் Digital India-இன் தூண் அல்லாதது எது? (a) Broadband Highways (b) e-Kranti (c) Early Harvest Programmes (d) Goods and Services Tax Network
+194	<b>(d)</b>. ஒன்பது தூண்கள்: broadband highways, அனைவருக்கும் மொபைல் அணுகல், பொது இணைய அணுகல், e-Governance, e-Kranti, அனைவருக்கும் தகவல், மின்னணு உற்பத்தி, வேலைக்கான IT, early harvest திட்டங்கள்.
+195	<b>Q22.</b> CPIO, Supreme Court of India v Subhash Chandra Agarwal (2019)-இல் Supreme Court கூறியது: (a) தலைமை நீதிபதி அலுவலகம் RTI Act-க்கு வெளியே (b) CJI அலுவலகம் RTI Act-இன் கீழ் public authority (c) அரசியல் கட்சிகள் public authorities (d) collegium நடவடிக்கைகளை ஒளிபரப்ப வேண்டும்
+196	<b>(b)</b>. தனியுரிமை, நீதித்துறைச் சுதந்திரத்துக்கான சமநிலையுடன்.
+197	<b>Q23.</b> Civil Services Boards அமைக்கவும், அரசு ஊழியர்களுக்கு நிலையான பதவிக்காலம் வழங்கவும் Supreme Court உத்தரவிட்ட வழக்கு எது? (a) T.S.R. Subramanian v Union of India (b) Prakash Singh (c) Vineet Narain (d) Tulsiram Patel
+198	<b>(a)</b>. 2013. Prakash Singh (2006) போலீஸ் சீர்திருத்தம் பற்றியது.
+199	<b>Q24.</b> Whistle Blowers Protection Act 2014: (a) விதிகளுடன் முழுமையாக அமலில் உள்ளது (b) இயற்றப்பட்டும் அமலுக்கு வராமல் உள்ளது; 2015 திருத்தம் காலாவதியானது (c) ரத்து செய்யப்பட்டது (d) தனியார் துறைக்குப் பொருந்தும்
+200	<b>(b)</b>. அமலாக்கம் பற்றிச் சமீபத்தியதைச் சரிபார்க்க; 2014 மே-இல் ஒப்புதல் பெற்றது, ஆனால் அமலுக்குக் கொண்டுவரப்படவில்லை. (Trap: 'fully in force' தவறு.)
+201	<b>Q25.</b> UNESCAP நல்லாளுகைப் பண்புகளில் அடங்குபவை: 1. Participation 2. Consensus orientation 3. Rule of law 4. Secrecy. தேர்வு: (a) 1, 2 (b) 1, 2, 3 (c) 2, 4 (d) 1, 3, 4
+202	<b>(b)</b>. ரகசியம் (secrecy) அல்ல, வெளிப்படைத்தன்மையே (transparency) ஒரு பண்பு.
+203	<b>Q26.</b> 2010-இல் முதலில் Public Services Guarantee (Lok Sewa Guarantee) Act இயற்றிய மாநிலம்: (a) Madhya Pradesh (b) Bihar (c) Tamil Nadu (d) Delhi
+204	<b>(a)</b>. பின் Bihar (2011), Delhi மற்றும் பிற மாநிலங்கள்.
+205	பகுதி C – Mains பிரிவு

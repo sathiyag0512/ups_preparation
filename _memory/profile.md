@@ -13,5 +13,5 @@
 - Daily split: 2.5h GS topic, 1h optional, 0.5h CA/revision, 0.5h quiz/answer writing
 
 ## Notes format (updated 2026-12-15)
-- 08-Polity-Governance/*.html (01-15) now carry Tamil explanation blocks (`<div class="ta">`, style in assets/style.css) after every section. Existing English untouched.
+- 08-Polity-Governance/01-15 *.html are now fully bilingual (English unit followed by Tamil `<div class="tl">`); English-only and '-bilingual' copies removed, navigation unchanged. Prior English-only versions are in git history (fe24994).
 - Other subjects not yet bilingual; offer to add if wanted.

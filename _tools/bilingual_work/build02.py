@@ -33,7 +33,7 @@ def build(part,start,end,mode):
             out.append(s); out.append(tl(v)); continue
         if v is not None and v.startswith('IN:'):
             assert s.endswith('</div>'); out.append(s[:-6]+tl(v[3:])+'</div>'); continue
-        if s.endswith('</div>') and (s.startswith('<div') or n in (359,)):
+        if s.endswith('</div>') and (s.startswith('<div') or n in (353,359)):
             out.append(s); out.append(tl(v)); continue
         out.append(s)
         if v is not None: raise SystemExit('unexpected key line %d'%n)

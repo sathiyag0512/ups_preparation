@@ -1,0 +1,88 @@
+@@ 179
+பகுதி B – Prelims பிரிவு
+@@ 180
+முக்கிய உண்மைகளும் trap வாக்கியங்களும்
+@@ 182
+அவசரகால ஏற்பாடுகள்: Part XVIII, Arts 352-360; Weimar Germany-இலிருந்து பெறப்பட்டது. Art 355 Union-இன் கடமை.
+@@ 183
+National Emergency: Cabinet-இன் எழுத்துப்பூர்வ ஆலோசனை; 1 மாதம்; special majority; 6 மாதம், simple majority-யில் நீட்டிக்கலாம்; LS simple majority-யில் ரத்து; 1/10 கோரிக்கை; Art 19 தானியங்கி நிறுத்தம் போர்/வெளிப்புறத் தாக்குதலுக்கு மட்டும்; Arts 20, 21 ஒருபோதும் நிறுத்தப்படாது.
+@@ 184
+அறிவிக்கப்பட்டவை: 1962, 1971, 1975. 1975 அவசரநிலை 21 மாதம் நீடித்தது (25 June 1975 – 21 March 1977).
+@@ 185
+38th (non-justiciability), 39th (Art 329A), 42nd (Mini-Constitution), 44th (திருத்தம்) Amendments.
+@@ 186
+ADM Jabalpur (1976): அவசரநிலையில் habeas corpus கிடைக்காது; Khanna மாறுபட்டார்; Puttaswamy (2017) overrule செய்தது.
+@@ 187
+President's Rule: 2 மாதம் (simple majority); 6 மாதம்; அதிகபட்சம் 3 ஆண்டு; 1 ஆண்டுக்குமேல் Art 352 அவசரநிலை + ECI சான்றிதழ் தேவை. Bommai (1994): ஆய்வுக்கு உட்பட்டது; floor test; secularism; Rameshwar Prasad (2006).
+@@ 188
+Financial Emergency: Art 360, ஒருபோதும் பயன்படுத்தப்படவில்லை; judges சம்பளத்தைக் குறைக்கலாம்; அதிகபட்ச காலம் இல்லை.
+@@ 189
+தமிழ்நாடு: President's Rule 1976, 1980, 1988, 1991 (verify).
+@@ 190
+Pressure group வகைகள்: Almond – institutional, associational, non-associational, anomic. AITUC 1920 – மிகப் பழமையான தொழிற்சங்கக் கூட்டமைப்பு.
+@@ 191
+அலுவல் மொழி: Art 343 Devanagari இந்தி; Art 348 நீதிமன்றங்களில் ஆங்கிலம்; 350A தொடக்கக் கல்வியில் தாய்மொழி; 351 இந்தி வளர்ச்சி; Eighth Schedule 22 மொழிகள்; தமிழ் முதல் செம்மொழி (2004).
+@@ 192
+Art 323A, 323B tribunals: 42nd Amendment; L. Chandra Kumar (1997): judicial review basic structure.
+@@ 193
+Art 371 தொடர்; 371J Karnataka (98th Amendment); 371A Nagaland; 371F Sikkim; 371G Mizoram.
+@@ 194
+இடஒதுக்கீடு: Indra Sawhney 50% உச்சவரம்பு; EWS 103rd Amendment 2022-இல் உறுதி; Davinder Singh 2024 உட்பிரிவு; TN 69% Ninth Schedule-இல் (76th Amendment).
+@@ 197
+பயிற்சி MCQs (UPSC பாணி)
+@@ 198
+கேள்வி 1: இந்திய Constitution-இன் அவசரகால ஏற்பாடுகள் எதிலிருந்து பெறப்பட்டவை? (a) USA Constitution (b) ஜெர்மனியின் Weimar Constitution (c) Ireland Constitution (d) Canada Constitution ||| <b>(b)</b>. Art 356-ஐ Government of India Act 1935-உம் தாக்கியது.
+@@ 199
+கேள்வி 2: Art 352-இன்கீழ் National Emergency அறிவிக்கக் காரணமாகக் கூடியவை எவை? 1. போர் 2. வெளிப்புறத் தாக்குதல் 3. Armed rebellion 4. Internal disturbance. தேர்வு: (a) 1, 2 (b) 1, 2, 3 (c) 1, 2, 4 (d) 1, 2, 3, 4 ||| <b>(b)</b>. 44th Amendment "internal disturbance"-ஐ "armed rebellion" ஆக மாற்றியது.
+@@ 200
+கேள்வி 3: National Emergency அறிவிப்பை இரு அவைகளும் எத்தனை காலத்துக்குள் ஒப்புக்கொள்ள வேண்டும்? (a) 14 நாள் (b) ஒரு மாதம் (c) இரண்டு மாதம் (d) ஆறு மாதம் ||| <b>(b)</b>. special majority-யில்; 44th Amendment-க்கு முன் 2 மாதம்.
+@@ 201
+கேள்வி 4: National Emergency-யின்போது நிறுத்த முடியாத Fundamental Rights எவை? (a) Art 19, 21 (b) Art 20, 21 (c) Art 14, 15 (d) Art 21, 22 ||| <b>(b)</b>. 44th Amendment (Art 359). Art 19 தானாக நிறுத்தப்படுவது போர்/வெளிப்புறத் தாக்குதல் அவசரநிலையில் மட்டும்.
+@@ 202
+கேள்வி 5: National Emergency காலத்தில் Lok Sabha காலத்தை எவ்வளவு நீட்டிக்கலாம்? (a) ஒரு முறைக்கு 1 ஆண்டு (b) ஒரு முறைக்கு 6 மாதம் (c) 2 ஆண்டு (d) நீட்டிக்க முடியாது ||| <b>(a)</b>. Art 83(2); அறிவிப்பு முடிந்தபின் 6 மாதத்துக்குமேல் அல்ல.
+@@ 203
+கேள்வி 6: National Emergency தொடர்வதை நிராகரிக்கும் தீர்மானத்தை Lok Sabha சிறப்புக் கூட்டத்தில் எடுத்துக்கொள்ள, நோட்டீஸ் தர வேண்டியவர்கள்: (a) 1/10 உறுப்பினர்கள் (b) 1/4 (c) 1/3 (d) 1/2 ||| <b>(a)</b>. 14 நாளில் சிறப்புக் கூட்டம்; Art 352(8).
+@@ 204
+கேள்வி 7: "Mini-Constitution" என அழைக்கப்படும் திருத்தம் எது? (a) 24th (b) 42nd (c) 44th (d) 52nd ||| <b>(b)</b>. 1976, Swaran Singh Committee-க்குப்பின்.
+@@ 205
+கேள்வி 8: ADM Jabalpur v Shivkant Shukla வழக்கில் மாறுபட்ட (dissent) நீதிபதி: (a) H.R. Khanna (b) M.H. Beg (c) Y.V. Chandrachud (d) P.N. Bhagwati ||| <b>(a)</b>. பெரும்பான்மை (Ray CJI, Beg, Chandrachud, Bhagwati) habeas corpus கிடைக்காது என்றது.
+@@ 206
+கேள்வி 9: ADM Jabalpur-ஐ overrule செய்த தீர்ப்பு எது? (a) Maneka Gandhi (b) Minerva Mills (c) K.S. Puttaswamy (2017) (d) Bommai ||| <b>(c)</b>.
+@@ 207
+கேள்வி 10: President's Rule அதிகபட்சம் எத்தனை காலம் தொடரலாம்? (a) 6 மாதம் (b) 1 ஆண்டு (c) 3 ஆண்டு (d) வரம்பு இல்லை ||| <b>(c)</b>. 1 ஆண்டுக்குமேல் நீட்டிக்கும் நிபந்தனைகளுக்கு உட்பட்டு (44th Amendment).
+@@ 208
+கேள்வி 11: S.R. Bommai v Union of India-இல் Supreme Court கூறியது: 1. Art 356 அறிவிப்பு judicial review-க்கு உட்பட்டது. 2. Parliament ஒப்புதலுக்கு முன் Assembly-ஐக் கலைக்கக்கூடாது. 3. Secularism basic structure-இன் பகுதி. தேர்வு: (a) 1, 2 (b) 2, 3 (c) 1, 3 (d) 1, 2, 3 ||| <b>(d)</b>. ஒன்பது நீதிபதிகள் அமர்வு, 1994.
+@@ 209
+கேள்வி 12: Art 360 Financial Emergency குறித்து எது சரி? (a) ஒருமுறை அறிவிக்கப்பட்டது (b) special majority ஒப்புதல் தேவை (c) High Court judges சம்பளக் குறைப்புக்கு வழிவகுக்கும் (d) அதிகபட்சம் 6 மாதம் நீடிக்கும் ||| <b>(c)</b>. இது ஒருபோதும் அறிவிக்கப்படவில்லை; 2 மாதத்தில் simple majority ஒப்புதல் போதும்; அதிகபட்ச காலம் இல்லை.
+@@ 210
+கேள்வி 13: Art 358 செயல்படும் விதம்: (a) போர் அல்லது வெளிப்புறத் தாக்குதல் அறிவிப்பில் Art 19-ஐ தானாக நிறுத்தும் (b) President உத்தரவால் மட்டும் (c) அனைத்து Fundamental Rights-க்கும் (d) armed rebellion-க்கு மட்டும் ||| <b>(a)</b>. Art 359-க்கு உத்தரவு தேவை.
+@@ 211
+கேள்வி 14: வெளிப்புறத் தாக்குதல், உள்நாட்டுக் குழப்பத்திலிருந்து States-ஐக் காப்பது Union-இன் கடமை என்று கூறும் Article: (a) 352 (b) 355 (c) 356 (d) 360 ||| <b>(b)</b>.
+@@ 212
+கேள்வி 15: Rameshwar Prasad v Union of India (2006) தீர்ப்பு எதைப் பற்றியது? (a) 2005-இல் Bihar Assembly கலைப்பு (b) Uttarakhand Assembly கலைப்பு (c) Karnataka அரசுக் கலைப்பு (d) Arunachal Pradesh நெருக்கடி ||| <b>(a)</b>.
+@@ 213
+கேள்வி 16: Art 356 கடைசி வழியாக மட்டுமே பயன்படுத்தப்பட வேண்டும் என்று பரிந்துரைத்த குழு/ஆணையம்: (a) Sarkaria Commission (b) Santhanam Committee (c) Kothari Commission (d) Dinesh Goswami Committee ||| <b>(a)</b>. Punchhi Commission (2010)-உம் Arts 355, 356-ஐ உள்ளூர் அளவில் பயன்படுத்தப் பரிந்துரைத்தது.
+@@ 214
+கேள்வி 17: Gabriel Almond-இன்படி "anomic" interest group-க்கு உதாரணம்: (a) FICCI (b) சாதிச் சங்கம் (c) தன்னிச்சையான கலவரம், ஆர்ப்பாட்டம் (d) Bureaucracy ||| <b>(c)</b>. FICCI = associational; சாதிச் சங்கம் = non-associational; bureaucracy = institutional.
+@@ 215
+கேள்வி 18: இந்தியாவின் மிகப் பழமையான தொழிற்சங்கக் கூட்டமைப்பு எது? (a) INTUC (b) AITUC (c) CITU (d) BMS ||| <b>(b)</b>. 1920.
+@@ 216
+கேள்வி 19: Pressure groups குறித்து சரியான கூற்று எது? (a) தேர்தலில் போட்டியிடுகின்றன (b) அதிகாரத்தைக் கைப்பற்றாமல் கொள்கையைத் தாக்கம் செய்ய முயல்கின்றன (c) Constitution-ஆல் தடை செய்யப்பட்டவை (d) ECI-யிடம் பதிவு செய்ய வேண்டும் ||| <b>(b)</b>.
+@@ 217
+கேள்வி 20: Art 343-இன்படி Union-இன் அலுவல் மொழி எது? (a) Devanagari எழுத்தில் இந்தி (b) இந்தி மற்றும் ஆங்கிலம் (c) Devanagari மற்றும் வேறு எழுத்தில் இந்தி (d) Sanskrit ||| <b>(a)</b>. Official Languages Act 1963-இன்படி ஆங்கிலம் இணை மொழியாகத் தொடர்கிறது.
+@@ 218
+கேள்வி 21: மொழிவாரிச் சிறுபான்மையினருக்குத் தொடக்கக் கல்வியில் தாய்மொழிப் பயன்பாட்டை வழங்கும் Article: (a) 29 (b) 30 (c) 350A (d) 350B ||| <b>(c)</b>. 350B: மொழிவாரிச் சிறுபான்மையினருக்கான Special Officer.
+@@ 219
+கேள்வி 22: இந்தியாவின் முதல் செம்மொழியாக அறிவிக்கப்பட்டது எது? (a) Sanskrit (b) தமிழ் (c) Telugu (d) Kannada ||| <b>(b)</b>. 2004-இல்; Sanskrit 2005-இல்.
+@@ 220
+கேள்வி 23: L. Chandra Kumar v Union of India (1997)-இல் Supreme Court கூறியது: (a) Tribunals அரசியலமைப்புக்கு முரணானவை (b) Arts 226/227-இன்கீழ் High Courts-இன் judicial review basic structure-இன் பகுதி (c) Tribunals Supreme Court-ஐ மாற்றலாம் (d) Art 323A நீக்கப்பட்டது ||| <b>(b)</b>. Tribunals High Court ஆய்வுக்கு உட்பட்டவை.
+@@ 221
+கேள்வி 24: Hyderabad-Karnataka பகுதிக்கான சிறப்பு ஏற்பாடுகள் எந்த Article-இன்கீழ்? (a) 371G (b) 371H (c) 371J (d) 371F ||| <b>(c)</b>. 98th Amendment, 2012.
+@@ 222
+கேள்வி 25: Tamil Nadu-இன் 69% இடஒதுக்கீட்டுச் சட்டத்தைப் பாதுகாக்க அது எதில் சேர்க்கப்பட்டது? (a) Seventh Schedule (b) Eighth Schedule (c) Ninth Schedule (d) Tenth Schedule ||| <b>(c)</b>. 76th Amendment (1994); 24 April 1973-க்குப்பின் சேர்க்கப்பட்ட சட்டங்கள் judicial review-க்கு உட்படும் (I.R. Coelho, 2007).
+@@ 223
+கேள்வி 26: State of Punjab v Davinder Singh (2024)-இல் Supreme Court கூறியது: (a) SC உட்பிரிவு அனுமதிக்கப்படாது (b) அனுபவத் தரவின் அடிப்படையில் முன்னுரிமைக்காக Scheduled Castes-ஐ மாநிலங்கள் உட்பிரிவு செய்யலாம் (c) creamy layer SC-க்குத் தானாகப் பொருந்தும் (d) 50%-ஐத் தாண்டிய இடஒதுக்கீடு செல்லாது ||| <b>(b)</b>. ஏழு நீதிபதிகள் அமர்வு (6:1), E.V. Chinnaiah overrule.
+@@ 224
+கேள்வி 27: 103rd Constitutional Amendment Act வழங்குவது: (a) பெண்களுக்கு இடஒதுக்கீடு (b) பொருளாதாரத்தில் நலிந்த பிரிவினருக்கு (EWS) 10% இடஒதுக்கீடு (c) National Commission for Backward Classes (d) privy purses ஒழிப்பு ||| <b>(b)</b>. Arts 15(6), 16(6); Janhit Abhiyan (Nov 2022)-இல் 3:2 என உறுதி. NCBC 102nd Amendment.
+@@ 225
+கேள்வி 28: Art 15(4)-ஐச் சேர்த்த First Constitutional Amendment (1951), எந்த Supreme Court தீர்ப்புக்கு எதிர்வினை? (a) Champakam Dorairajan (b) Kesavananda Bharati (c) Golaknath (d) Balaji ||| <b>(a)</b>. Madras-இன் Communal GO செல்லாததாக்கப்பட்டது.

@@ -1,0 +1,10 @@
+T=["outline-உடன் பயிற்சிக் கேள்விகள்",
+"<b>\"இந்திய federalism, unitary சார்புடைய quasi-federal அமைப்பு.\" சமீபத்திய Centre-State பதற்றங்களின் வெளிச்சத்தில் விமர்சன ரீதியாக ஆராயுங்கள்.</b> (250) Outline: federal அம்சங்கள்; Ambedkar-இன் 'Union'; Bommai; unitary அம்சங்கள்; சமீபத்தியவை: Governors, cess, GST, முகமைகள், delimitation; cooperative கருவிகள்; முடிவுரை.",
+"<b>தென் மாநிலங்களின் கவலைகளை முன்னிறுத்தி, Finance Commission devolution formula-வின் சிக்கல்களை ஆராயுங்கள்.</b> (250) Outline: அளவுகோல்கள்; 2011 மக்கள்தொகை; income distance; demographic performance; TN-இன் பங்கு; cess-கள்; தீர்வு.",
+"<b>GST நிதி federalism-ஐ வலுப்படுத்தியதா, பலவீனப்படுத்தியதா?</b> (250) Outline: ஒருங்கிணைந்த இறையாண்மை; GST Council எடைகள்; Mohit Minerals; இழப்பீடு; இழந்த வருவாய்ச் சுயாட்சி; வாக்களிப்பில் Union ஆதிக்கம்; முன்னோக்கிய வழி.",
+"<b>Centre-State உறவுகளில் Governor-இன் பங்கை விவாதியுங்கள். Punchhi-இன் பரிந்துரைகள் நடைமுறைப்படுத்தப்பட வேண்டுமா?</b> (250)",
+"<b>மாநிலங்களுக்கிடையேயான நதிநீர்த் தகராறுகளைத் தீர்க்கும் அரசியலமைப்பு வழிமுறையை விளக்குங்கள். Cauvery-இல் அது ஏன் தோல்வியுற்றது?</b> (250) Outline: Art 262, ISWD Act; tribunals-இன் தாமதம்; SC-இன் பங்கு; அரசியல்; சீர்திருத்தங்கள்: ஒற்றை tribunal, data, basin அணுகுமுறை, River Boards, Cauvery authority.",
+"<b>Bommai-க்குப் பிந்தைய Art 356-ஐ மதிப்பிடுங்கள்.</b> (150)",
+"<b>Inter-State Council மறக்கப்பட்ட மன்றமா? அதை மீட்டெடுக்கும் வழிகளைப் பரிந்துரையுங்கள்.</b> (150)",
+"<b>NITI Aayog காலத்தில் cooperative, competitive federalism: ஒன்றையொன்று நிறைவு செய்கின்றனவா, முரண்படுகின்றனவா?</b> (150)",
+"<b>'கல்வி'யை State List-க்குத் திருப்ப வேண்டும் என்ற தமிழ்நாட்டின் கோரிக்கையை ஆராயுங்கள்.</b> (150)"]

@@ -1,0 +1,47 @@
+182|பகுதி C – Mains
+183|கருப்பொருள்களும் நடப்பு விவாதங்களும்
+184|<b>இடஒதுக்கீடு:</b> 50% உச்சவரம்பும் மாநில ஒதுக்கீடுகளும் (Maratha, Jat, TN 69%), EWS, SC/ST-க்குள் sub-classification, creamy layer, சாதிவாரிக் கணக்கெடுப்புக் கோரிக்கை (அடுத்த Census-இல் சாதிக் கணக்கெடுப்பைச் சேர்க்க மத்திய அரசு 2025 ஏப்ரலில் எடுத்த முடிவு; சரிபார்க்க), நீதித்துறை vs நிர்வாகத்தின் பங்கு.
+185|<b>பேச்சுரிமையும் தொழில்நுட்பமும்:</b> Section 69A முடக்கம், IT Rules 2021, போலிச் செய்தி, சமூக ஊடக ஒழுங்குமுறை, sedition சட்டம் மாற்றம்; Digital Personal Data Protection Act 2023; privacy vs கண்காணிப்பு (Pegasus 2021 – SC தொழில்நுட்பக் குழு).
+186|<b>சுதந்திரமும் தடுப்புக்காவலும்:</b> UAPA பிணை (<i>NIA v. Zahoor Watali</i> 2019 vs <i>K.A. Najeeb</i> 2021), PMLA பிணை, "bail not jail", NSA/Goondas Act துஷ்பிரயோகம், sedition, "நீண்ட விசாரணைக்கு முந்தைய காவல்".
+187|<b>மதம்:</b> hijab, மதமாற்றத் தடைச் சட்டங்கள், Places of Worship Act 1991 வழக்குகள், UCC, essential practices கோட்பாடு, சபரிமலை reference, கோயில் நிர்வாகம் (தமிழ்நாட்டில் HR&amp;CE கட்டுப்பாடு).
+188|<b>பாலினமும் பாலியல் அடையாளமும்:</b> marital rape விதிவிலக்கு, Supriyo, திருநங்கையர் உரிமைகள், பெண்கள் இடஒதுக்கீடு.
+189|<b>வாழ்வுரிமை விரிவாக்கம்:</b> சுத்தமான சூழல், காலநிலை (<i>M.K. Ranjitsinh v. UoI</i> 2024 – காலநிலை மாற்றத்தின் பாதிப்புகளுக்கு எதிரான உரிமையை Arts 14, 21-இன் கீழ் அங்கீகரித்தது), சுகாதாரம், கல்வி, உணவு.
+190|<b>Judicial activism-உம் PIL-உம்:</b> நன்மைகளும் எல்லை மீறலும்.
+191|<b>உரிமைகளின் horizontal application</b> (தனியார் நிறுவனங்கள், தளங்கள்) மற்றும் அரசு-தனியார் கூட்டாண்மைகள்.
+192|பயிற்சி வினாக்களும் விடை அவுட்லைனும்
+193|<b>கேள்வி:</b> "Article 21 குடிமக்களின் உரிமைகளின் களஞ்சியமாகிவிட்டது." முக்கிய தீர்ப்புகளுடன் விவாதிக்க. (250 சொற்கள்)
+194|<b>அவுட்லைன்:</b> Gopalan→Maneka; விரிவடைந்த பரிமாணங்கள் (கண்ணியம், வாழ்வாதாரம், சுகாதாரம், கல்வி, privacy, சூழல், விரைவு விசாரணை); Puttaswamy, Navtej, Common Cause; விமர்சனம்: நீதித்துறை எல்லை மீறல், DPSP-ஐ FR ஆக மாற்றுதல்; முடிவு: சட்டமன்றத் தொடர் நடவடிக்கை தேவை.
+195|<b>கேள்வி:</b> இடஒதுக்கீட்டு நீதிநெறியை முன்னிறுத்தி, சமத்துவ உரிமையின் பரிணாமத்தை ஆராய்க. (250 சொற்கள்)
+196|<b>அவுட்லைன்:</b> Art 14 reasonable classification; Royappa – arbitrariness; 15(4), Champakam; Balaji, Indra Sawhney, Nagaraj, Jarnail Singh; EWS (Janhit Abhiyan); Davinder Singh 2024; TN 69%; முடிவு: substantive equality.
+197|<b>கேள்வி:</b> தமிழ்நாட்டின் 69% இடஒதுக்கீடு கூட்டாட்சி, நீதித்துறை மறுஆய்வு குறித்த ஒரு வழக்கு ஆய்வு. விளக்குக. (250 சொற்கள்)
+198|<b>அவுட்லைன்:</b> 1921–1993 வரலாறு; Indra Sawhney 50%; Act 45 of 1994; Ninth Schedule; Coelho; நிலுவையிலுள்ள சவால்; "அளவிடக்கூடிய data" (Natarajan Commission 2011, வன்னியர் வழக்கு 2022); பின்தங்கிய மக்கள்தொகை அதிகம் என்ற நியாயம் (தமிழ்நாட்டு மக்கள்தொகையில் பின்தங்கிய வகுப்பினர் மிகப் பெரிய பங்கு; எண்களைச் சரிபார்க்க); சாதிக் கணக்கெடுப்பு; முடிவு.
+199|<b>கேள்வி:</b> டிஜிட்டல் யுகத்தில் பேச்சுரிமையின் வரம்பையும் அதன் reasonable restrictions-ஐயும் விவாதிக்க. (250 சொற்கள்)
+200|<b>அவுட்லைன்:</b> Art 19(1)(a)/(2); Shreya Singhal; Anuradha Bhasin; Kaushal Kishor; IT Act Sec 69A; IT Rules; deepfakes; proportionality சோதனை; உள்ளடக்கக் கட்டுப்பாடு (content moderation); தமிழ்நாட்டுத் திரைப்பட வழக்குகள் (Rangarajan).
+201|<b>கேள்வி:</b> தடுப்புக்காவல் தாராளவாத ஜனநாயகத்துடன் இணக்கமானதா? Art 22-ஐ முன்வைத்து மதிப்பிடுக. (150 சொற்கள்)
+202|<b>அவுட்லைன்:</b> அரசியலமைப்பு உரை; Gopalan; Maneka; 44th Amendment அமலாகாதது; பாதுகாப்புகள்; துஷ்பிரயோகம் (Goondas Act; Rekha); மாற்று வழிகள்; Law Commission.
+203|<b>கேள்வி:</b> "Essential religious practices சோதனை, நீதிமன்றங்களை மதத்தின் நடுவர்களாக்குகிறது." விமர்சனப்பூர்வமாக ஆராய்க. (250 சொற்கள்)
+204|<b>அவுட்லைன்:</b> Shirur Mutt; சபரிமலை – Indu Malhotra-வின் மாறுபட்ட கருத்து; Shayara Bano; hijab வழக்கு; அர்ச்சகர் வழக்கு (TN); மாற்று: constitutional morality, Art 25(1)-இன் உள் சமநிலை; 9 நீதிபதிகள் அமர்வு.
+205|<b>கேள்வி:</b> Writs "சுதந்திரத்தின் அரண்". ஐந்து writs-ஐயும், Supreme Court, High Court-களின் அதிகாரங்களையும் வேறுபடுத்துக. (150 சொற்கள்)
+206|<b>அவுட்லைன்:</b> writs அட்டவணை; Art 32 vs 226; PIL; L. Chandra Kumar; வரம்புகள்.
+207|<b>கேள்வி:</b> Puttaswamy-க்குப் பிறகு privacy உரிமை கண்காணிப்பு, தரவுச் சேகரிப்பு, Aadhaar ஆகியவற்றிலிருந்து எவ்வளவு தூரம் பாதுகாக்கிறது? மதிப்பிடுக. (250 சொற்கள்)
+208|<b>அவுட்லைன்:</b> தீர்ப்பு; proportionality சோதனை; Aadhaar தீர்ப்பு; DPDP Act 2023-இல் அரசுக்கு விலக்குகள்; Pegasus; பரிந்துரைகள்.
+209|<b>கேள்வி:</b> சிறுபான்மையினரின் கல்வி உரிமைகளுக்கும் ஒழுங்குமுறை, சமத்துவத் தேவைக்கும் இடையே Supreme Court எவ்வாறு சமநிலை கண்டுள்ளது என ஆராய்க. (150 சொற்கள்)
+210|<b>அவுட்லைன்:</b> Art 30; T.M.A. Pai; Inamdar; Pramati; AMU 2024; RTE; 15(5).
+211|மாதிரி விடை 1 (150 சொற்கள்)
+212|<b>கே. Art 32-க்கும் Art 226-க்கும் உள்ள வேறுபாட்டை விளக்குக.</b><br>Art 32 தானே ஓர் அடிப்படை உரிமை; Ambedkar இதை Constitution-இன் "இதயமும் ஆன்மாவும்" என்றார். இதன் மூலம் ஒருவர் நேரடியாக Supreme Court-ஐ அணுகலாம்; habeas corpus, mandamus, prohibition, certiorari, quo warranto உள்ளிட்ட directions, orders, writs வழங்க நீதிமன்றத்துக்கு அதிகாரம் உண்டு. Art 226, High Court-களுக்கு இந்த writs-ஐ அடிப்படை உரிமைகளுக்கு மட்டுமின்றி "வேறு எந்த நோக்கத்துக்கும்" வழங்க அதிகாரம் தருகிறது; அதில் சட்ட உரிமைகளும் அடங்கும் என்பதால் வீச்சு பரந்தது. Art 32, FR மீறலுக்கு மட்டுமே; வெறும் சட்ட உரிமைக்கு அதை எழுப்ப முடியாது; ஆனால் Supreme Court-இன் அதிகாரம் இந்தியா முழுமைக்கும் பரவுகிறது. High Court-இன் அதிகாரம் அதன் எல்லைக்குள் (cause of action-ஐப் பொறுத்து) மட்டுமே. மாற்று நிவாரணம் இருந்தால் High Court நிவாரணத்தை மறுக்கலாம்; FR மீறப்பட்டிருந்தால் Supreme Court நிவாரணம் மறுக்க முடியாது. இரண்டுமே basic structure (<i>L. Chandra Kumar</i> 1997).
+213|மாதிரி விடை 2 (250 சொற்கள்)
+214|<b>கே. இந்தியாவின் இடஒதுக்கீட்டுக் கொள்கை சாதி அடிப்படையிலிருந்து பல பரிமாணக் கட்டமைப்பாக மாறி வருகிறது. சமீபத்திய தீர்ப்புகளுடன் கருத்துரைக்க.</b><br>வரலாற்று அநீதிக்கான திருத்தமாக இடஒதுக்கீடு தொடங்கியது: Madras-இல் Communal G.O. (1921), Poona Pact (1932), Constitution-இன் Arts 15(4), 16(4), 330, 332. <i>Champakam Dorairajan</i> (1951) Madras உத்தரவை ரத்து செய்தது; அதனால் First Amendment வந்தது. <i>Indra Sawhney</i> (1992) 27% OBC இடஒதுக்கீட்டை உறுதி செய்து, creamy-layer விலக்கையும் 50% வரம்பையும் அறிமுகப்படுத்தியது; "பின்தங்கிய" வகுப்பினரை முதன்மையாகச் சாதி மூலம் அடையாளம் காணலாம், ஆனால் சாதியால் மட்டும் அல்ல என்றது.<br>சமீபத்திய தீர்ப்புகள் மாற்றத்தைக் காட்டுகின்றன. <i>Janhit Abhiyan</i> (2022)-இல் 3:2 பெரும்பான்மை 103rd Amendment-இன் கீழ் 10% EWS ஒதுக்கீட்டை உறுதி செய்தது; பொருளாதார அளவுகோலை முதன்முறையாக ஒரே அடிப்படையாக ஏற்றது; 50% வரம்பு தற்போதுள்ள பிரிவுகளுக்கு மட்டுமே என்றது. <i>Davinder Singh</i> (2024)-இல் ஏழு நீதிபதிகள் அமர்வு, மிகவும் பின்தங்கியோரைச் சென்றடைய SC-க்குள் sub-classification-ஐ அனுமதித்தது; பல நீதிபதிகள் SC/ST-க்கும் creamy-layer கொள்கையை வலியுறுத்தினர். <i>Jaishri Patil</i> (2021) அசாதாரணச் சூழல் இல்லாததால் Maratha ஒதுக்கீட்டை நிராகரித்தது. <i>Nagaraj</i>, <i>Jarnail Singh</i> பதவி உயர்வுக்கு data தேவை என்கின்றன.<br>தமிழ்நாட்டின் 69% ஒதுக்கீடு, 1994 முதல் Ninth Schedule-இல் இருந்து, வலுவான அளவிடக்கூடிய data, அரசியல் ஒருமித்த கருத்து ஆகியவற்றால் நிலைத்துள்ளது; ஆனால் சவாலுக்கு உட்பட்டே உள்ளது; வன்னியர் 10.5% உள் ஒதுக்கீடு data இல்லாததால் 2022-இல் ரத்தானது.<br>எனவே உருவாகும் கட்டமைப்பு: data சார்ந்தது, பொருளாதாரப் பின்னடைவையும் உள்ளடக்குவது, குழுவுக்குள் சமத்துவத்தை நோக்குவது. Art 14-இன் substantive equality நிறைவேற, சாதிக் கணக்கெடுப்பு, காலமுறை மறுஆய்வு, கல்வி-வேலை வாய்ப்புகளின் விரிவாக்கம் அவசியம்.
+215|முக்கியச் சொற்களும் மேற்கோள்களும்
+216|"Golden triangle" (Arts 14, 19, 21); "equality is antithetic to arbitrariness" (Royappa); "just, fair and reasonable procedure" (Maneka); "right to be let alone"; "dignity" (Puttaswamy: "privacy என்பது தனிநபரின் புனிதத்தன்மையின் உச்ச வெளிப்பாடு"); "transformative constitutionalism" (Navtej); "constitutional morality, not social morality"; "bail is the rule, jail the exception" (Justice Krishna Iyer, <i>State of Rajasthan v. Balchand</i> 1977).
+217|"Substantive equality", "reasonable classification", "creamy layer", "sub-classification", "proportionality", "essential religious practices", "horizontal application", "judicial overreach", "epistolary jurisdiction" – இவற்றை Mains விடைகளில் 2-3 பயன்படுத்துங்கள்.
+218|Revision Sheet (திருப்புதல் தாள்)
+219|உரிமைகள் | Articles | நினைவுக் குறிப்புகள் – என்ற மூன்று தலைப்புகள்.
+220|<b>சமத்துவம் (14–18):</b> Anwar Ali Sarkar, Royappa; 15(4) – 1st; 15(5) – 93rd; 15(6), 16(6) – 103rd; Indra Sawhney; Davinder Singh; 17 தீண்டாமை; 18 பட்டங்கள் (Balaji Raghavan).
+221|<b>சுதந்திரம் (19–22):</b> 6 சுதந்திரங்கள்; 19(2) கட்டுப்பாடுகள்; Shreya Singhal; Puttaswamy; Maneka; 20 நிறுத்த முடியாது; 21A; 22: 24 மணி, 3 மாதத்தில் Advisory Board.
+222|<b>சுரண்டலுக்கு எதிரானது (23–24):</b> PUDR; M.C. Mehta v. TN.
+223|<b>மதம் (25–28):</b> Shirur Mutt; சபரிமலை; Shayara Bano; Seshammal; ஜல்லிக்கட்டு (29(1)/கலாச்சாரம்).
+224|<b>கலாச்சாரம்/கல்வி (29–30):</b> Champakam; T.M.A. Pai; Inamdar.
+225|<b>நிவாரணம் (32, 226):</b> 5 writs; Chandra Kumar; PIL.
+226|<b>பிறவை (13, 12, 31A–C, 33–35, 300A):</b> Eclipse, severability, waiver; Kesavananda; Minerva; 44th Amendment.
+227|சமீபத்தியதைச் சரிபார்க்க: சாதிக் கணக்கெடுப்புக் காலவரிசை; TN 69%, EWS மீதான நிலுவைச் சவால்கள்; சபரிமலை 9 நீதிபதிகள் அமர்வு; AMU வழக்கமான அமர்வு; Places of Worship Act வழக்குகள்; DPDP Rules நிலை.
+228|முந்தையது: <a href="02-preamble-features-schedules.html">← 2. Preamble, Features, Schedules</a> | <a href="index.html">பட்டியல் (Index)</a> | அடுத்தது: <a href="04-dpsp-fundamental-duties.html">4. DPSP மற்றும் Fundamental Duties →</a>
